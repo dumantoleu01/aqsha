@@ -6,24 +6,21 @@ import 'package:injectable/injectable.dart';
 import 'package:notification_listener_service/notification_event.dart';
 import 'package:notification_listener_service/notification_listener_service.dart';
 
-import '../../../core/enums.dart';
-import '../../accounts/domain/account.dart';
-import '../../accounts/domain/accounts_repository.dart';
-import '../../import/domain/parsed_entry.dart';
-import '../../transactions/domain/transactions_repository.dart';
-import 'kaspi_push_parser.dart';
+import '../domain/captured_payment.dart';
+import '../domain/save_captured_payment.dart';
 
-/// Ловит пуш-уведомления банков (Android) и создаёт черновики операций.
-/// На не-Android платформах все методы — no-op.
+/// Ловит пуш-уведомления банков (Android) и создаёт черновики операций
+/// через общий [SaveCapturedPayment]. На не-Android платформах — no-op.
 @lazySingleton
 class NotificationCaptureService {
-  NotificationCaptureService(this._parser, this._txRepo, this._accountsRepo);
+  NotificationCaptureService(this._save);
 
-  final KaspiPushParser _parser;
-  final TransactionsRepository _txRepo;
-  final AccountsRepository _accountsRepo;
+  final SaveCapturedPayment _save;
 
   StreamSubscription<ServiceNotificationEvent>? _sub;
+
+  /// Пуши обрабатываются строго по очереди — иначе проверка дублей гоняется.
+  Future<void> _queue = Future<void>.value();
 
   bool get isSupported => !kIsWeb && Platform.isAndroid;
 
@@ -43,35 +40,35 @@ class NotificationCaptureService {
     _sub = null;
   }
 
-  Future<void> _onEvent(ServiceNotificationEvent e) async {
-    if (e.hasRemoved) return;
-    final String pkg = e.packageName.toLowerCase();
-    if (!pkg.contains('kaspi') && !pkg.contains('halyk')) return;
-
-    final ParsedEntry? entry = _parser.parse(
+  /// Пуш Android → оплата в формате автозаписи (`app` = packageName).
+  ///
+  /// `id` стабилен для одинакового текста в пределах дня: повторно
+  /// показанный пуш распознаётся как дубль.
+  static CapturedPayment toPayment(ServiceNotificationEvent e) {
+    final DateTime at = e.humanTime;
+    final String day = '${at.year}-${at.month}-${at.day}';
+    return CapturedPayment(
+      id: 'android:${e.packageName}:$day:${e.title}|${e.content}',
+      kind: CaptureKind.notification,
+      createdAt: at,
+      app: e.packageName,
       title: e.title,
-      content: e.content,
-      timestamp: e.humanTime,
+      body: e.content,
     );
-    if (entry == null) return;
+  }
 
-    final Set<String> existing =
-        await _txRepo.findExistingHashes(<String>[entry.importHash]);
-    if (existing.isNotEmpty) return;
+  void _onEvent(ServiceNotificationEvent e) {
+    if (e.hasRemoved) return;
+    _queue = _queue.then((_) => _process(e));
+  }
 
-    final List<Account> accounts = await _accountsRepo.watchAccounts().first;
-    if (accounts.isEmpty) return;
-
-    await _txRepo.createTransaction(
-      accountId: accounts.first.id,
-      amountMinor: entry.amountMinor,
-      type: entry.type,
-      date: entry.date,
-      merchant: entry.description,
-      note: entry.description,
-      importHash: entry.importHash,
-      status: TransactionStatus.draft,
-      source: TransactionSource.autoPush,
-    );
+  /// Ошибка одного пуша не должна останавливать очередь.
+  Future<void> _process(ServiceNotificationEvent e) async {
+    try {
+      // Android: правило даёт только подсказку, запись остаётся черновиком.
+      await _save(toPayment(e), confirmByRule: false);
+    } on Exception catch (error) {
+      debugPrint('NotificationCapture: skip push: $error');
+    }
   }
 }

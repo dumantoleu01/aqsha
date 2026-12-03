@@ -1,0 +1,63 @@
+{
+  "_note": "СИНТЕТИЧЕСКИЕ примеры (не реальные пуши). Заменить на реальные, когда они появятся (этап 6, Фаза 3). expected = null — пуш не должен распознаваться.",
+  "kaspi": [
+    {
+      "synthetic": true,
+      "app": "Kaspi.kz",
+      "title": "Kaspi Gold",
+      "body": "Покупка 3 500 ₸ в MAGNUM CASH&CARRY",
+      "expected": { "type": "expense", "amountMinor": 350000 }
+    },
+    {
+      "synthetic": true,
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi.kz",
+      "body": "Оплата по QR 1 250,50 ₸ Coffee Boom",
+      "expected": { "type": "expense", "amountMinor": 125050 }
+    },
+    {
+      "synthetic": true,
+      "app": "Kaspi.kz",
+      "title": "Kaspi Gold",
+      "body": "Пополнение 50 000 ₸ с карты другого банка",
+      "expected": { "type": "income", "amountMinor": 5000000 }
+    },
+    {
+      "synthetic": true,
+      "app": "Kaspi.kz",
+      "title": "Kaspi Red",
+      "body": "Скидки до 30% в Magnum до конца недели!",
+      "expected": null
+    }
+  ],
+  "freedom": [
+    {
+      "synthetic": true,
+      "app": "Freedom Bank",
+      "title": "Freedom Bank",
+      "body": "Покупка 7 990 ₸ SMALL",
+      "expected": { "type": "expense", "amountMinor": 799000 }
+    },
+    {
+      "synthetic": true,
+      "app": "kz.freedombank.mobile",
+      "title": "Freedom",
+      "body": "Списание 2 000 тг: Yandex Go",
+      "expected": { "type": "expense", "amountMinor": 200000 }
+    },
+    {
+      "synthetic": true,
+      "app": "Freedom Bank",
+      "title": "Freedom Bank",
+      "body": "Зачисление 120 000,00 ₸ Зарплата",
+      "expected": { "type": "income", "amountMinor": 12000000 }
+    },
+    {
+      "synthetic": true,
+      "app": "Freedom Bank",
+      "title": "Freedom Bank",
+      "body": "Ваш баланс 15 000 ₸",
+      "expected": null
+    }
+  ]
+}

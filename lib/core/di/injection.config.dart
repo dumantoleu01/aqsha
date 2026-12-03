@@ -23,11 +23,42 @@ import 'package:aqsha/features/budgets/data/budgets_repository_impl.dart'
 import 'package:aqsha/features/budgets/domain/budgets_repository.dart' as _i194;
 import 'package:aqsha/features/budgets/presentation/cubit/budgets_cubit.dart'
     as _i1040;
+import 'package:aqsha/features/capture/data/capture_directory.dart' as _i733;
+import 'package:aqsha/features/capture/data/capture_inbox_source.dart' as _i553;
+import 'package:aqsha/features/capture/data/capture_module.dart' as _i555;
+import 'package:aqsha/features/capture/data/capture_settings_repository_impl.dart'
+    as _i741;
+import 'package:aqsha/features/capture/data/capture_snapshot_writer.dart'
+    as _i476;
+import 'package:aqsha/features/capture/data/freedom_push_parser.dart' as _i111;
+import 'package:aqsha/features/capture/data/ios_capture_sync.dart' as _i624;
 import 'package:aqsha/features/capture/data/kaspi_push_parser.dart' as _i626;
 import 'package:aqsha/features/capture/data/notification_capture_service.dart'
     as _i987;
-import 'package:aqsha/features/capture/presentation/cubit/drafts_cubit.dart'
-    as _i965;
+import 'package:aqsha/features/capture/data/shortcuts_launcher.dart' as _i488;
+import 'package:aqsha/features/capture/data/source_accounts_repository_impl.dart'
+    as _i519;
+import 'package:aqsha/features/capture/domain/bank_push_parser.dart' as _i596;
+import 'package:aqsha/features/capture/domain/build_capture_snapshot.dart'
+    as _i990;
+import 'package:aqsha/features/capture/domain/capture_account_resolver.dart'
+    as _i626;
+import 'package:aqsha/features/capture/domain/capture_category_resolver.dart'
+    as _i340;
+import 'package:aqsha/features/capture/domain/capture_settings_repository.dart'
+    as _i1046;
+import 'package:aqsha/features/capture/domain/captured_entry_parser.dart'
+    as _i882;
+import 'package:aqsha/features/capture/domain/save_captured_payment.dart'
+    as _i778;
+import 'package:aqsha/features/capture/domain/source_accounts_repository.dart'
+    as _i508;
+import 'package:aqsha/features/capture/presentation/cubit/capture_settings_cubit.dart'
+    as _i474;
+import 'package:aqsha/features/capture/presentation/cubit/capture_sources_cubit.dart'
+    as _i287;
+import 'package:aqsha/features/capture/presentation/cubit/new_payments_cubit.dart'
+    as _i464;
 import 'package:aqsha/features/categories/data/categories_repository_impl.dart'
     as _i1029;
 import 'package:aqsha/features/categories/domain/categories_repository.dart'
@@ -44,7 +75,15 @@ import 'package:aqsha/features/import/data/kaspi_statement_parser.dart'
     as _i505;
 import 'package:aqsha/features/import/data/statement_text_extractor.dart'
     as _i333;
+import 'package:aqsha/features/import/domain/find_import_duplicates.dart'
+    as _i425;
 import 'package:aqsha/features/import/domain/statement_parser.dart' as _i896;
+import 'package:aqsha/features/merchant_rules/data/merchant_rules_repository_impl.dart'
+    as _i600;
+import 'package:aqsha/features/merchant_rules/domain/merchant_rules_repository.dart'
+    as _i1031;
+import 'package:aqsha/features/merchant_rules/presentation/cubit/merchant_rules_cubit.dart'
+    as _i473;
 import 'package:aqsha/features/sync/data/in_memory_sync_service.dart' as _i13;
 import 'package:aqsha/features/sync/domain/sync_service.dart' as _i561;
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart'
@@ -55,6 +94,7 @@ import 'package:aqsha/features/transactions/presentation/cubit/transactions_cubi
     as _i715;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -63,9 +103,17 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    final captureModule = _$CaptureModule();
     gh.lazySingleton<_i1035.FamilyCrypto>(() => _i1035.FamilyCrypto());
     gh.lazySingleton<_i633.AppDatabase>(() => _i633.AppDatabase());
-    gh.lazySingleton<_i626.KaspiPushParser>(() => _i626.KaspiPushParser());
+    gh.lazySingleton<_i733.CaptureDirectory>(() => _i733.CaptureDirectory());
+    gh.lazySingleton<_i111.FreedomPushParser>(
+      () => const _i111.FreedomPushParser(),
+    );
+    gh.lazySingleton<_i626.KaspiPushParser>(
+      () => const _i626.KaspiPushParser(),
+    );
+    gh.lazySingleton<_i488.ShortcutsLauncher>(() => _i488.ShortcutsLauncher());
     gh.lazySingleton<_i333.StatementTextExtractor>(
       () => _i333.StatementTextExtractor(),
     );
@@ -83,8 +131,32 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i494.AnalyticsRepository>(
       () => _i808.AnalyticsRepositoryImpl(gh<_i633.AppDatabase>()),
     );
+    gh.lazySingleton<_i1031.MerchantRulesRepository>(
+      () => _i600.MerchantRulesRepositoryImpl(gh<_i633.AppDatabase>()),
+    );
+    gh.lazySingleton<_i508.SourceAccountsRepository>(
+      () => _i519.SourceAccountsRepositoryImpl(gh<_i633.AppDatabase>()),
+    );
     gh.factory<_i226.CategoriesCubit>(
       () => _i226.CategoriesCubit(gh<_i1041.CategoriesRepository>()),
+    );
+    gh.lazySingleton<_i553.CaptureInboxSource>(
+      () => _i553.CaptureInboxSource(gh<_i733.CaptureDirectory>()),
+    );
+    gh.lazySingleton<_i476.CaptureSnapshotWriter>(
+      () => _i476.CaptureSnapshotWriter(gh<_i733.CaptureDirectory>()),
+    );
+    gh.lazySingleton<_i1046.CaptureSettingsRepository>(
+      () => _i741.CaptureSettingsRepositoryImpl(gh<_i460.SharedPreferences>()),
+    );
+    gh.lazySingleton<List<_i596.BankPushParser>>(
+      () => captureModule.bankPushParsers(
+        gh<_i626.KaspiPushParser>(),
+        gh<_i111.FreedomPushParser>(),
+      ),
+    );
+    gh.lazySingleton<_i425.FindImportDuplicates>(
+      () => _i425.FindImportDuplicates(gh<_i1058.TransactionsRepository>()),
     );
     gh.lazySingleton<_i194.BudgetsRepository>(
       () => _i365.BudgetsRepositoryImpl(gh<_i633.AppDatabase>()),
@@ -95,28 +167,88 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1040.BudgetsCubit>(
       () => _i1040.BudgetsCubit(gh<_i194.BudgetsRepository>()),
     );
+    gh.factory<_i474.CaptureSettingsCubit>(
+      () => _i474.CaptureSettingsCubit(gh<_i1046.CaptureSettingsRepository>()),
+    );
+    gh.lazySingleton<_i882.CapturedEntryParser>(
+      () => _i882.CapturedEntryParser(gh<List<_i596.BankPushParser>>()),
+    );
+    gh.factory<_i287.CaptureSourcesCubit>(
+      () => _i287.CaptureSourcesCubit(
+        gh<_i1043.AccountsRepository>(),
+        gh<_i508.SourceAccountsRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i626.CaptureAccountResolver>(
+      () => _i626.CaptureAccountResolver(
+        gh<_i1043.AccountsRepository>(),
+        gh<_i508.SourceAccountsRepository>(),
+      ),
+    );
+    gh.factory<_i473.MerchantRulesCubit>(
+      () => _i473.MerchantRulesCubit(
+        gh<_i1031.MerchantRulesRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+      ),
+    );
     gh.factory<_i593.DashboardCubit>(
       () => _i593.DashboardCubit(
         gh<_i494.AnalyticsRepository>(),
         gh<_i1043.AccountsRepository>(),
       ),
     );
-    gh.lazySingleton<_i987.NotificationCaptureService>(
-      () => _i987.NotificationCaptureService(
-        gh<_i626.KaspiPushParser>(),
+    gh.factory<_i464.NewPaymentsCubit>(
+      () => _i464.NewPaymentsCubit(
         gh<_i1058.TransactionsRepository>(),
-        gh<_i1043.AccountsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i1031.MerchantRulesRepository>(),
       ),
     );
-    gh.factory<_i965.DraftsCubit>(
-      () => _i965.DraftsCubit(gh<_i1058.TransactionsRepository>()),
+    gh.lazySingleton<_i340.CaptureCategoryResolver>(
+      () => _i340.CaptureCategoryResolver(
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i1031.MerchantRulesRepository>(),
+      ),
     );
     gh.factory<_i715.TransactionsCubit>(
       () => _i715.TransactionsCubit(gh<_i1058.TransactionsRepository>()),
     );
+    gh.lazySingleton<_i778.SaveCapturedPayment>(
+      () => _i778.SaveCapturedPayment(
+        gh<_i1058.TransactionsRepository>(),
+        gh<_i882.CapturedEntryParser>(),
+        gh<_i626.CaptureAccountResolver>(),
+        gh<_i340.CaptureCategoryResolver>(),
+        gh<_i1031.MerchantRulesRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i987.NotificationCaptureService>(
+      () => _i987.NotificationCaptureService(gh<_i778.SaveCapturedPayment>()),
+    );
+    gh.lazySingleton<_i990.BuildCaptureSnapshot>(
+      () => _i990.BuildCaptureSnapshot(
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i1058.TransactionsRepository>(),
+        gh<_i1031.MerchantRulesRepository>(),
+        gh<_i1046.CaptureSettingsRepository>(),
+      ),
+    );
     gh.factory<_i980.AccountsCubit>(
       () => _i980.AccountsCubit(gh<_i1043.AccountsRepository>()),
+    );
+    gh.lazySingleton<_i624.IosCaptureSync>(
+      () => _i624.IosCaptureSync(
+        gh<_i553.CaptureInboxSource>(),
+        gh<_i778.SaveCapturedPayment>(),
+        gh<_i990.BuildCaptureSnapshot>(),
+        gh<_i476.CaptureSnapshotWriter>(),
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i1031.MerchantRulesRepository>(),
+        gh<_i1046.CaptureSettingsRepository>(),
+      ),
     );
     return this;
   }
 }
+
+class _$CaptureModule extends _i555.CaptureModule {}

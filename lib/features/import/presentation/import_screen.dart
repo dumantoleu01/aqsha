@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
+import '../../../core/enums.dart';
 import '../../../core/ui/category_visuals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../accounts/domain/account.dart';
@@ -13,7 +14,8 @@ import '../../accounts/domain/accounts_repository.dart';
 import '../../categories/domain/categories_repository.dart';
 import '../../categories/domain/category.dart';
 import '../../transactions/domain/transactions_repository.dart';
-import '../data/category_matcher.dart';
+import '../domain/category_matcher.dart';
+import '../domain/find_import_duplicates.dart';
 import '../data/statement_text_extractor.dart';
 import '../domain/parsed_entry.dart';
 import '../domain/statement_parser.dart';
@@ -98,22 +100,22 @@ class _ImportScreenState extends State<ImportScreen> {
       final String text = getIt<StatementTextExtractor>()
           .extractFromPdf(Uint8List.fromList(bytes));
       final List<ParsedEntry> entries = getIt<StatementParser>().parse(text);
-      final Set<String> existing = await getIt<TransactionsRepository>()
-          .findExistingHashes(
-              entries.map((ParsedEntry e) => e.importHash).toList());
+      // Дубли: уже импортированные строки и уже записанные автозаписью.
+      final Set<int> duplicates = await getIt<FindImportDuplicates>()(entries);
 
       setState(() {
         _busy = false;
         _rawText = text;
-        _rows = entries.map((ParsedEntry e) {
-          final bool dup = existing.contains(e.importHash);
-          return _Row(
-            entry: e,
-            categoryId: suggestCategoryId(e.description, _categories),
-            isDuplicate: dup,
-            include: !dup,
-          );
-        }).toList();
+        _rows = <_Row>[
+          for (int i = 0; i < entries.length; i++)
+            _Row(
+              entry: entries[i],
+              categoryId:
+                  suggestCategoryId(entries[i].description, _categories),
+              isDuplicate: duplicates.contains(i),
+              include: !duplicates.contains(i),
+            ),
+        ];
       });
     } catch (e) {
       setState(() {
@@ -139,6 +141,7 @@ class _ImportScreenState extends State<ImportScreen> {
         date: r.entry.date,
         note: r.entry.description,
         importHash: r.entry.importHash,
+        source: TransactionSource.import,
       );
       count++;
     }

@@ -35,12 +35,24 @@ const Map<String, String> _keywordToCategoryRu = <String, String>{
 
 int? suggestCategoryId(String description, List<Category> categories) {
   final String d = description.toLowerCase();
-  for (final MapEntry<String, String> rule in _keywordToCategoryRu.entries) {
-    if (d.contains(rule.key)) {
-      for (final Category c in categories) {
-        if (c.nameRu == rule.value) return c.id;
-      }
-    }
+  for (final MapEntry<String, int> rule in keywordCategoryIds(
+    categories,
+  ).entries) {
+    if (d.contains(rule.key)) return rule.value;
   }
   return null;
+}
+
+/// Ключевые слова, чья категория есть среди [categories]: ключ → id
+/// (в порядке словаря). Нужны и подсказке, и снимку для iOS.
+Map<String, int> keywordCategoryIds(List<Category> categories) {
+  final Map<String, int> result = <String, int>{};
+  for (final MapEntry<String, String> rule in _keywordToCategoryRu.entries) {
+    for (final Category c in categories) {
+      if (c.nameRu != rule.value) continue;
+      result[rule.key] = c.id;
+      break;
+    }
+  }
+  return result;
 }

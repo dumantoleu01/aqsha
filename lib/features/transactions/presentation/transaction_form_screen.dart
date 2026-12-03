@@ -39,10 +39,12 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
   }
 
   Future<void> _load() async {
-    final List<Account> accounts =
-        await getIt<AccountsRepository>().watchAccounts().first;
-    final List<Category> categories =
-        await getIt<CategoriesRepository>().watchCategories().first;
+    final List<Account> accounts = await getIt<AccountsRepository>()
+        .watchAccounts()
+        .first;
+    final List<Category> categories = await getIt<CategoriesRepository>()
+        .watchCategories()
+        .first;
     if (!mounted) return;
     setState(() {
       _accounts = accounts;
@@ -113,8 +115,8 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
       body: accounts == null
           ? const Center(child: CircularProgressIndicator())
           : accounts.isEmpty
-              ? _NoAccounts()
-              : _form(l, accounts),
+          ? _NoAccounts()
+          : _form(l, accounts),
     );
   }
 

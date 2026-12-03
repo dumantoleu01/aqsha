@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
-import '../../../core/ui/category_visuals.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../categories/domain/categories_repository.dart';
-import '../../categories/domain/category.dart';
-import '../../transactions/domain/transaction_list_item.dart';
 import '../data/notification_capture_service.dart';
-import 'cubit/drafts_cubit.dart';
-import 'cubit/drafts_state.dart';
+import 'cubit/capture_settings_cubit.dart';
+import 'cubit/new_payments_cubit.dart';
+import 'new_payments_list.dart';
+import 'widgets/android_permission_card.dart';
+import 'widgets/ios_capture_settings.dart';
+import 'widgets/setup_entry_card.dart';
 
+/// «Автозахват»: Android — доступ к уведомлениям, iOS — настройка
+/// автоматизации «Команд». Ниже — «Новые оплаты» и «Мои места».
 class AutoCaptureScreen extends StatefulWidget {
   const AutoCaptureScreen({super.key});
+
+  static const String setupPath = '/settings/capture/setup';
+  static const String placesPath = '/settings/capture/places';
 
   @override
   State<AutoCaptureScreen> createState() => _AutoCaptureScreenState();
@@ -21,9 +27,9 @@ class AutoCaptureScreen extends StatefulWidget {
 class _AutoCaptureScreenState extends State<AutoCaptureScreen> {
   final NotificationCaptureService _capture =
       getIt<NotificationCaptureService>();
-  List<Category> _categories = <Category>[];
-  final Map<int, int?> _selected = <int, int?>{};
   bool _enabled = false;
+
+  bool get _isAndroid => _capture.isSupported;
 
   @override
   void initState() {
@@ -32,17 +38,37 @@ class _AutoCaptureScreenState extends State<AutoCaptureScreen> {
   }
 
   Future<void> _init() async {
-    final List<Category> cats =
-        await getIt<CategoriesRepository>().watchCategories().first;
     final bool enabled = await _capture.isEnabled();
     if (!mounted) return;
-    setState(() {
-      _categories = cats;
-      _enabled = enabled;
-    });
+    setState(() => _enabled = enabled);
   }
 
+  /// Перед системным диалогом обязательно показываем, что именно мы читаем и
+  /// куда это уходит (prominent disclosure — требование Google Play для
+  /// доступа к уведомлениям).
   Future<void> _enable() async {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final bool accepted =
+        await showDialog<bool>(
+          context: context,
+          builder: (BuildContext ctx) => AlertDialog(
+            title: Text(l.acDisclosureTitle),
+            content: SingleChildScrollView(child: Text(l.acDisclosureBody)),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: Text(l.acDisclosureDecline),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(ctx).pop(true),
+                child: Text(l.acDisclosureAccept),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (!accepted) return;
+
     await _capture.requestPermission();
     _capture.start();
     final bool enabled = await _capture.isEnabled();
@@ -53,182 +79,68 @@ class _AutoCaptureScreenState extends State<AutoCaptureScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
-    if (!_capture.isSupported) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l.acTitle)),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(l.acOnlyAndroid, textAlign: TextAlign.center),
-          ),
+    return MultiBlocProvider(
+      providers: <BlocProvider<dynamic>>[
+        BlocProvider<NewPaymentsCubit>(
+          create: (_) => getIt<NewPaymentsCubit>(),
         ),
-      );
-    }
-
-    return BlocProvider<DraftsCubit>(
-      create: (_) => getIt<DraftsCubit>(),
+        BlocProvider<CaptureSettingsCubit>(
+          create: (_) => getIt<CaptureSettingsCubit>(),
+        ),
+      ],
       child: Scaffold(
         appBar: AppBar(title: Text(l.acTitle)),
-        body: Column(
+        body: ListView(
+          padding: const EdgeInsets.only(bottom: 24),
           children: <Widget>[
-            _PermissionCard(enabled: _enabled, onEnable: _enable, l: l),
-            const Divider(height: 1),
-            Expanded(child: _drafts(l)),
+            _topCard(l),
+            const NewPaymentsList(),
+            const SizedBox(height: 16),
+            if (!_isAndroid) _SectionTitle(text: l.acIosSection),
+            ListTile(
+              leading: const Icon(Icons.place_outlined),
+              title: Text(l.acPlaces),
+              subtitle: Text(l.acPlacesSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go(AutoCaptureScreen.placesPath),
+            ),
+            if (!_isAndroid) const IosCaptureSettings(),
           ],
         ),
       ),
     );
   }
 
-  Widget _drafts(AppLocalizations l) {
-    return BlocBuilder<DraftsCubit, DraftsState>(
-      builder: (BuildContext context, DraftsState state) => switch (state) {
-        DraftsLoading() => const Center(child: CircularProgressIndicator()),
-        DraftsLoaded(:final List<TransactionListItem> drafts) => drafts.isEmpty
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(l.acNoDrafts, textAlign: TextAlign.center),
-                ),
-              )
-            : ListView.separated(
-                itemCount: drafts.length,
-                separatorBuilder: (_, _) => const Divider(height: 1),
-                itemBuilder: (BuildContext context, int i) => _DraftTile(
-                  draft: drafts[i],
-                  categories: _categories,
-                  selectedCategoryId: _selected[drafts[i].id],
-                  onCategory: (int? v) =>
-                      setState(() => _selected[drafts[i].id] = v),
-                  l: l,
-                ),
-              ),
-      },
+  Widget _topCard(AppLocalizations l) {
+    if (_isAndroid) {
+      return AndroidPermissionCard(enabled: _enabled, onEnable: _enable);
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+      child: SetupEntryCard(
+        icon: Icons.auto_awesome,
+        title: l.acSetupTitle,
+        subtitle: l.acSetupSubtitle,
+        onTap: () => context.go(AutoCaptureScreen.setupPath),
+      ),
     );
   }
 }
 
-class _PermissionCard extends StatelessWidget {
-  const _PermissionCard(
-      {required this.enabled, required this.onEnable, required this.l});
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.text});
 
-  final bool enabled;
-  final VoidCallback onEnable;
-  final AppLocalizations l;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Icon(enabled ? Icons.check_circle : Icons.notifications_active,
-                  color: enabled
-                      ? const Color(0xFF2E7D32)
-                      : Theme.of(context).colorScheme.primary),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(enabled ? l.acEnabled : l.acPermissionHint),
-              ),
-            ],
-          ),
-          if (!enabled) ...<Widget>[
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: onEnable,
-              icon: const Icon(Icons.notifications),
-              label: Text(l.acEnable),
-            ),
-          ],
-          const SizedBox(height: 12),
-          Text(
-            l.acBatteryNote,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DraftTile extends StatelessWidget {
-  const _DraftTile({
-    required this.draft,
-    required this.categories,
-    required this.selectedCategoryId,
-    required this.onCategory,
-    required this.l,
-  });
-
-  final TransactionListItem draft;
-  final List<Category> categories;
-  final int? selectedCategoryId;
-  final ValueChanged<int?> onCategory;
-  final AppLocalizations l;
-
-  @override
-  Widget build(BuildContext context) {
-    final String lang = Localizations.localeOf(context).languageCode;
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-    final List<Category> ofType =
-        categories.where((Category c) => c.type == draft.type).toList();
-    final String sign = draft.isExpense ? '− ' : '+ ';
-
-    return Dismissible(
-      key: ValueKey<int>(draft.id),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        color: scheme.errorContainer,
-        padding: const EdgeInsets.only(right: 20),
-        child: Icon(Icons.delete, color: scheme.onErrorContainer),
-      ),
-      confirmDismiss: (_) async {
-        await context.read<DraftsCubit>().discard(draft.id);
-        return true;
-      },
-      child: ListTile(
-        title: Text(draft.title(lang),
-            maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: DropdownButton<int?>(
-          value: selectedCategoryId,
-          isExpanded: true,
-          isDense: true,
-          hint: Text(l.fieldCategory),
-          items: <DropdownMenuItem<int?>>[
-            DropdownMenuItem<int?>(
-                value: null, child: Text('— ${l.fieldCategory}')),
-            for (final Category c in ofType)
-              DropdownMenuItem<int?>(
-                value: c.id,
-                child: Row(
-                  children: <Widget>[
-                    Icon(CategoryVisuals.iconFromCodePoint(c.iconCodePoint),
-                        size: 16),
-                    const SizedBox(width: 6),
-                    Flexible(child: Text(c.localizedName(lang))),
-                  ],
-                ),
-              ),
-          ],
-          onChanged: onCategory,
-        ),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text('$sign${draft.amount.format()}',
-                style: const TextStyle(fontWeight: FontWeight.w600)),
-            IconButton(
-              icon: const Icon(Icons.check_circle_outline),
-              tooltip: l.acConfirm,
-              onPressed: () => context
-                  .read<DraftsCubit>()
-                  .confirm(draft.id, categoryId: selectedCategoryId),
-            ),
-          ],
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          color: Theme.of(context).colorScheme.primary,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );

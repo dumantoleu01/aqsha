@@ -11,6 +11,8 @@ import '../enums.dart';
 import 'tables/accounts_table.dart';
 import 'tables/budgets_table.dart';
 import 'tables/categories_table.dart';
+import 'tables/merchant_rules_table.dart';
+import 'tables/source_accounts_table.dart';
 import 'tables/transactions_table.dart';
 
 part 'app_database.g.dart';
@@ -18,7 +20,14 @@ part 'app_database.g.dart';
 /// Локальная БД приложения (SQLite через Drift).
 @lazySingleton
 @DriftDatabase(
-  tables: <Type>[Accounts, Categories, Transactions, Budgets],
+  tables: <Type>[
+    Accounts,
+    Categories,
+    Transactions,
+    Budgets,
+    MerchantRules,
+    SourceAccounts,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
@@ -28,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -39,6 +48,10 @@ class AppDatabase extends _$AppDatabase {
         onUpgrade: (Migrator m, int from, int to) async {
           if (from < 2) {
             await m.addColumn(transactions, transactions.importHash);
+          }
+          if (from < 3) {
+            await m.createTable(merchantRules);
+            await m.createTable(sourceAccounts);
           }
         },
         beforeOpen: (OpeningDetails details) async {

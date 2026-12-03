@@ -8,11 +8,10 @@ class Budgets extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get categoryId =>
       integer().references(Categories, #id, onDelete: KeyAction.cascade)();
-  IntColumn get period => intEnum<BudgetPeriod>()
-      .withDefault(Constant(BudgetPeriod.month.index))();
+  IntColumn get period =>
+      intEnum<BudgetPeriod>().withDefault(Constant(BudgetPeriod.month.index))();
 
   /// Лимит в тиынах.
   IntColumn get limitMinor => integer()();
-  DateTimeColumn get createdAt =>
-      dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }

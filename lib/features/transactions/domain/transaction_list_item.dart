@@ -19,6 +19,10 @@ abstract class TransactionListItem with _$TransactionListItem {
     @Default('KZT') String currency,
     String? note,
     String? merchant,
+
+    /// Категория операции (у черновика — подсказанная).
+    int? categoryId,
+    @Default(TransactionSource.manual) TransactionSource source,
     String? categoryNameKk,
     String? categoryNameRu,
     int? categoryIconCodePoint,

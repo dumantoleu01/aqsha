@@ -1,16 +1,69 @@
-# aqsha
+# Aqsha
 
-A new Flutter project.
+Local-first кошелёк для учёта личных финансов в Казахстане: казахский и русский
+языки, данные только на устройстве, импорт выписки Kaspi и автозахват трат:
+на Android — из пуш-уведомлений, на iPhone — через автоматизацию «Команд».
 
-## Getting Started
+## Что умеет
 
-This project is a starting point for a Flutter application.
+- Счета (наличные/карта/накопления) с автоматическим пересчётом баланса
+- Операции: быстрый ввод, лента по дням, свайп-удаление
+- Дашборд: баланс, доходы/расходы за день/неделю/месяц, диаграмма по категориям
+- Бюджеты по категориям на неделю или месяц с прогрессом
+- 16 дефолтных KZ-категорий (kk + ru) + свои с иконками и цветами
+- Импорт PDF-выписки Kaspi с дедупликацией по `importHash`
+- Автозахват трат из уведомлений банков (Android, по желанию)
+- Автозапись на iPhone (iOS 26+): автоматизация «Команд» «Кошелёк» (Apple Pay) или
+  «Уведомление» (iOS 27, пуши Kaspi/Freedom) → действие «Записать в Aqsha» → окошко
+  выбора категории; знакомые места записываются сами. Контракт Swift ↔ Flutter —
+  [`docs/ios-autocapture.md`](docs/ios-autocapture.md), Swift-код — `ios/Runner/Capture/`
+- Резервная копия: экспорт/восстановление всех данных в JSON
+- Локализация kk/ru, светлая и тёмная темы
 
-A few resources to get you started if this is your first Flutter project:
+## Стек
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Flutter · BLoC/Cubit · freezed · go_router · get_it + injectable · Drift (SQLite) ·
+fl_chart · intl (ARB) · syncfusion_flutter_pdf
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Архитектура — feature-first, слои `data / domain / presentation`.
+
+```
+lib/
+  core/       # di, router, theme, database, money, l10n-хелперы
+  features/   # accounts, categories, transactions, dashboard, budgets,
+              # import, capture, backup, sync, onboarding, settings
+```
+
+## Разработка
+
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs   # freezed / drift / injectable
+flutter test
+flutter analyze
+flutter run
+```
+
+Локализация: строки живут в `lib/l10n/app_ru.arb` (шаблон) и `app_kk.arb`,
+генерация — `flutter gen-l10n` (или автоматически при сборке).
+
+## Релизная сборка (Android)
+
+Подпись берётся из `android/key.properties` (файл в `.gitignore`, keystore лежит
+вне репозитория). Если файла нет — release собирается debug-ключом, и такой
+билд стор не примет.
+
+```bash
+flutter build appbundle --release
+# → build/app/outputs/bundle/release/app-release.aab
+```
+
+Материалы для публикации — в [`docs/play-console.md`](docs/play-console.md),
+политика конфиденциальности — [`docs/index.html`](docs/index.html) (ru + kk).
+
+## Приватность
+
+Приложение не имеет серверов, аккаунтов, аналитики и рекламы. Данные хранятся в
+локальной SQLite-базе; автоматический бэкап Android отключён намеренно.
+Доступ к уведомлениям опционален, обрабатывается на устройстве и запрашивается
+только после явного объяснения пользователю.

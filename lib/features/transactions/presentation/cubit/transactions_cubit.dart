@@ -11,9 +11,9 @@ import 'transactions_state.dart';
 class TransactionsCubit extends Cubit<TransactionsState> {
   TransactionsCubit(this._repo) : super(const TransactionsState.loading()) {
     _sub = _repo.watchTransactions().listen(
-          (List<TransactionListItem> items) =>
-              emit(TransactionsState.loaded(items)),
-        );
+      (List<TransactionListItem> items) =>
+          emit(TransactionsState.loaded(items)),
+    );
   }
 
   final TransactionsRepository _repo;

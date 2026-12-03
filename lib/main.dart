@@ -3,10 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/di/injection.dart';
+import 'core/locale/app_language_listener.dart';
 import 'core/locale/locale_cubit.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
+import 'features/capture/data/ios_capture_sync.dart';
 import 'features/capture/data/notification_capture_service.dart';
 import 'features/onboarding/presentation/onboarding_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -21,15 +23,22 @@ Future<void> main() async {
   onboardingCompleted = prefs.getBool(onboardedPrefKey) ?? false;
 
   // Android: если доступ к уведомлениям уже выдан — запускаем автозахват.
-  final NotificationCaptureService capture = getIt<NotificationCaptureService>();
+  final NotificationCaptureService capture =
+      getIt<NotificationCaptureService>();
   if (await capture.isEnabled()) {
     capture.start();
   }
 
-  runApp(AqshaApp(
-    localeCubit: LocaleCubit(prefs),
-    themeCubit: ThemeCubit(prefs),
-  ));
+  // iOS: «входящие» автозаписи и снимок для Swift (на других — no-op).
+  final IosCaptureSync iosCapture = getIt<IosCaptureSync>()..start();
+
+  runApp(
+    AqshaApp(
+      localeCubit: LocaleCubit(prefs),
+      themeCubit: ThemeCubit(prefs),
+      onLanguageResolved: iosCapture.updateLanguage,
+    ),
+  );
 }
 
 class AqshaApp extends StatelessWidget {
@@ -37,10 +46,14 @@ class AqshaApp extends StatelessWidget {
     super.key,
     required this.localeCubit,
     required this.themeCubit,
+    this.onLanguageResolved,
   });
 
   final LocaleCubit localeCubit;
   final ThemeCubit themeCubit;
+
+  /// Действующий язык интерфейса (нужен снимку автозаписи iOS).
+  final ValueChanged<String>? onLanguageResolved;
 
   @override
   Widget build(BuildContext context) {
@@ -63,9 +76,17 @@ class AqshaApp extends StatelessWidget {
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             routerConfig: appRouter,
+            builder: _withLanguageListener,
           );
         },
       ),
     );
+  }
+
+  Widget _withLanguageListener(BuildContext context, Widget? child) {
+    final Widget app = child ?? const SizedBox.shrink();
+    final ValueChanged<String>? onChanged = onLanguageResolved;
+    if (onChanged == null) return app;
+    return AppLanguageListener(onChanged: onChanged, child: app);
   }
 }

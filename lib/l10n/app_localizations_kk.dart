@@ -313,9 +313,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String get acTitle => 'Шығысты автоматты түсіру';
 
   @override
-  String get acOnlyAndroid => 'Тек Android-та қолжетімді';
-
-  @override
   String get acPermissionHint =>
       'Kaspi push-хабарландыруларынан шығыстарды автоматты түсіру үшін хабарландыруларға рұқсат беріңіз';
 
@@ -330,14 +327,20 @@ class AppLocalizationsKk extends AppLocalizations {
       'Шығыстарды жоғалтпау үшін қолданба үшін батарея оптимизациясын өшіріңіз (dontkillmyapp.com)';
 
   @override
-  String get acDraftsTitle => 'Жобалар';
-
-  @override
-  String get acNoDrafts =>
-      'Жоба жоқ. Олар Kaspi арқылы төлемдерден кейін пайда болады.';
-
-  @override
   String get acConfirm => 'Растау';
+
+  @override
+  String get acDisclosureTitle => 'Автотүсіру қалай жұмыс істейді';
+
+  @override
+  String get acDisclosureBody =>
+      'Aqsha тек банк қосымшаларының (Kaspi, Halyk) хабарландыруларын оқиды — олардан операция сомасын, сатушыны және күнін алу үшін.\n\n• Хабарландырулар құрылғыңызда өңделеді, ешқайда жіберілмейді.\n• Басқа қосымшалардың хабарландырулары еленбейді және сақталмайды.\n• Операция сіз жобаны растағаннан кейін ғана статистикаға кіреді.\n• Рұқсатты Android параметрлерінде кез келген уақытта өшіруге болады.\n\nКелесі экранда тізімнен Aqsha-ны таңдап, хабарландыруларға рұқсат беріңіз.';
+
+  @override
+  String get acDisclosureAccept => 'Жалғастыру';
+
+  @override
+  String get acDisclosureDecline => 'Қазір емес';
 
   @override
   String get setTheme => 'Тақырып';
@@ -350,4 +353,279 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get themeDark => 'Қараңғы';
+
+  @override
+  String get npTitle => 'Жаңа төлемдер';
+
+  @override
+  String npWaiting(int count) {
+    return 'Санат таңдауды күтуде · $count';
+  }
+
+  @override
+  String get npEmpty =>
+      'Жаңа төлемдер жоқ. Олар телефонмен төлегеннен немесе банк хабарламасынан кейін пайда болады.';
+
+  @override
+  String npLiveRecent(String ago) {
+    return 'Автожазба жұмыс істеп тұр · соңғысы $ago';
+  }
+
+  @override
+  String npLiveStale(String ago) {
+    return 'Соңғы автожазба $ago болды — автоматтандыруды тексеріңіз';
+  }
+
+  @override
+  String get npLiveNever => 'Әзірге автожазба болған жоқ';
+
+  @override
+  String get agoJustNow => 'жаңа ғана';
+
+  @override
+  String agoMinutes(int n) {
+    return '$n мин бұрын';
+  }
+
+  @override
+  String agoHours(int n) {
+    return '$n сағ бұрын';
+  }
+
+  @override
+  String agoDays(int n) {
+    return '$n күн бұрын';
+  }
+
+  @override
+  String get npOriginApplePay => 'Apple Pay';
+
+  @override
+  String get npOriginKaspiPush => 'Kaspi хабарламасы';
+
+  @override
+  String get npOriginFreedomPush => 'Freedom хабарламасы';
+
+  @override
+  String get npOriginPush => 'хабарлама';
+
+  @override
+  String get npMore => 'Тағы';
+
+  @override
+  String get npPickCategory => 'Санатты таңдаңыз';
+
+  @override
+  String npRecordedIn(String category) {
+    return '«$category» санатына жазылды';
+  }
+
+  @override
+  String get npUndo => 'Болдырмау';
+
+  @override
+  String get npMissingAmount => 'соманы нақтылаңыз';
+
+  @override
+  String get acSetupTitle => 'Автожазбаны баптау';
+
+  @override
+  String get acSetupSubtitle =>
+      'Телефонмен төлем → Aqsha терезесі → санатты түрту';
+
+  @override
+  String get acIosSection => 'iPhone-дағы автожазба';
+
+  @override
+  String get acPlaces => 'Менің орындарым';
+
+  @override
+  String get acPlacesSubtitle => 'Aqsha тек жаңа орындар туралы сұрайды';
+
+  @override
+  String get acShowRecorded => '«Жазылды» хабарын көрсету';
+
+  @override
+  String get acShowRecordedHint =>
+      'Таныс жерде төлегеннен кейінгі қысқа карточка';
+
+  @override
+  String get acPopupMode => 'Төлемнен кейінгі терезе';
+
+  @override
+  String get acPopupModeTest => 'тексеру үшін';
+
+  @override
+  String get acPopupSnippet => 'Түймелері бар карточка';
+
+  @override
+  String get acPopupChoice => 'Жүйелік тізім';
+
+  @override
+  String get acPopupNone => 'Тек жоба';
+
+  @override
+  String get wzTitle => 'Автожазба';
+
+  @override
+  String wzStepOf(int step, int total) {
+    return 'Қадам $step/$total';
+  }
+
+  @override
+  String get wzNext => 'Әрі қарай';
+
+  @override
+  String get wzBack => 'Артқа';
+
+  @override
+  String get wzDone => 'Дайын';
+
+  @override
+  String get wzOpenShortcuts => '«Команды» қолданбасын ашу';
+
+  @override
+  String get wzShortcutsFailed =>
+      '«Команды» ашылмады. Қолданбаны өзіңіз ашыңыз.';
+
+  @override
+  String get wzWhyTitle => 'Шығындар өздігінен жазылады';
+
+  @override
+  String get wzWhyBody =>
+      'Телефонмен төлеңіз — Aqsha бірден санат ұсынады. Таныс жерде шығын сұрақсыз жазылады.';
+
+  @override
+  String get wzNeedTitle => 'Не қажет болады';
+
+  @override
+  String get wzNeedIos => 'iOS 26 не одан жаңа нұсқасы бар iPhone';
+
+  @override
+  String get wzNeedCard => 'Wallet-те Kaspi Gold не Freedom картасы';
+
+  @override
+  String get wzNeedTime => '«Команды» қолданбасын баптауға бір-екі минут';
+
+  @override
+  String get wzNeedNote =>
+      'Kaspi QR, аударымдар мен онлайн-сатып алуларды «Кошелёк» көрмейді — оларды тек банк хабарламалары арқылы ұстауға болады (iOS 27).';
+
+  @override
+  String get wzWalletTitle => '«Кошелёк» триггерін таңдаңыз';
+
+  @override
+  String get wzWalletBody =>
+      '«Команды» → «Автоматизация» → «+». Содан кейін Kaspi Gold пен Freedom карталарын белгілеңіз.';
+
+  @override
+  String get wzPathAutomation => '«Команды» → «Автоматизация» → «+» басыңыз';
+
+  @override
+  String get wzPathWallet => '«Кошелёк» тармағын таңдаңыз';
+
+  @override
+  String get wzPathCards => 'Kaspi Gold пен Freedom карталарын белгілеңіз';
+
+  @override
+  String get wzPathRunNow => '«Выполнять сразу» қосып, «Далее» басыңыз';
+
+  @override
+  String get wzMockNewAutomation => 'Новая автоматизация';
+
+  @override
+  String get wzMockMessage => 'Сообщение';
+
+  @override
+  String get wzMockWallet => 'Кошелёк';
+
+  @override
+  String get wzMockNotification => 'Уведомление';
+
+  @override
+  String get wzActionTitle => '«Записать в Aqsha» әрекетін қосыңыз';
+
+  @override
+  String get wzActionBody =>
+      '«Новая пустая автоматизация» → Aqsha-ны іздеңіз → «Записать в Aqsha». Әр өрісті басып, «Ввод команды» ішінен мәнін таңдаңыз:';
+
+  @override
+  String get wzShortcutInput => 'Ввод команды';
+
+  @override
+  String get wzFieldAmount => 'Сумма';
+
+  @override
+  String get wzFieldMerchant => 'Продавец';
+
+  @override
+  String get wzFieldCard => 'Карта';
+
+  @override
+  String get wzIos27Title => 'iOS 27: Kaspi мен Freedom хабарламалары';
+
+  @override
+  String get wzIos27Body =>
+      'Тағы бір автоматтандыру: «Уведомление» → Kaspi.kz және Freedom қолданбалары → «Записать пуш банка в Aqsha» әрекеті. Осылай QR мен аударымдар да жазылады.';
+
+  @override
+  String get wzFieldApp => 'Приложение';
+
+  @override
+  String get wzFieldTitle => 'Заголовок';
+
+  @override
+  String get wzFieldText => 'Текст';
+
+  @override
+  String get wzAccountsTitle => 'Қай картаға қай шот';
+
+  @override
+  String get wzAccountsBody =>
+      'Төлемдер мен банк хабарламалары таңдалған шотқа жазылады.';
+
+  @override
+  String get wzAccountAuto => 'Автоматты түрде анықтау';
+
+  @override
+  String get wzNoAccounts =>
+      'Алдымен шот қосыңыз — төлемдерді жазатын орын керек.';
+
+  @override
+  String get wzCheckTitle => 'Тексеру';
+
+  @override
+  String get wzCheckBody =>
+      'Сынақ төлем жасаңыз — ол «Жаңа төлемдер» бөлімінде пайда болады.';
+
+  @override
+  String get mpSearch => 'Орынды іздеу';
+
+  @override
+  String get mpEmpty =>
+      'Сақталған орындар әзірге жоқ. Төлемге санат таңдағанда пайда болады.';
+
+  @override
+  String get mpNothingFound => 'Ештеңе табылмады';
+
+  @override
+  String mpHits(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get mpNew => 'жаңа';
+
+  @override
+  String mpDeleted(String name) {
+    return '«$name» орны жойылды';
+  }
+
+  @override
+  String mpCategoryFor(String name) {
+    return '«$name» үшін санат';
+  }
+
+  @override
+  String get mpNoCategory => 'санат жойылған';
 }

@@ -674,12 +674,6 @@ abstract class AppLocalizations {
   /// **'Автозахват трат'**
   String get acTitle;
 
-  /// No description provided for @acOnlyAndroid.
-  ///
-  /// In ru, this message translates to:
-  /// **'Доступно только на Android'**
-  String get acOnlyAndroid;
-
   /// No description provided for @acPermissionHint.
   ///
   /// In ru, this message translates to:
@@ -704,23 +698,35 @@ abstract class AppLocalizations {
   /// **'Чтобы не терять траты, отключите для приложения оптимизацию батареи (см. dontkillmyapp.com)'**
   String get acBatteryNote;
 
-  /// No description provided for @acDraftsTitle.
-  ///
-  /// In ru, this message translates to:
-  /// **'Черновики'**
-  String get acDraftsTitle;
-
-  /// No description provided for @acNoDrafts.
-  ///
-  /// In ru, this message translates to:
-  /// **'Черновиков нет. Они появятся после оплат через Kaspi.'**
-  String get acNoDrafts;
-
   /// No description provided for @acConfirm.
   ///
   /// In ru, this message translates to:
   /// **'Подтвердить'**
   String get acConfirm;
+
+  /// No description provided for @acDisclosureTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как работает автозахват'**
+  String get acDisclosureTitle;
+
+  /// No description provided for @acDisclosureBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Aqsha читает уведомления только банковских приложений (Kaspi, Halyk), чтобы доставать из них сумму, продавца и дату операции.\n\n• Уведомления обрабатываются на вашем устройстве и никуда не передаются.\n• Уведомления других приложений игнорируются и нигде не сохраняются.\n• Операция попадёт в статистику только после того, как вы подтвердите черновик.\n• Доступ можно отключить в любой момент в настройках Android.\n\nНа следующем экране выберите Aqsha в списке и разрешите доступ к уведомлениям.'**
+  String get acDisclosureBody;
+
+  /// No description provided for @acDisclosureAccept.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продолжить'**
+  String get acDisclosureAccept;
+
+  /// No description provided for @acDisclosureDecline.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не сейчас'**
+  String get acDisclosureDecline;
 
   /// No description provided for @setTheme.
   ///
@@ -745,6 +751,486 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Тёмная'**
   String get themeDark;
+
+  /// No description provided for @npTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новые оплаты'**
+  String get npTitle;
+
+  /// No description provided for @npWaiting.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ждут категорию · {count}'**
+  String npWaiting(int count);
+
+  /// No description provided for @npEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новых оплат нет. Они появятся после оплаты телефоном или пуша банка.'**
+  String get npEmpty;
+
+  /// No description provided for @npLiveRecent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Автозапись работает · последняя {ago}'**
+  String npLiveRecent(String ago);
+
+  /// No description provided for @npLiveStale.
+  ///
+  /// In ru, this message translates to:
+  /// **'Последняя автозапись {ago} — проверьте автоматизацию'**
+  String npLiveStale(String ago);
+
+  /// No description provided for @npLiveNever.
+  ///
+  /// In ru, this message translates to:
+  /// **'Автозаписей пока не было'**
+  String get npLiveNever;
+
+  /// No description provided for @agoJustNow.
+  ///
+  /// In ru, this message translates to:
+  /// **'только что'**
+  String get agoJustNow;
+
+  /// No description provided for @agoMinutes.
+  ///
+  /// In ru, this message translates to:
+  /// **'{n} мин назад'**
+  String agoMinutes(int n);
+
+  /// No description provided for @agoHours.
+  ///
+  /// In ru, this message translates to:
+  /// **'{n} ч назад'**
+  String agoHours(int n);
+
+  /// No description provided for @agoDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'{n} дн. назад'**
+  String agoDays(int n);
+
+  /// No description provided for @npOriginApplePay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Apple Pay'**
+  String get npOriginApplePay;
+
+  /// No description provided for @npOriginKaspiPush.
+  ///
+  /// In ru, this message translates to:
+  /// **'пуш Kaspi'**
+  String get npOriginKaspiPush;
+
+  /// No description provided for @npOriginFreedomPush.
+  ///
+  /// In ru, this message translates to:
+  /// **'пуш Freedom'**
+  String get npOriginFreedomPush;
+
+  /// No description provided for @npOriginPush.
+  ///
+  /// In ru, this message translates to:
+  /// **'пуш'**
+  String get npOriginPush;
+
+  /// No description provided for @npMore.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ещё'**
+  String get npMore;
+
+  /// No description provided for @npPickCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите категорию'**
+  String get npPickCategory;
+
+  /// No description provided for @npRecordedIn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записано в «{category}»'**
+  String npRecordedIn(String category);
+
+  /// No description provided for @npUndo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отменить'**
+  String get npUndo;
+
+  /// No description provided for @npMissingAmount.
+  ///
+  /// In ru, this message translates to:
+  /// **'уточнить сумму'**
+  String get npMissingAmount;
+
+  /// No description provided for @acSetupTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настроить автозапись'**
+  String get acSetupTitle;
+
+  /// No description provided for @acSetupSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата телефоном → окошко Aqsha → тап по категории'**
+  String get acSetupSubtitle;
+
+  /// No description provided for @acIosSection.
+  ///
+  /// In ru, this message translates to:
+  /// **'Автозапись на iPhone'**
+  String get acIosSection;
+
+  /// No description provided for @acPlaces.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мои места'**
+  String get acPlaces;
+
+  /// No description provided for @acPlacesSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Aqsha спрашивает только про новые'**
+  String get acPlacesSubtitle;
+
+  /// No description provided for @acShowRecorded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показывать «Записано»'**
+  String get acShowRecorded;
+
+  /// No description provided for @acShowRecordedHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Короткая карточка после оплаты в знакомом месте'**
+  String get acShowRecordedHint;
+
+  /// No description provided for @acPopupMode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Окошко после оплаты'**
+  String get acPopupMode;
+
+  /// No description provided for @acPopupModeTest.
+  ///
+  /// In ru, this message translates to:
+  /// **'для проверки'**
+  String get acPopupModeTest;
+
+  /// No description provided for @acPopupSnippet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Карточка с кнопками'**
+  String get acPopupSnippet;
+
+  /// No description provided for @acPopupChoice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Системный список'**
+  String get acPopupChoice;
+
+  /// No description provided for @acPopupNone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Только черновик'**
+  String get acPopupNone;
+
+  /// No description provided for @wzTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Автозапись'**
+  String get wzTitle;
+
+  /// No description provided for @wzStepOf.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаг {step} из {total}'**
+  String wzStepOf(int step, int total);
+
+  /// No description provided for @wzNext.
+  ///
+  /// In ru, this message translates to:
+  /// **'Далее'**
+  String get wzNext;
+
+  /// No description provided for @wzBack.
+  ///
+  /// In ru, this message translates to:
+  /// **'Назад'**
+  String get wzBack;
+
+  /// No description provided for @wzDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get wzDone;
+
+  /// No description provided for @wzOpenShortcuts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Открыть «Команды»'**
+  String get wzOpenShortcuts;
+
+  /// No description provided for @wzShortcutsFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось открыть «Команды». Откройте приложение вручную.'**
+  String get wzShortcutsFailed;
+
+  /// No description provided for @wzWhyTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Траты запишутся сами'**
+  String get wzWhyTitle;
+
+  /// No description provided for @wzWhyBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Платите телефоном — Aqsha сразу предложит категорию. В знакомом месте трата запишется без вопросов.'**
+  String get wzWhyBody;
+
+  /// No description provided for @wzNeedTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что понадобится'**
+  String get wzNeedTitle;
+
+  /// No description provided for @wzNeedIos.
+  ///
+  /// In ru, this message translates to:
+  /// **'iPhone с iOS 26 или новее'**
+  String get wzNeedIos;
+
+  /// No description provided for @wzNeedCard.
+  ///
+  /// In ru, this message translates to:
+  /// **'Карта Kaspi Gold или Freedom в Wallet'**
+  String get wzNeedCard;
+
+  /// No description provided for @wzNeedTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пара минут на настройку «Команд»'**
+  String get wzNeedTime;
+
+  /// No description provided for @wzNeedNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Kaspi QR, переводы и онлайн-покупки «Кошелёк» не видит — их ловят только пуши банка (iOS 27).'**
+  String get wzNeedNote;
+
+  /// No description provided for @wzWalletTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите «Кошелёк»'**
+  String get wzWalletTitle;
+
+  /// No description provided for @wzWalletBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'«Команды» → «Автоматизация» → «+». Затем отметьте карты Kaspi Gold и Freedom.'**
+  String get wzWalletBody;
+
+  /// No description provided for @wzPathAutomation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Откройте «Команды» → «Автоматизация» → «+»'**
+  String get wzPathAutomation;
+
+  /// No description provided for @wzPathWallet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите «Кошелёк»'**
+  String get wzPathWallet;
+
+  /// No description provided for @wzPathCards.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отметьте карты Kaspi Gold и Freedom'**
+  String get wzPathCards;
+
+  /// No description provided for @wzPathRunNow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включите «Выполнять сразу» и нажмите «Далее»'**
+  String get wzPathRunNow;
+
+  /// No description provided for @wzMockNewAutomation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая автоматизация'**
+  String get wzMockNewAutomation;
+
+  /// No description provided for @wzMockMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сообщение'**
+  String get wzMockMessage;
+
+  /// No description provided for @wzMockWallet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Кошелёк'**
+  String get wzMockWallet;
+
+  /// No description provided for @wzMockNotification.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомление'**
+  String get wzMockNotification;
+
+  /// No description provided for @wzActionTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавьте «Записать в Aqsha»'**
+  String get wzActionTitle;
+
+  /// No description provided for @wzActionBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'«Новая пустая автоматизация» → найдите Aqsha → «Записать в Aqsha». Нажмите на каждое поле и выберите значение из «Ввода команды»:'**
+  String get wzActionBody;
+
+  /// No description provided for @wzShortcutInput.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ввод команды'**
+  String get wzShortcutInput;
+
+  /// No description provided for @wzFieldAmount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сумма'**
+  String get wzFieldAmount;
+
+  /// No description provided for @wzFieldMerchant.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продавец'**
+  String get wzFieldMerchant;
+
+  /// No description provided for @wzFieldCard.
+  ///
+  /// In ru, this message translates to:
+  /// **'Карта'**
+  String get wzFieldCard;
+
+  /// No description provided for @wzIos27Title.
+  ///
+  /// In ru, this message translates to:
+  /// **'iOS 27: пуши Kaspi и Freedom'**
+  String get wzIos27Title;
+
+  /// No description provided for @wzIos27Body.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ещё одна автоматизация: «Уведомление» → приложения Kaspi.kz и Freedom → действие «Записать пуш банка в Aqsha». Так запишутся QR и переводы.'**
+  String get wzIos27Body;
+
+  /// No description provided for @wzFieldApp.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приложение'**
+  String get wzFieldApp;
+
+  /// No description provided for @wzFieldTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заголовок'**
+  String get wzFieldTitle;
+
+  /// No description provided for @wzFieldText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текст'**
+  String get wzFieldText;
+
+  /// No description provided for @wzAccountsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Какой счёт для какой карты'**
+  String get wzAccountsTitle;
+
+  /// No description provided for @wzAccountsBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплаты и пуши банка будут записываться на выбранный счёт.'**
+  String get wzAccountsBody;
+
+  /// No description provided for @wzAccountAuto.
+  ///
+  /// In ru, this message translates to:
+  /// **'Определить автоматически'**
+  String get wzAccountAuto;
+
+  /// No description provided for @wzNoAccounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала добавьте счёт — оплатам нужно, куда записываться.'**
+  String get wzNoAccounts;
+
+  /// No description provided for @wzCheckTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проверка'**
+  String get wzCheckTitle;
+
+  /// No description provided for @wzCheckBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сделайте тестовую оплату — она появится в «Новых оплатах».'**
+  String get wzCheckBody;
+
+  /// No description provided for @mpSearch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск места'**
+  String get mpSearch;
+
+  /// No description provided for @mpEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запомненных мест пока нет. Они появятся, когда вы выберете категорию для оплаты.'**
+  String get mpEmpty;
+
+  /// No description provided for @mpNothingFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get mpNothingFound;
+
+  /// No description provided for @mpHits.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count}×'**
+  String mpHits(int count);
+
+  /// No description provided for @mpNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'новое'**
+  String get mpNew;
+
+  /// No description provided for @mpDeleted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Место «{name}» удалено'**
+  String mpDeleted(String name);
+
+  /// No description provided for @mpCategoryFor.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория для «{name}»'**
+  String mpCategoryFor(String name);
+
+  /// No description provided for @mpNoCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'категория удалена'**
+  String get mpNoCategory;
 }
 
 class _AppLocalizationsDelegate

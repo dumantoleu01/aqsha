@@ -314,9 +314,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get acTitle => 'Автозахват трат';
 
   @override
-  String get acOnlyAndroid => 'Доступно только на Android';
-
-  @override
   String get acPermissionHint =>
       'Разрешите доступ к уведомлениям, чтобы автоматически ловить траты из пушей Kaspi';
 
@@ -331,14 +328,20 @@ class AppLocalizationsRu extends AppLocalizations {
       'Чтобы не терять траты, отключите для приложения оптимизацию батареи (см. dontkillmyapp.com)';
 
   @override
-  String get acDraftsTitle => 'Черновики';
-
-  @override
-  String get acNoDrafts =>
-      'Черновиков нет. Они появятся после оплат через Kaspi.';
-
-  @override
   String get acConfirm => 'Подтвердить';
+
+  @override
+  String get acDisclosureTitle => 'Как работает автозахват';
+
+  @override
+  String get acDisclosureBody =>
+      'Aqsha читает уведомления только банковских приложений (Kaspi, Halyk), чтобы доставать из них сумму, продавца и дату операции.\n\n• Уведомления обрабатываются на вашем устройстве и никуда не передаются.\n• Уведомления других приложений игнорируются и нигде не сохраняются.\n• Операция попадёт в статистику только после того, как вы подтвердите черновик.\n• Доступ можно отключить в любой момент в настройках Android.\n\nНа следующем экране выберите Aqsha в списке и разрешите доступ к уведомлениям.';
+
+  @override
+  String get acDisclosureAccept => 'Продолжить';
+
+  @override
+  String get acDisclosureDecline => 'Не сейчас';
 
   @override
   String get setTheme => 'Тема';
@@ -351,4 +354,279 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get themeDark => 'Тёмная';
+
+  @override
+  String get npTitle => 'Новые оплаты';
+
+  @override
+  String npWaiting(int count) {
+    return 'Ждут категорию · $count';
+  }
+
+  @override
+  String get npEmpty =>
+      'Новых оплат нет. Они появятся после оплаты телефоном или пуша банка.';
+
+  @override
+  String npLiveRecent(String ago) {
+    return 'Автозапись работает · последняя $ago';
+  }
+
+  @override
+  String npLiveStale(String ago) {
+    return 'Последняя автозапись $ago — проверьте автоматизацию';
+  }
+
+  @override
+  String get npLiveNever => 'Автозаписей пока не было';
+
+  @override
+  String get agoJustNow => 'только что';
+
+  @override
+  String agoMinutes(int n) {
+    return '$n мин назад';
+  }
+
+  @override
+  String agoHours(int n) {
+    return '$n ч назад';
+  }
+
+  @override
+  String agoDays(int n) {
+    return '$n дн. назад';
+  }
+
+  @override
+  String get npOriginApplePay => 'Apple Pay';
+
+  @override
+  String get npOriginKaspiPush => 'пуш Kaspi';
+
+  @override
+  String get npOriginFreedomPush => 'пуш Freedom';
+
+  @override
+  String get npOriginPush => 'пуш';
+
+  @override
+  String get npMore => 'Ещё';
+
+  @override
+  String get npPickCategory => 'Выберите категорию';
+
+  @override
+  String npRecordedIn(String category) {
+    return 'Записано в «$category»';
+  }
+
+  @override
+  String get npUndo => 'Отменить';
+
+  @override
+  String get npMissingAmount => 'уточнить сумму';
+
+  @override
+  String get acSetupTitle => 'Настроить автозапись';
+
+  @override
+  String get acSetupSubtitle =>
+      'Оплата телефоном → окошко Aqsha → тап по категории';
+
+  @override
+  String get acIosSection => 'Автозапись на iPhone';
+
+  @override
+  String get acPlaces => 'Мои места';
+
+  @override
+  String get acPlacesSubtitle => 'Aqsha спрашивает только про новые';
+
+  @override
+  String get acShowRecorded => 'Показывать «Записано»';
+
+  @override
+  String get acShowRecordedHint =>
+      'Короткая карточка после оплаты в знакомом месте';
+
+  @override
+  String get acPopupMode => 'Окошко после оплаты';
+
+  @override
+  String get acPopupModeTest => 'для проверки';
+
+  @override
+  String get acPopupSnippet => 'Карточка с кнопками';
+
+  @override
+  String get acPopupChoice => 'Системный список';
+
+  @override
+  String get acPopupNone => 'Только черновик';
+
+  @override
+  String get wzTitle => 'Автозапись';
+
+  @override
+  String wzStepOf(int step, int total) {
+    return 'Шаг $step из $total';
+  }
+
+  @override
+  String get wzNext => 'Далее';
+
+  @override
+  String get wzBack => 'Назад';
+
+  @override
+  String get wzDone => 'Готово';
+
+  @override
+  String get wzOpenShortcuts => 'Открыть «Команды»';
+
+  @override
+  String get wzShortcutsFailed =>
+      'Не удалось открыть «Команды». Откройте приложение вручную.';
+
+  @override
+  String get wzWhyTitle => 'Траты запишутся сами';
+
+  @override
+  String get wzWhyBody =>
+      'Платите телефоном — Aqsha сразу предложит категорию. В знакомом месте трата запишется без вопросов.';
+
+  @override
+  String get wzNeedTitle => 'Что понадобится';
+
+  @override
+  String get wzNeedIos => 'iPhone с iOS 26 или новее';
+
+  @override
+  String get wzNeedCard => 'Карта Kaspi Gold или Freedom в Wallet';
+
+  @override
+  String get wzNeedTime => 'Пара минут на настройку «Команд»';
+
+  @override
+  String get wzNeedNote =>
+      'Kaspi QR, переводы и онлайн-покупки «Кошелёк» не видит — их ловят только пуши банка (iOS 27).';
+
+  @override
+  String get wzWalletTitle => 'Выберите «Кошелёк»';
+
+  @override
+  String get wzWalletBody =>
+      '«Команды» → «Автоматизация» → «+». Затем отметьте карты Kaspi Gold и Freedom.';
+
+  @override
+  String get wzPathAutomation => 'Откройте «Команды» → «Автоматизация» → «+»';
+
+  @override
+  String get wzPathWallet => 'Выберите «Кошелёк»';
+
+  @override
+  String get wzPathCards => 'Отметьте карты Kaspi Gold и Freedom';
+
+  @override
+  String get wzPathRunNow => 'Включите «Выполнять сразу» и нажмите «Далее»';
+
+  @override
+  String get wzMockNewAutomation => 'Новая автоматизация';
+
+  @override
+  String get wzMockMessage => 'Сообщение';
+
+  @override
+  String get wzMockWallet => 'Кошелёк';
+
+  @override
+  String get wzMockNotification => 'Уведомление';
+
+  @override
+  String get wzActionTitle => 'Добавьте «Записать в Aqsha»';
+
+  @override
+  String get wzActionBody =>
+      '«Новая пустая автоматизация» → найдите Aqsha → «Записать в Aqsha». Нажмите на каждое поле и выберите значение из «Ввода команды»:';
+
+  @override
+  String get wzShortcutInput => 'Ввод команды';
+
+  @override
+  String get wzFieldAmount => 'Сумма';
+
+  @override
+  String get wzFieldMerchant => 'Продавец';
+
+  @override
+  String get wzFieldCard => 'Карта';
+
+  @override
+  String get wzIos27Title => 'iOS 27: пуши Kaspi и Freedom';
+
+  @override
+  String get wzIos27Body =>
+      'Ещё одна автоматизация: «Уведомление» → приложения Kaspi.kz и Freedom → действие «Записать пуш банка в Aqsha». Так запишутся QR и переводы.';
+
+  @override
+  String get wzFieldApp => 'Приложение';
+
+  @override
+  String get wzFieldTitle => 'Заголовок';
+
+  @override
+  String get wzFieldText => 'Текст';
+
+  @override
+  String get wzAccountsTitle => 'Какой счёт для какой карты';
+
+  @override
+  String get wzAccountsBody =>
+      'Оплаты и пуши банка будут записываться на выбранный счёт.';
+
+  @override
+  String get wzAccountAuto => 'Определить автоматически';
+
+  @override
+  String get wzNoAccounts =>
+      'Сначала добавьте счёт — оплатам нужно, куда записываться.';
+
+  @override
+  String get wzCheckTitle => 'Проверка';
+
+  @override
+  String get wzCheckBody =>
+      'Сделайте тестовую оплату — она появится в «Новых оплатах».';
+
+  @override
+  String get mpSearch => 'Поиск места';
+
+  @override
+  String get mpEmpty =>
+      'Запомненных мест пока нет. Они появятся, когда вы выберете категорию для оплаты.';
+
+  @override
+  String get mpNothingFound => 'Ничего не найдено';
+
+  @override
+  String mpHits(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get mpNew => 'новое';
+
+  @override
+  String mpDeleted(String name) {
+    return 'Место «$name» удалено';
+  }
+
+  @override
+  String mpCategoryFor(String name) {
+    return 'Категория для «$name»';
+  }
+
+  @override
+  String get mpNoCategory => 'категория удалена';
 }

@@ -32,7 +32,11 @@ void main() {
 
   test('не платёжный пуш (баланс) игнорируется', () {
     expect(
-      parser.parse(title: 'Kaspi', content: 'Ваш баланс 1 000 ₸', timestamp: ts),
+      parser.parse(
+        title: 'Kaspi',
+        content: 'Ваш баланс 1 000 ₸',
+        timestamp: ts,
+      ),
       isNull,
     );
   });

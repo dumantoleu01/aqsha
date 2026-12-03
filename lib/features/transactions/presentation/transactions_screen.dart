@@ -28,18 +28,19 @@ class TransactionsScreen extends StatelessWidget {
         body: BlocBuilder<TransactionsCubit, TransactionsState>(
           builder: (BuildContext context, TransactionsState state) =>
               switch (state) {
-            TransactionsLoading() =>
-              const Center(child: CircularProgressIndicator()),
-            TransactionsLoaded(:final List<TransactionListItem> items) =>
-              items.isEmpty
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Text(l.txEmpty, textAlign: TextAlign.center),
-                      ),
-                    )
-                  : _Ledger(items: items),
-          },
+                TransactionsLoading() => const Center(
+                  child: CircularProgressIndicator(),
+                ),
+                TransactionsLoaded(:final List<TransactionListItem> items) =>
+                  items.isEmpty
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(l.txEmpty, textAlign: TextAlign.center),
+                          ),
+                        )
+                      : _Ledger(items: items),
+              },
         ),
       ),
     );
@@ -61,14 +62,16 @@ class _Ledger extends StatelessWidget {
       final DateTime day = DateUtils.dateOnly(item.date);
       if (currentDay == null || day != currentDay) {
         currentDay = day;
-        children.add(_DayHeader(
-          label: formatDayHeader(
-            item.date,
-            today: l.dayToday,
-            yesterday: l.dayYesterday,
-            locale: lang,
+        children.add(
+          _DayHeader(
+            label: formatDayHeader(
+              item.date,
+              today: l.dayToday,
+              yesterday: l.dayYesterday,
+              locale: lang,
+            ),
           ),
-        ));
+        );
       }
       children.add(_TxTile(item: item, lang: lang));
     }
@@ -91,8 +94,8 @@ class _DayHeader extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-            ),
+          color: Theme.of(context).colorScheme.primary,
+        ),
       ),
     );
   }
@@ -111,8 +114,9 @@ class _TxTile extends StatelessWidget {
       item.categoryColorValue,
       fallback: scheme.primary,
     );
-    final Color amountColor =
-        item.isExpense ? scheme.error : const Color(0xFF2E7D32);
+    final Color amountColor = item.isExpense
+        ? scheme.error
+        : const Color(0xFF2E7D32);
     final String sign = item.isExpense ? '− ' : '+ ';
 
     return Dismissible(
@@ -141,9 +145,9 @@ class _TxTile extends StatelessWidget {
         trailing: Text(
           '$sign${item.amount.format()}',
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: amountColor,
-                fontWeight: FontWeight.w600,
-              ),
+            color: amountColor,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     );

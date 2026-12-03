@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 /// Палитра иконок и цветов для категорий + хелперы восстановления из БД.
 ///
-/// ⚠️ Иконки восстанавливаются динамически по codePoint, поэтому для
-/// релизной сборки нужен флаг `flutter build --no-tree-shake-icons`.
+/// В БД хранится только codePoint, но восстанавливаем мы его через поиск по
+/// списку [icons] — константные `IconData` переживают tree-shaking шрифта в
+/// релизной сборке, а собранный на лету `IconData(codePoint)` — нет
+/// (в release иконки превратились бы в пустые квадраты).
 abstract final class CategoryVisuals {
   static const List<IconData> icons = <IconData>[
     Icons.shopping_cart,
@@ -49,10 +51,51 @@ abstract final class CategoryVisuals {
     0xFF1565C0,
   ];
 
+  /// Иконка по codePoint из БД. Ищем среди [icons]; если codePoint незнакомый
+  /// (например, из старой версии палитры) — отдаём нейтральную заглушку.
   static IconData iconFromCodePoint(int? codePoint) {
     if (codePoint == null) return Icons.category;
-    return IconData(codePoint, fontFamily: 'MaterialIcons');
+    for (final IconData icon in icons) {
+      if (icon.codePoint == codePoint) return icon;
+    }
+    return Icons.category;
   }
+
+  /// Символ «Другое» — и для незнакомых иконок.
+  static const String fallbackSfSymbol = 'square.grid.2x2.fill';
+
+  /// Material-иконка → SF Symbol для окошка автозаписи на iOS (Swift
+  /// рисует категории из снимка `capture_snapshot.json`).
+  static final Map<int, String> _sfSymbols = <int, String>{
+    Icons.shopping_cart.codePoint: 'cart.fill',
+    Icons.restaurant.codePoint: 'fork.knife',
+    Icons.directions_bus.codePoint: 'bus.fill',
+    Icons.directions_car.codePoint: 'car.fill',
+    Icons.home.codePoint: 'house.fill',
+    Icons.local_hospital.codePoint: 'cross.case.fill',
+    Icons.checkroom.codePoint: 'tshirt.fill',
+    Icons.movie.codePoint: 'film.fill',
+    Icons.wifi.codePoint: 'wifi',
+    Icons.school.codePoint: 'graduationcap.fill',
+    Icons.child_care.codePoint: 'figure.and.child.holdinghands',
+    Icons.card_giftcard.codePoint: 'gift.fill',
+    Icons.payments.codePoint: 'banknote.fill',
+    Icons.work.codePoint: 'briefcase.fill',
+    Icons.redeem.codePoint: 'giftcard.fill',
+    Icons.fitness_center.codePoint: 'dumbbell.fill',
+    Icons.pets.codePoint: 'pawprint.fill',
+    Icons.flight.codePoint: 'airplane',
+    Icons.local_cafe.codePoint: 'cup.and.saucer.fill',
+    Icons.local_grocery_store.codePoint: 'basket.fill',
+    Icons.phone_android.codePoint: 'iphone',
+    Icons.sports_esports.codePoint: 'gamecontroller.fill',
+    Icons.savings.codePoint: 'banknote',
+    Icons.category.codePoint: fallbackSfSymbol,
+  };
+
+  /// SF Symbol по codePoint из БД; незнакомый или `null` → [fallbackSfSymbol].
+  static String sfSymbolFor(int? codePoint) =>
+      _sfSymbols[codePoint] ?? fallbackSfSymbol;
 
   static Color colorFrom(int? value, {required Color fallback}) {
     return value == null ? fallback : Color(value);

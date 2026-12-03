@@ -7,10 +7,12 @@ import '../../features/backup/presentation/backup_screen.dart';
 import '../../features/budgets/presentation/budget_form_screen.dart';
 import '../../features/budgets/presentation/budgets_screen.dart';
 import '../../features/capture/presentation/auto_capture_screen.dart';
+import '../../features/capture/presentation/ios_setup_screen.dart';
 import '../../features/categories/presentation/categories_screen.dart';
 import '../../features/categories/presentation/category_form_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/import/presentation/import_screen.dart';
+import '../../features/merchant_rules/presentation/merchant_rules_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/transactions/presentation/transaction_form_screen.dart';
@@ -121,6 +123,18 @@ final GoRouter appRouter = GoRouter(
                   path: 'capture',
                   builder: (BuildContext context, GoRouterState state) =>
                       const AutoCaptureScreen(),
+                  routes: <RouteBase>[
+                    GoRoute(
+                      path: 'setup',
+                      builder: (BuildContext context, GoRouterState state) =>
+                          const IosSetupScreen(),
+                    ),
+                    GoRoute(
+                      path: 'places',
+                      builder: (BuildContext context, GoRouterState state) =>
+                          const MerchantRulesScreen(),
+                    ),
+                  ],
                 ),
                 GoRoute(
                   path: 'backup',
