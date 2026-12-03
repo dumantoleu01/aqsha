@@ -483,11 +483,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wzDone => 'Готово';
 
   @override
-  String get wzOpenShortcuts => 'Открыть «Команды»';
+  String get wzOpenShortcuts => 'Открыть «Быстрые команды»';
 
   @override
   String get wzShortcutsFailed =>
-      'Не удалось открыть «Команды». Откройте приложение вручную.';
+      'Не удалось открыть «Быстрые команды». Откройте приложение вручную.';
 
   @override
   String get wzWhyTitle => 'Траты запишутся сами';
@@ -506,7 +506,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wzNeedCard => 'Карта Kaspi Gold или Freedom в Wallet';
 
   @override
-  String get wzNeedTime => 'Пара минут на настройку «Команд»';
+  String get wzNeedTime => 'Пара минут на настройку «Быстрых команд»';
 
   @override
   String get wzNeedNote =>
@@ -517,10 +517,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get wzWalletBody =>
-      '«Команды» → «Автоматизация» → «+». Затем отметьте карты Kaspi Gold и Freedom.';
+      '«Быстрые команды» → «Автоматизация» → «+». Затем отметьте карты Kaspi Gold и Freedom.';
 
   @override
-  String get wzPathAutomation => 'Откройте «Команды» → «Автоматизация» → «+»';
+  String get wzPathAutomation =>
+      'Откройте «Быстрые команды» → «Автоматизация» → «+»';
 
   @override
   String get wzPathWallet => 'Выберите «Кошелёк»';

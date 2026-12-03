@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Открывает приложение «Команды» (iOS) для настройки автоматизации.
+/// Открывает приложение «Быстрые команды» (iOS) для настройки автоматизации.
 @lazySingleton
 class ShortcutsLauncher {
   ShortcutsLauncher() : _launch = _openExternally;
@@ -18,10 +18,10 @@ class ShortcutsLauncher {
     'shortcuts://create-automation',
   );
 
-  /// Запасной путь — просто открыть «Команды».
+  /// Запасной путь — просто открыть «Быстрые команды».
   static final Uri shortcutsApp = Uri.parse('shortcuts://');
 
-  /// `false` — «Команды» не открылись (нет приложения или схема запрещена).
+  /// `false` — «Быстрые команды» не открылись (нет приложения или схема запрещена).
   Future<bool> openAutomation() async =>
       await _tryLaunch(createAutomation) || await _tryLaunch(shortcutsApp);
 

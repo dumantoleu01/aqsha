@@ -971,13 +971,13 @@ abstract class AppLocalizations {
   /// No description provided for @wzOpenShortcuts.
   ///
   /// In ru, this message translates to:
-  /// **'Открыть «Команды»'**
+  /// **'Открыть «Быстрые команды»'**
   String get wzOpenShortcuts;
 
   /// No description provided for @wzShortcutsFailed.
   ///
   /// In ru, this message translates to:
-  /// **'Не удалось открыть «Команды». Откройте приложение вручную.'**
+  /// **'Не удалось открыть «Быстрые команды». Откройте приложение вручную.'**
   String get wzShortcutsFailed;
 
   /// No description provided for @wzWhyTitle.
@@ -1013,7 +1013,7 @@ abstract class AppLocalizations {
   /// No description provided for @wzNeedTime.
   ///
   /// In ru, this message translates to:
-  /// **'Пара минут на настройку «Команд»'**
+  /// **'Пара минут на настройку «Быстрых команд»'**
   String get wzNeedTime;
 
   /// No description provided for @wzNeedNote.
@@ -1031,13 +1031,13 @@ abstract class AppLocalizations {
   /// No description provided for @wzWalletBody.
   ///
   /// In ru, this message translates to:
-  /// **'«Команды» → «Автоматизация» → «+». Затем отметьте карты Kaspi Gold и Freedom.'**
+  /// **'«Быстрые команды» → «Автоматизация» → «+». Затем отметьте карты Kaspi Gold и Freedom.'**
   String get wzWalletBody;
 
   /// No description provided for @wzPathAutomation.
   ///
   /// In ru, this message translates to:
-  /// **'Откройте «Команды» → «Автоматизация» → «+»'**
+  /// **'Откройте «Быстрые команды» → «Автоматизация» → «+»'**
   String get wzPathAutomation;
 
   /// No description provided for @wzPathWallet.

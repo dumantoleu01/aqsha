@@ -482,11 +482,11 @@ class AppLocalizationsKk extends AppLocalizations {
   String get wzDone => 'Дайын';
 
   @override
-  String get wzOpenShortcuts => '«Команды» қолданбасын ашу';
+  String get wzOpenShortcuts => '«Быстрые команды» қолданбасын ашу';
 
   @override
   String get wzShortcutsFailed =>
-      '«Команды» ашылмады. Қолданбаны өзіңіз ашыңыз.';
+      '«Быстрые команды» ашылмады. Қолданбаны өзіңіз ашыңыз.';
 
   @override
   String get wzWhyTitle => 'Шығындар өздігінен жазылады';
@@ -505,7 +505,8 @@ class AppLocalizationsKk extends AppLocalizations {
   String get wzNeedCard => 'Wallet-те Kaspi Gold не Freedom картасы';
 
   @override
-  String get wzNeedTime => '«Команды» қолданбасын баптауға бір-екі минут';
+  String get wzNeedTime =>
+      '«Быстрые команды» қолданбасын баптауға бір-екі минут';
 
   @override
   String get wzNeedNote =>
@@ -516,10 +517,11 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get wzWalletBody =>
-      '«Команды» → «Автоматизация» → «+». Содан кейін Kaspi Gold пен Freedom карталарын белгілеңіз.';
+      '«Быстрые команды» → «Автоматизация» → «+». Содан кейін Kaspi Gold пен Freedom карталарын белгілеңіз.';
 
   @override
-  String get wzPathAutomation => '«Команды» → «Автоматизация» → «+» басыңыз';
+  String get wzPathAutomation =>
+      '«Быстрые команды» → «Автоматизация» → «+» басыңыз';
 
   @override
   String get wzPathWallet => '«Кошелёк» тармағын таңдаңыз';

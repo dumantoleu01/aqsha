@@ -54,18 +54,21 @@ void main() {
 
     expect(find.text('ШАГ 1 ИЗ 4'), findsOneWidget);
     expect(find.text('iPhone с iOS 26 или новее'), findsOneWidget);
-    expect(find.text('Открыть «Команды»'), findsNothing);
+    expect(find.text('Открыть «Быстрые команды»'), findsNothing);
 
     await next(tester);
     expect(find.text('Выберите «Кошелёк»'), findsWidgets);
     expect(find.text('Кошелёк'), findsOneWidget);
-    await tester.tap(find.text('Открыть «Команды»'));
+    await tester.tap(find.text('Открыть «Быстрые команды»'));
     await pumpFor(tester);
     expect(opened, <Uri>[
       ShortcutsLauncher.createAutomation,
       ShortcutsLauncher.shortcutsApp,
     ]);
-    expect(find.textContaining('Не удалось открыть «Команды»'), findsOneWidget);
+    expect(
+      find.textContaining('Не удалось открыть «Быстрые команды»'),
+      findsOneWidget,
+    );
 
     await next(tester);
     expect(find.text('Записать в Aqsha'), findsOneWidget);
