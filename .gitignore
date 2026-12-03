@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Ключ подписи релиза — НИКОГДА не коммитить.
+# Потеря keystore = невозможность обновить приложение в Google Play.
+/android/key.properties
+*.jks
+*.keystore

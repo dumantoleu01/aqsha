@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Знак ₸ (тенге) для adaptive-иконки. Нарисован линиями с круглыми концами,
+  чтобы совпадать с растровой иконкой из mipmap-*.
+  Холст 108dp, безопасная зона — центральные 66dp: знак вписан в неё.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M39.05,34.45 L68.95,34.45"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="6.9"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M39.05,46.65 L68.95,46.65"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="6.9"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,46.65 L54,73.6"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="6.8"
+        android:strokeLineCap="round" />
+</vector>

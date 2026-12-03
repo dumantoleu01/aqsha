@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Фирменный зелёный Aqsha (тот же seed, что в app_theme.dart). -->
+    <color name="brand_green">#FF1B8E5A</color>
+</resources>
