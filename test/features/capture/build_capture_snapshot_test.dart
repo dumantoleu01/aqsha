@@ -62,6 +62,12 @@ void main() {
     expect(s.lang, 'kk');
     expect(s.popupMode, CapturePopupMode.choice);
     expect(s.showRecordedToast, isFalse);
+    expect(s.theme, 'system');
+  });
+
+  test('тема приложения попадает в снимок (окошко в той же теме)', () async {
+    final CaptureSnapshot s = await build(lang: 'ru', theme: 'dark', now: now);
+    expect(s.theme, 'dark');
   });
 
   test(
@@ -134,6 +140,7 @@ void main() {
       'lang',
       'popupMode',
       'showRecordedToast',
+      'theme',
       'categories',
       'rules',
       'keywords',

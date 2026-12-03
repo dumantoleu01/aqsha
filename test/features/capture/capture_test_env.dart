@@ -67,6 +67,7 @@ CapturedPayment walletPayment({
   String? merchant = 'MAGNUM Cash&Carry',
   int? categoryId,
   bool remember = false,
+  CaptureDecider? decidedBy,
 }) => CapturedPayment(
   id: id,
   kind: CaptureKind.wallet,
@@ -76,4 +77,5 @@ CapturedPayment walletPayment({
   card: 'Kaspi Gold',
   categoryId: categoryId,
   remember: remember,
+  decidedBy: decidedBy,
 );

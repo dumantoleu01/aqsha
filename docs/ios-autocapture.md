@@ -50,6 +50,7 @@ Flutter в момент оплаты не запущен. Swift (App Intent «З
   "lang": "ru",
   "popupMode": "snippet",
   "showRecordedToast": true,
+  "theme": "system",
   "categories": [
     { "id": 1, "name": "Продукты", "symbol": "cart.fill", "color": 4283215696, "usage": 12 }
   ],

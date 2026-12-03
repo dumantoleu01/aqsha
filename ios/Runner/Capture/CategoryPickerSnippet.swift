@@ -30,23 +30,51 @@ struct CategoryPickerView: View {
   let pending: PendingPayment?
   let snapshot: CaptureSnapshot
 
+  @Environment(\.colorScheme) private var systemScheme
+
   private var text: CaptureText { CaptureText(lang: snapshot.lang) }
+
+  /// Тема Aqsha важнее темы iPhone: окошко тёмное, если тёмная Aqsha.
+  private var scheme: ColorScheme {
+    switch snapshot.theme {
+    case "dark": return .dark
+    case "light": return .light
+    default: return systemScheme
+    }
+  }
 
   var body: some View {
     if let pending {
-      VStack(alignment: .leading, spacing: 12) {
-        header(pending)
-        if let chosen = snapshot.category(pending.chosenId) {
-          done(chosen, merchant: pending.title)
-            .transition(.scale(scale: 0.94).combined(with: .opacity))
-        } else {
-          picker(pending)
+      content(pending)
+        .padding(scheme == systemScheme ? 0 : 12)
+        .background {
+          // Тема Aqsha отличается от темы iPhone — рисуем свой фон,
+          // иначе тёмный текст окажется на тёмной подложке iOS (и наоборот).
+          if scheme != systemScheme {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+              .fill(AqshaColors.surface)
+          }
         }
-      }
-      .padding(.vertical, 4)
-      .animation(.spring(response: 0.35, dampingFraction: 0.8), value: pending.chosenId)
-      .sensoryFeedback(.success, trigger: pending.chosenId)
+        .environment(\.colorScheme, scheme)
     }
+  }
+
+  private func content(_ pending: PendingPayment) -> some View {
+    let editing = pending.editing == true
+    return VStack(alignment: .leading, spacing: 12) {
+      header(pending)
+      if let chosen = snapshot.category(pending.chosenId), !editing {
+        done(chosen, pending)
+          .transition(.scale(scale: 0.94).combined(with: .opacity))
+      } else {
+        picker(pending, highlightedId: editing ? pending.chosenId : pending.suggestedId)
+          .transition(.opacity)
+      }
+    }
+    .padding(.vertical, 4)
+    .animation(.spring(response: 0.35, dampingFraction: 0.8), value: pending.chosenId)
+    .animation(.spring(response: 0.35, dampingFraction: 0.8), value: editing)
+    .sensoryFeedback(.success, trigger: pending.chosenId)
   }
 
   private func header(_ pending: PendingPayment) -> some View {
@@ -65,8 +93,8 @@ struct CategoryPickerView: View {
     }
   }
 
-  private func picker(_ pending: PendingPayment) -> some View {
-    let suggested = snapshot.category(pending.suggestedId)
+  private func picker(_ pending: PendingPayment, highlightedId: Int?) -> some View {
+    let suggested = snapshot.category(highlightedId)
     let categories = CaptureFlow.topCategories(snapshot, suggested: suggested, limit: 7)
     return VStack(alignment: .leading, spacing: 10) {
       HStack {
@@ -96,18 +124,33 @@ struct CategoryPickerView: View {
     }
   }
 
-  private func done(_ category: CaptureSnapshot.Category, merchant: String) -> some View {
+  private func done(_ category: CaptureSnapshot.Category, _ pending: PendingPayment) -> some View {
     VStack(spacing: 6) {
       Image(systemName: "checkmark.circle.fill")
         .font(.system(size: 46, weight: .semibold))
         .foregroundStyle(AqshaColors.primary)
         .symbolEffect(.bounce, value: category.id)
       Text(text.recorded(category.name)).font(.subheadline.weight(.bold))
-      Text(text.remembered(merchant))
+      Text(caption(category, pending))
         .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
+      Button(intent: EditCategoryIntent(paymentId: pending.record.id)) {
+        Label(text.otherCategory, systemImage: "arrow.triangle.2.circlepath")
+          .font(.subheadline.weight(.semibold))
+          .padding(.horizontal, 16).padding(.vertical, 9)
+          .background(Capsule().fill(AqshaColors.primaryContainer))
+          .foregroundStyle(AqshaColors.onPrimaryContainer)
+      }
+      .buttonStyle(.plain)
+      .padding(.top, 4)
     }
     .frame(maxWidth: .infinity)
     .padding(.vertical, 8)
+  }
+
+  /// Подпись под «Записано»: правило места, разовая смена или новое правило.
+  private func caption(_ category: CaptureSnapshot.Category, _ pending: PendingPayment) -> String {
+    guard pending.ruleMatched == true else { return text.remembered(pending.title) }
+    return pending.record.decidedBy == "user" ? text.onlyThisPayment : text.usually(category.name)
   }
 }
 
@@ -147,6 +190,7 @@ enum AqshaColors {
   static let primary = adaptive(light: 0x296A47, dark: 0x93D5AB)
   static let primaryContainer = adaptive(light: 0xAEF2C5, dark: 0x085131)
   static let onPrimaryContainer = adaptive(light: 0x002111, dark: 0xAEF2C5)
+  static let surface = adaptive(light: 0xF6FBF4, dark: 0x1B211D)
 
   static func argb(_ value: Int) -> Color {
     Color(uiColor: uiColor(value & 0xFFFFFF))

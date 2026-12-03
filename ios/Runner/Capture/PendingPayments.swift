@@ -9,6 +9,10 @@ struct PendingPayment: Codable {
   var amountText: String
   var suggestedId: Int?
   var chosenId: Int?
+  /// Категорию поставило запомненное правило места, а не пользователь.
+  var ruleMatched: Bool?
+  /// Пользователь нажал «Другая категория» — показываем выбор снова.
+  var editing: Bool?
 }
 
 enum PendingPayments {
@@ -36,6 +40,12 @@ struct CaptureText {
   var more: String { kk ? "Тағы" : "Ещё" }
   var savedDraft: String { kk ? "Aqsha-ға жазылды — санатын кейін таңдаңыз" : "Записано в Aqsha — категорию выберете позже" }
   var notRecognized: String { kk ? "Төлем табылмады" : "Оплата не распознана" }
+  var otherCategory: String { kk ? "Басқа санат" : "Другая категория" }
+  var onlyThisPayment: String { kk ? "Тек осы төлемге" : "Только для этой оплаты" }
+
+  func usually(_ category: String) -> String {
+    kk ? "Әдетте мұнда «\(category)». Басқаға төледіңіз бе?" : "Обычно здесь «\(category)». Платили за другое?"
+  }
 
   func recorded(_ category: String) -> String {
     kk ? "Жазылды: «\(category)»" : "Записано в «\(category)»"

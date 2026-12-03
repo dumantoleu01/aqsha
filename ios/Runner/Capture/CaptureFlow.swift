@@ -40,10 +40,22 @@ enum CaptureFlow {
       record.categoryId = known.id
       record.decidedBy = "rule"
       try CaptureStore.write(record)
-      let message = snapshot.showRecordedToast
-        ? "\(payment.title) · \(amountText) — \(text.recorded(known.name))"
-        : ""
-      return .result(dialog: dialog(message), snippetIntent: EmptySnippetIntent())
+      guard snapshot.showRecordedToast else {
+        return .result(dialog: dialog(""), snippetIntent: EmptySnippetIntent())
+      }
+      guard snapshot.popupMode == "snippet" else {
+        let message = "\(payment.title) · \(amountText) — \(text.recorded(known.name))"
+        return .result(dialog: dialog(message), snippetIntent: EmptySnippetIntent())
+      }
+      // «Записано» с кнопкой «Другая категория»: в знакомом месте можно
+      // заплатить и за другое.
+      PendingPayments.save(PendingPayment(
+        record: record, title: payment.title, subtitle: payment.subtitle,
+        amountText: amountText, suggestedId: known.id, chosenId: known.id,
+        ruleMatched: true, editing: false))
+      return .result(
+        dialog: dialog("\(payment.title) · \(amountText)"),
+        snippetIntent: CategoryPickerSnippet(paymentId: record.id))
     }
 
     // Черновик пишем сразу: если окошко закроют, оплата не потеряется.

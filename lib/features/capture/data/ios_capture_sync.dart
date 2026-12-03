@@ -46,6 +46,7 @@ class IosCaptureSync {
   bool _started = false;
   bool _refreshQueued = false;
   String? _lang;
+  String _theme = 'system';
 
   /// Задачи (разбор входящих, запись снимка) выполняются строго по очереди.
   Future<void> _queue = Future<void>.value();
@@ -71,6 +72,13 @@ class IosCaptureSync {
   void updateLanguage(String languageCode) {
     if (languageCode == _lang) return;
     _lang = languageCode;
+    if (_started) refreshSnapshot();
+  }
+
+  /// Тема Aqsha (`ThemeMode.name`: system / light / dark) — для окошка.
+  void updateTheme(String mode) {
+    if (mode == _theme) return;
+    _theme = mode;
     if (_started) refreshSnapshot();
   }
 
@@ -107,7 +115,7 @@ class IosCaptureSync {
   Future<void> _writeSnapshot() async {
     final String? lang = _lang;
     if (lang == null) return;
-    await _writer.write(await _buildSnapshot(lang: lang));
+    await _writer.write(await _buildSnapshot(lang: lang, theme: _theme));
   }
 
   Future<void> _enqueue(Future<void> Function() job) =>

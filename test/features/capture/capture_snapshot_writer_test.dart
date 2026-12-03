@@ -49,6 +49,7 @@ void main() {
         'lang': 'ru',
         'popupMode': 'snippet',
         'showRecordedToast': true,
+        'theme': 'system',
         'categories': <dynamic>[
           <String, dynamic>{
             'id': 1,

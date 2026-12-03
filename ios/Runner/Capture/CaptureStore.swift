@@ -35,6 +35,8 @@ struct CaptureSnapshot: Codable {
   var lang: String = "ru"
   var popupMode: String = "snippet"
   var showRecordedToast: Bool = true
+  /// Тема Aqsha: system / light / dark (нет в старых снимках).
+  var theme: String?
   var categories: [Category] = []
   var rules: [KeyRule] = []
   var keywords: [KeyRule] = []

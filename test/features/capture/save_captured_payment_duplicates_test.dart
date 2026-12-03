@@ -28,12 +28,14 @@ void main() {
     int? categoryId,
     bool remember = false,
     DateTime? createdAt,
+    CaptureDecider? decidedBy,
   }) => walletPayment(
     id: id,
     merchant: merchant,
     categoryId: categoryId,
     remember: remember,
     createdAt: createdAt ?? at,
+    decidedBy: decidedBy,
   );
 
   group('дубли', () {
@@ -59,16 +61,44 @@ void main() {
     );
 
     test(
-      'тот же id, запись уже подтверждена → пропуск без изменений',
+      'тот же id, уже подтверждена, категория не от пользователя → пропуск',
       () async {
         await env.save(wallet(categoryId: cafe));
         expect(
-          await env.save(wallet(categoryId: food)),
+          await env.save(
+            wallet(categoryId: food, decidedBy: CaptureDecider.rule),
+          ),
           CaptureOutcome.duplicate,
         );
         expect((await env.transactions()).single.categoryId, cafe);
       },
     );
+
+    test(
+      '«Другая категория» в окошке: меняет категорию, правило остаётся',
+      () async {
+        await env.rules.remember(key: 'magnum cash carry', categoryId: cafe);
+        await env.save(wallet(decidedBy: CaptureDecider.rule));
+        final CaptureOutcome r = await env.save(
+          wallet(categoryId: food, decidedBy: CaptureDecider.user),
+        );
+        final TransactionRow t = (await env.transactions()).single;
+        expect(r, CaptureOutcome.recategorized);
+        expect(t.status, TransactionStatus.confirmed);
+        expect(t.categoryId, food);
+        expect(await env.rules.findCategoryId('magnum cash carry'), cafe);
+      },
+    );
+
+    test('пользователь выбрал ту же категорию → пропуск', () async {
+      await env.save(wallet(categoryId: cafe));
+      expect(
+        await env.save(
+          wallet(categoryId: cafe, decidedBy: CaptureDecider.user),
+        ),
+        CaptureOutcome.duplicate,
+      );
+    });
 
     test(
       'другой триггер: та же сумма ±5 минут → вторая запись не создаётся',

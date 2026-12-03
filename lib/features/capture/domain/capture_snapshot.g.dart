@@ -13,6 +13,7 @@ _CaptureSnapshot _$CaptureSnapshotFromJson(Map<String, dynamic> json) =>
       lang: json['lang'] as String,
       popupMode: $enumDecode(_$CapturePopupModeEnumMap, json['popupMode']),
       showRecordedToast: json['showRecordedToast'] as bool,
+      theme: json['theme'] as String? ?? 'system',
       categories: (json['categories'] as List<dynamic>)
           .map((e) => SnapshotCategory.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -30,6 +31,7 @@ Map<String, dynamic> _$CaptureSnapshotToJson(_CaptureSnapshot instance) =>
       'lang': instance.lang,
       'popupMode': _$CapturePopupModeEnumMap[instance.popupMode]!,
       'showRecordedToast': instance.showRecordedToast,
+      'theme': instance.theme,
       'categories': instance.categories.map((e) => e.toJson()).toList(),
       'rules': instance.rules.map((e) => e.toJson()).toList(),
       'keywords': instance.keywords.map((e) => e.toJson()).toList(),

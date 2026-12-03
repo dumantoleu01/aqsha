@@ -139,6 +139,18 @@ void main() {
     expect(readSnapshot()['popupMode'], 'none');
   });
 
+  test('смена темы приложения перезаписывает снимок', () async {
+    sync = create();
+    sync.start();
+    sync.updateLanguage('ru');
+    await sync.idle;
+    expect(readSnapshot()['theme'], 'system');
+
+    sync.updateTheme('dark');
+    await sync.idle;
+    expect(readSnapshot()['theme'], 'dark');
+  });
+
   test('новое правило перезаписывает снимок', () async {
     sync = create();
     sync.start();

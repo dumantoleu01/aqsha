@@ -86,13 +86,41 @@ struct ChooseCategoryIntent: AppIntent {
   }
 
   func perform() async throws -> some IntentResult {
-    guard var pending = PendingPayments.load(paymentId), pending.chosenId == nil else {
+    guard var pending = PendingPayments.load(paymentId),
+          pending.chosenId == nil || pending.editing == true else {
       return .result()
     }
     pending.record.categoryId = categoryId
     pending.record.decidedBy = "user"
+    // Сменили категорию в знакомом месте — только эта оплата, правило не трогаем.
+    pending.record.remember = pending.ruleMatched != true
     try CaptureStore.write(pending.record)
     pending.chosenId = categoryId
+    pending.editing = false
+    PendingPayments.save(pending)
+    CategoryPickerSnippet.reload()
+    return .result()
+  }
+}
+
+/// «Другая категория» в окошке «Записано» — снова показать выбор.
+@available(iOS 26.0, *)
+struct EditCategoryIntent: AppIntent {
+  static let title: LocalizedStringResource = "Другая категория"
+  static let isDiscoverable = false
+  static let supportedModes: IntentModes = .background
+
+  @Parameter(title: "Оплата") var paymentId: String
+
+  init() {}
+
+  init(paymentId: String) {
+    self.paymentId = paymentId
+  }
+
+  func perform() async throws -> some IntentResult {
+    guard var pending = PendingPayments.load(paymentId) else { return .result() }
+    pending.editing = true
     PendingPayments.save(pending)
     CategoryPickerSnippet.reload()
     return .result()

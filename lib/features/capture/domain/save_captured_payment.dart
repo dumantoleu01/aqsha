@@ -22,6 +22,9 @@ enum CaptureOutcome {
   /// Повтор по `id` подтвердил ранее созданный черновик.
   confirmedExisting,
 
+  /// Пользователь выбрал в окошке другую категорию для уже записанной оплаты.
+  recategorized,
+
   /// Уже записано (тот же `id` или та же покупка от другого триггера).
   duplicate,
 
@@ -107,20 +110,29 @@ class SaveCapturedPayment {
   /// Хэш автозаписи в `importHash`: по нему ловится повтор того же `id`.
   static String hashOf(CapturedPayment payment) => 'cap:${payment.id}';
 
-  /// Повтор `id`: пришла категория для черновика → подтверждаем.
+  /// Повтор `id`: пришла категория для черновика → подтверждаем; для уже
+  /// подтверждённой записи меняем категорию, только если её выбрал пользователь
+  /// («Другая категория» в окошке).
   Future<CaptureOutcome> _repeat(
     Transaction existing,
     CapturedPayment p,
   ) async {
-    final bool canConfirm =
-        existing.status == TransactionStatus.draft && existing.amountMinor > 0;
-    if (!canConfirm) return CaptureOutcome.duplicate;
+    if (existing.amountMinor <= 0) return CaptureOutcome.duplicate;
+    final bool isDraft = existing.status == TransactionStatus.draft;
+    if (!isDraft && p.decidedBy != CaptureDecider.user) {
+      return CaptureOutcome.duplicate;
+    }
     final int? categoryId = await _categories.chosenByUser(p, existing.type);
     if (categoryId == null) return CaptureOutcome.duplicate;
+    if (!isDraft && existing.categoryId == categoryId) {
+      return CaptureOutcome.duplicate;
+    }
 
     await _transactions.confirmDraft(existing.id, categoryId: categoryId);
     await _learn(p, categoryId);
-    return CaptureOutcome.confirmedExisting;
+    return isDraft
+        ? CaptureOutcome.confirmedExisting
+        : CaptureOutcome.recategorized;
   }
 
   /// Та же покупка от другого триггера: сумма и тип совпали, не из выписки.

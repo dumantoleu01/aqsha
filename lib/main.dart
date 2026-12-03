@@ -31,11 +31,17 @@ Future<void> main() async {
 
   // iOS: «входящие» автозаписи и снимок для Swift (на других — no-op).
   final IosCaptureSync iosCapture = getIt<IosCaptureSync>()..start();
+  // Окошко после оплаты рисуется в теме Aqsha, а не только в теме iPhone.
+  final ThemeCubit themeCubit = ThemeCubit(prefs);
+  iosCapture.updateTheme(themeCubit.state.name);
+  themeCubit.stream.listen(
+    (ThemeMode mode) => iosCapture.updateTheme(mode.name),
+  );
 
   runApp(
     AqshaApp(
       localeCubit: LocaleCubit(prefs),
-      themeCubit: ThemeCubit(prefs),
+      themeCubit: themeCubit,
       onLanguageResolved: iosCapture.updateLanguage,
     ),
   );

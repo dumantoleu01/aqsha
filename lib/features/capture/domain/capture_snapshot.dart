@@ -16,6 +16,9 @@ abstract class CaptureSnapshot with _$CaptureSnapshot {
     required String lang,
     required CapturePopupMode popupMode,
     required bool showRecordedToast,
+
+    /// Тема Aqsha (`system` / `light` / `dark`): окошко рисуется в ней же.
+    @Default('system') String theme,
     required List<SnapshotCategory> categories,
     required List<SnapshotKey> rules,
     required List<SnapshotKey> keywords,

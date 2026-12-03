@@ -35,7 +35,11 @@ class BuildCaptureSnapshot {
   /// Цвет категории без своего цвета (серый «Другое»).
   static const int fallbackColor = 0xFF607D8B;
 
-  Future<CaptureSnapshot> call({required String lang, DateTime? now}) async {
+  Future<CaptureSnapshot> call({
+    required String lang,
+    String theme = 'system',
+    DateTime? now,
+  }) async {
     final List<Category> expense = await _categories
         .watchCategories(type: EntryType.expense)
         .first;
@@ -51,6 +55,7 @@ class BuildCaptureSnapshot {
       lang: lang,
       popupMode: settings.popupMode,
       showRecordedToast: settings.showRecordedToast,
+      theme: theme,
       categories: _byUsage(expense, usage, lang),
       rules: <SnapshotKey>[
         for (final MerchantRule r in rules)

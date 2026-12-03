@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CaptureSnapshot {
 
- int get version; String get lang; CapturePopupMode get popupMode; bool get showRecordedToast; List<SnapshotCategory> get categories; List<SnapshotKey> get rules; List<SnapshotKey> get keywords;
+ int get version; String get lang; CapturePopupMode get popupMode; bool get showRecordedToast;/// Тема Aqsha (`system` / `light` / `dark`): окошко рисуется в ней же.
+ String get theme; List<SnapshotCategory> get categories; List<SnapshotKey> get rules; List<SnapshotKey> get keywords;
 /// Create a copy of CaptureSnapshot
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,16 @@ $CaptureSnapshotCopyWith<CaptureSnapshot> get copyWith => _$CaptureSnapshotCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CaptureSnapshot&&(identical(other.version, version) || other.version == version)&&(identical(other.lang, lang) || other.lang == lang)&&(identical(other.popupMode, popupMode) || other.popupMode == popupMode)&&(identical(other.showRecordedToast, showRecordedToast) || other.showRecordedToast == showRecordedToast)&&const DeepCollectionEquality().equals(other.categories, categories)&&const DeepCollectionEquality().equals(other.rules, rules)&&const DeepCollectionEquality().equals(other.keywords, keywords));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CaptureSnapshot&&(identical(other.version, version) || other.version == version)&&(identical(other.lang, lang) || other.lang == lang)&&(identical(other.popupMode, popupMode) || other.popupMode == popupMode)&&(identical(other.showRecordedToast, showRecordedToast) || other.showRecordedToast == showRecordedToast)&&(identical(other.theme, theme) || other.theme == theme)&&const DeepCollectionEquality().equals(other.categories, categories)&&const DeepCollectionEquality().equals(other.rules, rules)&&const DeepCollectionEquality().equals(other.keywords, keywords));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,version,lang,popupMode,showRecordedToast,const DeepCollectionEquality().hash(categories),const DeepCollectionEquality().hash(rules),const DeepCollectionEquality().hash(keywords));
+int get hashCode => Object.hash(runtimeType,version,lang,popupMode,showRecordedToast,theme,const DeepCollectionEquality().hash(categories),const DeepCollectionEquality().hash(rules),const DeepCollectionEquality().hash(keywords));
 
 @override
 String toString() {
-  return 'CaptureSnapshot(version: $version, lang: $lang, popupMode: $popupMode, showRecordedToast: $showRecordedToast, categories: $categories, rules: $rules, keywords: $keywords)';
+  return 'CaptureSnapshot(version: $version, lang: $lang, popupMode: $popupMode, showRecordedToast: $showRecordedToast, theme: $theme, categories: $categories, rules: $rules, keywords: $keywords)';
 }
 
 
@@ -48,7 +49,7 @@ abstract mixin class $CaptureSnapshotCopyWith<$Res>  {
   factory $CaptureSnapshotCopyWith(CaptureSnapshot value, $Res Function(CaptureSnapshot) _then) = _$CaptureSnapshotCopyWithImpl;
 @useResult
 $Res call({
- int version, String lang, CapturePopupMode popupMode, bool showRecordedToast, List<SnapshotCategory> categories, List<SnapshotKey> rules, List<SnapshotKey> keywords
+ int version, String lang, CapturePopupMode popupMode, bool showRecordedToast, String theme, List<SnapshotCategory> categories, List<SnapshotKey> rules, List<SnapshotKey> keywords
 });
 
 
@@ -65,13 +66,14 @@ class _$CaptureSnapshotCopyWithImpl<$Res>
 
 /// Create a copy of CaptureSnapshot
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? lang = null,Object? popupMode = null,Object? showRecordedToast = null,Object? categories = null,Object? rules = null,Object? keywords = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? lang = null,Object? popupMode = null,Object? showRecordedToast = null,Object? theme = null,Object? categories = null,Object? rules = null,Object? keywords = null,}) {
   return _then(_self.copyWith(
 version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as int,lang: null == lang ? _self.lang : lang // ignore: cast_nullable_to_non_nullable
 as String,popupMode: null == popupMode ? _self.popupMode : popupMode // ignore: cast_nullable_to_non_nullable
 as CapturePopupMode,showRecordedToast: null == showRecordedToast ? _self.showRecordedToast : showRecordedToast // ignore: cast_nullable_to_non_nullable
-as bool,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
+as bool,theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
+as String,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
 as List<SnapshotCategory>,rules: null == rules ? _self.rules : rules // ignore: cast_nullable_to_non_nullable
 as List<SnapshotKey>,keywords: null == keywords ? _self.keywords : keywords // ignore: cast_nullable_to_non_nullable
 as List<SnapshotKey>,
@@ -159,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int version,  String lang,  CapturePopupMode popupMode,  bool showRecordedToast,  List<SnapshotCategory> categories,  List<SnapshotKey> rules,  List<SnapshotKey> keywords)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int version,  String lang,  CapturePopupMode popupMode,  bool showRecordedToast,  String theme,  List<SnapshotCategory> categories,  List<SnapshotKey> rules,  List<SnapshotKey> keywords)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CaptureSnapshot() when $default != null:
-return $default(_that.version,_that.lang,_that.popupMode,_that.showRecordedToast,_that.categories,_that.rules,_that.keywords);case _:
+return $default(_that.version,_that.lang,_that.popupMode,_that.showRecordedToast,_that.theme,_that.categories,_that.rules,_that.keywords);case _:
   return orElse();
 
 }
@@ -180,10 +182,10 @@ return $default(_that.version,_that.lang,_that.popupMode,_that.showRecordedToast
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int version,  String lang,  CapturePopupMode popupMode,  bool showRecordedToast,  List<SnapshotCategory> categories,  List<SnapshotKey> rules,  List<SnapshotKey> keywords)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int version,  String lang,  CapturePopupMode popupMode,  bool showRecordedToast,  String theme,  List<SnapshotCategory> categories,  List<SnapshotKey> rules,  List<SnapshotKey> keywords)  $default,) {final _that = this;
 switch (_that) {
 case _CaptureSnapshot():
-return $default(_that.version,_that.lang,_that.popupMode,_that.showRecordedToast,_that.categories,_that.rules,_that.keywords);case _:
+return $default(_that.version,_that.lang,_that.popupMode,_that.showRecordedToast,_that.theme,_that.categories,_that.rules,_that.keywords);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +202,10 @@ return $default(_that.version,_that.lang,_that.popupMode,_that.showRecordedToast
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int version,  String lang,  CapturePopupMode popupMode,  bool showRecordedToast,  List<SnapshotCategory> categories,  List<SnapshotKey> rules,  List<SnapshotKey> keywords)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int version,  String lang,  CapturePopupMode popupMode,  bool showRecordedToast,  String theme,  List<SnapshotCategory> categories,  List<SnapshotKey> rules,  List<SnapshotKey> keywords)?  $default,) {final _that = this;
 switch (_that) {
 case _CaptureSnapshot() when $default != null:
-return $default(_that.version,_that.lang,_that.popupMode,_that.showRecordedToast,_that.categories,_that.rules,_that.keywords);case _:
+return $default(_that.version,_that.lang,_that.popupMode,_that.showRecordedToast,_that.theme,_that.categories,_that.rules,_that.keywords);case _:
   return null;
 
 }
@@ -215,13 +217,15 @@ return $default(_that.version,_that.lang,_that.popupMode,_that.showRecordedToast
 
 @JsonSerializable(explicitToJson: true)
 class _CaptureSnapshot implements CaptureSnapshot {
-  const _CaptureSnapshot({this.version = CaptureSnapshot.formatVersion, required this.lang, required this.popupMode, required this.showRecordedToast, required final  List<SnapshotCategory> categories, required final  List<SnapshotKey> rules, required final  List<SnapshotKey> keywords}): _categories = categories,_rules = rules,_keywords = keywords;
+  const _CaptureSnapshot({this.version = CaptureSnapshot.formatVersion, required this.lang, required this.popupMode, required this.showRecordedToast, this.theme = 'system', required final  List<SnapshotCategory> categories, required final  List<SnapshotKey> rules, required final  List<SnapshotKey> keywords}): _categories = categories,_rules = rules,_keywords = keywords;
   factory _CaptureSnapshot.fromJson(Map<String, dynamic> json) => _$CaptureSnapshotFromJson(json);
 
 @override@JsonKey() final  int version;
 @override final  String lang;
 @override final  CapturePopupMode popupMode;
 @override final  bool showRecordedToast;
+/// Тема Aqsha (`system` / `light` / `dark`): окошко рисуется в ней же.
+@override@JsonKey() final  String theme;
  final  List<SnapshotCategory> _categories;
 @override List<SnapshotCategory> get categories {
   if (_categories is EqualUnmodifiableListView) return _categories;
@@ -257,16 +261,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CaptureSnapshot&&(identical(other.version, version) || other.version == version)&&(identical(other.lang, lang) || other.lang == lang)&&(identical(other.popupMode, popupMode) || other.popupMode == popupMode)&&(identical(other.showRecordedToast, showRecordedToast) || other.showRecordedToast == showRecordedToast)&&const DeepCollectionEquality().equals(other._categories, _categories)&&const DeepCollectionEquality().equals(other._rules, _rules)&&const DeepCollectionEquality().equals(other._keywords, _keywords));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CaptureSnapshot&&(identical(other.version, version) || other.version == version)&&(identical(other.lang, lang) || other.lang == lang)&&(identical(other.popupMode, popupMode) || other.popupMode == popupMode)&&(identical(other.showRecordedToast, showRecordedToast) || other.showRecordedToast == showRecordedToast)&&(identical(other.theme, theme) || other.theme == theme)&&const DeepCollectionEquality().equals(other._categories, _categories)&&const DeepCollectionEquality().equals(other._rules, _rules)&&const DeepCollectionEquality().equals(other._keywords, _keywords));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,version,lang,popupMode,showRecordedToast,const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_rules),const DeepCollectionEquality().hash(_keywords));
+int get hashCode => Object.hash(runtimeType,version,lang,popupMode,showRecordedToast,theme,const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_rules),const DeepCollectionEquality().hash(_keywords));
 
 @override
 String toString() {
-  return 'CaptureSnapshot(version: $version, lang: $lang, popupMode: $popupMode, showRecordedToast: $showRecordedToast, categories: $categories, rules: $rules, keywords: $keywords)';
+  return 'CaptureSnapshot(version: $version, lang: $lang, popupMode: $popupMode, showRecordedToast: $showRecordedToast, theme: $theme, categories: $categories, rules: $rules, keywords: $keywords)';
 }
 
 
@@ -277,7 +281,7 @@ abstract mixin class _$CaptureSnapshotCopyWith<$Res> implements $CaptureSnapshot
   factory _$CaptureSnapshotCopyWith(_CaptureSnapshot value, $Res Function(_CaptureSnapshot) _then) = __$CaptureSnapshotCopyWithImpl;
 @override @useResult
 $Res call({
- int version, String lang, CapturePopupMode popupMode, bool showRecordedToast, List<SnapshotCategory> categories, List<SnapshotKey> rules, List<SnapshotKey> keywords
+ int version, String lang, CapturePopupMode popupMode, bool showRecordedToast, String theme, List<SnapshotCategory> categories, List<SnapshotKey> rules, List<SnapshotKey> keywords
 });
 
 
@@ -294,13 +298,14 @@ class __$CaptureSnapshotCopyWithImpl<$Res>
 
 /// Create a copy of CaptureSnapshot
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? lang = null,Object? popupMode = null,Object? showRecordedToast = null,Object? categories = null,Object? rules = null,Object? keywords = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? lang = null,Object? popupMode = null,Object? showRecordedToast = null,Object? theme = null,Object? categories = null,Object? rules = null,Object? keywords = null,}) {
   return _then(_CaptureSnapshot(
 version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as int,lang: null == lang ? _self.lang : lang // ignore: cast_nullable_to_non_nullable
 as String,popupMode: null == popupMode ? _self.popupMode : popupMode // ignore: cast_nullable_to_non_nullable
 as CapturePopupMode,showRecordedToast: null == showRecordedToast ? _self.showRecordedToast : showRecordedToast // ignore: cast_nullable_to_non_nullable
-as bool,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
+as bool,theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
+as String,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
 as List<SnapshotCategory>,rules: null == rules ? _self._rules : rules // ignore: cast_nullable_to_non_nullable
 as List<SnapshotKey>,keywords: null == keywords ? _self._keywords : keywords // ignore: cast_nullable_to_non_nullable
 as List<SnapshotKey>,
