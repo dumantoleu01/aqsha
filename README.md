@@ -17,13 +17,18 @@ Local-first кошелёк для учёта личных финансов в К
   «Уведомление» (iOS 27, пуши Kaspi/Freedom) → действие «Записать в Aqsha» → окошко
   выбора категории; знакомые места записываются сами. Контракт Swift ↔ Flutter —
   [`docs/ios-autocapture.md`](docs/ios-autocapture.md), Swift-код — `ios/Runner/Capture/`
+- Обязательные платежи: рассрочки, кредиты, подписки, коммуналка — статусы
+  («просрочено», «через 3 дня», «6 из 12»), «Оплатить» создаёт операцию,
+  «Это она?» связывает платёж с уже записанной тратой, точки в календаре,
+  локальные напоминания (`flutter_local_notifications`, в 10:00, на 60 дней
+  вперёд) и «Свободно до зарплаты» на главной
 - Резервная копия: экспорт/восстановление всех данных в JSON
 - Локализация kk/ru, светлая и тёмная темы
 
 ## Стек
 
 Flutter · BLoC/Cubit · freezed · go_router · get_it + injectable · Drift (SQLite) ·
-fl_chart · intl (ARB) · syncfusion_flutter_pdf
+fl_chart · intl (ARB) · syncfusion_flutter_pdf · flutter_local_notifications
 
 Архитектура — feature-first, слои `data / domain / presentation`.
 
@@ -31,7 +36,7 @@ fl_chart · intl (ARB) · syncfusion_flutter_pdf
 lib/
   core/       # di, router, theme, database, money, l10n-хелперы
   features/   # accounts, categories, transactions, dashboard, budgets,
-              # import, capture, backup, sync, onboarding, settings
+              # payments, import, capture, backup, sync, onboarding, settings
 ```
 
 ## Разработка

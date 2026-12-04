@@ -43,14 +43,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'render_fonts.dart';
+import 'render_payments.dart';
 import 'render_reports.dart';
 import 'render_seed.dart';
+import 'render_seed_payments.dart';
 
 final bool _enabled = Platform.environment['RENDER'] == '1';
 final String _locale = Platform.environment['RENDER_LOCALE'] ?? 'ru';
 
 /// Шрифты, которые нашлись (для подписи в выводе).
 List<String> _loadedFonts = <String>[];
+
+/// Рассрочка из сида платежей — для кадра формы (D2).
+int _installmentId = 0;
 
 void main() {
   setUpAll(() async {
@@ -85,6 +90,12 @@ void main() {
         await _captureRecords(tester, dir);
         await captureReports(
           tester,
+          settle: () => _settle(tester),
+          capture: (String name) => _capture(tester, dir, name),
+        );
+        await capturePayments(
+          tester,
+          installmentId: _installmentId,
           settle: () => _settle(tester),
           capture: (String name) => _capture(tester, dir, name),
         );
@@ -206,6 +217,14 @@ Future<SharedPreferences> _setUp(
       today: DateTime.now(),
     ),
   );
+  _installmentId = (await tester.runAsync(
+    () => seedRenderPayments(
+      db: getIt(),
+      payments: getIt(),
+      transactions: getIt(),
+      today: DateTime.now(),
+    ),
+  ))!;
   return prefs;
 }
 

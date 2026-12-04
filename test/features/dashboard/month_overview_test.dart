@@ -51,8 +51,6 @@ void main() {
     // (5 100 000 − 400 000) / 28 = 167 857.
     expect(o.allowance.dailyMinor, 167857);
     expect(o.allowance.spentTodayMinor, 200000);
-    expect(o.left.leftMinor, 9400000);
-    expect(o.left.daysLeft, 28);
     expect(
       o.fills.map((CategoryFill f) => (f.category.categoryId, f.limitMinor)),
       <(int?, int?)>[(1, 2000000), (2, 3100000)],

@@ -1,5 +1,6 @@
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/enums.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -10,7 +11,7 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('миграция 2 → 5: схема совпадает с эталоном, данные на месте', () async {
+  test('миграция 2 → 6: схема совпадает с эталоном, данные на месте', () async {
     final InitializedSchema schema = await verifier.schemaAt(2);
     schema.rawDatabase.execute(
       "INSERT INTO accounts (name, type) VALUES ('Kaspi Gold', 1)",
@@ -21,7 +22,7 @@ void main() {
     );
 
     final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
 
     expect(await db.select(db.accounts).get(), hasLength(1));
     expect(await db.select(db.merchantRules).get(), isEmpty);
@@ -29,7 +30,7 @@ void main() {
     await db.close();
   });
 
-  test('миграция 3 → 5: колонка перевода, старые операции на месте', () async {
+  test('миграция 3 → 6: колонка перевода, старые операции на месте', () async {
     final InitializedSchema schema = await verifier.schemaAt(3);
     schema.rawDatabase
       ..execute("INSERT INTO accounts (name, type) VALUES ('Kaspi Gold', 1)")
@@ -39,7 +40,7 @@ void main() {
       );
 
     final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
 
     final TransactionRow old = await db.select(db.transactions).getSingle();
     expect(old.amountMinor, 350000);
@@ -50,7 +51,7 @@ void main() {
     await db.close();
   });
 
-  test('миграция 4 → 5: бюджет может быть без категории (общий)', () async {
+  test('миграция 4 → 6: бюджет может быть без категории (общий)', () async {
     final InitializedSchema schema = await verifier.schemaAt(4);
     schema.rawDatabase
       ..execute(
@@ -63,7 +64,7 @@ void main() {
       );
 
     final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
 
     final BudgetRow old = await db.select(db.budgets).getSingle();
     expect(old.categoryId, 1);
@@ -78,4 +79,52 @@ void main() {
     );
     await db.close();
   });
+
+  test(
+    'миграция 5 → 6: обязательные платежи и отметки, данные на месте',
+    () async {
+      final InitializedSchema schema = await verifier.schemaAt(5);
+      schema.rawDatabase
+        ..execute("INSERT INTO accounts (name, type) VALUES ('Kaspi Gold', 1)")
+        ..execute(
+          'INSERT INTO transactions (account_id, amount_minor, type, date) '
+          'VALUES (1, 4165000, 1, 1766188800)',
+        );
+
+      final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
+      await verifier.migrateAndValidate(db, 6);
+
+      expect(await db.select(db.transactions).get(), hasLength(1));
+      final int paymentId = await db
+          .into(db.recurringPayments)
+          .insert(
+            RecurringPaymentsCompanion.insert(
+              name: 'Kaspi рассрочка',
+              kind: PaymentKind.installment,
+              amountMinor: 4165000,
+              accountId: 1,
+              frequency: PaymentFrequency.monthly,
+              scheduleDay: 20,
+              startDate: DateTime(2026, 12, 1),
+            ),
+          );
+      await db
+          .into(db.paymentMarks)
+          .insert(
+            PaymentMarksCompanion.insert(
+              paymentId: paymentId,
+              period: '2026-12',
+              transactionId: const Value<int?>(1),
+            ),
+          );
+      final RecurringPaymentRow p = await db
+          .select(db.recurringPayments)
+          .getSingle();
+      expect(p.reminder, PaymentReminder.off);
+      expect(p.paidBeforeCount, 0);
+      expect(p.isArchived, isFalse);
+      expect((await db.select(db.paymentMarks).getSingle()).transactionId, 1);
+      await db.close();
+    },
+  );
 }

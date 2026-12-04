@@ -30,6 +30,12 @@ import 'package:aqsha/features/dashboard/presentation/cubit/month_overview_cubit
 import 'package:aqsha/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:aqsha/features/merchant_rules/data/merchant_rules_repository_impl.dart';
 import 'package:aqsha/features/merchant_rules/domain/merchant_rules_repository.dart';
+import 'package:aqsha/features/payments/data/payday_settings_repository_impl.dart';
+import 'package:aqsha/features/payments/data/payments_repository_impl.dart';
+import 'package:aqsha/features/payments/domain/payday_settings_repository.dart';
+import 'package:aqsha/features/payments/domain/payments_repository.dart';
+import 'package:aqsha/features/payments/presentation/cubit/free_money_cubit.dart';
+import 'package:aqsha/features/payments/presentation/cubit/payday_cubit.dart';
 import 'package:aqsha/features/reports/presentation/charts/charts_tab.dart';
 import 'package:aqsha/features/reports/presentation/cubit/charts_cubit.dart';
 import 'package:aqsha/features/reports/presentation/cubit/year_stats_cubit.dart';
@@ -60,10 +66,21 @@ void main() {
       'locale_code': 'ru',
     });
     await getIt.reset();
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
     getIt
       ..registerSingleton<AppDatabase>(
         AppDatabase.forTesting(NativeDatabase.memory()),
       )
+      ..registerSingleton<PaydaySettingsRepository>(
+        PaydaySettingsRepositoryImpl(prefs),
+      )
+      ..registerLazySingleton<PaymentsRepository>(
+        () => PaymentsRepositoryImpl(getIt()),
+      )
+      ..registerFactory<FreeMoneyCubit>(
+        () => FreeMoneyCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+      )
+      ..registerFactory<PaydayCubit>(() => PaydayCubit(getIt(), getIt()))
       ..registerLazySingleton<AccountsRepository>(
         () => AccountsRepositoryImpl(getIt()),
       )

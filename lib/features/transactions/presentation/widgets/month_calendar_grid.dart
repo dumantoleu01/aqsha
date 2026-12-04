@@ -10,8 +10,8 @@ import '../../domain/month_calendar.dart';
 
 /// Сетка месяца с понедельника (дни недели — по языку): в дне — доход
 /// («+450к») и расход («2,9к»), сегодня — в рамке акцента, будущие дни —
-/// контуром и не нажимаются. Точка — платёж по графику. У «Дала» день
-/// тем гуще акцентом, чем больше в нём потрачено.
+/// контуром и не нажимаются, кроме дней с платежом по графику (точка). У
+/// «Дала» день тем гуще акцентом, чем больше в нём потрачено.
 class MonthCalendarGrid extends StatelessWidget {
   const MonthCalendarGrid({
     super.key,
@@ -21,7 +21,7 @@ class MonthCalendarGrid extends StatelessWidget {
 
   final MonthCalendar calendar;
 
-  /// Тап по прошедшему (или сегодняшнему) дню.
+  /// Тап по прошедшему (или сегодняшнему) дню или дню с платежом.
   final ValueChanged<DateTime> onDay;
 
   /// Ключ клетки дня [day] (с 1).
@@ -38,7 +38,9 @@ class MonthCalendarGrid extends StatelessWidget {
         _DayCell(
           key: dayKey(d.day),
           day: d,
-          onTap: d.isFuture ? null : () => onDay(calendar.month.day(d.day)),
+          onTap: d.isFuture && !d.hasPlannedPayment
+              ? null
+              : () => onDay(calendar.month.day(d.day)),
         ),
     ];
     while (cells.length % 7 != 0) {

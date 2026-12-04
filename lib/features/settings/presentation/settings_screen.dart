@@ -3,11 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/locale/locale_cubit.dart';
+import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_skin.dart';
 import '../../../core/theme/skin_cubit.dart';
 import '../../../core/theme/theme_cubit.dart';
 import '../../../core/ui/enum_labels.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../payments/presentation/widgets/payday_tile.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -44,6 +46,15 @@ class SettingsScreen extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go('/settings/categories'),
           ),
+          const Divider(height: 1),
+          ListTile(
+            leading: const Icon(Icons.event_repeat_outlined),
+            title: Text(l.paySettingsTitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRoutes.payments),
+          ),
+          const Divider(height: 1),
+          const PaydayTile(),
           const Divider(height: 1),
           ListTile(
             leading: const Icon(Icons.upload_file_outlined),

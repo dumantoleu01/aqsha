@@ -59,6 +59,11 @@ dependencies:
   cryptography: ^2.9.0
   notification_listener_service: ^1.0.0
   url_launcher: ^6.3.2
+  # Напоминания об обязательных платежах (фаза D, согласовано).
+  flutter_local_notifications: ^22.3.3
+  # Транзитивная зависимость flutter_local_notifications: zonedSchedule
+  # принимает только TZDateTime (линтер требует прямую зависимость).
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:

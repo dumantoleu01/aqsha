@@ -4,6 +4,11 @@ import 'package:aqsha/core/di/injection.dart';
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/app_theme.dart';
+import 'package:aqsha/features/payments/data/payments_repository_impl.dart';
+import 'package:aqsha/features/payments/domain/payment_schedule.dart';
+import 'package:aqsha/features/payments/domain/payments_repository.dart';
+import 'package:aqsha/features/payments/domain/recurring_payment.dart';
+import 'package:aqsha/features/payments/presentation/cubit/day_payments_cubit.dart';
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
 import 'package:aqsha/features/transactions/domain/transactions_repository.dart';
 import 'package:aqsha/features/transactions/presentation/cubit/day_entries_cubit.dart';
@@ -29,8 +34,14 @@ void main() {
       ..registerLazySingleton<TransactionsRepository>(
         () => TransactionsRepositoryImpl(getIt()),
       )
+      ..registerLazySingleton<PaymentsRepository>(
+        () => PaymentsRepositoryImpl(getIt()),
+      )
+      ..registerFactory<DayPaymentsCubit>(
+        () => DayPaymentsCubit(getIt(), clock: () => _now),
+      )
       ..registerFactory<MonthCalendarCubit>(
-        () => MonthCalendarCubit(getIt(), clock: () => _now),
+        () => MonthCalendarCubit(getIt(), getIt(), clock: () => _now),
       )
       ..registerFactory<MonthPickerCubit>(
         () => MonthPickerCubit(getIt(), clock: () => _now),
@@ -153,6 +164,51 @@ void main() {
     await tester.tap(find.text('такси до работы'));
     await settle(tester);
     expect(find.text('правка 1'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('день платежа — точка; в шторке платёж с «Оплатить»', (
+    WidgetTester tester,
+  ) async {
+    await tester.runAsync(
+      () => getIt<PaymentsRepository>().createPayment(
+        RecurringPayment(
+          id: 0,
+          name: 'Kaspi рассрочка',
+          kind: PaymentKind.installment,
+          amountMinor: 4165000,
+          accountId: 1,
+          schedule: const PaymentSchedule.monthly(20),
+          startDate: DateTime(2026, 12, 1),
+          totalCount: 12,
+          paidBeforeCount: 6,
+        ),
+      ),
+    );
+    await pumpCalendar(tester, AppSkin.tun);
+    expect(find.text('платёж по графику'), findsOneWidget);
+
+    // Будущий день с платежом открывается.
+    await tester.tap(find.byKey(MonthCalendarGrid.dayKey(20)));
+    await settle(tester);
+    expect(find.text('Kaspi рассрочка'), findsOneWidget);
+    expect(find.textContaining('7-й из 12'), findsOneWidget);
+
+    await tester.tap(find.text('Оплатить'));
+    await settle(tester);
+    expect(find.text('Оплатить'), findsNothing);
+    expect(find.textContaining('оплачено'), findsWidgets);
+    final List<TransactionRow> paid =
+        await tester.runAsync(
+          () => getIt<AppDatabase>()
+              .select(getIt<AppDatabase>().transactions)
+              .get(),
+        ) ??
+        <TransactionRow>[];
+    expect(
+      paid.where((TransactionRow t) => t.note == 'Kaspi рассрочка'),
+      hasLength(1),
+    );
     await unmount(tester);
   });
 

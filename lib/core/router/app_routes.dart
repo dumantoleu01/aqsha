@@ -15,6 +15,13 @@ abstract final class AppRoutes {
   /// Общий бюджет месяца: задать, поменять или убрать.
   static const String overallBudget = '/reports/budgets/overall';
 
+  /// Обязательные платежи (D1) и новый платёж.
+  static const String payments = '/payments';
+  static const String newPayment = '/payments/new';
+
+  /// Правка платежа [id].
+  static String payment(int id) => '/payments/$id';
+
   /// Правка записи [id].
   static String entry(int id) => '/transactions/$id';
 

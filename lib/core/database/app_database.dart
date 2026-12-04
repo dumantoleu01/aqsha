@@ -12,6 +12,8 @@ import 'tables/accounts_table.dart';
 import 'tables/budgets_table.dart';
 import 'tables/categories_table.dart';
 import 'tables/merchant_rules_table.dart';
+import 'tables/payment_marks_table.dart';
+import 'tables/recurring_payments_table.dart';
 import 'tables/source_accounts_table.dart';
 import 'tables/transactions_table.dart';
 
@@ -27,6 +29,8 @@ part 'app_database.g.dart';
     Budgets,
     MerchantRules,
     SourceAccounts,
+    RecurringPayments,
+    PaymentMarks,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -37,7 +41,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -60,6 +64,10 @@ class AppDatabase extends _$AppDatabase {
             // Общий бюджет месяца — бюджет без категории: category_id
             // теперь может быть пустым (таблица пересоздаётся с данными).
             await m.alterTable(TableMigration(budgets));
+          }
+          if (from < 6) {
+            await m.createTable(recurringPayments);
+            await m.createTable(paymentMarks);
           }
         },
         beforeOpen: (OpeningDetails details) async {

@@ -42,4 +42,70 @@ void main() {
     expect(summary.transactions, 1);
     await dst.close();
   });
+
+  test(
+    'обязательные платежи и отметки переезжают вместе с операциями',
+    () async {
+      final AppDatabase src = AppDatabase.forTesting(NativeDatabase.memory());
+      final int accId = await src
+          .into(src.accounts)
+          .insert(
+            AccountsCompanion.insert(
+              name: 'Kaspi Gold',
+              type: AccountType.card,
+            ),
+          );
+      final int txId = await src
+          .into(src.transactions)
+          .insert(
+            TransactionsCompanion.insert(
+              accountId: accId,
+              amountMinor: 4165000,
+              type: EntryType.expense,
+              date: DateTime(2026, 11, 20),
+            ),
+          );
+      final int paymentId = await src
+          .into(src.recurringPayments)
+          .insert(
+            RecurringPaymentsCompanion.insert(
+              name: 'Kaspi рассрочка',
+              kind: PaymentKind.installment,
+              amountMinor: 4165000,
+              accountId: accId,
+              frequency: PaymentFrequency.monthly,
+              scheduleDay: 20,
+              startDate: DateTime(2026, 11, 1),
+              totalCount: const Value<int?>(12),
+              paidBeforeCount: const Value<int>(5),
+              reminder: const Value<PaymentReminder>(PaymentReminder.dayBefore),
+            ),
+          );
+      await src
+          .into(src.paymentMarks)
+          .insert(
+            PaymentMarksCompanion.insert(
+              paymentId: paymentId,
+              period: '2026-11',
+              transactionId: Value<int?>(txId),
+            ),
+          );
+      final String json = await BackupService(src).exportJson();
+      await src.close();
+
+      final AppDatabase dst = AppDatabase.forTesting(NativeDatabase.memory());
+      final BackupSummary summary = await BackupService(dst).restoreJson(json);
+
+      final RecurringPaymentRow p = await dst
+          .select(dst.recurringPayments)
+          .getSingle();
+      expect(p.name, 'Kaspi рассрочка');
+      expect((p.totalCount, p.paidBeforeCount), (12, 5));
+      expect(p.reminder, PaymentReminder.dayBefore);
+      final PaymentMarkRow m = await dst.select(dst.paymentMarks).getSingle();
+      expect((m.paymentId, m.period, m.transactionId), (p.id, '2026-11', txId));
+      expect(summary.payments, 1);
+      await dst.close();
+    },
+  );
 }

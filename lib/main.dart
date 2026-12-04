@@ -6,6 +6,7 @@ import 'core/di/injection.dart';
 import 'core/locale/app_language_listener.dart';
 import 'core/locale/locale_cubit.dart';
 import 'core/router/app_router.dart';
+import 'core/router/app_routes.dart';
 import 'core/theme/app_skin.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/skin_cubit.dart';
@@ -13,6 +14,8 @@ import 'core/theme/theme_cubit.dart';
 import 'features/capture/data/ios_capture_sync.dart';
 import 'features/capture/data/notification_capture_service.dart';
 import 'features/onboarding/presentation/onboarding_screen.dart';
+import 'features/payments/data/local_reminder_scheduler.dart';
+import 'features/payments/data/payment_reminders_sync.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
@@ -44,15 +47,30 @@ Future<void> main() async {
   iosCapture.updateSkin(skinCubit.state);
   skinCubit.stream.listen(iosCapture.updateSkin);
 
+  // Напоминания об обязательных платежах: тап по пушу — список платежей;
+  // расписание пересобирается при запуске и при каждом изменении.
+  final bool openedFromReminder = await getIt<LocalReminderScheduler>()
+      .initialize(onOpen: _openPayments);
+  final PaymentRemindersSync reminders = getIt<PaymentRemindersSync>()..start();
+
   runApp(
     AqshaApp(
       localeCubit: LocaleCubit(prefs),
       themeCubit: themeCubit,
       skinCubit: skinCubit,
-      onLanguageResolved: iosCapture.updateLanguage,
+      onLanguageResolved: (String language) {
+        iosCapture.updateLanguage(language);
+        reminders.setLanguage(language);
+      },
     ),
   );
+  if (openedFromReminder) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openPayments());
+  }
 }
+
+/// Тап по напоминанию о платеже.
+void _openPayments() => appRouter.push(AppRoutes.payments);
 
 class AqshaApp extends StatelessWidget {
   const AqshaApp({

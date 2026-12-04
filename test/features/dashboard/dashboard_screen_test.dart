@@ -5,6 +5,8 @@ import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/app_theme.dart';
 import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart';
 import 'package:aqsha/features/accounts/domain/accounts_repository.dart';
+import 'package:aqsha/features/categories/data/categories_repository_impl.dart';
+import 'package:aqsha/features/categories/domain/categories_repository.dart';
 import 'package:aqsha/features/budgets/data/budgets_repository_impl.dart';
 import 'package:aqsha/features/budgets/domain/budgets_repository.dart';
 import 'package:aqsha/features/dashboard/data/analytics_repository_impl.dart';
@@ -16,6 +18,13 @@ import 'package:aqsha/features/dashboard/presentation/widgets/dala_month_block.d
 import 'package:aqsha/features/dashboard/presentation/widgets/pop_today_block.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/spend_calendar.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/tun_pace_block.dart';
+import 'package:aqsha/features/payments/data/payday_settings_repository_impl.dart';
+import 'package:aqsha/features/payments/data/payments_repository_impl.dart';
+import 'package:aqsha/features/payments/domain/payday_settings_repository.dart';
+import 'package:aqsha/features/payments/domain/payments_repository.dart';
+import 'package:aqsha/features/payments/presentation/cubit/day_payments_cubit.dart';
+import 'package:aqsha/features/payments/presentation/cubit/free_money_cubit.dart';
+import 'package:aqsha/features/payments/presentation/widgets/free_until_payday_card.dart';
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
 import 'package:aqsha/features/transactions/domain/transactions_repository.dart';
 import 'package:aqsha/features/transactions/presentation/cubit/day_entries_cubit.dart';
@@ -24,11 +33,27 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   setUp(() async {
     await getIt.reset();
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
     getIt
+      ..registerSingleton<PaydaySettingsRepository>(
+        PaydaySettingsRepositoryImpl(prefs),
+      )
+      ..registerLazySingleton<PaymentsRepository>(
+        () => PaymentsRepositoryImpl(getIt()),
+      )
+      ..registerLazySingleton<CategoriesRepository>(
+        () => CategoriesRepositoryImpl(getIt()),
+      )
+      ..registerFactory<FreeMoneyCubit>(
+        () => FreeMoneyCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+      )
+      ..registerFactory<DayPaymentsCubit>(() => DayPaymentsCubit(getIt()))
       ..registerSingleton<AppDatabase>(
         AppDatabase.forTesting(NativeDatabase.memory()),
       )
@@ -170,4 +195,18 @@ void main() {
     expect(find.text('такси до работы'), findsOneWidget);
     await unmount(tester);
   });
+
+  testWidgets(
+    '«Свободно до зарплаты» — в каждом стиле; в «Дала» вместо «Осталось в месяце»',
+    (WidgetTester tester) async {
+      for (final AppSkin skin in AppSkin.values) {
+        await pumpDashboard(tester, skin);
+        expect(find.byType(FreeUntilPaydayCard), findsOneWidget);
+        expect(find.textContaining('Свободно до зарплаты'), findsOneWidget);
+        expect(find.textContaining('Осталось в месяце'), findsNothing);
+        expect(find.text('БЛИЖАЙШИЕ ПЛАТЕЖИ'), findsOneWidget);
+        await unmount(tester);
+      }
+    },
+  );
 }

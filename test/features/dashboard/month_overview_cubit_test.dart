@@ -151,7 +151,6 @@ void main() {
     );
     final MonthOverview o = (c.state as MonthOverviewLoaded).overview;
     expect(o.daily.byDayMinor.take(4), <int>[0, 400000, 0, 0]);
-    expect(o.left.incomeMinor, 0);
     await c.close();
   });
 

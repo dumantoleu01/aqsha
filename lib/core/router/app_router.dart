@@ -25,13 +25,15 @@ import '../../features/transactions/presentation/transactions_screen.dart';
 import '../calendar/calendar_month.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
+import 'payments_routes.dart';
 import 'reports_tab.dart';
 
 /// Выставляется в main() из сохранённого флага. false → показать онбординг.
 bool onboardingCompleted = true;
 
 /// Корневой роутер: онбординг, экраны поверх нижней панели (новая и
-/// правка операции, поиск, календарь) и ShellRoute с панелью на 4 ветки.
+/// правка операции, поиск, календарь, обязательные платежи) и ShellRoute с
+/// панелью на 4 ветки.
 /// Старый адрес бюджетов (`/budgets`) ведёт в «Отчёты → Бюджеты».
 ///
 /// Экраны записей — вне оболочки: `push` с любой вкладки кладёт их поверх,
@@ -85,6 +87,7 @@ final GoRouter appRouter = GoRouter(
           MonthCalendarScreen(month: _month(state)),
     ),
     _transactionEditRoute('/transactions/:id'),
+    ...paymentsRoutes,
     StatefulShellRoute.indexedStack(
       builder:
           (

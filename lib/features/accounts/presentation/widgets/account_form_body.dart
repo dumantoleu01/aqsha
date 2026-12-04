@@ -74,11 +74,11 @@ class _AccountFormBodyState extends State<AccountFormBody> {
           rows: <Widget>[
             FormRow(
               label: l.accName,
-              child: _InlineField(controller: _name, hint: l.accNameHint),
+              child: InlineTextField(controller: _name, hint: l.accNameHint),
             ),
             FormRow(
               label: l.accInitialBalance,
-              child: _InlineField(
+              child: InlineTextField(
                 controller: _balance,
                 hint: '0',
                 number: true,
@@ -151,33 +151,6 @@ class _BalanceCard extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-/// Поле без рамки, выровненное вправо — внутри строки формы.
-class _InlineField extends StatelessWidget {
-  const _InlineField({
-    required this.controller,
-    required this.hint,
-    this.number = false,
-  });
-
-  final TextEditingController controller;
-  final String hint;
-  final bool number;
-
-  @override
-  Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      textAlign: TextAlign.end,
-      textCapitalization: TextCapitalization.sentences,
-      keyboardType: number
-          ? const TextInputType.numberWithOptions(decimal: true)
-          : TextInputType.text,
-      style: const TextStyle(fontWeight: FontWeight.w600),
-      decoration: inlineFieldDecoration(hint),
     );
   }
 }

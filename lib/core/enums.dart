@@ -17,3 +17,13 @@ enum TransactionSource { manual, autoPush, import, walletPay }
 
 /// Статус операции (черновик из автозахвата ждёт подтверждения).
 enum TransactionStatus { confirmed, draft }
+
+/// Вид обязательного платежа.
+enum PaymentKind { installment, loan, subscription, utility, other }
+
+/// Как часто обязательный платёж: каждый месяц в день N, каждую неделю в
+/// день недели или раз в год в дату.
+enum PaymentFrequency { monthly, weekly, yearly }
+
+/// Когда напомнить о платеже: не напоминать, в сам день, за 1 или 3 дня.
+enum PaymentReminder { off, sameDay, dayBefore, threeDaysBefore }

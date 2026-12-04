@@ -16,7 +16,7 @@ mixin _$MonthOverview {
 
 /// Сегодня (с временем — для приветствия).
  DateTime get today;/// Расходы месяца.
- int get spentMinor; DailySpend get daily; MonthPace get pace; MonthLeft get left; TodayAllowance get allowance; List<CategoryFill> get fills;
+ int get spentMinor; DailySpend get daily; MonthPace get pace; TodayAllowance get allowance; List<CategoryFill> get fills;
 /// Create a copy of MonthOverview
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,16 +27,16 @@ $MonthOverviewCopyWith<MonthOverview> get copyWith => _$MonthOverviewCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MonthOverview&&(identical(other.today, today) || other.today == today)&&(identical(other.spentMinor, spentMinor) || other.spentMinor == spentMinor)&&(identical(other.daily, daily) || other.daily == daily)&&(identical(other.pace, pace) || other.pace == pace)&&(identical(other.left, left) || other.left == left)&&(identical(other.allowance, allowance) || other.allowance == allowance)&&const DeepCollectionEquality().equals(other.fills, fills));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MonthOverview&&(identical(other.today, today) || other.today == today)&&(identical(other.spentMinor, spentMinor) || other.spentMinor == spentMinor)&&(identical(other.daily, daily) || other.daily == daily)&&(identical(other.pace, pace) || other.pace == pace)&&(identical(other.allowance, allowance) || other.allowance == allowance)&&const DeepCollectionEquality().equals(other.fills, fills));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,today,spentMinor,daily,pace,left,allowance,const DeepCollectionEquality().hash(fills));
+int get hashCode => Object.hash(runtimeType,today,spentMinor,daily,pace,allowance,const DeepCollectionEquality().hash(fills));
 
 @override
 String toString() {
-  return 'MonthOverview(today: $today, spentMinor: $spentMinor, daily: $daily, pace: $pace, left: $left, allowance: $allowance, fills: $fills)';
+  return 'MonthOverview(today: $today, spentMinor: $spentMinor, daily: $daily, pace: $pace, allowance: $allowance, fills: $fills)';
 }
 
 
@@ -47,11 +47,11 @@ abstract mixin class $MonthOverviewCopyWith<$Res>  {
   factory $MonthOverviewCopyWith(MonthOverview value, $Res Function(MonthOverview) _then) = _$MonthOverviewCopyWithImpl;
 @useResult
 $Res call({
- DateTime today, int spentMinor, DailySpend daily, MonthPace pace, MonthLeft left, TodayAllowance allowance, List<CategoryFill> fills
+ DateTime today, int spentMinor, DailySpend daily, MonthPace pace, TodayAllowance allowance, List<CategoryFill> fills
 });
 
 
-$DailySpendCopyWith<$Res> get daily;$MonthPaceCopyWith<$Res> get pace;$MonthLeftCopyWith<$Res> get left;$TodayAllowanceCopyWith<$Res> get allowance;
+$DailySpendCopyWith<$Res> get daily;$MonthPaceCopyWith<$Res> get pace;$TodayAllowanceCopyWith<$Res> get allowance;
 
 }
 /// @nodoc
@@ -64,14 +64,13 @@ class _$MonthOverviewCopyWithImpl<$Res>
 
 /// Create a copy of MonthOverview
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? today = null,Object? spentMinor = null,Object? daily = null,Object? pace = null,Object? left = null,Object? allowance = null,Object? fills = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? today = null,Object? spentMinor = null,Object? daily = null,Object? pace = null,Object? allowance = null,Object? fills = null,}) {
   return _then(_self.copyWith(
 today: null == today ? _self.today : today // ignore: cast_nullable_to_non_nullable
 as DateTime,spentMinor: null == spentMinor ? _self.spentMinor : spentMinor // ignore: cast_nullable_to_non_nullable
 as int,daily: null == daily ? _self.daily : daily // ignore: cast_nullable_to_non_nullable
 as DailySpend,pace: null == pace ? _self.pace : pace // ignore: cast_nullable_to_non_nullable
-as MonthPace,left: null == left ? _self.left : left // ignore: cast_nullable_to_non_nullable
-as MonthLeft,allowance: null == allowance ? _self.allowance : allowance // ignore: cast_nullable_to_non_nullable
+as MonthPace,allowance: null == allowance ? _self.allowance : allowance // ignore: cast_nullable_to_non_nullable
 as TodayAllowance,fills: null == fills ? _self.fills : fills // ignore: cast_nullable_to_non_nullable
 as List<CategoryFill>,
   ));
@@ -93,15 +92,6 @@ $MonthPaceCopyWith<$Res> get pace {
   
   return $MonthPaceCopyWith<$Res>(_self.pace, (value) {
     return _then(_self.copyWith(pace: value));
-  });
-}/// Create a copy of MonthOverview
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$MonthLeftCopyWith<$Res> get left {
-  
-  return $MonthLeftCopyWith<$Res>(_self.left, (value) {
-    return _then(_self.copyWith(left: value));
   });
 }/// Create a copy of MonthOverview
 /// with the given fields replaced by the non-null parameter values.
@@ -194,10 +184,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime today,  int spentMinor,  DailySpend daily,  MonthPace pace,  MonthLeft left,  TodayAllowance allowance,  List<CategoryFill> fills)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime today,  int spentMinor,  DailySpend daily,  MonthPace pace,  TodayAllowance allowance,  List<CategoryFill> fills)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MonthOverview() when $default != null:
-return $default(_that.today,_that.spentMinor,_that.daily,_that.pace,_that.left,_that.allowance,_that.fills);case _:
+return $default(_that.today,_that.spentMinor,_that.daily,_that.pace,_that.allowance,_that.fills);case _:
   return orElse();
 
 }
@@ -215,10 +205,10 @@ return $default(_that.today,_that.spentMinor,_that.daily,_that.pace,_that.left,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime today,  int spentMinor,  DailySpend daily,  MonthPace pace,  MonthLeft left,  TodayAllowance allowance,  List<CategoryFill> fills)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime today,  int spentMinor,  DailySpend daily,  MonthPace pace,  TodayAllowance allowance,  List<CategoryFill> fills)  $default,) {final _that = this;
 switch (_that) {
 case _MonthOverview():
-return $default(_that.today,_that.spentMinor,_that.daily,_that.pace,_that.left,_that.allowance,_that.fills);case _:
+return $default(_that.today,_that.spentMinor,_that.daily,_that.pace,_that.allowance,_that.fills);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -235,10 +225,10 @@ return $default(_that.today,_that.spentMinor,_that.daily,_that.pace,_that.left,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime today,  int spentMinor,  DailySpend daily,  MonthPace pace,  MonthLeft left,  TodayAllowance allowance,  List<CategoryFill> fills)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime today,  int spentMinor,  DailySpend daily,  MonthPace pace,  TodayAllowance allowance,  List<CategoryFill> fills)?  $default,) {final _that = this;
 switch (_that) {
 case _MonthOverview() when $default != null:
-return $default(_that.today,_that.spentMinor,_that.daily,_that.pace,_that.left,_that.allowance,_that.fills);case _:
+return $default(_that.today,_that.spentMinor,_that.daily,_that.pace,_that.allowance,_that.fills);case _:
   return null;
 
 }
@@ -250,7 +240,7 @@ return $default(_that.today,_that.spentMinor,_that.daily,_that.pace,_that.left,_
 
 
 class _MonthOverview implements MonthOverview {
-  const _MonthOverview({required this.today, required this.spentMinor, required this.daily, required this.pace, required this.left, required this.allowance, required final  List<CategoryFill> fills}): _fills = fills;
+  const _MonthOverview({required this.today, required this.spentMinor, required this.daily, required this.pace, required this.allowance, required final  List<CategoryFill> fills}): _fills = fills;
   
 
 /// Сегодня (с временем — для приветствия).
@@ -259,7 +249,6 @@ class _MonthOverview implements MonthOverview {
 @override final  int spentMinor;
 @override final  DailySpend daily;
 @override final  MonthPace pace;
-@override final  MonthLeft left;
 @override final  TodayAllowance allowance;
  final  List<CategoryFill> _fills;
 @override List<CategoryFill> get fills {
@@ -279,16 +268,16 @@ _$MonthOverviewCopyWith<_MonthOverview> get copyWith => __$MonthOverviewCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MonthOverview&&(identical(other.today, today) || other.today == today)&&(identical(other.spentMinor, spentMinor) || other.spentMinor == spentMinor)&&(identical(other.daily, daily) || other.daily == daily)&&(identical(other.pace, pace) || other.pace == pace)&&(identical(other.left, left) || other.left == left)&&(identical(other.allowance, allowance) || other.allowance == allowance)&&const DeepCollectionEquality().equals(other._fills, _fills));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MonthOverview&&(identical(other.today, today) || other.today == today)&&(identical(other.spentMinor, spentMinor) || other.spentMinor == spentMinor)&&(identical(other.daily, daily) || other.daily == daily)&&(identical(other.pace, pace) || other.pace == pace)&&(identical(other.allowance, allowance) || other.allowance == allowance)&&const DeepCollectionEquality().equals(other._fills, _fills));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,today,spentMinor,daily,pace,left,allowance,const DeepCollectionEquality().hash(_fills));
+int get hashCode => Object.hash(runtimeType,today,spentMinor,daily,pace,allowance,const DeepCollectionEquality().hash(_fills));
 
 @override
 String toString() {
-  return 'MonthOverview(today: $today, spentMinor: $spentMinor, daily: $daily, pace: $pace, left: $left, allowance: $allowance, fills: $fills)';
+  return 'MonthOverview(today: $today, spentMinor: $spentMinor, daily: $daily, pace: $pace, allowance: $allowance, fills: $fills)';
 }
 
 
@@ -299,11 +288,11 @@ abstract mixin class _$MonthOverviewCopyWith<$Res> implements $MonthOverviewCopy
   factory _$MonthOverviewCopyWith(_MonthOverview value, $Res Function(_MonthOverview) _then) = __$MonthOverviewCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime today, int spentMinor, DailySpend daily, MonthPace pace, MonthLeft left, TodayAllowance allowance, List<CategoryFill> fills
+ DateTime today, int spentMinor, DailySpend daily, MonthPace pace, TodayAllowance allowance, List<CategoryFill> fills
 });
 
 
-@override $DailySpendCopyWith<$Res> get daily;@override $MonthPaceCopyWith<$Res> get pace;@override $MonthLeftCopyWith<$Res> get left;@override $TodayAllowanceCopyWith<$Res> get allowance;
+@override $DailySpendCopyWith<$Res> get daily;@override $MonthPaceCopyWith<$Res> get pace;@override $TodayAllowanceCopyWith<$Res> get allowance;
 
 }
 /// @nodoc
@@ -316,14 +305,13 @@ class __$MonthOverviewCopyWithImpl<$Res>
 
 /// Create a copy of MonthOverview
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? today = null,Object? spentMinor = null,Object? daily = null,Object? pace = null,Object? left = null,Object? allowance = null,Object? fills = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? today = null,Object? spentMinor = null,Object? daily = null,Object? pace = null,Object? allowance = null,Object? fills = null,}) {
   return _then(_MonthOverview(
 today: null == today ? _self.today : today // ignore: cast_nullable_to_non_nullable
 as DateTime,spentMinor: null == spentMinor ? _self.spentMinor : spentMinor // ignore: cast_nullable_to_non_nullable
 as int,daily: null == daily ? _self.daily : daily // ignore: cast_nullable_to_non_nullable
 as DailySpend,pace: null == pace ? _self.pace : pace // ignore: cast_nullable_to_non_nullable
-as MonthPace,left: null == left ? _self.left : left // ignore: cast_nullable_to_non_nullable
-as MonthLeft,allowance: null == allowance ? _self.allowance : allowance // ignore: cast_nullable_to_non_nullable
+as MonthPace,allowance: null == allowance ? _self.allowance : allowance // ignore: cast_nullable_to_non_nullable
 as TodayAllowance,fills: null == fills ? _self._fills : fills // ignore: cast_nullable_to_non_nullable
 as List<CategoryFill>,
   ));
@@ -346,15 +334,6 @@ $MonthPaceCopyWith<$Res> get pace {
   
   return $MonthPaceCopyWith<$Res>(_self.pace, (value) {
     return _then(_self.copyWith(pace: value));
-  });
-}/// Create a copy of MonthOverview
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$MonthLeftCopyWith<$Res> get left {
-  
-  return $MonthLeftCopyWith<$Res>(_self.left, (value) {
-    return _then(_self.copyWith(left: value));
   });
 }/// Create a copy of MonthOverview
 /// with the given fields replaced by the non-null parameter values.

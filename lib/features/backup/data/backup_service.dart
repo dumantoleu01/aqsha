@@ -28,6 +28,12 @@ class BackupService {
           .toList(),
       'budgets':
           (await _db.select(_db.budgets).get()).map((BudgetRow e) => e.toJson()).toList(),
+      'recurringPayments': (await _db.select(_db.recurringPayments).get())
+          .map((RecurringPaymentRow e) => e.toJson())
+          .toList(),
+      'paymentMarks': (await _db.select(_db.paymentMarks).get())
+          .map((PaymentMarkRow e) => e.toJson())
+          .toList(),
     };
     return const JsonEncoder.withIndent('  ').convert(data);
   }
@@ -44,8 +50,13 @@ class BackupService {
     final List<Map<String, dynamic>> categories = rows('categories');
     final List<Map<String, dynamic>> transactions = rows('transactions');
     final List<Map<String, dynamic>> budgets = rows('budgets');
+    // Копии до фазы D платежей не знают — пусто.
+    final List<Map<String, dynamic>> payments = rows('recurringPayments');
+    final List<Map<String, dynamic>> marks = rows('paymentMarks');
 
     await _db.transaction(() async {
+      await _db.delete(_db.paymentMarks).go();
+      await _db.delete(_db.recurringPayments).go();
       await _db.delete(_db.transactions).go();
       await _db.delete(_db.budgets).go();
       await _db.delete(_db.accounts).go();
@@ -71,6 +82,16 @@ class BackupService {
             BudgetRow.fromJson(j).toCompanion(true),
             mode: InsertMode.insertOrReplace);
       }
+      for (final Map<String, dynamic> j in payments) {
+        await _db.into(_db.recurringPayments).insert(
+            RecurringPaymentRow.fromJson(j).toCompanion(true),
+            mode: InsertMode.insertOrReplace);
+      }
+      for (final Map<String, dynamic> j in marks) {
+        await _db.into(_db.paymentMarks).insert(
+            PaymentMarkRow.fromJson(j).toCompanion(true),
+            mode: InsertMode.insertOrReplace);
+      }
     });
 
     return BackupSummary(
@@ -78,6 +99,7 @@ class BackupService {
       categories: categories.length,
       transactions: transactions.length,
       budgets: budgets.length,
+      payments: payments.length,
     );
   }
 }
@@ -88,6 +110,7 @@ class BackupSummary {
     required this.categories,
     required this.transactions,
     required this.budgets,
+    this.payments = 0,
   });
 
   final int accounts;
@@ -95,5 +118,8 @@ class BackupSummary {
   final int transactions;
   final int budgets;
 
-  int get total => accounts + categories + transactions + budgets;
+  /// Обязательные платежи.
+  final int payments;
+
+  int get total => accounts + categories + transactions + budgets + payments;
 }

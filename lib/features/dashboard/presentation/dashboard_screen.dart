@@ -6,6 +6,9 @@ import '../../../core/money/money.dart';
 import '../../../core/theme/app_skin.dart';
 import '../../../core/theme/skin_context.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../payments/presentation/cubit/free_money_cubit.dart';
+import '../../payments/presentation/widgets/free_until_payday_card.dart';
+import '../../payments/presentation/widgets/upcoming_payments_card.dart';
 import '../domain/period_summary.dart';
 import 'cubit/dashboard_cubit.dart';
 import 'cubit/dashboard_state.dart';
@@ -22,7 +25,8 @@ String _periodLabel(AppLocalizations l, DashboardPeriod p) => switch (p) {
     };
 
 /// Дашборд: сверху — фирменный блок стиля (у «Классики» — карточка
-/// баланса), ниже — общий дашборд периода в токенах стиля.
+/// баланса), «Свободно до зарплаты» (у «Дала» — внутри её блока) и
+/// ближайшие платежи, ниже — общий дашборд периода в токенах стиля.
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
@@ -36,6 +40,8 @@ class DashboardScreen extends StatelessWidget {
         BlocProvider<MonthOverviewCubit>(
           create: (_) => getIt<MonthOverviewCubit>(),
         ),
+        // «Свободно до зарплаты» и ближайшие платежи (фаза D).
+        BlocProvider<FreeMoneyCubit>(create: (_) => getIt<FreeMoneyCubit>()),
       ],
       child: Scaffold(
         appBar: AppBar(title: const Text('Aqsha')),
@@ -68,10 +74,17 @@ class _DashboardBody extends StatelessWidget {
       // Снизу — место под «+» нижней панели.
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
       children: <Widget>[
-        if (skin == AppSkin.classic)
-          BalanceCard(label: l.dashTotalBalance, balance: balance)
-        else ...<Widget>[
+        if (skin == AppSkin.classic) ...<Widget>[
+          BalanceCard(label: l.dashTotalBalance, balance: balance),
+          const FreeUntilPaydayCard(),
+          const UpcomingPaymentsCard(),
+        ] else ...<Widget>[
           DashboardSignature(skin: skin),
+          if (skin != AppSkin.dala) ...<Widget>[
+            const SizedBox(height: 12),
+            const FreeUntilPaydayCard(),
+          ],
+          const UpcomingPaymentsCard(),
           const SizedBox(height: 16),
           BalanceRow(label: l.dashTotalBalance, balance: balance),
         ],

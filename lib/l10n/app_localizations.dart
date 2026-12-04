@@ -236,12 +236,6 @@ abstract class AppLocalizations {
   /// **'потрачено в этом месяце'**
   String get dashSpentThisMonth;
 
-  /// No description provided for @dashLeftInMonth.
-  ///
-  /// In ru, this message translates to:
-  /// **'Осталось в месяце · {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}'**
-  String dashLeftInMonth(int days);
-
   /// No description provided for @dashPerDay.
   ///
   /// In ru, this message translates to:
@@ -2065,6 +2059,528 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Найдено {count} · за период'**
   String searchFoundPeriod(int count);
+
+  /// No description provided for @payTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Платежи'**
+  String get payTitle;
+
+  /// No description provided for @paySettingsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обязательные платежи'**
+  String get paySettingsTitle;
+
+  /// No description provided for @payLeftThisMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'Осталось оплатить в этом месяце'**
+  String get payLeftThisMonth;
+
+  /// No description provided for @payPaidOfCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'оплачено {paid} из {total}'**
+  String payPaidOfCount(int paid, int total);
+
+  /// No description provided for @payTotalMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'всего {amount}'**
+  String payTotalMonth(String amount);
+
+  /// No description provided for @paySoon.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скоро'**
+  String get paySoon;
+
+  /// No description provided for @payPaidThisMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплачено в этом месяце'**
+  String get payPaidThisMonth;
+
+  /// No description provided for @payAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все платежи'**
+  String get payAll;
+
+  /// No description provided for @payArchive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Архив'**
+  String get payArchive;
+
+  /// No description provided for @payEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавьте рассрочки, кредиты, подписки и коммуналку — напомним заранее и посчитаем, сколько свободно до зарплаты.'**
+  String get payEmpty;
+
+  /// No description provided for @payAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить платёж'**
+  String get payAdd;
+
+  /// No description provided for @payPay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплатить'**
+  String get payPay;
+
+  /// No description provided for @payPaidToast.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплачено: {name}'**
+  String payPaidToast(String name);
+
+  /// No description provided for @payMatch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нашли трату {title} · {date}'**
+  String payMatch(String title, String date);
+
+  /// No description provided for @payMatchConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это она'**
+  String get payMatchConfirm;
+
+  /// No description provided for @payStatusPaid.
+  ///
+  /// In ru, this message translates to:
+  /// **'оплачено'**
+  String get payStatusPaid;
+
+  /// No description provided for @payStatusOverdue.
+  ///
+  /// In ru, this message translates to:
+  /// **'просрочено'**
+  String get payStatusOverdue;
+
+  /// No description provided for @payStatusToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'сегодня'**
+  String get payStatusToday;
+
+  /// No description provided for @payStatusInDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'через {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}'**
+  String payStatusInDays(int days);
+
+  /// No description provided for @payProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'{paid} из {total}'**
+  String payProgress(int paid, int total);
+
+  /// No description provided for @payNumberOf.
+  ///
+  /// In ru, this message translates to:
+  /// **'{number}-й из {total}'**
+  String payNumberOf(int number, int total);
+
+  /// No description provided for @payFinished.
+  ///
+  /// In ru, this message translates to:
+  /// **'погашено'**
+  String get payFinished;
+
+  /// No description provided for @payMonthly.
+  ///
+  /// In ru, this message translates to:
+  /// **'каждое {day}-е'**
+  String payMonthly(int day);
+
+  /// No description provided for @payWeekly.
+  ///
+  /// In ru, this message translates to:
+  /// **'каждую неделю, {weekday}'**
+  String payWeekly(String weekday);
+
+  /// No description provided for @payYearly.
+  ///
+  /// In ru, this message translates to:
+  /// **'каждый год, {date}'**
+  String payYearly(String date);
+
+  /// No description provided for @payNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый платёж'**
+  String get payNew;
+
+  /// No description provided for @payEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Платёж'**
+  String get payEdit;
+
+  /// No description provided for @payKind.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вид'**
+  String get payKind;
+
+  /// No description provided for @payKindInstallment.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рассрочка'**
+  String get payKindInstallment;
+
+  /// No description provided for @payKindLoan.
+  ///
+  /// In ru, this message translates to:
+  /// **'Кредит'**
+  String get payKindLoan;
+
+  /// No description provided for @payKindSubscription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подписка'**
+  String get payKindSubscription;
+
+  /// No description provided for @payKindUtility.
+  ///
+  /// In ru, this message translates to:
+  /// **'Коммуналка'**
+  String get payKindUtility;
+
+  /// No description provided for @payKindOther.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другое'**
+  String get payKindOther;
+
+  /// No description provided for @payName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get payName;
+
+  /// No description provided for @payNameHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например, iPhone 15 · Kaspi'**
+  String get payNameHint;
+
+  /// No description provided for @payAmount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сумма, ₸'**
+  String get payAmount;
+
+  /// No description provided for @payAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счёт'**
+  String get payAccount;
+
+  /// No description provided for @payCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория'**
+  String get payCategory;
+
+  /// No description provided for @payNoCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без категории'**
+  String get payNoCategory;
+
+  /// No description provided for @paySchedule.
+  ///
+  /// In ru, this message translates to:
+  /// **'Когда платить'**
+  String get paySchedule;
+
+  /// No description provided for @payFrequencyMonthly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждый месяц'**
+  String get payFrequencyMonthly;
+
+  /// No description provided for @payFrequencyWeekly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждую неделю'**
+  String get payFrequencyWeekly;
+
+  /// No description provided for @payFrequencyYearly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждый год'**
+  String get payFrequencyYearly;
+
+  /// No description provided for @payDayOfMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'День месяца'**
+  String get payDayOfMonth;
+
+  /// No description provided for @payWeekday.
+  ///
+  /// In ru, this message translates to:
+  /// **'День недели'**
+  String get payWeekday;
+
+  /// No description provided for @payDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата'**
+  String get payDate;
+
+  /// No description provided for @payStart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Учитывать с'**
+  String get payStart;
+
+  /// No description provided for @payCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сколько платежей'**
+  String get payCount;
+
+  /// No description provided for @payPaidBefore.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уже оплачено'**
+  String get payPaidBefore;
+
+  /// No description provided for @payRemainingSum.
+  ///
+  /// In ru, this message translates to:
+  /// **'осталось {amount}'**
+  String payRemainingSum(String amount);
+
+  /// No description provided for @payReminder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напомнить'**
+  String get payReminder;
+
+  /// No description provided for @payReminderOff.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не напоминать'**
+  String get payReminderOff;
+
+  /// No description provided for @payReminderSameDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'В день платежа'**
+  String get payReminderSameDay;
+
+  /// No description provided for @payReminderDayBefore.
+  ///
+  /// In ru, this message translates to:
+  /// **'За 1 день'**
+  String get payReminderDayBefore;
+
+  /// No description provided for @payReminderThreeDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'За 3 дня'**
+  String get payReminderThreeDays;
+
+  /// No description provided for @payReminderHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'в 10:00 · пуш на телефоне'**
+  String get payReminderHint;
+
+  /// No description provided for @payLastDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Последний платёж — {date}'**
+  String payLastDate(String date);
+
+  /// No description provided for @payNextDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ближайший платёж — {date}'**
+  String payNextDate(String date);
+
+  /// No description provided for @payEnterName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите название'**
+  String get payEnterName;
+
+  /// No description provided for @payEnterAmount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите сумму больше нуля'**
+  String get payEnterAmount;
+
+  /// No description provided for @payNeedAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала добавьте счёт'**
+  String get payNeedAccount;
+
+  /// No description provided for @payArchiveHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Платёж пропадёт из списка и напоминаний; отметки и операции останутся.'**
+  String get payArchiveHint;
+
+  /// No description provided for @payArchived.
+  ///
+  /// In ru, this message translates to:
+  /// **'Платёж в архиве'**
+  String get payArchived;
+
+  /// No description provided for @payNotFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Платёж не найден'**
+  String get payNotFound;
+
+  /// No description provided for @payNotifTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминания о платежах'**
+  String get payNotifTitle;
+
+  /// No description provided for @payNotifBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Aqsha пришлёт пуш в 10:00 — в день платежа или заранее. Сейчас телефон спросит разрешение на уведомления.'**
+  String get payNotifBody;
+
+  /// No description provided for @payNotifAllow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Разрешить'**
+  String get payNotifAllow;
+
+  /// No description provided for @payNotifLater.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не сейчас'**
+  String get payNotifLater;
+
+  /// No description provided for @payNotifDenied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомления выключены — включите их для Aqsha в настройках телефона.'**
+  String get payNotifDenied;
+
+  /// No description provided for @payRemindToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня: {name} — {amount}'**
+  String payRemindToday(String name, String amount);
+
+  /// No description provided for @payRemindTomorrow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Завтра: {name} — {amount}'**
+  String payRemindTomorrow(String name, String amount);
+
+  /// No description provided for @payRemindInDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}: {name} — {amount}'**
+  String payRemindInDays(int days, String name, String amount);
+
+  /// No description provided for @payRemindBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нажмите, чтобы открыть платежи'**
+  String get payRemindBody;
+
+  /// No description provided for @payRemindChannel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминания о платежах'**
+  String get payRemindChannel;
+
+  /// No description provided for @payDayPayments.
+  ///
+  /// In ru, this message translates to:
+  /// **'Платежи по графику'**
+  String get payDayPayments;
+
+  /// No description provided for @freeUntilPayday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свободно до зарплаты · {date}'**
+  String freeUntilPayday(String date);
+
+  /// No description provided for @freePerDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'≈ {amount} в день · {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}'**
+  String freePerDay(String amount, int days);
+
+  /// No description provided for @freeOnAccounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'На счетах'**
+  String get freeOnAccounts;
+
+  /// No description provided for @freePaymentsUntil.
+  ///
+  /// In ru, this message translates to:
+  /// **'Платежи до {day}-го'**
+  String freePaymentsUntil(int day);
+
+  /// No description provided for @freeUpcoming.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ближайшие платежи'**
+  String get freeUpcoming;
+
+  /// No description provided for @freeAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все'**
+  String get freeAll;
+
+  /// No description provided for @freeNoPayments.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавьте обязательные платежи — вычтем их заранее'**
+  String get freeNoPayments;
+
+  /// No description provided for @setPayday.
+  ///
+  /// In ru, this message translates to:
+  /// **'День зарплаты'**
+  String get setPayday;
+
+  /// No description provided for @setPaydayAuto.
+  ///
+  /// In ru, this message translates to:
+  /// **'{day}-е · по доходам'**
+  String setPaydayAuto(int day);
+
+  /// No description provided for @setPaydayManual.
+  ///
+  /// In ru, this message translates to:
+  /// **'{day}-е'**
+  String setPaydayManual(int day);
+
+  /// No description provided for @paydayAuto.
+  ///
+  /// In ru, this message translates to:
+  /// **'Угадывать по доходам'**
+  String get paydayAuto;
+
+  /// No description provided for @paydayAutoHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'День самого крупного дохода за 3 месяца'**
+  String get paydayAutoHint;
 }
 
 class _AppLocalizationsDelegate

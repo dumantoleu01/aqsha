@@ -84,19 +84,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dashSpentThisMonth => 'потрачено в этом месяце';
 
   @override
-  String dashLeftInMonth(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days дня',
-      many: '$days дней',
-      few: '$days дня',
-      one: '$days день',
-    );
-    return 'Осталось в месяце · $_temp0';
-  }
-
-  @override
   String dashPerDay(String amount) {
     return '≈ $amount в день';
   }
@@ -1117,4 +1104,336 @@ class AppLocalizationsRu extends AppLocalizations {
   String searchFoundPeriod(int count) {
     return 'Найдено $count · за период';
   }
+
+  @override
+  String get payTitle => 'Платежи';
+
+  @override
+  String get paySettingsTitle => 'Обязательные платежи';
+
+  @override
+  String get payLeftThisMonth => 'Осталось оплатить в этом месяце';
+
+  @override
+  String payPaidOfCount(int paid, int total) {
+    return 'оплачено $paid из $total';
+  }
+
+  @override
+  String payTotalMonth(String amount) {
+    return 'всего $amount';
+  }
+
+  @override
+  String get paySoon => 'Скоро';
+
+  @override
+  String get payPaidThisMonth => 'Оплачено в этом месяце';
+
+  @override
+  String get payAll => 'Все платежи';
+
+  @override
+  String get payArchive => 'Архив';
+
+  @override
+  String get payEmpty =>
+      'Добавьте рассрочки, кредиты, подписки и коммуналку — напомним заранее и посчитаем, сколько свободно до зарплаты.';
+
+  @override
+  String get payAdd => 'Добавить платёж';
+
+  @override
+  String get payPay => 'Оплатить';
+
+  @override
+  String payPaidToast(String name) {
+    return 'Оплачено: $name';
+  }
+
+  @override
+  String payMatch(String title, String date) {
+    return 'Нашли трату $title · $date';
+  }
+
+  @override
+  String get payMatchConfirm => 'Это она';
+
+  @override
+  String get payStatusPaid => 'оплачено';
+
+  @override
+  String get payStatusOverdue => 'просрочено';
+
+  @override
+  String get payStatusToday => 'сегодня';
+
+  @override
+  String payStatusInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дня',
+      many: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    return 'через $_temp0';
+  }
+
+  @override
+  String payProgress(int paid, int total) {
+    return '$paid из $total';
+  }
+
+  @override
+  String payNumberOf(int number, int total) {
+    return '$number-й из $total';
+  }
+
+  @override
+  String get payFinished => 'погашено';
+
+  @override
+  String payMonthly(int day) {
+    return 'каждое $day-е';
+  }
+
+  @override
+  String payWeekly(String weekday) {
+    return 'каждую неделю, $weekday';
+  }
+
+  @override
+  String payYearly(String date) {
+    return 'каждый год, $date';
+  }
+
+  @override
+  String get payNew => 'Новый платёж';
+
+  @override
+  String get payEdit => 'Платёж';
+
+  @override
+  String get payKind => 'Вид';
+
+  @override
+  String get payKindInstallment => 'Рассрочка';
+
+  @override
+  String get payKindLoan => 'Кредит';
+
+  @override
+  String get payKindSubscription => 'Подписка';
+
+  @override
+  String get payKindUtility => 'Коммуналка';
+
+  @override
+  String get payKindOther => 'Другое';
+
+  @override
+  String get payName => 'Название';
+
+  @override
+  String get payNameHint => 'Например, iPhone 15 · Kaspi';
+
+  @override
+  String get payAmount => 'Сумма, ₸';
+
+  @override
+  String get payAccount => 'Счёт';
+
+  @override
+  String get payCategory => 'Категория';
+
+  @override
+  String get payNoCategory => 'Без категории';
+
+  @override
+  String get paySchedule => 'Когда платить';
+
+  @override
+  String get payFrequencyMonthly => 'Каждый месяц';
+
+  @override
+  String get payFrequencyWeekly => 'Каждую неделю';
+
+  @override
+  String get payFrequencyYearly => 'Каждый год';
+
+  @override
+  String get payDayOfMonth => 'День месяца';
+
+  @override
+  String get payWeekday => 'День недели';
+
+  @override
+  String get payDate => 'Дата';
+
+  @override
+  String get payStart => 'Учитывать с';
+
+  @override
+  String get payCount => 'Сколько платежей';
+
+  @override
+  String get payPaidBefore => 'Уже оплачено';
+
+  @override
+  String payRemainingSum(String amount) {
+    return 'осталось $amount';
+  }
+
+  @override
+  String get payReminder => 'Напомнить';
+
+  @override
+  String get payReminderOff => 'Не напоминать';
+
+  @override
+  String get payReminderSameDay => 'В день платежа';
+
+  @override
+  String get payReminderDayBefore => 'За 1 день';
+
+  @override
+  String get payReminderThreeDays => 'За 3 дня';
+
+  @override
+  String get payReminderHint => 'в 10:00 · пуш на телефоне';
+
+  @override
+  String payLastDate(String date) {
+    return 'Последний платёж — $date';
+  }
+
+  @override
+  String payNextDate(String date) {
+    return 'Ближайший платёж — $date';
+  }
+
+  @override
+  String get payEnterName => 'Введите название';
+
+  @override
+  String get payEnterAmount => 'Введите сумму больше нуля';
+
+  @override
+  String get payNeedAccount => 'Сначала добавьте счёт';
+
+  @override
+  String get payArchiveHint =>
+      'Платёж пропадёт из списка и напоминаний; отметки и операции останутся.';
+
+  @override
+  String get payArchived => 'Платёж в архиве';
+
+  @override
+  String get payNotFound => 'Платёж не найден';
+
+  @override
+  String get payNotifTitle => 'Напоминания о платежах';
+
+  @override
+  String get payNotifBody =>
+      'Aqsha пришлёт пуш в 10:00 — в день платежа или заранее. Сейчас телефон спросит разрешение на уведомления.';
+
+  @override
+  String get payNotifAllow => 'Разрешить';
+
+  @override
+  String get payNotifLater => 'Не сейчас';
+
+  @override
+  String get payNotifDenied =>
+      'Уведомления выключены — включите их для Aqsha в настройках телефона.';
+
+  @override
+  String payRemindToday(String name, String amount) {
+    return 'Сегодня: $name — $amount';
+  }
+
+  @override
+  String payRemindTomorrow(String name, String amount) {
+    return 'Завтра: $name — $amount';
+  }
+
+  @override
+  String payRemindInDays(int days, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дня',
+      many: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    return 'Через $_temp0: $name — $amount';
+  }
+
+  @override
+  String get payRemindBody => 'Нажмите, чтобы открыть платежи';
+
+  @override
+  String get payRemindChannel => 'Напоминания о платежах';
+
+  @override
+  String get payDayPayments => 'Платежи по графику';
+
+  @override
+  String freeUntilPayday(String date) {
+    return 'Свободно до зарплаты · $date';
+  }
+
+  @override
+  String freePerDay(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дня',
+      many: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    return '≈ $amount в день · $_temp0';
+  }
+
+  @override
+  String get freeOnAccounts => 'На счетах';
+
+  @override
+  String freePaymentsUntil(int day) {
+    return 'Платежи до $day-го';
+  }
+
+  @override
+  String get freeUpcoming => 'Ближайшие платежи';
+
+  @override
+  String get freeAll => 'Все';
+
+  @override
+  String get freeNoPayments =>
+      'Добавьте обязательные платежи — вычтем их заранее';
+
+  @override
+  String get setPayday => 'День зарплаты';
+
+  @override
+  String setPaydayAuto(int day) {
+    return '$day-е · по доходам';
+  }
+
+  @override
+  String setPaydayManual(int day) {
+    return '$day-е';
+  }
+
+  @override
+  String get paydayAuto => 'Угадывать по доходам';
+
+  @override
+  String get paydayAutoHint => 'День самого крупного дохода за 3 месяца';
 }

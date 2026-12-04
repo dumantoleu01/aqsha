@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/app_skin.dart';
+import '../../../payments/presentation/widgets/free_until_payday_card.dart';
 import '../../domain/month_overview.dart';
 import '../cubit/month_overview_cubit.dart';
 import '../cubit/month_overview_state.dart';
@@ -25,7 +26,10 @@ class DashboardSignature extends StatelessWidget {
             MonthOverviewLoaded(:final MonthOverview overview) =>
               switch (skin) {
                 AppSkin.tun => TunPaceBlock(overview: overview),
-                AppSkin.dala => DalaMonthBlock(overview: overview),
+                AppSkin.dala => DalaMonthBlock(
+                  overview: overview,
+                  freeCard: const FreeUntilPaydayCard(),
+                ),
                 AppSkin.pop => PopTodayBlock(overview: overview),
                 AppSkin.classic => const SizedBox.shrink(),
               },

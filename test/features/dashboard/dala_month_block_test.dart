@@ -17,7 +17,10 @@ void main() {
     await pumpSignature(
       tester,
       dala,
-      DalaMonthBlock(overview: signatureOverview(incomeMinor: 3100000)),
+      DalaMonthBlock(
+        overview: signatureOverview(incomeMinor: 3100000),
+        freeCard: const Text('свободно до зарплаты'),
+      ),
     );
     await tester.pumpAndSettle();
   }
@@ -39,15 +42,13 @@ void main() {
     expect(find.text('потрачено в этом месяце'), findsOneWidget);
   });
 
-  testWidgets('остаток месяца и ≈ в день на оставшиеся 28 дней', (
+  testWidgets('вместо «Осталось в месяце» — «Свободно до зарплаты»', (
     WidgetTester tester,
   ) async {
     await pump(tester);
 
-    expect(find.text('Осталось в месяце · 28 дней'), findsOneWidget);
-    expect(findMoneyText(r'^29 500 ₸$'), findsOneWidget);
-    // 29 500 ₸ / 28 = 1 053,57 → 1 054 ₸.
-    expect(findMoneyText(r'^≈ 1 054 ₸ в день$'), findsOneWidget);
+    expect(find.text('свободно до зарплаты'), findsOneWidget);
+    expect(find.textContaining('Осталось в месяце'), findsNothing);
   });
 
   testWidgets('календарь: дни недели с понедельника, 1-е — во вторник', (

@@ -1,6 +1,7 @@
 import 'package:aqsha/core/calendar/calendar_month.dart';
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/enums.dart';
+import 'package:aqsha/features/payments/data/payments_repository_impl.dart';
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
 import 'package:aqsha/features/transactions/domain/ledger_day.dart';
 import 'package:aqsha/features/transactions/domain/month_calendar.dart';
@@ -39,8 +40,11 @@ void main() {
   tearDown(() => db.close());
 
   group('календарь месяца', () {
-    MonthCalendarCubit cubit() =>
-        MonthCalendarCubit(tx, clock: () => DateTime(2026, 12, 17, 14));
+    MonthCalendarCubit cubit() => MonthCalendarCubit(
+      tx,
+      PaymentsRepositoryImpl(db),
+      clock: () => DateTime(2026, 12, 17, 14),
+    );
 
     Matcher calendar(CalendarMonth m, int expenseMinor) =>
         isA<MonthCalendarLoaded>().having(

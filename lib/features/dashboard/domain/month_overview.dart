@@ -3,7 +3,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../budgets/domain/budget_progress.dart';
 import 'category_fill.dart';
 import 'daily_spend.dart';
-import 'month_left.dart';
 import 'month_limits.dart';
 import 'month_pace.dart';
 import 'period_summary.dart';
@@ -12,7 +11,7 @@ import 'today_allowance.dart';
 part 'month_overview.freezed.dart';
 
 /// Текущий месяц для фирменных блоков дашборда: темп, траты по дням,
-/// остаток, «можно сегодня» и заполнение категорий.
+/// «можно сегодня» и заполнение категорий.
 @freezed
 abstract class MonthOverview with _$MonthOverview {
   const factory MonthOverview({
@@ -23,7 +22,6 @@ abstract class MonthOverview with _$MonthOverview {
     required int spentMinor,
     required DailySpend daily,
     required MonthPace pace,
-    required MonthLeft left,
     required TodayAllowance allowance,
     required List<CategoryFill> fills,
   }) = _MonthOverview;
@@ -59,11 +57,6 @@ abstract class MonthOverview with _$MonthOverview {
           budgetsMinor: budgetsMinor,
           previousMonthExpenseMinor: previousMonthExpenseMinor,
         ),
-      ),
-      left: MonthLeft(
-        incomeMinor: month.incomeMinor,
-        expenseMinor: month.expenseMinor,
-        daysLeft: daily.daysLeft,
       ),
       allowance: TodayAllowance.of(
         daily: daily,

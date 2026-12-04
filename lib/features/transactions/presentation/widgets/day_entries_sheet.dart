@@ -7,6 +7,8 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/skin_context.dart';
 import '../../../../core/ui/date_labels.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../payments/presentation/cubit/day_payments_cubit.dart';
+import '../../../payments/presentation/widgets/day_payments_section.dart';
 import '../../domain/ledger_day.dart';
 import '../../domain/transaction_list_item.dart';
 import '../cubit/day_entries_cubit.dart';
@@ -14,17 +16,25 @@ import '../cubit/day_entries_state.dart';
 import 'day_totals.dart';
 import 'entry_tile.dart';
 
-/// Шторка «Записи за 17 дек.»: итог дня и записи; тап по записи — правка
-/// (шторка остаётся под ней и обновляется). Открывается из календаря
-/// месяца и из календаря «Дала» на главной.
+/// Шторка «Записи за 17 дек.»: итог дня, платежи по графику этого дня с
+/// «Оплатить» и записи; тап по записи — правка (шторка остаётся под ней и
+/// обновляется). Открывается из календаря месяца и из календаря «Дала» на
+/// главной.
 Future<void> showDayEntriesSheet(BuildContext context, DateTime day) =>
     showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (_) => BlocProvider<DayEntriesCubit>(
-        create: (_) => getIt<DayEntriesCubit>()..open(day),
+      builder: (_) => MultiBlocProvider(
+        providers: <BlocProvider<dynamic>>[
+          BlocProvider<DayEntriesCubit>(
+            create: (_) => getIt<DayEntriesCubit>()..open(day),
+          ),
+          BlocProvider<DayPaymentsCubit>(
+            create: (_) => getIt<DayPaymentsCubit>()..open(day),
+          ),
+        ],
         child: const _DayEntries(),
       ),
     );
@@ -84,6 +94,7 @@ class _Loaded extends StatelessWidget {
             ],
           ),
         ),
+        const DayPaymentsSection(),
         if (day.items.isEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),

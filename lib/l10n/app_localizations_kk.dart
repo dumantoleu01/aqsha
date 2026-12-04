@@ -84,11 +84,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String get dashSpentThisMonth => 'осы айда жұмсалды';
 
   @override
-  String dashLeftInMonth(int days) {
-    return 'Айда қалды · $days күн';
-  }
-
-  @override
   String dashPerDay(String amount) {
     return 'күніне ≈ $amount';
   }
@@ -1109,4 +1104,312 @@ class AppLocalizationsKk extends AppLocalizations {
   String searchFoundPeriod(int count) {
     return 'Табылды: $count · кезеңде';
   }
+
+  @override
+  String get payTitle => 'Төлемдер';
+
+  @override
+  String get paySettingsTitle => 'Міндетті төлемдер';
+
+  @override
+  String get payLeftThisMonth => 'Осы айда төлеу керек';
+
+  @override
+  String payPaidOfCount(int paid, int total) {
+    return 'төленді: $paid / $total';
+  }
+
+  @override
+  String payTotalMonth(String amount) {
+    return 'барлығы $amount';
+  }
+
+  @override
+  String get paySoon => 'Жақында';
+
+  @override
+  String get payPaidThisMonth => 'Осы айда төленді';
+
+  @override
+  String get payAll => 'Барлық төлемдер';
+
+  @override
+  String get payArchive => 'Мұрағат';
+
+  @override
+  String get payEmpty =>
+      'Бөліп төлеу, несие, жазылым мен коммуналдық төлемдерді қосыңыз — алдын ала еске саламыз және жалақыға дейін қанша ақша бос екенін есептейміз.';
+
+  @override
+  String get payAdd => 'Төлем қосу';
+
+  @override
+  String get payPay => 'Төлеу';
+
+  @override
+  String payPaidToast(String name) {
+    return 'Төленді: $name';
+  }
+
+  @override
+  String payMatch(String title, String date) {
+    return 'Шығын табылды: $title · $date';
+  }
+
+  @override
+  String get payMatchConfirm => 'Дәл осы';
+
+  @override
+  String get payStatusPaid => 'төленді';
+
+  @override
+  String get payStatusOverdue => 'мерзімі өтті';
+
+  @override
+  String get payStatusToday => 'бүгін';
+
+  @override
+  String payStatusInDays(int days) {
+    return '$days күннен кейін';
+  }
+
+  @override
+  String payProgress(int paid, int total) {
+    return '$paid / $total';
+  }
+
+  @override
+  String payNumberOf(int number, int total) {
+    return '$number-төлем / $total';
+  }
+
+  @override
+  String get payFinished => 'өтелді';
+
+  @override
+  String payMonthly(int day) {
+    return 'ай сайын $day-күні';
+  }
+
+  @override
+  String payWeekly(String weekday) {
+    return 'апта сайын, $weekday';
+  }
+
+  @override
+  String payYearly(String date) {
+    return 'жыл сайын, $date';
+  }
+
+  @override
+  String get payNew => 'Жаңа төлем';
+
+  @override
+  String get payEdit => 'Төлем';
+
+  @override
+  String get payKind => 'Түрі';
+
+  @override
+  String get payKindInstallment => 'Бөліп төлеу';
+
+  @override
+  String get payKindLoan => 'Несие';
+
+  @override
+  String get payKindSubscription => 'Жазылым';
+
+  @override
+  String get payKindUtility => 'Коммуналдық';
+
+  @override
+  String get payKindOther => 'Басқа';
+
+  @override
+  String get payName => 'Атауы';
+
+  @override
+  String get payNameHint => 'Мысалы, iPhone 15 · Kaspi';
+
+  @override
+  String get payAmount => 'Сомасы, ₸';
+
+  @override
+  String get payAccount => 'Шот';
+
+  @override
+  String get payCategory => 'Санат';
+
+  @override
+  String get payNoCategory => 'Санатсыз';
+
+  @override
+  String get paySchedule => 'Қашан төлеу';
+
+  @override
+  String get payFrequencyMonthly => 'Ай сайын';
+
+  @override
+  String get payFrequencyWeekly => 'Апта сайын';
+
+  @override
+  String get payFrequencyYearly => 'Жыл сайын';
+
+  @override
+  String get payDayOfMonth => 'Айдың күні';
+
+  @override
+  String get payWeekday => 'Апта күні';
+
+  @override
+  String get payDate => 'Күні';
+
+  @override
+  String get payStart => 'Есепке алу басы';
+
+  @override
+  String get payCount => 'Төлем саны';
+
+  @override
+  String get payPaidBefore => 'Төленіп қойды';
+
+  @override
+  String payRemainingSum(String amount) {
+    return 'қалғаны $amount';
+  }
+
+  @override
+  String get payReminder => 'Еске салу';
+
+  @override
+  String get payReminderOff => 'Еске салмау';
+
+  @override
+  String get payReminderSameDay => 'Төлем күні';
+
+  @override
+  String get payReminderDayBefore => '1 күн бұрын';
+
+  @override
+  String get payReminderThreeDays => '3 күн бұрын';
+
+  @override
+  String get payReminderHint => '10:00-де · телефонға хабарлама';
+
+  @override
+  String payLastDate(String date) {
+    return 'Соңғы төлем — $date';
+  }
+
+  @override
+  String payNextDate(String date) {
+    return 'Келесі төлем — $date';
+  }
+
+  @override
+  String get payEnterName => 'Атауын енгізіңіз';
+
+  @override
+  String get payEnterAmount => 'Нөлден үлкен соманы енгізіңіз';
+
+  @override
+  String get payNeedAccount => 'Алдымен шот қосыңыз';
+
+  @override
+  String get payArchiveHint =>
+      'Төлем тізімнен және еске салулардан жоғалады; белгілер мен операциялар сақталады.';
+
+  @override
+  String get payArchived => 'Төлем мұрағатта';
+
+  @override
+  String get payNotFound => 'Төлем табылмады';
+
+  @override
+  String get payNotifTitle => 'Төлем туралы еске салу';
+
+  @override
+  String get payNotifBody =>
+      'Aqsha сағат 10:00-де хабарлама жібереді — төлем күні немесе алдын ала. Қазір телефон хабарламаларға рұқсат сұрайды.';
+
+  @override
+  String get payNotifAllow => 'Рұқсат беру';
+
+  @override
+  String get payNotifLater => 'Кейін';
+
+  @override
+  String get payNotifDenied =>
+      'Хабарламалар өшірулі — телефон баптауларында Aqsha үшін қосыңыз.';
+
+  @override
+  String payRemindToday(String name, String amount) {
+    return 'Бүгін: $name — $amount';
+  }
+
+  @override
+  String payRemindTomorrow(String name, String amount) {
+    return 'Ертең: $name — $amount';
+  }
+
+  @override
+  String payRemindInDays(int days, String name, String amount) {
+    return '$days күннен кейін: $name — $amount';
+  }
+
+  @override
+  String get payRemindBody => 'Төлемдерді ашу үшін басыңыз';
+
+  @override
+  String get payRemindChannel => 'Төлем туралы еске салу';
+
+  @override
+  String get payDayPayments => 'Кесте бойынша төлемдер';
+
+  @override
+  String freeUntilPayday(String date) {
+    return 'Жалақыға дейін бос · $date';
+  }
+
+  @override
+  String freePerDay(String amount, int days) {
+    return 'күніне ≈ $amount · $days күн';
+  }
+
+  @override
+  String get freeOnAccounts => 'Шоттарда';
+
+  @override
+  String freePaymentsUntil(int day) {
+    return '$day-күнге дейінгі төлемдер';
+  }
+
+  @override
+  String get freeUpcoming => 'Жақын төлемдер';
+
+  @override
+  String get freeAll => 'Барлығы';
+
+  @override
+  String get freeNoPayments =>
+      'Міндетті төлемдерді қосыңыз — оларды алдын ала шегереміз';
+
+  @override
+  String get setPayday => 'Жалақы күні';
+
+  @override
+  String setPaydayAuto(int day) {
+    return '$day-күні · кіріс бойынша';
+  }
+
+  @override
+  String setPaydayManual(int day) {
+    return '$day-күні';
+  }
+
+  @override
+  String get paydayAuto => 'Кіріс бойынша анықтау';
+
+  @override
+  String get paydayAutoHint => 'Соңғы 3 айдағы ең ірі кіріс күні';
 }

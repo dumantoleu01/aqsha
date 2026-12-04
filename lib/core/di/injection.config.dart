@@ -92,6 +92,31 @@ import 'package:aqsha/features/merchant_rules/domain/merchant_rules_repository.d
     as _i1031;
 import 'package:aqsha/features/merchant_rules/presentation/cubit/merchant_rules_cubit.dart'
     as _i473;
+import 'package:aqsha/features/payments/data/local_reminder_scheduler.dart'
+    as _i686;
+import 'package:aqsha/features/payments/data/payday_settings_repository_impl.dart'
+    as _i187;
+import 'package:aqsha/features/payments/data/payment_reminders_sync.dart'
+    as _i555;
+import 'package:aqsha/features/payments/data/payments_module.dart' as _i274;
+import 'package:aqsha/features/payments/data/payments_repository_impl.dart'
+    as _i473;
+import 'package:aqsha/features/payments/domain/payday_settings_repository.dart'
+    as _i709;
+import 'package:aqsha/features/payments/domain/payments_repository.dart'
+    as _i264;
+import 'package:aqsha/features/payments/domain/reminder_scheduler.dart'
+    as _i677;
+import 'package:aqsha/features/payments/presentation/cubit/day_payments_cubit.dart'
+    as _i371;
+import 'package:aqsha/features/payments/presentation/cubit/free_money_cubit.dart'
+    as _i21;
+import 'package:aqsha/features/payments/presentation/cubit/payday_cubit.dart'
+    as _i846;
+import 'package:aqsha/features/payments/presentation/cubit/payment_form_cubit.dart'
+    as _i165;
+import 'package:aqsha/features/payments/presentation/cubit/payments_cubit.dart'
+    as _i237;
 import 'package:aqsha/features/reports/presentation/cubit/charts_cubit.dart'
     as _i885;
 import 'package:aqsha/features/reports/presentation/cubit/year_stats_cubit.dart'
@@ -128,6 +153,7 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final captureModule = _$CaptureModule();
+    final paymentsModule = _$PaymentsModule();
     gh.lazySingleton<_i1035.FamilyCrypto>(() => _i1035.FamilyCrypto());
     gh.lazySingleton<_i633.AppDatabase>(() => _i633.AppDatabase());
     gh.lazySingleton<_i733.CaptureDirectory>(() => _i733.CaptureDirectory());
@@ -146,8 +172,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1058.TransactionsRepository>(
       () => _i537.TransactionsRepositoryImpl(gh<_i633.AppDatabase>()),
     );
+    gh.lazySingleton<_i686.LocalReminderScheduler>(
+      () => _i686.LocalReminderScheduler(gh<_i460.SharedPreferences>()),
+    );
     gh.lazySingleton<_i107.BackupService>(
       () => _i107.BackupService(gh<_i633.AppDatabase>()),
+    );
+    gh.lazySingleton<_i264.PaymentsRepository>(
+      () => _i473.PaymentsRepositoryImpl(gh<_i633.AppDatabase>()),
     );
     gh.lazySingleton<_i1041.CategoriesRepository>(
       () => _i1029.CategoriesRepositoryImpl(gh<_i633.AppDatabase>()),
@@ -191,6 +223,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i194.BudgetsRepository>(
       () => _i365.BudgetsRepositoryImpl(gh<_i633.AppDatabase>()),
     );
+    gh.lazySingleton<_i709.PaydaySettingsRepository>(
+      () => _i187.PaydaySettingsRepositoryImpl(gh<_i460.SharedPreferences>()),
+    );
     gh.lazySingleton<_i1043.AccountsRepository>(
       () => _i361.AccountsRepositoryImpl(gh<_i633.AppDatabase>()),
     );
@@ -205,6 +240,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i858.OverallBudgetFormCubit>(
       () => _i858.OverallBudgetFormCubit(gh<_i194.BudgetsRepository>()),
+    );
+    gh.factory<_i640.MonthCalendarCubit>(
+      () => _i640.MonthCalendarCubit(
+        gh<_i1058.TransactionsRepository>(),
+        gh<_i264.PaymentsRepository>(),
+      ),
+    );
+    gh.factory<_i371.DayPaymentsCubit>(
+      () => _i371.DayPaymentsCubit(gh<_i264.PaymentsRepository>()),
     );
     gh.factory<_i474.CaptureSettingsCubit>(
       () => _i474.CaptureSettingsCubit(gh<_i1046.CaptureSettingsRepository>()),
@@ -229,6 +273,10 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1031.MerchantRulesRepository>(),
         gh<_i1041.CategoriesRepository>(),
       ),
+    );
+    gh.lazySingleton<_i677.ReminderScheduler>(
+      () =>
+          paymentsModule.reminderScheduler(gh<_i686.LocalReminderScheduler>()),
     );
     gh.factory<_i593.DashboardCubit>(
       () => _i593.DashboardCubit(
@@ -256,6 +304,27 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1031.MerchantRulesRepository>(),
       ),
     );
+    gh.factory<_i846.PaydayCubit>(
+      () => _i846.PaydayCubit(
+        gh<_i709.PaydaySettingsRepository>(),
+        gh<_i1058.TransactionsRepository>(),
+      ),
+    );
+    gh.factory<_i165.PaymentFormCubit>(
+      () => _i165.PaymentFormCubit(
+        gh<_i264.PaymentsRepository>(),
+        gh<_i1043.AccountsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i677.ReminderScheduler>(),
+      ),
+    );
+    gh.factory<_i237.PaymentsCubit>(
+      () => _i237.PaymentsCubit(
+        gh<_i264.PaymentsRepository>(),
+        gh<_i1058.TransactionsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+      ),
+    );
     gh.factory<_i885.ChartsCubit>(
       () => _i885.ChartsCubit(gh<_i1058.TransactionsRepository>()),
     );
@@ -265,11 +334,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i327.DayEntriesCubit>(
       () => _i327.DayEntriesCubit(gh<_i1058.TransactionsRepository>()),
     );
-    gh.factory<_i640.MonthCalendarCubit>(
-      () => _i640.MonthCalendarCubit(gh<_i1058.TransactionsRepository>()),
-    );
     gh.factory<_i824.MonthPickerCubit>(
       () => _i824.MonthPickerCubit(gh<_i1058.TransactionsRepository>()),
+    );
+    gh.lazySingleton<_i555.PaymentRemindersSync>(
+      () => _i555.PaymentRemindersSync(
+        gh<_i264.PaymentsRepository>(),
+        gh<_i677.ReminderScheduler>(),
+      ),
     );
     gh.lazySingleton<_i778.SaveCapturedPayment>(
       () => _i778.SaveCapturedPayment(
@@ -297,6 +369,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1058.TransactionsRepository>(),
         gh<_i1031.MerchantRulesRepository>(),
         gh<_i1046.CaptureSettingsRepository>(),
+      ),
+    );
+    gh.factory<_i21.FreeMoneyCubit>(
+      () => _i21.FreeMoneyCubit(
+        gh<_i1043.AccountsRepository>(),
+        gh<_i264.PaymentsRepository>(),
+        gh<_i1058.TransactionsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i709.PaydaySettingsRepository>(),
       ),
     );
     gh.factory<_i938.AccountFormCubit>(
@@ -329,3 +410,5 @@ extension GetItInjectableX on _i174.GetIt {
 }
 
 class _$CaptureModule extends _i555.CaptureModule {}
+
+class _$PaymentsModule extends _i274.PaymentsModule {}

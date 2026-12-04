@@ -121,3 +121,32 @@ InputDecoration inlineFieldDecoration(String hint) => InputDecoration(
   enabledBorder: InputBorder.none,
   focusedBorder: InputBorder.none,
 );
+
+/// Поле без рамки, выровненное вправо, — внутри строки формы. [number] —
+/// клавиатура суммы.
+class InlineTextField extends StatelessWidget {
+  const InlineTextField({
+    super.key,
+    required this.controller,
+    required this.hint,
+    this.number = false,
+  });
+
+  final TextEditingController controller;
+  final String hint;
+  final bool number;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: controller,
+      textAlign: TextAlign.end,
+      textCapitalization: TextCapitalization.sentences,
+      keyboardType: number
+          ? const TextInputType.numberWithOptions(decimal: true)
+          : TextInputType.text,
+      style: const TextStyle(fontWeight: FontWeight.w600),
+      decoration: inlineFieldDecoration(hint),
+    );
+  }
+}

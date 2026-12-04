@@ -33,10 +33,6 @@
   "dashGreetingEvening": "Добрый вечер",
   "dashGreetingNight": "Доброй ночи",
   "dashSpentThisMonth": "потрачено в этом месяце",
-  "dashLeftInMonth": "Осталось в месяце · {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}",
-  "@dashLeftInMonth": {
-    "placeholders": { "days": { "type": "int" } }
-  },
   "dashPerDay": "≈ {amount} в день",
   "@dashPerDay": {
     "placeholders": { "amount": { "type": "String" } }
@@ -469,5 +465,156 @@
   "searchFoundPeriod": "Найдено {count} · за период",
   "@searchFoundPeriod": {
     "placeholders": { "count": { "type": "int" } }
-  }
+  },
+
+  "payTitle": "Платежи",
+  "paySettingsTitle": "Обязательные платежи",
+  "payLeftThisMonth": "Осталось оплатить в этом месяце",
+  "payPaidOfCount": "оплачено {paid} из {total}",
+  "@payPaidOfCount": {
+    "placeholders": { "paid": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "payTotalMonth": "всего {amount}",
+  "@payTotalMonth": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "paySoon": "Скоро",
+  "payPaidThisMonth": "Оплачено в этом месяце",
+  "payAll": "Все платежи",
+  "payArchive": "Архив",
+  "payEmpty": "Добавьте рассрочки, кредиты, подписки и коммуналку — напомним заранее и посчитаем, сколько свободно до зарплаты.",
+  "payAdd": "Добавить платёж",
+  "payPay": "Оплатить",
+  "payPaidToast": "Оплачено: {name}",
+  "@payPaidToast": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "payMatch": "Нашли трату {title} · {date}",
+  "@payMatch": {
+    "placeholders": { "title": { "type": "String" }, "date": { "type": "String" } }
+  },
+  "payMatchConfirm": "Это она",
+  "payStatusPaid": "оплачено",
+  "payStatusOverdue": "просрочено",
+  "payStatusToday": "сегодня",
+  "payStatusInDays": "через {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}",
+  "@payStatusInDays": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "payProgress": "{paid} из {total}",
+  "@payProgress": {
+    "placeholders": { "paid": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "payNumberOf": "{number}-й из {total}",
+  "@payNumberOf": {
+    "placeholders": { "number": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "payFinished": "погашено",
+  "payMonthly": "каждое {day}-е",
+  "@payMonthly": {
+    "placeholders": { "day": { "type": "int" } }
+  },
+  "payWeekly": "каждую неделю, {weekday}",
+  "@payWeekly": {
+    "placeholders": { "weekday": { "type": "String" } }
+  },
+  "payYearly": "каждый год, {date}",
+  "@payYearly": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "payNew": "Новый платёж",
+  "payEdit": "Платёж",
+  "payKind": "Вид",
+  "payKindInstallment": "Рассрочка",
+  "payKindLoan": "Кредит",
+  "payKindSubscription": "Подписка",
+  "payKindUtility": "Коммуналка",
+  "payKindOther": "Другое",
+  "payName": "Название",
+  "payNameHint": "Например, iPhone 15 · Kaspi",
+  "payAmount": "Сумма, ₸",
+  "payAccount": "Счёт",
+  "payCategory": "Категория",
+  "payNoCategory": "Без категории",
+  "paySchedule": "Когда платить",
+  "payFrequencyMonthly": "Каждый месяц",
+  "payFrequencyWeekly": "Каждую неделю",
+  "payFrequencyYearly": "Каждый год",
+  "payDayOfMonth": "День месяца",
+  "payWeekday": "День недели",
+  "payDate": "Дата",
+  "payStart": "Учитывать с",
+  "payCount": "Сколько платежей",
+  "payPaidBefore": "Уже оплачено",
+  "payRemainingSum": "осталось {amount}",
+  "@payRemainingSum": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "payReminder": "Напомнить",
+  "payReminderOff": "Не напоминать",
+  "payReminderSameDay": "В день платежа",
+  "payReminderDayBefore": "За 1 день",
+  "payReminderThreeDays": "За 3 дня",
+  "payReminderHint": "в 10:00 · пуш на телефоне",
+  "payLastDate": "Последний платёж — {date}",
+  "@payLastDate": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "payNextDate": "Ближайший платёж — {date}",
+  "@payNextDate": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "payEnterName": "Введите название",
+  "payEnterAmount": "Введите сумму больше нуля",
+  "payNeedAccount": "Сначала добавьте счёт",
+  "payArchiveHint": "Платёж пропадёт из списка и напоминаний; отметки и операции останутся.",
+  "payArchived": "Платёж в архиве",
+  "payNotFound": "Платёж не найден",
+  "payNotifTitle": "Напоминания о платежах",
+  "payNotifBody": "Aqsha пришлёт пуш в 10:00 — в день платежа или заранее. Сейчас телефон спросит разрешение на уведомления.",
+  "payNotifAllow": "Разрешить",
+  "payNotifLater": "Не сейчас",
+  "payNotifDenied": "Уведомления выключены — включите их для Aqsha в настройках телефона.",
+  "payRemindToday": "Сегодня: {name} — {amount}",
+  "@payRemindToday": {
+    "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } }
+  },
+  "payRemindTomorrow": "Завтра: {name} — {amount}",
+  "@payRemindTomorrow": {
+    "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } }
+  },
+  "payRemindInDays": "Через {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}: {name} — {amount}",
+  "@payRemindInDays": {
+    "placeholders": { "days": { "type": "int" }, "name": { "type": "String" }, "amount": { "type": "String" } }
+  },
+  "payRemindBody": "Нажмите, чтобы открыть платежи",
+  "payRemindChannel": "Напоминания о платежах",
+  "payDayPayments": "Платежи по графику",
+  "freeUntilPayday": "Свободно до зарплаты · {date}",
+  "@freeUntilPayday": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "freePerDay": "≈ {amount} в день · {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}",
+  "@freePerDay": {
+    "placeholders": { "amount": { "type": "String" }, "days": { "type": "int" } }
+  },
+  "freeOnAccounts": "На счетах",
+  "freePaymentsUntil": "Платежи до {day}-го",
+  "@freePaymentsUntil": {
+    "placeholders": { "day": { "type": "int" } }
+  },
+  "freeUpcoming": "Ближайшие платежи",
+  "freeAll": "Все",
+  "freeNoPayments": "Добавьте обязательные платежи — вычтем их заранее",
+  "setPayday": "День зарплаты",
+  "setPaydayAuto": "{day}-е · по доходам",
+  "@setPaydayAuto": {
+    "placeholders": { "day": { "type": "int" } }
+  },
+  "setPaydayManual": "{day}-е",
+  "@setPaydayManual": {
+    "placeholders": { "day": { "type": "int" } }
+  },
+  "paydayAuto": "Угадывать по доходам",
+  "paydayAutoHint": "День самого крупного дохода за 3 месяца"
 }
