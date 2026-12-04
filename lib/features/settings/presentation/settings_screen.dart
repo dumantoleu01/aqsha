@@ -8,7 +8,9 @@ import '../../../core/theme/app_skin.dart';
 import '../../../core/theme/skin_cubit.dart';
 import '../../../core/theme/theme_cubit.dart';
 import '../../../core/ui/enum_labels.dart';
+import '../../../core/ui/form_rows.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../app_lock/presentation/widgets/app_lock_tile.dart';
 import '../../payments/presentation/widgets/payday_tile.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -95,11 +97,14 @@ class SettingsScreen extends StatelessWidget {
           ),
           const Divider(height: 1),
           ListTile(
-            leading: const Icon(Icons.backup_outlined),
-            title: Text(l.bkTitle),
+            leading: const Icon(Icons.import_export_rounded),
+            title: Text(l.setData),
+            subtitle: Text(l.setDataHint),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.go('/settings/backup'),
+            onTap: () => context.push(AppRoutes.data),
           ),
+          _SectionLabel(l.setSecurity),
+          const AppLockTile(),
         ],
       ),
     );
@@ -173,4 +178,17 @@ class SettingsScreen extends StatelessWidget {
       },
     );
   }
+}
+
+/// Подпись раздела настроек: мелко, заглавными, приглушённо.
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 12),
+    child: FormSectionLabel(text),
+  );
 }

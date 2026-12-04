@@ -2581,6 +2581,468 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'День самого крупного дохода за 3 месяца'**
   String get paydayAutoHint;
+
+  /// No description provided for @lockSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Данные под защитой'**
+  String get lockSubtitle;
+
+  /// No description provided for @lockOpenFaceId.
+  ///
+  /// In ru, this message translates to:
+  /// **'Открыть с Face ID'**
+  String get lockOpenFaceId;
+
+  /// No description provided for @lockOpenTouchId.
+  ///
+  /// In ru, this message translates to:
+  /// **'Открыть с Touch ID'**
+  String get lockOpenTouchId;
+
+  /// No description provided for @lockOpen.
+  ///
+  /// In ru, this message translates to:
+  /// **'Разблокировать'**
+  String get lockOpen;
+
+  /// No description provided for @lockLookAtScreen.
+  ///
+  /// In ru, this message translates to:
+  /// **'Смотрите на экран…'**
+  String get lockLookAtScreen;
+
+  /// No description provided for @lockConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите, что это вы'**
+  String get lockConfirm;
+
+  /// No description provided for @lockFootPasscode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Своего PIN нет — подойдёт и код телефона.'**
+  String get lockFootPasscode;
+
+  /// No description provided for @lockFootWhen.
+  ///
+  /// In ru, this message translates to:
+  /// **'Блокируется при запуске и через 1 мин в фоне.'**
+  String get lockFootWhen;
+
+  /// No description provided for @lockReason.
+  ///
+  /// In ru, this message translates to:
+  /// **'Откройте Aqsha'**
+  String get lockReason;
+
+  /// No description provided for @lockEnableReason.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите, чтобы включить блокировку'**
+  String get lockEnableReason;
+
+  /// No description provided for @setSecurity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Безопасность'**
+  String get setSecurity;
+
+  /// No description provided for @setAppLock.
+  ///
+  /// In ru, this message translates to:
+  /// **'Блокировка приложения'**
+  String get setAppLock;
+
+  /// No description provided for @setAppLockFaceId.
+  ///
+  /// In ru, this message translates to:
+  /// **'Face ID или код телефона'**
+  String get setAppLockFaceId;
+
+  /// No description provided for @setAppLockTouchId.
+  ///
+  /// In ru, this message translates to:
+  /// **'Touch ID или код телефона'**
+  String get setAppLockTouchId;
+
+  /// No description provided for @setAppLockOther.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отпечаток, лицо или код телефона'**
+  String get setAppLockOther;
+
+  /// No description provided for @setAppLockUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'На телефоне нет ни биометрии, ни кода блокировки — включите их в настройках телефона.'**
+  String get setAppLockUnavailable;
+
+  /// No description provided for @setAppLockFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проверка не прошла — блокировка не включена.'**
+  String get setAppLockFailed;
+
+  /// No description provided for @setData.
+  ///
+  /// In ru, this message translates to:
+  /// **'Данные'**
+  String get setData;
+
+  /// No description provided for @setDataHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт и импорт CSV, резервная копия'**
+  String get setDataHint;
+
+  /// No description provided for @dataExportTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт в CSV'**
+  String get dataExportTitle;
+
+  /// No description provided for @dataExportHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'UTF-8 · откроется в Excel'**
+  String get dataExportHint;
+
+  /// No description provided for @dataExportSave.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить CSV'**
+  String get dataExportSave;
+
+  /// No description provided for @dataPeriodTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Период выгрузки'**
+  String get dataPeriodTitle;
+
+  /// No description provided for @dataPeriodThisYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Этот год'**
+  String get dataPeriodThisYear;
+
+  /// No description provided for @dataPeriodLastYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прошлый год'**
+  String get dataPeriodLastYear;
+
+  /// No description provided for @dataPeriodAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всё время'**
+  String get dataPeriodAll;
+
+  /// No description provided for @dataPeriodCustom.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свой период'**
+  String get dataPeriodCustom;
+
+  /// No description provided for @dataPeriodYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'{year} год'**
+  String dataPeriodYear(int year);
+
+  /// No description provided for @dataExported.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранено записей: {count}'**
+  String dataExported(int count);
+
+  /// No description provided for @dataExportEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'За этот период операций нет'**
+  String get dataExportEmpty;
+
+  /// No description provided for @dataExportFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить файл'**
+  String get dataExportFailed;
+
+  /// No description provided for @dataImportTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импорт из CSV'**
+  String get dataImportTitle;
+
+  /// No description provided for @dataImportHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'из других приложений'**
+  String get dataImportHint;
+
+  /// No description provided for @dataImportPick.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать файл'**
+  String get dataImportPick;
+
+  /// No description provided for @dataBackupHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все данные в одном файле (.json)'**
+  String get dataBackupHint;
+
+  /// No description provided for @csvDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата'**
+  String get csvDate;
+
+  /// No description provided for @csvTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время'**
+  String get csvTime;
+
+  /// No description provided for @csvType.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тип'**
+  String get csvType;
+
+  /// No description provided for @csvAmount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сумма'**
+  String get csvAmount;
+
+  /// No description provided for @csvCurrency.
+  ///
+  /// In ru, this message translates to:
+  /// **'Валюта'**
+  String get csvCurrency;
+
+  /// No description provided for @csvAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счёт'**
+  String get csvAccount;
+
+  /// No description provided for @csvTransferAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счёт получателя'**
+  String get csvTransferAccount;
+
+  /// No description provided for @csvCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория'**
+  String get csvCategory;
+
+  /// No description provided for @csvNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметка'**
+  String get csvNote;
+
+  /// No description provided for @csvMerchant.
+  ///
+  /// In ru, this message translates to:
+  /// **'Место'**
+  String get csvMerchant;
+
+  /// No description provided for @csvSource.
+  ///
+  /// In ru, this message translates to:
+  /// **'Источник'**
+  String get csvSource;
+
+  /// No description provided for @csvSkipField.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не импортировать'**
+  String get csvSkipField;
+
+  /// No description provided for @csvImpHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подойдёт CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма.'**
+  String get csvImpHint;
+
+  /// No description provided for @csvImpUnreadable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не получилось прочитать таблицу. Нужен CSV с заголовками колонок.'**
+  String get csvImpUnreadable;
+
+  /// No description provided for @csvImpNoAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала добавьте счёт'**
+  String get csvImpNoAccount;
+
+  /// No description provided for @csvImpColumn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Колонка'**
+  String get csvImpColumn;
+
+  /// No description provided for @csvImpField.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поле Aqsha'**
+  String get csvImpField;
+
+  /// No description provided for @csvImpColumns.
+  ///
+  /// In ru, this message translates to:
+  /// **'Колонки'**
+  String get csvImpColumns;
+
+  /// No description provided for @csvImpDefaultAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счёт по умолчанию'**
+  String get csvImpDefaultAccount;
+
+  /// No description provided for @csvImpPreview.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что получится'**
+  String get csvImpPreview;
+
+  /// No description provided for @csvImpRows.
+  ///
+  /// In ru, this message translates to:
+  /// **'Строк в файле: {count}'**
+  String csvImpRows(int count);
+
+  /// No description provided for @csvImpNeedFields.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите колонки с датой и суммой'**
+  String get csvImpNeedFields;
+
+  /// No description provided for @csvImpRun.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импортировать {count, plural, one{{count} запись} few{{count} записи} many{{count} записей} other{{count} записи}}'**
+  String csvImpRun(int count);
+
+  /// No description provided for @csvImpNothing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нечего импортировать'**
+  String get csvImpNothing;
+
+  /// No description provided for @csvImpSkipNoDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'без даты: {count}'**
+  String csvImpSkipNoDate(int count);
+
+  /// No description provided for @csvImpSkipNoAmount.
+  ///
+  /// In ru, this message translates to:
+  /// **'без суммы: {count}'**
+  String csvImpSkipNoAmount(int count);
+
+  /// No description provided for @csvImpSkipNoTransfer.
+  ///
+  /// In ru, this message translates to:
+  /// **'перевод без счёта получателя: {count}'**
+  String csvImpSkipNoTransfer(int count);
+
+  /// No description provided for @csvImpSkipDuplicate.
+  ///
+  /// In ru, this message translates to:
+  /// **'уже есть в Aqsha: {count}'**
+  String csvImpSkipDuplicate(int count);
+
+  /// No description provided for @csvImpSkipped.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пропустим: {reasons}'**
+  String csvImpSkipped(String reasons);
+
+  /// No description provided for @csvImpNewCategories.
+  ///
+  /// In ru, this message translates to:
+  /// **'Будут созданы категории: {names}'**
+  String csvImpNewCategories(String names);
+
+  /// No description provided for @csvImpCp1251.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл в кодировке Windows-1251 — если пропали казахские буквы, сохраните его в UTF-8.'**
+  String get csvImpCp1251;
+
+  /// No description provided for @csvPresetGeneric.
+  ///
+  /// In ru, this message translates to:
+  /// **'CSV'**
+  String get csvPresetGeneric;
+
+  /// No description provided for @widgetToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня'**
+  String get widgetToday;
+
+  /// No description provided for @widgetOfAllowance.
+  ///
+  /// In ru, this message translates to:
+  /// **'из ≈ {amount}'**
+  String widgetOfAllowance(String amount);
+
+  /// No description provided for @widgetSpent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Потрачено'**
+  String get widgetSpent;
+
+  /// No description provided for @widgetLeft.
+  ///
+  /// In ru, this message translates to:
+  /// **'Осталось'**
+  String get widgetLeft;
+
+  /// No description provided for @widgetOver.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перерасход'**
+  String get widgetOver;
+
+  /// No description provided for @widgetBudget.
+  ///
+  /// In ru, this message translates to:
+  /// **'бюджет {amount}'**
+  String widgetBudget(String amount);
+
+  /// No description provided for @widgetPerDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'≈ {amount} в день'**
+  String widgetPerDay(String amount);
+
+  /// No description provided for @widgetAvgPerDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'в среднем {amount} в день'**
+  String widgetAvgPerDay(String amount);
+
+  /// No description provided for @widgetDayOfMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'{day} из {days, plural, one{{days} дня} other{{days} дней}}'**
+  String widgetDayOfMonth(int day, int days);
+
+  /// No description provided for @widgetName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Aqsha: сегодня'**
+  String get widgetName;
 }
 
 class _AppLocalizationsDelegate

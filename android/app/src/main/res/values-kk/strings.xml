@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_today_name">Aqsha · Бүгін</string>
+    <string name="widget_today_description">Бүгін қанша жұмсалды және қанша болады</string>
+    <string name="widget_month_name">Aqsha · Ай</string>
+    <string name="widget_month_description">Айдағы шығын мен қалдық, күніне ≈</string>
+    <string name="widget_open_app">Aqsha-ны ашыңыз</string>
+</resources>

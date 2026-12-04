@@ -1,5 +1,6 @@
 // «Фотоаппарат» для сверки с макетами без симулятора: дашборд,
-// «Операции», записи и «Отчёты» в каждом стиле × светлая и тёмная тема,
+// «Операции», записи, «Отчёты», платежи, «Данные» и блокировка в каждом
+// стиле × светлая и тёмная тема,
 // на экране 390×844 (iPhone 14/15) с вырезами 47 / 34, на одних и тех же
 // данных (render_seed.dart, даты — от сегодняшнего дня). Платформа — iOS.
 // Шрифты настоящие, из macOS: системный — Helvetica Neue (SF на Mac
@@ -28,6 +29,9 @@ import 'package:aqsha/core/router/app_routes.dart';
 import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/skin_cubit.dart';
 import 'package:aqsha/core/theme/theme_cubit.dart';
+import 'package:aqsha/features/app_lock/data/app_lock_settings_repository_impl.dart';
+import 'package:aqsha/features/app_lock/presentation/cubit/app_lock_cubit.dart';
+import 'package:aqsha/features/data_transfer/domain/csv_file_gateway.dart';
 import 'package:aqsha/features/transactions/presentation/widgets/filter_chip_button.dart';
 import 'package:aqsha/features/transactions/presentation/widgets/month_calendar_grid.dart';
 import 'package:aqsha/features/transactions/presentation/widgets/month_picker_cell.dart';
@@ -42,11 +46,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../features/app_lock/fake_device_authenticator.dart';
 import 'render_fonts.dart';
 import 'render_payments.dart';
 import 'render_reports.dart';
 import 'render_seed.dart';
 import 'render_seed_payments.dart';
+import 'render_trust.dart';
 
 final bool _enabled = Platform.environment['RENDER'] == '1';
 final String _locale = Platform.environment['RENDER_LOCALE'] ?? 'ru';
@@ -69,11 +75,19 @@ void main() {
         _phone(tester);
         debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
         final SharedPreferences prefs = await _setUp(tester, skin, brightness);
+        DateTime now = DateTime.now();
+        final FakeDeviceAuthenticator auth = FakeDeviceAuthenticator();
+        final AppLockCubit lock = AppLockCubit(
+          auth,
+          AppLockSettingsRepositoryImpl(prefs),
+          clock: () => now,
+        );
         await tester.pumpWidget(
           AqshaApp(
             localeCubit: LocaleCubit(prefs),
             themeCubit: ThemeCubit(prefs),
             skinCubit: SkinCubit(prefs),
+            appLockCubit: lock,
           ),
         );
         debugDisableShadows = false;
@@ -96,6 +110,14 @@ void main() {
         await capturePayments(
           tester,
           installmentId: _installmentId,
+          settle: () => _settle(tester),
+          capture: (String name) => _capture(tester, dir, name),
+        );
+        await captureTrust(
+          tester,
+          lock: lock,
+          auth: auth,
+          advanceClock: (Duration d) => now = now.add(d),
           settle: () => _settle(tester),
           capture: (String name) => _capture(tester, dir, name),
         );
@@ -143,7 +165,16 @@ Future<void> _captureEditing(WidgetTester tester, String dir) async {
   // Перевод с заметкой: заголовок — заметка.
   await tester.longPress(find.text('на мелочи'));
   await tester.pump();
-  await tester.tap(find.byType(ListTile).at(1));
+  // Вторая запись — любая другая (в какой строке «на мелочи», зависит от
+  // даты сида).
+  final Finder tiles = find.byType(ListTile);
+  final Element held = find
+      .ancestor(of: find.text('на мелочи'), matching: tiles)
+      .evaluate()
+      .first;
+  await tester.tap(
+    tiles.at(tiles.evaluate().toList().indexWhere((Element e) => e != held)),
+  );
   await _settle(tester);
   await _capture(tester, dir, '06-selection');
   await tester.tap(find.byIcon(Icons.close));
@@ -207,6 +238,9 @@ Future<SharedPreferences> _setUp(
     ..registerSingleton<AppDatabase>(
       AppDatabase.forTesting(NativeDatabase.memory()),
     );
+  getIt
+    ..unregister<CsvFileGateway>()
+    ..registerSingleton<CsvFileGateway>(renderCsvFiles(DateTime.now()));
   onboardingCompleted = true;
   await tester.runAsync(
     () => seedRenderData(

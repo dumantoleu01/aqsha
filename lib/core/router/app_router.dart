@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/accounts/presentation/account_form_screen.dart';
 import '../../features/accounts/presentation/accounts_screen.dart';
-import '../../features/backup/presentation/backup_screen.dart';
 import '../../features/budgets/presentation/budget_form_screen.dart';
 import '../../features/budgets/presentation/overall_budget_form_screen.dart';
 import '../../features/capture/presentation/auto_capture_screen.dart';
@@ -25,6 +24,7 @@ import '../../features/transactions/presentation/transactions_screen.dart';
 import '../calendar/calendar_month.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
+import 'data_routes.dart';
 import 'payments_routes.dart';
 import 'reports_tab.dart';
 
@@ -32,7 +32,8 @@ import 'reports_tab.dart';
 bool onboardingCompleted = true;
 
 /// Корневой роутер: онбординг, экраны поверх нижней панели (новая и
-/// правка операции, поиск, календарь, обязательные платежи) и ShellRoute с
+/// правка операции, поиск, календарь, обязательные платежи, «Данные») и
+/// ShellRoute с
 /// панелью на 4 ветки.
 /// Старый адрес бюджетов (`/budgets`) ведёт в «Отчёты → Бюджеты».
 ///
@@ -88,6 +89,7 @@ final GoRouter appRouter = GoRouter(
     ),
     _transactionEditRoute('/transactions/:id'),
     ...paymentsRoutes,
+    ...dataRoutes,
     StatefulShellRoute.indexedStack(
       builder:
           (
@@ -213,10 +215,11 @@ final GoRouter appRouter = GoRouter(
                   builder: (BuildContext context, GoRouterState state) =>
                       const SkinScreen(),
                 ),
+                // Старый адрес резервной копии — теперь внутри «Данных».
                 GoRoute(
                   path: 'backup',
-                  builder: (BuildContext context, GoRouterState state) =>
-                      const BackupScreen(),
+                  redirect: (BuildContext context, GoRouterState state) =>
+                      AppRoutes.backup,
                 ),
               ],
             ),

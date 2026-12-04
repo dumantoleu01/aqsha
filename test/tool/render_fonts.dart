@@ -16,6 +16,7 @@ Future<List<String>> loadRenderFonts() async {
     if (neue != null)
       for (final int face in <int>[0, 7, 10, 1]) _ttcFace(neue, face),
   ];
+  final Uint8List? menlo = _bytes('$sys/Menlo.ttc');
   final String? icons = _sdkMaterialFonts();
   final Map<String, List<Uint8List>> families = <String, List<Uint8List>>{
     'CupertinoSystemText': system,
@@ -29,6 +30,10 @@ Future<List<String>> loadRenderFonts() async {
     'serif': <Uint8List>[?_bytes('$sys/NewYork.ttf')],
     'Arial Rounded MT Bold': <Uint8List>[
       ?_bytes('$sup/Arial Rounded Bold.ttf'),
+    ],
+    // Имена колонок CSV при импорте. Menlo.ttc: 0 — обычное, 1 — жирное.
+    'Menlo': <Uint8List>[
+      if (menlo != null) ...<Uint8List>[_ttcFace(menlo, 0), _ttcFace(menlo, 1)],
     ],
   };
   final List<String> loaded = <String>[];

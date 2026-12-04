@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Виджеты на рабочем столе (выбор виджетов в лаунчере). -->
+    <string name="widget_today_name">Aqsha · Сегодня</string>
+    <string name="widget_today_description">Сколько потрачено сегодня и сколько можно</string>
+    <string name="widget_month_name">Aqsha · Месяц</string>
+    <string name="widget_month_description">Потрачено и осталось за месяц, ≈ в день</string>
+    <!-- Пока приложение не открывали — данных для виджета нет. -->
+    <string name="widget_open_app">Откройте Aqsha</string>
+</resources>

@@ -1436,4 +1436,283 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paydayAutoHint => 'День самого крупного дохода за 3 месяца';
+
+  @override
+  String get lockSubtitle => 'Данные под защитой';
+
+  @override
+  String get lockOpenFaceId => 'Открыть с Face ID';
+
+  @override
+  String get lockOpenTouchId => 'Открыть с Touch ID';
+
+  @override
+  String get lockOpen => 'Разблокировать';
+
+  @override
+  String get lockLookAtScreen => 'Смотрите на экран…';
+
+  @override
+  String get lockConfirm => 'Подтвердите, что это вы';
+
+  @override
+  String get lockFootPasscode => 'Своего PIN нет — подойдёт и код телефона.';
+
+  @override
+  String get lockFootWhen => 'Блокируется при запуске и через 1 мин в фоне.';
+
+  @override
+  String get lockReason => 'Откройте Aqsha';
+
+  @override
+  String get lockEnableReason => 'Подтвердите, чтобы включить блокировку';
+
+  @override
+  String get setSecurity => 'Безопасность';
+
+  @override
+  String get setAppLock => 'Блокировка приложения';
+
+  @override
+  String get setAppLockFaceId => 'Face ID или код телефона';
+
+  @override
+  String get setAppLockTouchId => 'Touch ID или код телефона';
+
+  @override
+  String get setAppLockOther => 'Отпечаток, лицо или код телефона';
+
+  @override
+  String get setAppLockUnavailable =>
+      'На телефоне нет ни биометрии, ни кода блокировки — включите их в настройках телефона.';
+
+  @override
+  String get setAppLockFailed => 'Проверка не прошла — блокировка не включена.';
+
+  @override
+  String get setData => 'Данные';
+
+  @override
+  String get setDataHint => 'Экспорт и импорт CSV, резервная копия';
+
+  @override
+  String get dataExportTitle => 'Экспорт в CSV';
+
+  @override
+  String get dataExportHint => 'UTF-8 · откроется в Excel';
+
+  @override
+  String get dataExportSave => 'Сохранить CSV';
+
+  @override
+  String get dataPeriodTitle => 'Период выгрузки';
+
+  @override
+  String get dataPeriodThisYear => 'Этот год';
+
+  @override
+  String get dataPeriodLastYear => 'Прошлый год';
+
+  @override
+  String get dataPeriodAll => 'Всё время';
+
+  @override
+  String get dataPeriodCustom => 'Свой период';
+
+  @override
+  String dataPeriodYear(int year) {
+    return '$year год';
+  }
+
+  @override
+  String dataExported(int count) {
+    return 'Сохранено записей: $count';
+  }
+
+  @override
+  String get dataExportEmpty => 'За этот период операций нет';
+
+  @override
+  String get dataExportFailed => 'Не удалось сохранить файл';
+
+  @override
+  String get dataImportTitle => 'Импорт из CSV';
+
+  @override
+  String get dataImportHint => 'из других приложений';
+
+  @override
+  String get dataImportPick => 'Выбрать файл';
+
+  @override
+  String get dataBackupHint => 'Все данные в одном файле (.json)';
+
+  @override
+  String get csvDate => 'Дата';
+
+  @override
+  String get csvTime => 'Время';
+
+  @override
+  String get csvType => 'Тип';
+
+  @override
+  String get csvAmount => 'Сумма';
+
+  @override
+  String get csvCurrency => 'Валюта';
+
+  @override
+  String get csvAccount => 'Счёт';
+
+  @override
+  String get csvTransferAccount => 'Счёт получателя';
+
+  @override
+  String get csvCategory => 'Категория';
+
+  @override
+  String get csvNote => 'Заметка';
+
+  @override
+  String get csvMerchant => 'Место';
+
+  @override
+  String get csvSource => 'Источник';
+
+  @override
+  String get csvSkipField => 'Не импортировать';
+
+  @override
+  String get csvImpHint =>
+      'Подойдёт CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма.';
+
+  @override
+  String get csvImpUnreadable =>
+      'Не получилось прочитать таблицу. Нужен CSV с заголовками колонок.';
+
+  @override
+  String get csvImpNoAccount => 'Сначала добавьте счёт';
+
+  @override
+  String get csvImpColumn => 'Колонка';
+
+  @override
+  String get csvImpField => 'Поле Aqsha';
+
+  @override
+  String get csvImpColumns => 'Колонки';
+
+  @override
+  String get csvImpDefaultAccount => 'Счёт по умолчанию';
+
+  @override
+  String get csvImpPreview => 'Что получится';
+
+  @override
+  String csvImpRows(int count) {
+    return 'Строк в файле: $count';
+  }
+
+  @override
+  String get csvImpNeedFields => 'Выберите колонки с датой и суммой';
+
+  @override
+  String csvImpRun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count записи',
+      many: '$count записей',
+      few: '$count записи',
+      one: '$count запись',
+    );
+    return 'Импортировать $_temp0';
+  }
+
+  @override
+  String get csvImpNothing => 'Нечего импортировать';
+
+  @override
+  String csvImpSkipNoDate(int count) {
+    return 'без даты: $count';
+  }
+
+  @override
+  String csvImpSkipNoAmount(int count) {
+    return 'без суммы: $count';
+  }
+
+  @override
+  String csvImpSkipNoTransfer(int count) {
+    return 'перевод без счёта получателя: $count';
+  }
+
+  @override
+  String csvImpSkipDuplicate(int count) {
+    return 'уже есть в Aqsha: $count';
+  }
+
+  @override
+  String csvImpSkipped(String reasons) {
+    return 'Пропустим: $reasons';
+  }
+
+  @override
+  String csvImpNewCategories(String names) {
+    return 'Будут созданы категории: $names';
+  }
+
+  @override
+  String get csvImpCp1251 =>
+      'Файл в кодировке Windows-1251 — если пропали казахские буквы, сохраните его в UTF-8.';
+
+  @override
+  String get csvPresetGeneric => 'CSV';
+
+  @override
+  String get widgetToday => 'Сегодня';
+
+  @override
+  String widgetOfAllowance(String amount) {
+    return 'из ≈ $amount';
+  }
+
+  @override
+  String get widgetSpent => 'Потрачено';
+
+  @override
+  String get widgetLeft => 'Осталось';
+
+  @override
+  String get widgetOver => 'Перерасход';
+
+  @override
+  String widgetBudget(String amount) {
+    return 'бюджет $amount';
+  }
+
+  @override
+  String widgetPerDay(String amount) {
+    return '≈ $amount в день';
+  }
+
+  @override
+  String widgetAvgPerDay(String amount) {
+    return 'в среднем $amount в день';
+  }
+
+  @override
+  String widgetDayOfMonth(int day, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дней',
+      one: '$days дня',
+    );
+    return '$day из $_temp0';
+  }
+
+  @override
+  String get widgetName => 'Aqsha: сегодня';
 }

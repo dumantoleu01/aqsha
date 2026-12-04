@@ -1412,4 +1412,270 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get paydayAutoHint => 'Соңғы 3 айдағы ең ірі кіріс күні';
+
+  @override
+  String get lockSubtitle => 'Деректер қорғалған';
+
+  @override
+  String get lockOpenFaceId => 'Face ID арқылы ашу';
+
+  @override
+  String get lockOpenTouchId => 'Touch ID арқылы ашу';
+
+  @override
+  String get lockOpen => 'Құлыпты ашу';
+
+  @override
+  String get lockLookAtScreen => 'Экранға қараңыз…';
+
+  @override
+  String get lockConfirm => 'Бұл сіз екеніңізді растаңыз';
+
+  @override
+  String get lockFootPasscode => 'Жеке PIN жоқ — телефон коды да жарайды.';
+
+  @override
+  String get lockFootWhen =>
+      'Іске қосқанда және фонда 1 минуттан соң құлыпталады.';
+
+  @override
+  String get lockReason => 'Aqsha-ны ашыңыз';
+
+  @override
+  String get lockEnableReason => 'Құлыпты қосу үшін растаңыз';
+
+  @override
+  String get setSecurity => 'Қауіпсіздік';
+
+  @override
+  String get setAppLock => 'Қолданбаны құлыптау';
+
+  @override
+  String get setAppLockFaceId => 'Face ID немесе телефон коды';
+
+  @override
+  String get setAppLockTouchId => 'Touch ID немесе телефон коды';
+
+  @override
+  String get setAppLockOther => 'Саусақ ізі, бет немесе телефон коды';
+
+  @override
+  String get setAppLockUnavailable =>
+      'Телефонда биометрия да, құлып коды да жоқ — оларды телефон баптауларында қосыңыз.';
+
+  @override
+  String get setAppLockFailed => 'Тексеруден өтпеді — құлып қосылмады.';
+
+  @override
+  String get setData => 'Деректер';
+
+  @override
+  String get setDataHint => 'CSV экспорты мен импорты, сақтық көшірме';
+
+  @override
+  String get dataExportTitle => 'CSV-ге экспорттау';
+
+  @override
+  String get dataExportHint => 'UTF-8 · Excel-де ашылады';
+
+  @override
+  String get dataExportSave => 'CSV сақтау';
+
+  @override
+  String get dataPeriodTitle => 'Экспорт кезеңі';
+
+  @override
+  String get dataPeriodThisYear => 'Биылғы жыл';
+
+  @override
+  String get dataPeriodLastYear => 'Былтырғы жыл';
+
+  @override
+  String get dataPeriodAll => 'Барлық уақыт';
+
+  @override
+  String get dataPeriodCustom => 'Өз кезеңі';
+
+  @override
+  String dataPeriodYear(int year) {
+    return '$year жыл';
+  }
+
+  @override
+  String dataExported(int count) {
+    return 'Сақталған жазбалар: $count';
+  }
+
+  @override
+  String get dataExportEmpty => 'Бұл кезеңде операциялар жоқ';
+
+  @override
+  String get dataExportFailed => 'Файлды сақтау мүмкін болмады';
+
+  @override
+  String get dataImportTitle => 'CSV-ден импорттау';
+
+  @override
+  String get dataImportHint => 'басқа қолданбалардан';
+
+  @override
+  String get dataImportPick => 'Файл таңдау';
+
+  @override
+  String get dataBackupHint => 'Барлық деректер бір файлда (.json)';
+
+  @override
+  String get csvDate => 'Күні';
+
+  @override
+  String get csvTime => 'Уақыты';
+
+  @override
+  String get csvType => 'Түрі';
+
+  @override
+  String get csvAmount => 'Сомасы';
+
+  @override
+  String get csvCurrency => 'Валюта';
+
+  @override
+  String get csvAccount => 'Шот';
+
+  @override
+  String get csvTransferAccount => 'Алушы шот';
+
+  @override
+  String get csvCategory => 'Санат';
+
+  @override
+  String get csvNote => 'Ескертпе';
+
+  @override
+  String get csvMerchant => 'Орны';
+
+  @override
+  String get csvSource => 'Көзі';
+
+  @override
+  String get csvSkipField => 'Импорттамау';
+
+  @override
+  String get csvImpHint =>
+      'Aqsha, Monefy және басқа қолданбалардың CSV-і жарайды — кемінде күні мен сомасы керек.';
+
+  @override
+  String get csvImpUnreadable =>
+      'Кестені оқу мүмкін болмады. Баған атаулары бар CSV керек.';
+
+  @override
+  String get csvImpNoAccount => 'Алдымен шот қосыңыз';
+
+  @override
+  String get csvImpColumn => 'Баған';
+
+  @override
+  String get csvImpField => 'Aqsha өрісі';
+
+  @override
+  String get csvImpColumns => 'Бағандар';
+
+  @override
+  String get csvImpDefaultAccount => 'Әдепкі шот';
+
+  @override
+  String get csvImpPreview => 'Алдын ала қарау';
+
+  @override
+  String csvImpRows(int count) {
+    return 'Файлдағы жолдар: $count';
+  }
+
+  @override
+  String get csvImpNeedFields => 'Күні мен сомасы бар бағандарды таңдаңыз';
+
+  @override
+  String csvImpRun(int count) {
+    return '$count жазбаны импорттау';
+  }
+
+  @override
+  String get csvImpNothing => 'Импорттайтын ештеңе жоқ';
+
+  @override
+  String csvImpSkipNoDate(int count) {
+    return 'күні жоқ: $count';
+  }
+
+  @override
+  String csvImpSkipNoAmount(int count) {
+    return 'сомасы жоқ: $count';
+  }
+
+  @override
+  String csvImpSkipNoTransfer(int count) {
+    return 'алушы шоты жоқ аударым: $count';
+  }
+
+  @override
+  String csvImpSkipDuplicate(int count) {
+    return 'Aqsha-да бар: $count';
+  }
+
+  @override
+  String csvImpSkipped(String reasons) {
+    return 'Өткізіп жібереміз: $reasons';
+  }
+
+  @override
+  String csvImpNewCategories(String names) {
+    return 'Жаңа санаттар қосылады: $names';
+  }
+
+  @override
+  String get csvImpCp1251 =>
+      'Файл Windows-1251 кодтауында — қазақ әріптері жоғалса, оны UTF-8-пен сақтаңыз.';
+
+  @override
+  String get csvPresetGeneric => 'CSV';
+
+  @override
+  String get widgetToday => 'Бүгін';
+
+  @override
+  String widgetOfAllowance(String amount) {
+    return '≈ $amount ішінен';
+  }
+
+  @override
+  String get widgetSpent => 'Жұмсалды';
+
+  @override
+  String get widgetLeft => 'Қалды';
+
+  @override
+  String get widgetOver => 'Артық жұмсалды';
+
+  @override
+  String widgetBudget(String amount) {
+    return 'бюджет $amount';
+  }
+
+  @override
+  String widgetPerDay(String amount) {
+    return 'күніне ≈ $amount';
+  }
+
+  @override
+  String widgetAvgPerDay(String amount) {
+    return 'орташа күніне $amount';
+  }
+
+  @override
+  String widgetDayOfMonth(int day, int days) {
+    return '$day/$days күн';
+  }
+
+  @override
+  String get widgetName => 'Aqsha: бүгін';
 }

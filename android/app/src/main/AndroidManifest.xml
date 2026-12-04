@@ -4,6 +4,8 @@
          перезагрузки. Точные будильники не нужны — расписание неточное. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Блокировка приложения (local_auth): лицо, отпечаток или код телефона. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <application
         android:label="Aqsha"
         android:name="${applicationName}"
@@ -57,6 +59,31 @@
                 <action android:name="android.intent.action.QUICKBOOT_POWERON" />
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
             </intent-filter>
+        </receiver>
+
+        <!-- Виджеты на рабочем столе (home_widget): «Сегодня» и «Месяц».
+             Данные пишет Dart (HomeWidgetSync), здесь только отрисовка. -->
+        <receiver
+            android:name=".widget.TodayWidgetProvider"
+            android:label="@string/widget_today_name"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.MonthWidgetProvider"
+            android:label="@string/widget_month_name"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_month_info" />
         </receiver>
 
         <!-- Don't delete the meta-data below.

@@ -616,5 +616,128 @@
     "placeholders": { "day": { "type": "int" } }
   },
   "paydayAuto": "Угадывать по доходам",
-  "paydayAutoHint": "День самого крупного дохода за 3 месяца"
+  "paydayAutoHint": "День самого крупного дохода за 3 месяца",
+
+  "lockSubtitle": "Данные под защитой",
+  "lockOpenFaceId": "Открыть с Face ID",
+  "lockOpenTouchId": "Открыть с Touch ID",
+  "lockOpen": "Разблокировать",
+  "lockLookAtScreen": "Смотрите на экран…",
+  "lockConfirm": "Подтвердите, что это вы",
+  "lockFootPasscode": "Своего PIN нет — подойдёт и код телефона.",
+  "lockFootWhen": "Блокируется при запуске и через 1 мин в фоне.",
+  "lockReason": "Откройте Aqsha",
+  "lockEnableReason": "Подтвердите, чтобы включить блокировку",
+  "setSecurity": "Безопасность",
+  "setAppLock": "Блокировка приложения",
+  "setAppLockFaceId": "Face ID или код телефона",
+  "setAppLockTouchId": "Touch ID или код телефона",
+  "setAppLockOther": "Отпечаток, лицо или код телефона",
+  "setAppLockUnavailable": "На телефоне нет ни биометрии, ни кода блокировки — включите их в настройках телефона.",
+  "setAppLockFailed": "Проверка не прошла — блокировка не включена.",
+  "setData": "Данные",
+  "setDataHint": "Экспорт и импорт CSV, резервная копия",
+  "dataExportTitle": "Экспорт в CSV",
+  "dataExportHint": "UTF-8 · откроется в Excel",
+  "dataExportSave": "Сохранить CSV",
+  "dataPeriodTitle": "Период выгрузки",
+  "dataPeriodThisYear": "Этот год",
+  "dataPeriodLastYear": "Прошлый год",
+  "dataPeriodAll": "Всё время",
+  "dataPeriodCustom": "Свой период",
+  "dataPeriodYear": "{year} год",
+  "@dataPeriodYear": {
+    "placeholders": { "year": { "type": "int" } }
+  },
+  "dataExported": "Сохранено записей: {count}",
+  "@dataExported": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "dataExportEmpty": "За этот период операций нет",
+  "dataExportFailed": "Не удалось сохранить файл",
+  "dataImportTitle": "Импорт из CSV",
+  "dataImportHint": "из других приложений",
+  "dataImportPick": "Выбрать файл",
+  "dataBackupHint": "Все данные в одном файле (.json)",
+  "csvDate": "Дата",
+  "csvTime": "Время",
+  "csvType": "Тип",
+  "csvAmount": "Сумма",
+  "csvCurrency": "Валюта",
+  "csvAccount": "Счёт",
+  "csvTransferAccount": "Счёт получателя",
+  "csvCategory": "Категория",
+  "csvNote": "Заметка",
+  "csvMerchant": "Место",
+  "csvSource": "Источник",
+  "csvSkipField": "Не импортировать",
+  "csvImpHint": "Подойдёт CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма.",
+  "csvImpUnreadable": "Не получилось прочитать таблицу. Нужен CSV с заголовками колонок.",
+  "csvImpNoAccount": "Сначала добавьте счёт",
+  "csvImpColumn": "Колонка",
+  "csvImpField": "Поле Aqsha",
+  "csvImpColumns": "Колонки",
+  "csvImpDefaultAccount": "Счёт по умолчанию",
+  "csvImpPreview": "Что получится",
+  "csvImpRows": "Строк в файле: {count}",
+  "@csvImpRows": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "csvImpNeedFields": "Выберите колонки с датой и суммой",
+  "csvImpRun": "Импортировать {count, plural, one{{count} запись} few{{count} записи} many{{count} записей} other{{count} записи}}",
+  "@csvImpRun": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "csvImpNothing": "Нечего импортировать",
+  "csvImpSkipNoDate": "без даты: {count}",
+  "@csvImpSkipNoDate": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "csvImpSkipNoAmount": "без суммы: {count}",
+  "@csvImpSkipNoAmount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "csvImpSkipNoTransfer": "перевод без счёта получателя: {count}",
+  "@csvImpSkipNoTransfer": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "csvImpSkipDuplicate": "уже есть в Aqsha: {count}",
+  "@csvImpSkipDuplicate": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "csvImpSkipped": "Пропустим: {reasons}",
+  "@csvImpSkipped": {
+    "placeholders": { "reasons": { "type": "String" } }
+  },
+  "csvImpNewCategories": "Будут созданы категории: {names}",
+  "@csvImpNewCategories": {
+    "placeholders": { "names": { "type": "String" } }
+  },
+  "csvImpCp1251": "Файл в кодировке Windows-1251 — если пропали казахские буквы, сохраните его в UTF-8.",
+  "csvPresetGeneric": "CSV",
+  "widgetToday": "Сегодня",
+  "widgetOfAllowance": "из ≈ {amount}",
+  "@widgetOfAllowance": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "widgetSpent": "Потрачено",
+  "widgetLeft": "Осталось",
+  "widgetOver": "Перерасход",
+  "widgetBudget": "бюджет {amount}",
+  "@widgetBudget": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "widgetPerDay": "≈ {amount} в день",
+  "@widgetPerDay": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "widgetAvgPerDay": "в среднем {amount} в день",
+  "@widgetAvgPerDay": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "widgetDayOfMonth": "{day} из {days, plural, one{{days} дня} other{{days} дней}}",
+  "@widgetDayOfMonth": {
+    "placeholders": { "day": { "type": "int" }, "days": { "type": "int" } }
+  },
+  "widgetName": "Aqsha: сегодня"
 }

@@ -19,6 +19,11 @@ abstract final class AppRoutes {
   static const String payments = '/payments';
   static const String newPayment = '/payments/new';
 
+  /// «Настройки → Данные»: экспорт и импорт CSV, резервная копия.
+  static const String data = '/settings/data';
+  static const String csvImport = '/settings/data/import';
+  static const String backup = '/settings/data/backup';
+
   /// Правка платежа [id].
   static String payment(int id) => '/payments/$id';
 

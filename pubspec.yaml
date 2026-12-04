@@ -64,6 +64,13 @@ dependencies:
   # Транзитивная зависимость flutter_local_notifications: zonedSchedule
   # принимает только TZDateTime (линтер требует прямую зависимость).
   timezone: ^0.11.2
+  # Фаза E (согласовано): блокировка Face ID / Touch ID / кодом телефона.
+  # 3.0.2 — последняя под Flutter 3.38 (local_auth_android новее 2.0.8
+  # требует Flutter 3.44).
+  local_auth: ^3.0.2
+  # Фаза E (согласовано): виджеты на рабочем столе (Android; iOS — после
+  # App Group, docs/ios-widget.md).
+  home_widget: ^0.10.0
 
 dev_dependencies:
   flutter_test:

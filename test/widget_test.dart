@@ -16,6 +16,8 @@ import 'package:aqsha/core/theme/theme_cubit.dart';
 import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart';
 import 'package:aqsha/features/accounts/domain/accounts_repository.dart';
 import 'package:aqsha/features/accounts/presentation/cubit/accounts_cubit.dart';
+import 'package:aqsha/features/app_lock/data/app_lock_settings_repository_impl.dart';
+import 'package:aqsha/features/app_lock/presentation/cubit/app_lock_cubit.dart';
 import 'package:aqsha/features/budgets/data/budgets_repository_impl.dart';
 import 'package:aqsha/features/budgets/domain/budgets_repository.dart';
 import 'package:aqsha/features/budgets/presentation/budget_form_screen.dart';
@@ -56,6 +58,14 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'features/app_lock/fake_device_authenticator.dart';
+
+/// Блокировка выключена (по умолчанию), проверка — фейк.
+AppLockCubit _lockOff(SharedPreferences prefs) => AppLockCubit(
+  FakeDeviceAuthenticator(),
+  AppLockSettingsRepositoryImpl(prefs),
+);
 
 /// «Сегодня» для экранов с часами: середина декабря 2026.
 final DateTime _today = DateTime(2026, 12, 17, 14);
@@ -146,6 +156,7 @@ void main() {
         localeCubit: LocaleCubit(prefs),
         themeCubit: ThemeCubit(prefs),
         skinCubit: SkinCubit(prefs),
+        appLockCubit: _lockOff(prefs),
       ),
     );
     await tester.pump(const Duration(milliseconds: 500));
@@ -343,6 +354,7 @@ void main() {
         localeCubit: LocaleCubit(prefs),
         themeCubit: ThemeCubit(prefs),
         skinCubit: SkinCubit(prefs),
+        appLockCubit: _lockOff(prefs),
       ),
     );
     await tester.pump(const Duration(milliseconds: 300));
@@ -367,6 +379,7 @@ void main() {
         localeCubit: LocaleCubit(prefs),
         themeCubit: ThemeCubit(prefs),
         skinCubit: skin,
+        appLockCubit: _lockOff(prefs),
       ),
     );
     await tester.pump(const Duration(milliseconds: 500));
@@ -394,6 +407,7 @@ void main() {
         localeCubit: LocaleCubit(prefs),
         themeCubit: ThemeCubit(prefs),
         skinCubit: SkinCubit(prefs),
+        appLockCubit: _lockOff(prefs),
       ),
     );
     await tester.pump(const Duration(milliseconds: 500));
