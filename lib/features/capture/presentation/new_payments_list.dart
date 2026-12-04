@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/ui/staggered_entrance.dart';
 import '../../../l10n/app_localizations.dart';
@@ -108,6 +109,7 @@ class _Loaded extends StatelessWidget {
       onMore: () => _pickMore(context, draft, ofType, selectedId),
       onConfirm: () => _confirm(context, draft.id),
       onDiscard: () => cubit.discard(draft.id),
+      onOpen: () => context.push('/settings/capture/payment/${draft.id}'),
     );
   }
 

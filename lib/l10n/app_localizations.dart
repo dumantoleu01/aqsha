@@ -1387,6 +1387,240 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'категория удалена'**
   String get mpNoCategory;
+
+  /// No description provided for @entryTransfer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перевод'**
+  String get entryTransfer;
+
+  /// No description provided for @undo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отменить'**
+  String get undo;
+
+  /// No description provided for @archive.
+  ///
+  /// In ru, this message translates to:
+  /// **'В архив'**
+  String get archive;
+
+  /// No description provided for @restore.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить'**
+  String get restore;
+
+  /// No description provided for @archiveSection.
+  ///
+  /// In ru, this message translates to:
+  /// **'Архив'**
+  String get archiveSection;
+
+  /// No description provided for @txEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Операция'**
+  String get txEdit;
+
+  /// No description provided for @txFromAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Со счёта'**
+  String get txFromAccount;
+
+  /// No description provided for @txToAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'На счёт'**
+  String get txToAccount;
+
+  /// No description provided for @txNeedSecondAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Для перевода нужен второй счёт'**
+  String get txNeedSecondAccount;
+
+  /// No description provided for @txSameAccounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите разные счета'**
+  String get txSameAccounts;
+
+  /// No description provided for @txDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата'**
+  String get txDate;
+
+  /// No description provided for @txDeleteTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить операцию?'**
+  String get txDeleteTitle;
+
+  /// No description provided for @txNotFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Операция уже удалена'**
+  String get txNotFound;
+
+  /// No description provided for @txDeleted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалено операций: {count}'**
+  String txDeleted(int count);
+
+  /// No description provided for @txSelected.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрано: {count}'**
+  String txSelected(int count);
+
+  /// No description provided for @txSelectDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать день'**
+  String get txSelectDay;
+
+  /// No description provided for @txDeleteSelectedTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить операции ({count})?'**
+  String txDeleteSelectedTitle(int count);
+
+  /// No description provided for @txChanged.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменено операций: {count}'**
+  String txChanged(int count);
+
+  /// No description provided for @txMixedTypes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Чтобы сменить категорию, выберите только расходы или только доходы'**
+  String get txMixedTypes;
+
+  /// No description provided for @txPickAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите счёт'**
+  String get txPickAccount;
+
+  /// No description provided for @accEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счёт'**
+  String get accEdit;
+
+  /// No description provided for @accArchived.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счёт в архиве: в формах его нет, старые операции остаются.'**
+  String get accArchived;
+
+  /// No description provided for @accNotFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счёт не найден'**
+  String get accNotFound;
+
+  /// No description provided for @catEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория'**
+  String get catEdit;
+
+  /// No description provided for @catArchived.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория в архиве: в формах её нет, старые операции остаются.'**
+  String get catArchived;
+
+  /// No description provided for @catNotFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория не найдена'**
+  String get catNotFound;
+
+  /// No description provided for @catTypeFixed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тип сохранённой категории не меняется'**
+  String get catTypeFixed;
+
+  /// No description provided for @txSelectedSum.
+  ///
+  /// In ru, this message translates to:
+  /// **'на сумму {amount}'**
+  String txSelectedSum(String amount);
+
+  /// No description provided for @txSelectAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все'**
+  String get txSelectAll;
+
+  /// No description provided for @txDeleteButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить операцию'**
+  String get txDeleteButton;
+
+  /// No description provided for @txTransferHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перевод не входит в расходы и доходы — меняются только остатки счетов.'**
+  String get txTransferHint;
+
+  /// No description provided for @txBalanceAfter.
+  ///
+  /// In ru, this message translates to:
+  /// **'после: {amount}'**
+  String txBalanceAfter(String amount);
+
+  /// No description provided for @txAutoRecorded.
+  ///
+  /// In ru, this message translates to:
+  /// **'записано автоматически'**
+  String get txAutoRecorded;
+
+  /// No description provided for @txSwapAccounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поменять счета местами'**
+  String get txSwapAccounts;
+
+  /// No description provided for @accBalanceNow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Баланс сейчас'**
+  String get accBalanceNow;
+
+  /// No description provided for @accArchiveHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счёт исчезнет из выбора, а его операции останутся в истории и отчётах. Вернуть — «Счета → Архив».'**
+  String get accArchiveHint;
+
+  /// No description provided for @catArchiveHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория исчезнет из выбора, а её операции останутся в истории и отчётах. Вернуть — «Категории → Архив».'**
+  String get catArchiveHint;
+
+  /// No description provided for @txNoteLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметка'**
+  String get txNoteLabel;
+
+  /// No description provided for @optional.
+  ///
+  /// In ru, this message translates to:
+  /// **'необязательно'**
+  String get optional;
 }
 
 class _AppLocalizationsDelegate

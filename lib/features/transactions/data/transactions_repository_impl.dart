@@ -6,68 +6,23 @@ import '../../../core/enums.dart';
 import '../domain/transaction.dart';
 import '../domain/transaction_list_item.dart';
 import '../domain/transactions_repository.dart';
+import 'ledger_query.dart';
+import 'transaction_row_mapping.dart';
 
 @LazySingleton(as: TransactionsRepository)
 class TransactionsRepositoryImpl implements TransactionsRepository {
-  TransactionsRepositoryImpl(this._db);
+  TransactionsRepositoryImpl(this._db) : _ledger = LedgerQuery(_db);
 
   final AppDatabase _db;
+  final LedgerQuery _ledger;
 
   @override
   Stream<List<TransactionListItem>> watchTransactions() =>
-      _watchByStatus(TransactionStatus.confirmed);
+      _ledger.watch(TransactionStatus.confirmed);
 
   @override
   Stream<List<TransactionListItem>> watchDrafts() =>
-      _watchByStatus(TransactionStatus.draft);
-
-  Stream<List<TransactionListItem>> _watchByStatus(TransactionStatus status) {
-    final JoinedSelectStatement<HasResultSet, dynamic> query =
-        (_db.select(_db.transactions)
-              ..where(($TransactionsTable t) => t.status.equalsValue(status))
-              ..orderBy(<OrderClauseGenerator<$TransactionsTable>>[
-                ($TransactionsTable t) =>
-                    OrderingTerm(expression: t.date, mode: OrderingMode.desc),
-                ($TransactionsTable t) =>
-                    OrderingTerm(expression: t.id, mode: OrderingMode.desc),
-              ]))
-            .join(<Join<HasResultSet, dynamic>>[
-              innerJoin(
-                _db.accounts,
-                _db.accounts.id.equalsExp(_db.transactions.accountId),
-              ),
-              leftOuterJoin(
-                _db.categories,
-                _db.categories.id.equalsExp(_db.transactions.categoryId),
-              ),
-            ]);
-
-    return query.watch().map(
-      (List<TypedResult> rows) => rows.map(_mapRow).toList(),
-    );
-  }
-
-  TransactionListItem _mapRow(TypedResult row) {
-    final TransactionRow t = row.readTable(_db.transactions);
-    final AccountRow a = row.readTable(_db.accounts);
-    final CategoryRow? c = row.readTableOrNull(_db.categories);
-    return TransactionListItem(
-      id: t.id,
-      amountMinor: t.amountMinor,
-      type: t.type,
-      date: t.date,
-      accountName: a.name,
-      currency: a.currency,
-      note: t.note,
-      merchant: t.merchant,
-      categoryId: t.categoryId,
-      source: t.source,
-      categoryNameKk: c?.nameKk,
-      categoryNameRu: c?.nameRu,
-      categoryIconCodePoint: c?.iconCodePoint,
-      categoryColorValue: c?.colorValue,
-    );
-  }
+      _ledger.watch(TransactionStatus.draft);
 
   @override
   Future<int> createTransaction({
@@ -81,6 +36,7 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
     String? importHash,
     TransactionStatus? status,
     TransactionSource? source,
+    int? transferAccountId,
   }) {
     return _db
         .into(_db.transactions)
@@ -94,6 +50,7 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
             note: Value<String?>(note),
             merchant: Value<String?>(merchant),
             importHash: Value<String?>(importHash),
+            transferAccountId: Value<int?>(transferAccountId),
             status: status == null
                 ? const Value<TransactionStatus>.absent()
                 : Value<TransactionStatus>(status),
@@ -105,32 +62,54 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
   }
 
   @override
-  Future<void> confirmDraft(int id, {int? categoryId, int? accountId}) async {
-    await (_db.update(
+  Future<Transaction?> findById(int id) async {
+    final TransactionRow? row = await (_db.select(
       _db.transactions,
-    )..where(($TransactionsTable t) => t.id.equals(id))).write(
-      TransactionsCompanion(
-        status: const Value<TransactionStatus>(TransactionStatus.confirmed),
-        categoryId: categoryId == null
-            ? const Value<int?>.absent()
-            : Value<int?>(categoryId),
-        accountId: accountId == null
-            ? const Value<int>.absent()
-            : Value<int>(accountId),
-      ),
-    );
+    )..where(($TransactionsTable t) => t.id.equals(id))).getSingleOrNull();
+    return row?.toDomain();
   }
 
   @override
-  Future<void> revertToDraft(int id, {required int? categoryId}) async {
+  Future<void> updateTransaction(Transaction transaction) =>
+      _write(<int>{transaction.id}, transaction.editableFields);
+
+  @override
+  Future<void> setCategory(Set<int> ids, int categoryId) =>
+      _write(ids, TransactionsCompanion(categoryId: Value<int?>(categoryId)));
+
+  @override
+  Future<void> setAccount(Set<int> ids, int accountId) =>
+      _write(ids, TransactionsCompanion(accountId: Value<int>(accountId)));
+
+  @override
+  Future<void> confirmDraft(int id, {int? categoryId, int? accountId}) =>
+      _write(
+        <int>{id},
+        TransactionsCompanion(
+          status: const Value<TransactionStatus>(TransactionStatus.confirmed),
+          categoryId: categoryId == null
+              ? const Value<int?>.absent()
+              : Value<int?>(categoryId),
+          accountId: accountId == null
+              ? const Value<int>.absent()
+              : Value<int>(accountId),
+        ),
+      );
+
+  @override
+  Future<void> revertToDraft(int id, {required int? categoryId}) => _write(
+    <int>{id},
+    TransactionsCompanion(
+      status: const Value<TransactionStatus>(TransactionStatus.draft),
+      categoryId: Value<int?>(categoryId),
+    ),
+  );
+
+  Future<void> _write(Set<int> ids, TransactionsCompanion fields) async {
+    if (ids.isEmpty) return;
     await (_db.update(
       _db.transactions,
-    )..where(($TransactionsTable t) => t.id.equals(id))).write(
-      TransactionsCompanion(
-        status: const Value<TransactionStatus>(TransactionStatus.draft),
-        categoryId: Value<int?>(categoryId),
-      ),
-    );
+    )..where(($TransactionsTable t) => t.id.isIn(ids))).write(fields);
   }
 
   @override
@@ -147,10 +126,29 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
   }
 
   @override
-  Future<void> deleteTransaction(int id) async {
-    await (_db.delete(
-      _db.transactions,
-    )..where(($TransactionsTable t) => t.id.equals(id))).go();
+  Future<void> deleteTransaction(int id) => deleteTransactions(<int>{id});
+
+  @override
+  Future<List<Transaction>> deleteTransactions(Set<int> ids) {
+    return _db.transaction(() async {
+      final List<TransactionRow> rows = await (_db.select(
+        _db.transactions,
+      )..where(($TransactionsTable t) => t.id.isIn(ids))).get();
+      await (_db.delete(
+        _db.transactions,
+      )..where(($TransactionsTable t) => t.id.isIn(ids))).go();
+      return rows.map((TransactionRow r) => r.toDomain()).toList();
+    });
+  }
+
+  @override
+  Future<void> restoreTransactions(List<Transaction> deleted) async {
+    await _db.batch(
+      (Batch b) => b.insertAll(
+        _db.transactions,
+        deleted.map((Transaction t) => t.fullRow),
+      ),
+    );
   }
 
   @override
@@ -172,7 +170,7 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
               ..where(($TransactionsTable t) => t.importHash.equals(hash))
               ..limit(1))
             .getSingleOrNull();
-    return row == null ? null : _toDomain(row);
+    return row?.toDomain();
   }
 
   @override
@@ -183,7 +181,7 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
     final List<TransactionRow> rows = await (_db.select(
       _db.transactions,
     )..where(($TransactionsTable t) => t.date.isBetweenValues(from, to))).get();
-    return rows.map(_toDomain).toList();
+    return rows.map((TransactionRow r) => r.toDomain()).toList();
   }
 
   @override
@@ -213,17 +211,4 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
         r.read(_db.transactions.categoryId)!: r.read(count)!,
     };
   }
-
-  Transaction _toDomain(TransactionRow r) => Transaction(
-    id: r.id,
-    accountId: r.accountId,
-    categoryId: r.categoryId,
-    amountMinor: r.amountMinor,
-    type: r.type,
-    date: r.date,
-    note: r.note,
-    merchant: r.merchant,
-    source: r.source,
-    status: r.status,
-  );
 }

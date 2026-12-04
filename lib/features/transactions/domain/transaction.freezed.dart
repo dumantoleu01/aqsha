@@ -14,7 +14,11 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Transaction {
 
- int get id; int get accountId; int? get categoryId; int get amountMinor; EntryType get type; DateTime get date; String? get note; String? get merchant; TransactionSource get source; TransactionStatus get status;
+ int get id;/// Счёт операции; у перевода — со счёта.
+ int get accountId; int? get categoryId; int get amountMinor; EntryType get type; DateTime get date; String? get note; String? get merchant; TransactionSource get source; TransactionStatus get status;/// Перевод: на какой счёт.
+ int? get transferAccountId;/// Хэш импорта или автозаписи (защита от дублей); при правке не меняется.
+ String? get importHash;/// Когда запись появилась в базе (`null` — ещё не сохранена).
+ DateTime? get createdAt;
 /// Create a copy of Transaction
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +29,16 @@ $TransactionCopyWith<Transaction> get copyWith => _$TransactionCopyWithImpl<Tran
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Transaction&&(identical(other.id, id) || other.id == id)&&(identical(other.accountId, accountId) || other.accountId == accountId)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.amountMinor, amountMinor) || other.amountMinor == amountMinor)&&(identical(other.type, type) || other.type == type)&&(identical(other.date, date) || other.date == date)&&(identical(other.note, note) || other.note == note)&&(identical(other.merchant, merchant) || other.merchant == merchant)&&(identical(other.source, source) || other.source == source)&&(identical(other.status, status) || other.status == status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Transaction&&(identical(other.id, id) || other.id == id)&&(identical(other.accountId, accountId) || other.accountId == accountId)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.amountMinor, amountMinor) || other.amountMinor == amountMinor)&&(identical(other.type, type) || other.type == type)&&(identical(other.date, date) || other.date == date)&&(identical(other.note, note) || other.note == note)&&(identical(other.merchant, merchant) || other.merchant == merchant)&&(identical(other.source, source) || other.source == source)&&(identical(other.status, status) || other.status == status)&&(identical(other.transferAccountId, transferAccountId) || other.transferAccountId == transferAccountId)&&(identical(other.importHash, importHash) || other.importHash == importHash)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,accountId,categoryId,amountMinor,type,date,note,merchant,source,status);
+int get hashCode => Object.hash(runtimeType,id,accountId,categoryId,amountMinor,type,date,note,merchant,source,status,transferAccountId,importHash,createdAt);
 
 @override
 String toString() {
-  return 'Transaction(id: $id, accountId: $accountId, categoryId: $categoryId, amountMinor: $amountMinor, type: $type, date: $date, note: $note, merchant: $merchant, source: $source, status: $status)';
+  return 'Transaction(id: $id, accountId: $accountId, categoryId: $categoryId, amountMinor: $amountMinor, type: $type, date: $date, note: $note, merchant: $merchant, source: $source, status: $status, transferAccountId: $transferAccountId, importHash: $importHash, createdAt: $createdAt)';
 }
 
 
@@ -45,7 +49,7 @@ abstract mixin class $TransactionCopyWith<$Res>  {
   factory $TransactionCopyWith(Transaction value, $Res Function(Transaction) _then) = _$TransactionCopyWithImpl;
 @useResult
 $Res call({
- int id, int accountId, int? categoryId, int amountMinor, EntryType type, DateTime date, String? note, String? merchant, TransactionSource source, TransactionStatus status
+ int id, int accountId, int? categoryId, int amountMinor, EntryType type, DateTime date, String? note, String? merchant, TransactionSource source, TransactionStatus status, int? transferAccountId, String? importHash, DateTime? createdAt
 });
 
 
@@ -62,7 +66,7 @@ class _$TransactionCopyWithImpl<$Res>
 
 /// Create a copy of Transaction
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? accountId = null,Object? categoryId = freezed,Object? amountMinor = null,Object? type = null,Object? date = null,Object? note = freezed,Object? merchant = freezed,Object? source = null,Object? status = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? accountId = null,Object? categoryId = freezed,Object? amountMinor = null,Object? type = null,Object? date = null,Object? note = freezed,Object? merchant = freezed,Object? source = null,Object? status = null,Object? transferAccountId = freezed,Object? importHash = freezed,Object? createdAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,accountId: null == accountId ? _self.accountId : accountId // ignore: cast_nullable_to_non_nullable
@@ -74,7 +78,10 @@ as DateTime,note: freezed == note ? _self.note : note // ignore: cast_nullable_t
 as String?,merchant: freezed == merchant ? _self.merchant : merchant // ignore: cast_nullable_to_non_nullable
 as String?,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as TransactionSource,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as TransactionStatus,
+as TransactionStatus,transferAccountId: freezed == transferAccountId ? _self.transferAccountId : transferAccountId // ignore: cast_nullable_to_non_nullable
+as int?,importHash: freezed == importHash ? _self.importHash : importHash // ignore: cast_nullable_to_non_nullable
+as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -159,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int accountId,  int? categoryId,  int amountMinor,  EntryType type,  DateTime date,  String? note,  String? merchant,  TransactionSource source,  TransactionStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int accountId,  int? categoryId,  int amountMinor,  EntryType type,  DateTime date,  String? note,  String? merchant,  TransactionSource source,  TransactionStatus status,  int? transferAccountId,  String? importHash,  DateTime? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Transaction() when $default != null:
-return $default(_that.id,_that.accountId,_that.categoryId,_that.amountMinor,_that.type,_that.date,_that.note,_that.merchant,_that.source,_that.status);case _:
+return $default(_that.id,_that.accountId,_that.categoryId,_that.amountMinor,_that.type,_that.date,_that.note,_that.merchant,_that.source,_that.status,_that.transferAccountId,_that.importHash,_that.createdAt);case _:
   return orElse();
 
 }
@@ -180,10 +187,10 @@ return $default(_that.id,_that.accountId,_that.categoryId,_that.amountMinor,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int accountId,  int? categoryId,  int amountMinor,  EntryType type,  DateTime date,  String? note,  String? merchant,  TransactionSource source,  TransactionStatus status)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int accountId,  int? categoryId,  int amountMinor,  EntryType type,  DateTime date,  String? note,  String? merchant,  TransactionSource source,  TransactionStatus status,  int? transferAccountId,  String? importHash,  DateTime? createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _Transaction():
-return $default(_that.id,_that.accountId,_that.categoryId,_that.amountMinor,_that.type,_that.date,_that.note,_that.merchant,_that.source,_that.status);case _:
+return $default(_that.id,_that.accountId,_that.categoryId,_that.amountMinor,_that.type,_that.date,_that.note,_that.merchant,_that.source,_that.status,_that.transferAccountId,_that.importHash,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +207,10 @@ return $default(_that.id,_that.accountId,_that.categoryId,_that.amountMinor,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int accountId,  int? categoryId,  int amountMinor,  EntryType type,  DateTime date,  String? note,  String? merchant,  TransactionSource source,  TransactionStatus status)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int accountId,  int? categoryId,  int amountMinor,  EntryType type,  DateTime date,  String? note,  String? merchant,  TransactionSource source,  TransactionStatus status,  int? transferAccountId,  String? importHash,  DateTime? createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Transaction() when $default != null:
-return $default(_that.id,_that.accountId,_that.categoryId,_that.amountMinor,_that.type,_that.date,_that.note,_that.merchant,_that.source,_that.status);case _:
+return $default(_that.id,_that.accountId,_that.categoryId,_that.amountMinor,_that.type,_that.date,_that.note,_that.merchant,_that.source,_that.status,_that.transferAccountId,_that.importHash,_that.createdAt);case _:
   return null;
 
 }
@@ -215,10 +222,11 @@ return $default(_that.id,_that.accountId,_that.categoryId,_that.amountMinor,_tha
 
 
 class _Transaction implements Transaction {
-  const _Transaction({required this.id, required this.accountId, this.categoryId, required this.amountMinor, required this.type, required this.date, this.note, this.merchant, this.source = TransactionSource.manual, this.status = TransactionStatus.confirmed});
+  const _Transaction({required this.id, required this.accountId, this.categoryId, required this.amountMinor, required this.type, required this.date, this.note, this.merchant, this.source = TransactionSource.manual, this.status = TransactionStatus.confirmed, this.transferAccountId, this.importHash, this.createdAt});
   
 
 @override final  int id;
+/// Счёт операции; у перевода — со счёта.
 @override final  int accountId;
 @override final  int? categoryId;
 @override final  int amountMinor;
@@ -228,6 +236,12 @@ class _Transaction implements Transaction {
 @override final  String? merchant;
 @override@JsonKey() final  TransactionSource source;
 @override@JsonKey() final  TransactionStatus status;
+/// Перевод: на какой счёт.
+@override final  int? transferAccountId;
+/// Хэш импорта или автозаписи (защита от дублей); при правке не меняется.
+@override final  String? importHash;
+/// Когда запись появилась в базе (`null` — ещё не сохранена).
+@override final  DateTime? createdAt;
 
 /// Create a copy of Transaction
 /// with the given fields replaced by the non-null parameter values.
@@ -239,16 +253,16 @@ _$TransactionCopyWith<_Transaction> get copyWith => __$TransactionCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Transaction&&(identical(other.id, id) || other.id == id)&&(identical(other.accountId, accountId) || other.accountId == accountId)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.amountMinor, amountMinor) || other.amountMinor == amountMinor)&&(identical(other.type, type) || other.type == type)&&(identical(other.date, date) || other.date == date)&&(identical(other.note, note) || other.note == note)&&(identical(other.merchant, merchant) || other.merchant == merchant)&&(identical(other.source, source) || other.source == source)&&(identical(other.status, status) || other.status == status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Transaction&&(identical(other.id, id) || other.id == id)&&(identical(other.accountId, accountId) || other.accountId == accountId)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.amountMinor, amountMinor) || other.amountMinor == amountMinor)&&(identical(other.type, type) || other.type == type)&&(identical(other.date, date) || other.date == date)&&(identical(other.note, note) || other.note == note)&&(identical(other.merchant, merchant) || other.merchant == merchant)&&(identical(other.source, source) || other.source == source)&&(identical(other.status, status) || other.status == status)&&(identical(other.transferAccountId, transferAccountId) || other.transferAccountId == transferAccountId)&&(identical(other.importHash, importHash) || other.importHash == importHash)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,accountId,categoryId,amountMinor,type,date,note,merchant,source,status);
+int get hashCode => Object.hash(runtimeType,id,accountId,categoryId,amountMinor,type,date,note,merchant,source,status,transferAccountId,importHash,createdAt);
 
 @override
 String toString() {
-  return 'Transaction(id: $id, accountId: $accountId, categoryId: $categoryId, amountMinor: $amountMinor, type: $type, date: $date, note: $note, merchant: $merchant, source: $source, status: $status)';
+  return 'Transaction(id: $id, accountId: $accountId, categoryId: $categoryId, amountMinor: $amountMinor, type: $type, date: $date, note: $note, merchant: $merchant, source: $source, status: $status, transferAccountId: $transferAccountId, importHash: $importHash, createdAt: $createdAt)';
 }
 
 
@@ -259,7 +273,7 @@ abstract mixin class _$TransactionCopyWith<$Res> implements $TransactionCopyWith
   factory _$TransactionCopyWith(_Transaction value, $Res Function(_Transaction) _then) = __$TransactionCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int accountId, int? categoryId, int amountMinor, EntryType type, DateTime date, String? note, String? merchant, TransactionSource source, TransactionStatus status
+ int id, int accountId, int? categoryId, int amountMinor, EntryType type, DateTime date, String? note, String? merchant, TransactionSource source, TransactionStatus status, int? transferAccountId, String? importHash, DateTime? createdAt
 });
 
 
@@ -276,7 +290,7 @@ class __$TransactionCopyWithImpl<$Res>
 
 /// Create a copy of Transaction
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? accountId = null,Object? categoryId = freezed,Object? amountMinor = null,Object? type = null,Object? date = null,Object? note = freezed,Object? merchant = freezed,Object? source = null,Object? status = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? accountId = null,Object? categoryId = freezed,Object? amountMinor = null,Object? type = null,Object? date = null,Object? note = freezed,Object? merchant = freezed,Object? source = null,Object? status = null,Object? transferAccountId = freezed,Object? importHash = freezed,Object? createdAt = freezed,}) {
   return _then(_Transaction(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,accountId: null == accountId ? _self.accountId : accountId // ignore: cast_nullable_to_non_nullable
@@ -288,7 +302,10 @@ as DateTime,note: freezed == note ? _self.note : note // ignore: cast_nullable_t
 as String?,merchant: freezed == merchant ? _self.merchant : merchant // ignore: cast_nullable_to_non_nullable
 as String?,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as TransactionSource,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as TransactionStatus,
+as TransactionStatus,transferAccountId: freezed == transferAccountId ? _self.transferAccountId : transferAccountId // ignore: cast_nullable_to_non_nullable
+as int?,importHash: freezed == importHash ? _self.importHash : importHash // ignore: cast_nullable_to_non_nullable
+as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 

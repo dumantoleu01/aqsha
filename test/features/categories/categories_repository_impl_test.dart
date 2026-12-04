@@ -16,10 +16,12 @@ void main() {
   tearDown(() => db.close());
 
   test('watchCategories фильтрует по типу', () async {
-    final List<Category> expense =
-        await repo.watchCategories(type: EntryType.expense).first;
-    final List<Category> income =
-        await repo.watchCategories(type: EntryType.income).first;
+    final List<Category> expense = await repo
+        .watchCategories(type: EntryType.expense)
+        .first;
+    final List<Category> income = await repo
+        .watchCategories(type: EntryType.income)
+        .first;
 
     expect(expense, isNotEmpty);
     expect(income, isNotEmpty);
@@ -40,5 +42,53 @@ void main() {
     await repo.archiveCategory(id);
     all = await repo.watchCategories().first;
     expect(all.any((Category c) => c.id == id), isFalse);
+  });
+
+  test('архивная категория — в своём списке и восстанавливается', () async {
+    final int id = await repo.createCategory(
+      nameKk: 'Той',
+      nameRu: 'Той',
+      type: EntryType.expense,
+    );
+    await repo.archiveCategory(id);
+
+    final List<Category> archived = await repo.watchArchivedCategories().first;
+    expect(archived.map((Category c) => c.id), <int>[id]);
+    expect(archived.single.isArchived, isTrue);
+
+    await repo.restoreCategory(id);
+    expect(await repo.watchArchivedCategories().first, isEmpty);
+    expect(
+      (await repo.watchCategories().first).any((Category c) => c.id == id),
+      isTrue,
+    );
+  });
+
+  test('правка категории: имена, значок и цвет; findCategory', () async {
+    final int id = await repo.createCategory(
+      nameKk: 'Тест',
+      nameRu: 'Тест',
+      type: EntryType.expense,
+      iconCodePoint: 1,
+      colorValue: 2,
+    );
+    final Category original = (await repo.findCategory(id))!;
+
+    await repo.updateCategory(
+      original.copyWith(
+        nameKk: 'Той-томалақ',
+        nameRu: 'Тои',
+        iconCodePoint: 3,
+        colorValue: 4,
+      ),
+    );
+
+    final Category edited = (await repo.findCategory(id))!;
+    expect(
+      (edited.nameKk, edited.nameRu, edited.iconCodePoint, edited.colorValue),
+      ('Той-томалақ', 'Тои', 3, 4),
+    );
+    expect(edited.type, EntryType.expense);
+    expect(await repo.findCategory(-1), isNull);
   });
 }

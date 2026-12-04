@@ -1,4 +1,5 @@
 import 'package:aqsha/core/database/app_database.dart';
+import 'package:aqsha/core/enums.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -9,7 +10,7 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('миграция 2 → 3: схема совпадает с эталоном, данные на месте', () async {
+  test('миграция 2 → 4: схема совпадает с эталоном, данные на месте', () async {
     final InitializedSchema schema = await verifier.schemaAt(2);
     schema.rawDatabase.execute(
       "INSERT INTO accounts (name, type) VALUES ('Kaspi Gold', 1)",
@@ -20,11 +21,32 @@ void main() {
     );
 
     final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
 
     expect(await db.select(db.accounts).get(), hasLength(1));
     expect(await db.select(db.merchantRules).get(), isEmpty);
     expect(await db.select(db.sourceAccounts).get(), isEmpty);
+    await db.close();
+  });
+
+  test('миграция 3 → 4: колонка перевода, старые операции на месте', () async {
+    final InitializedSchema schema = await verifier.schemaAt(3);
+    schema.rawDatabase
+      ..execute("INSERT INTO accounts (name, type) VALUES ('Kaspi Gold', 1)")
+      ..execute(
+        'INSERT INTO transactions (account_id, amount_minor, type, date, '
+        "source, import_hash) VALUES (1, 350000, 1, 1764806400, 1, 'cap:A')",
+      );
+
+    final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
+    await verifier.migrateAndValidate(db, 4);
+
+    final TransactionRow old = await db.select(db.transactions).getSingle();
+    expect(old.amountMinor, 350000);
+    expect(old.type, EntryType.expense);
+    expect(old.source, TransactionSource.autoPush);
+    expect(old.importHash, 'cap:A');
+    expect(old.transferAccountId, isNull);
     await db.close();
   });
 }

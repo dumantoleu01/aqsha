@@ -87,4 +87,27 @@ void main() {
       expect(usage, <int, int>{food: 2});
     },
   );
+
+  test('countConfirmedByCategory: перевод не считается расходом', () async {
+    final int cash = await db
+        .into(db.accounts)
+        .insert(
+          AccountsCompanion.insert(name: 'Наличные', type: AccountType.cash),
+        );
+    await add(DateTime(2026, 12, 1), categoryId: food);
+    await repo.createTransaction(
+      accountId: accountId,
+      transferAccountId: cash,
+      categoryId: food,
+      amountMinor: 1000,
+      type: EntryType.transfer,
+      date: DateTime(2026, 12, 2),
+    );
+
+    final Map<int, int> usage = await repo.countConfirmedByCategory(
+      since: DateTime(2026, 11),
+      type: EntryType.expense,
+    );
+    expect(usage, <int, int>{food: 1});
+  });
 }

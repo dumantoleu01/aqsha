@@ -15,6 +15,8 @@ import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart'
     as _i361;
 import 'package:aqsha/features/accounts/domain/accounts_repository.dart'
     as _i1043;
+import 'package:aqsha/features/accounts/presentation/cubit/account_form_cubit.dart'
+    as _i938;
 import 'package:aqsha/features/accounts/presentation/cubit/accounts_cubit.dart'
     as _i980;
 import 'package:aqsha/features/backup/data/backup_service.dart' as _i107;
@@ -65,6 +67,8 @@ import 'package:aqsha/features/categories/domain/categories_repository.dart'
     as _i1041;
 import 'package:aqsha/features/categories/presentation/cubit/categories_cubit.dart'
     as _i226;
+import 'package:aqsha/features/categories/presentation/cubit/category_form_cubit.dart'
+    as _i988;
 import 'package:aqsha/features/dashboard/data/analytics_repository_impl.dart'
     as _i808;
 import 'package:aqsha/features/dashboard/domain/analytics_repository.dart'
@@ -90,8 +94,12 @@ import 'package:aqsha/features/sync/data/in_memory_sync_service.dart' as _i13;
 import 'package:aqsha/features/sync/domain/sync_service.dart' as _i561;
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart'
     as _i537;
+import 'package:aqsha/features/transactions/domain/bulk_edit_transactions.dart'
+    as _i930;
 import 'package:aqsha/features/transactions/domain/transactions_repository.dart'
     as _i1058;
+import 'package:aqsha/features/transactions/presentation/cubit/transaction_form_cubit.dart'
+    as _i746;
 import 'package:aqsha/features/transactions/presentation/cubit/transactions_cubit.dart'
     as _i715;
 import 'package:get_it/get_it.dart' as _i174;
@@ -142,6 +150,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i226.CategoriesCubit>(
       () => _i226.CategoriesCubit(gh<_i1041.CategoriesRepository>()),
     );
+    gh.factory<_i988.CategoryFormCubit>(
+      () => _i988.CategoryFormCubit(gh<_i1041.CategoriesRepository>()),
+    );
     gh.lazySingleton<_i553.CaptureInboxSource>(
       () => _i553.CaptureInboxSource(gh<_i733.CaptureDirectory>()),
     );
@@ -159,6 +170,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i425.FindImportDuplicates>(
       () => _i425.FindImportDuplicates(gh<_i1058.TransactionsRepository>()),
+    );
+    gh.lazySingleton<_i930.BulkEditTransactions>(
+      () => _i930.BulkEditTransactions(gh<_i1058.TransactionsRepository>()),
     );
     gh.lazySingleton<_i194.BudgetsRepository>(
       () => _i365.BudgetsRepositoryImpl(gh<_i633.AppDatabase>()),
@@ -218,9 +232,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1031.MerchantRulesRepository>(),
       ),
     );
-    gh.factory<_i715.TransactionsCubit>(
-      () => _i715.TransactionsCubit(gh<_i1058.TransactionsRepository>()),
-    );
     gh.lazySingleton<_i778.SaveCapturedPayment>(
       () => _i778.SaveCapturedPayment(
         gh<_i1058.TransactionsRepository>(),
@@ -241,8 +252,26 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1046.CaptureSettingsRepository>(),
       ),
     );
+    gh.factory<_i746.TransactionFormCubit>(
+      () => _i746.TransactionFormCubit(
+        gh<_i1058.TransactionsRepository>(),
+        gh<_i1043.AccountsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+      ),
+    );
+    gh.factory<_i938.AccountFormCubit>(
+      () => _i938.AccountFormCubit(gh<_i1043.AccountsRepository>()),
+    );
     gh.factory<_i980.AccountsCubit>(
       () => _i980.AccountsCubit(gh<_i1043.AccountsRepository>()),
+    );
+    gh.factory<_i715.TransactionsCubit>(
+      () => _i715.TransactionsCubit(
+        gh<_i1058.TransactionsRepository>(),
+        gh<_i930.BulkEditTransactions>(),
+        gh<_i1043.AccountsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+      ),
     );
     gh.lazySingleton<_i624.IosCaptureSync>(
       () => _i624.IosCaptureSync(

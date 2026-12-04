@@ -20,6 +20,13 @@ abstract class TransactionListItem with _$TransactionListItem {
     String? note,
     String? merchant,
 
+    /// Счёт операции (у перевода — откуда).
+    int? accountId,
+
+    /// Перевод: куда (id и имя счёта-получателя).
+    int? transferAccountId,
+    String? transferAccountName,
+
     /// Категория операции (у черновика — подсказанная).
     int? categoryId,
     @Default(TransactionSource.manual) TransactionSource source,
@@ -33,10 +40,15 @@ abstract class TransactionListItem with _$TransactionListItem {
 
   bool get isExpense => type == EntryType.expense;
 
+  bool get isTransfer => type == EntryType.transfer;
+
   String? categoryName(String languageCode) =>
       languageCode == 'kk' ? categoryNameKk : categoryNameRu;
 
-  /// Что показать заголовком строки: категория → мерчант → заметка → «—».
-  String title(String languageCode) =>
-      categoryName(languageCode) ?? merchant ?? note ?? '—';
+  /// Что показать заголовком строки. Перевод — «со счёта → на счёт»;
+  /// остальное — категория → мерчант → заметка → «—».
+  String title(String languageCode) {
+    if (isTransfer) return '$accountName → ${transferAccountName ?? '—'}';
+    return categoryName(languageCode) ?? merchant ?? note ?? '—';
+  }
 }

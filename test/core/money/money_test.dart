@@ -28,4 +28,25 @@ void main() {
     expect(const Money(-249).roundedToMajor().minorUnits, -200);
     expect(const Money(49).roundedToMajor().minorUnits, 0);
   });
+
+  test('tryParse: ввод суммы в форме — пробелы, запятая, мусор', () {
+    expect(Money.tryParse('3500')?.minorUnits, 350000);
+    expect(Money.tryParse(' 3 500,5 ')?.minorUnits, 350050);
+    expect(Money.tryParse('1\u00A0200.25')?.minorUnits, 120025);
+    expect(Money.tryParse(''), isNull);
+    expect(Money.tryParse('abc'), isNull);
+  });
+
+  test('inputText: сумма для поля ввода — без группировки и лишних нулей', () {
+    expect(const Money(350000).inputText, '3500');
+    expect(const Money(350050).inputText, '3500.5');
+    expect(const Money(120025).inputText, '1200.25');
+  });
+
+  test('formatSigned: знак отдельно, сумма по модулю; ноль без знака', () {
+    String norm(String s) => s.replaceAll(RegExp(r'\s'), ' ');
+    expect(norm(const Money(-475000).formatSigned()), '− 4 750 ₸');
+    expect(norm(const Money(125000).formatSigned()), '+ 1 250 ₸');
+    expect(norm(Money.zero.formatSigned()), '0 ₸');
+  });
 }

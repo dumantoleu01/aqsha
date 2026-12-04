@@ -20,12 +20,14 @@ import 'dart:ui' as ui;
 
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/di/injection.dart';
+import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/core/locale/locale_cubit.dart';
 import 'package:aqsha/core/router/app_router.dart';
 import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/skin_cubit.dart';
 import 'package:aqsha/core/theme/theme_cubit.dart';
 import 'package:aqsha/main.dart';
+import 'package:drift/drift.dart' hide Column;
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -71,6 +73,7 @@ void main() {
         appRouter.go('/settings/skin');
         await _settle(tester);
         await _capture(tester, dir, '03-style');
+        await _captureEditing(tester, dir);
         debugDisableShadows = true;
 
         appRouter.go('/dashboard');
@@ -86,6 +89,43 @@ void main() {
   tearDownAll(() {
     if (_enabled) debugPrint('Шрифты: ${_loadedFonts.join(', ')}');
   });
+}
+
+/// Этап 8, фаза A: правка операции и перевода, режим выбора, правка счёта.
+Future<void> _captureEditing(WidgetTester tester, String dir) async {
+  final AppDatabase db = getIt<AppDatabase>();
+  Future<int> idOf(EntryType type) async => (await tester.runAsync(
+    () =>
+        (db.select(db.transactions)
+              ..where(($TransactionsTable t) => t.type.equalsValue(type))
+              ..orderBy(<OrderClauseGenerator<$TransactionsTable>>[
+                ($TransactionsTable t) =>
+                    OrderingTerm(expression: t.date, mode: OrderingMode.desc),
+              ])
+              ..limit(1))
+            .getSingle(),
+  ))!.id;
+
+  appRouter.go('/transactions/${await idOf(EntryType.expense)}');
+  await _settle(tester);
+  await _capture(tester, dir, '04-tx-edit');
+  appRouter.go('/transactions/${await idOf(EntryType.transfer)}');
+  await _settle(tester);
+  await _capture(tester, dir, '05-tx-transfer');
+
+  appRouter.go('/transactions');
+  await _settle(tester);
+  await tester.longPress(find.text('Kaspi Gold → Наличные'));
+  await tester.pump();
+  await tester.tap(find.byType(ListTile).at(1));
+  await _settle(tester);
+  await _capture(tester, dir, '06-selection');
+  await tester.tap(find.byIcon(Icons.close));
+  await _settle(tester);
+
+  appRouter.go('/settings/accounts/1');
+  await _settle(tester);
+  await _capture(tester, dir, '07-account-edit');
 }
 
 /// Зависимости приложения на in-memory БД с данными сида.
@@ -131,9 +171,13 @@ void _phone(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
-/// Данные из БД приходят асинхронно; дальше — до конца анимаций.
+/// Данные из БД приходят асинхронно (разовым запросам drift нужен
+/// настоящий тик), дальше — до конца анимаций.
 Future<void> _settle(WidgetTester tester) async {
   for (int i = 0; i < 5; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
     await tester.pump(const Duration(milliseconds: 100));
   }
   await tester.pumpAndSettle();

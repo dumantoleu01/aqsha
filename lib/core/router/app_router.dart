@@ -39,9 +39,12 @@ final GoRouter appRouter = GoRouter(
           const OnboardingScreen(),
     ),
     StatefulShellRoute.indexedStack(
-      builder: (BuildContext context, GoRouterState state,
-              StatefulNavigationShell navigationShell) =>
-          AppShell(navigationShell: navigationShell),
+      builder:
+          (
+            BuildContext context,
+            GoRouterState state,
+            StatefulNavigationShell navigationShell,
+          ) => AppShell(navigationShell: navigationShell),
       branches: <StatefulShellBranch>[
         StatefulShellBranch(
           routes: <RouteBase>[
@@ -64,6 +67,7 @@ final GoRouter appRouter = GoRouter(
                   builder: (BuildContext context, GoRouterState state) =>
                       const TransactionFormScreen(),
                 ),
+                _transactionEditRoute(':id'),
               ],
             ),
           ],
@@ -101,6 +105,11 @@ final GoRouter appRouter = GoRouter(
                       builder: (BuildContext context, GoRouterState state) =>
                           const AccountFormScreen(),
                     ),
+                    GoRoute(
+                      path: ':id',
+                      builder: (BuildContext context, GoRouterState state) =>
+                          AccountFormScreen(accountId: _id(state)),
+                    ),
                   ],
                 ),
                 GoRoute(
@@ -112,6 +121,11 @@ final GoRouter appRouter = GoRouter(
                       path: 'new',
                       builder: (BuildContext context, GoRouterState state) =>
                           const CategoryFormScreen(),
+                    ),
+                    GoRoute(
+                      path: ':id',
+                      builder: (BuildContext context, GoRouterState state) =>
+                          CategoryFormScreen(categoryId: _id(state)),
                     ),
                   ],
                 ),
@@ -135,6 +149,9 @@ final GoRouter appRouter = GoRouter(
                       builder: (BuildContext context, GoRouterState state) =>
                           const MerchantRulesScreen(),
                     ),
+                    // Правка оплаты из «Новых оплат» — в своей ветке, чтобы
+                    // «Назад» вернул к оплатам.
+                    _transactionEditRoute('payment/:id'),
                   ],
                 ),
                 GoRoute(
@@ -155,3 +172,12 @@ final GoRouter appRouter = GoRouter(
     ),
   ],
 );
+
+/// Правка операции: `/transactions/:id` и `/settings/capture/payment/:id`.
+GoRoute _transactionEditRoute(String path) => GoRoute(
+  path: path,
+  builder: (BuildContext context, GoRouterState state) =>
+      TransactionFormScreen(transactionId: _id(state)),
+);
+
+int _id(GoRouterState state) => int.parse(state.pathParameters['id']!);

@@ -8,6 +8,8 @@ part 'transaction.freezed.dart';
 abstract class Transaction with _$Transaction {
   const factory Transaction({
     required int id,
+
+    /// Счёт операции; у перевода — со счёта.
     required int accountId,
     int? categoryId,
     required int amountMinor,
@@ -17,5 +19,14 @@ abstract class Transaction with _$Transaction {
     String? merchant,
     @Default(TransactionSource.manual) TransactionSource source,
     @Default(TransactionStatus.confirmed) TransactionStatus status,
+
+    /// Перевод: на какой счёт.
+    int? transferAccountId,
+
+    /// Хэш импорта или автозаписи (защита от дублей); при правке не меняется.
+    String? importHash,
+
+    /// Когда запись появилась в базе (`null` — ещё не сохранена).
+    DateTime? createdAt,
   }) = _Transaction;
 }

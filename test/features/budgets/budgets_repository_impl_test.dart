@@ -23,20 +23,23 @@ void main() {
     final int catA = expenses[0].id;
     final int catB = expenses[1].id;
 
-    final int accountId = await db.into(db.accounts).insert(
+    final int accountId = await db
+        .into(db.accounts)
+        .insert(
           AccountsCompanion.insert(name: 'Касса', type: AccountType.cash),
         );
 
-    Future<void> addExpense(int categoryId, int amount, DateTime date) =>
-        db.into(db.transactions).insert(
-              TransactionsCompanion.insert(
-                accountId: accountId,
-                categoryId: Value<int?>(categoryId),
-                amountMinor: amount,
-                type: EntryType.expense,
-                date: date,
-              ),
-            );
+    Future<void> addExpense(int categoryId, int amount, DateTime date) => db
+        .into(db.transactions)
+        .insert(
+          TransactionsCompanion.insert(
+            accountId: accountId,
+            categoryId: Value<int?>(categoryId),
+            amountMinor: amount,
+            type: EntryType.expense,
+            date: date,
+          ),
+        );
 
     final DateTime now = DateTime.now();
     final DateTime lastMonth = DateTime(now.year, now.month - 1, 15);
@@ -61,7 +64,9 @@ void main() {
     final int catId = (await db.select(db.categories).get())
         .firstWhere((CategoryRow c) => c.type == EntryType.expense)
         .id;
-    final int accountId = await db.into(db.accounts).insert(
+    final int accountId = await db
+        .into(db.accounts)
+        .insert(
           AccountsCompanion.insert(name: 'Касса', type: AccountType.cash),
         );
     await repo.createBudget(
@@ -69,7 +74,9 @@ void main() {
       period: BudgetPeriod.month,
       limitMinor: 10000,
     );
-    await db.into(db.transactions).insert(
+    await db
+        .into(db.transactions)
+        .insert(
           TransactionsCompanion.insert(
             accountId: accountId,
             categoryId: Value<int?>(catId),
@@ -81,5 +88,40 @@ void main() {
 
     final List<BudgetProgress> budgets = await repo.watchBudgets().first;
     expect(budgets.single.isOver, isTrue);
+  });
+
+  test('перевод с категорией бюджета в траты бюджета не входит', () async {
+    final int food = (await db.select(db.categories).get())
+        .firstWhere((CategoryRow c) => c.type == EntryType.expense)
+        .id;
+    final int gold = await db
+        .into(db.accounts)
+        .insert(
+          AccountsCompanion.insert(name: 'Kaspi Gold', type: AccountType.card),
+        );
+    final int cash = await db
+        .into(db.accounts)
+        .insert(
+          AccountsCompanion.insert(name: 'Наличные', type: AccountType.cash),
+        );
+    await repo.createBudget(
+      categoryId: food,
+      period: BudgetPeriod.month,
+      limitMinor: 100000,
+    );
+    await db
+        .into(db.transactions)
+        .insert(
+          TransactionsCompanion.insert(
+            accountId: gold,
+            transferAccountId: Value<int?>(cash),
+            categoryId: Value<int?>(food),
+            amountMinor: 40000,
+            type: EntryType.transfer,
+            date: DateTime.now(),
+          ),
+        );
+
+    expect((await repo.watchBudgets().first).single.spentMinor, 0);
   });
 }

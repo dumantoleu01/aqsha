@@ -23,6 +23,7 @@ import 'package:aqsha/features/dashboard/presentation/cubit/dashboard_cubit.dart
 import 'package:aqsha/features/dashboard/presentation/cubit/month_overview_cubit.dart';
 import 'package:aqsha/features/settings/presentation/skin_screen.dart';
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
+import 'package:aqsha/features/transactions/domain/bulk_edit_transactions.dart';
 import 'package:aqsha/features/transactions/domain/transactions_repository.dart';
 import 'package:aqsha/features/transactions/presentation/cubit/transactions_cubit.dart';
 import 'package:aqsha/main.dart';
@@ -50,7 +51,10 @@ void main() {
           () => BudgetsRepositoryImpl(getIt()))
       ..registerFactory<AccountsCubit>(() => AccountsCubit(getIt()))
       ..registerFactory<CategoriesCubit>(() => CategoriesCubit(getIt()))
-      ..registerFactory<TransactionsCubit>(() => TransactionsCubit(getIt()))
+      ..registerLazySingleton<BulkEditTransactions>(
+          () => BulkEditTransactions(getIt()))
+      ..registerFactory<TransactionsCubit>(
+          () => TransactionsCubit(getIt(), getIt(), getIt(), getIt()))
       ..registerFactory<BudgetsCubit>(() => BudgetsCubit(getIt()))
       ..registerFactory<DashboardCubit>(() => DashboardCubit(getIt(), getIt()))
       ..registerFactory<MonthOverviewCubit>(

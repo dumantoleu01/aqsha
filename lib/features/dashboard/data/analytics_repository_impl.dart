@@ -19,6 +19,8 @@ class AnalyticsRepositoryImpl implements AnalyticsRepository {
         (_db.select(_db.transactions)
               ..where(($TransactionsTable t) =>
                   t.status.equalsValue(TransactionStatus.confirmed) &
+                  // Перевод между своими счетами — не доход и не расход.
+                  t.type.isNotValue(EntryType.transfer.index) &
                   t.date.isBiggerOrEqualValue(from) &
                   t.date.isSmallerThanValue(to)))
             .join(<Join<HasResultSet, dynamic>>[

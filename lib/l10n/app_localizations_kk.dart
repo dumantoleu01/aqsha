@@ -723,4 +723,139 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get mpNoCategory => 'санат жойылған';
+
+  @override
+  String get entryTransfer => 'Аударым';
+
+  @override
+  String get undo => 'Болдырмау';
+
+  @override
+  String get archive => 'Мұрағатқа';
+
+  @override
+  String get restore => 'Қалпына келтіру';
+
+  @override
+  String get archiveSection => 'Мұрағат';
+
+  @override
+  String get txEdit => 'Операция';
+
+  @override
+  String get txFromAccount => 'Қай шоттан';
+
+  @override
+  String get txToAccount => 'Қай шотқа';
+
+  @override
+  String get txNeedSecondAccount => 'Аударым үшін екінші шот керек';
+
+  @override
+  String get txSameAccounts => 'Әртүрлі шоттарды таңдаңыз';
+
+  @override
+  String get txDate => 'Күні';
+
+  @override
+  String get txDeleteTitle => 'Операцияны жою керек пе?';
+
+  @override
+  String get txNotFound => 'Операция жойылған';
+
+  @override
+  String txDeleted(int count) {
+    return 'Жойылған операциялар: $count';
+  }
+
+  @override
+  String txSelected(int count) {
+    return 'Таңдалды: $count';
+  }
+
+  @override
+  String get txSelectDay => 'Күнді таңдау';
+
+  @override
+  String txDeleteSelectedTitle(int count) {
+    return 'Операцияларды ($count) жою керек пе?';
+  }
+
+  @override
+  String txChanged(int count) {
+    return 'Өзгертілген операциялар: $count';
+  }
+
+  @override
+  String get txMixedTypes =>
+      'Санатты ауыстыру үшін тек шығыстарды немесе тек кірістерді таңдаңыз';
+
+  @override
+  String get txPickAccount => 'Шотты таңдаңыз';
+
+  @override
+  String get accEdit => 'Шот';
+
+  @override
+  String get accArchived =>
+      'Шот мұрағатта: формаларда жоқ, бұрынғы операциялары сақталады.';
+
+  @override
+  String get accNotFound => 'Шот табылмады';
+
+  @override
+  String get catEdit => 'Санат';
+
+  @override
+  String get catArchived =>
+      'Санат мұрағатта: формаларда жоқ, бұрынғы операциялары сақталады.';
+
+  @override
+  String get catNotFound => 'Санат табылмады';
+
+  @override
+  String get catTypeFixed => 'Сақталған санаттың түрі өзгермейді';
+
+  @override
+  String txSelectedSum(String amount) {
+    return 'сомасы $amount';
+  }
+
+  @override
+  String get txSelectAll => 'Барлығы';
+
+  @override
+  String get txDeleteButton => 'Операцияны жою';
+
+  @override
+  String get txTransferHint =>
+      'Аударым шығыс пен кіріске кірмейді — тек шоттардың қалдығы өзгереді.';
+
+  @override
+  String txBalanceAfter(String amount) {
+    return 'кейін: $amount';
+  }
+
+  @override
+  String get txAutoRecorded => 'автоматты түрде жазылды';
+
+  @override
+  String get txSwapAccounts => 'Шоттардың орнын ауыстыру';
+
+  @override
+  String get accBalanceNow => 'Қазіргі қалдық';
+
+  @override
+  String get accArchiveHint =>
+      'Шот таңдаудан жоғалады, ал оның операциялары тарихта және есептерде қалады. Қайтару — «Шоттар → Мұрағат».';
+
+  @override
+  String get catArchiveHint =>
+      'Санат таңдаудан жоғалады, ал оның операциялары тарихта және есептерде қалады. Қайтару — «Санаттар → Мұрағат».';
+
+  @override
+  String get txNoteLabel => 'Ескертпе';
+
+  @override
+  String get optional => 'міндетті емес';
 }

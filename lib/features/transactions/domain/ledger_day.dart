@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../core/enums.dart';
 import 'transaction_list_item.dart';
 
 part 'ledger_day.freezed.dart';
@@ -15,13 +16,20 @@ abstract class LedgerDay with _$LedgerDay {
     required List<TransactionListItem> items,
   }) = _LedgerDay;
 
-  /// Итог дня: доходы плюс, расходы минус, в тиынах.
-  int get netMinor => items.fold(
-    0,
-    (int sum, TransactionListItem i) =>
-        i.isExpense ? sum - i.amountMinor : sum + i.amountMinor,
-  );
+  /// Итог дня (см. [netMinorOf]).
+  int get netMinor => netMinorOf(items);
 }
+
+/// Итог операций: доходы плюс, расходы минус, в тиынах. Переводы между
+/// своими счетами в итог не входят.
+int netMinorOf(Iterable<TransactionListItem> items) => items.fold(
+  0,
+  (int sum, TransactionListItem i) => switch (i.type) {
+    EntryType.income => sum + i.amountMinor,
+    EntryType.expense => sum - i.amountMinor,
+    EntryType.transfer => sum,
+  },
+);
 
 /// Лента [items] (свежие сверху), разбитая на дни подряд идущих дат.
 List<LedgerDay> groupLedgerByDay(List<TransactionListItem> items) {

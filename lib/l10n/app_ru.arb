@@ -298,5 +298,63 @@
   "@mpCategoryFor": {
     "placeholders": { "name": { "type": "String" } }
   },
-  "mpNoCategory": "категория удалена"
+  "mpNoCategory": "категория удалена",
+
+  "entryTransfer": "Перевод",
+  "undo": "Отменить",
+  "archive": "В архив",
+  "restore": "Восстановить",
+  "archiveSection": "Архив",
+  "txEdit": "Операция",
+  "txFromAccount": "Со счёта",
+  "txToAccount": "На счёт",
+  "txNeedSecondAccount": "Для перевода нужен второй счёт",
+  "txSameAccounts": "Выберите разные счета",
+  "txDate": "Дата",
+  "txDeleteTitle": "Удалить операцию?",
+  "txNotFound": "Операция уже удалена",
+  "txDeleted": "Удалено операций: {count}",
+  "@txDeleted": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "txSelected": "Выбрано: {count}",
+  "@txSelected": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "txSelectDay": "Выбрать день",
+  "txDeleteSelectedTitle": "Удалить операции ({count})?",
+  "@txDeleteSelectedTitle": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "txChanged": "Изменено операций: {count}",
+  "@txChanged": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "txMixedTypes": "Чтобы сменить категорию, выберите только расходы или только доходы",
+  "txPickAccount": "Выберите счёт",
+  "accEdit": "Счёт",
+  "accArchived": "Счёт в архиве: в формах его нет, старые операции остаются.",
+  "accNotFound": "Счёт не найден",
+  "catEdit": "Категория",
+  "catArchived": "Категория в архиве: в формах её нет, старые операции остаются.",
+  "catNotFound": "Категория не найдена",
+  "catTypeFixed": "Тип сохранённой категории не меняется",
+  "txSelectedSum": "на сумму {amount}",
+  "@txSelectedSum": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "txSelectAll": "Все",
+  "txDeleteButton": "Удалить операцию",
+  "txTransferHint": "Перевод не входит в расходы и доходы — меняются только остатки счетов.",
+  "txBalanceAfter": "после: {amount}",
+  "@txBalanceAfter": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "txAutoRecorded": "записано автоматически",
+  "txSwapAccounts": "Поменять счета местами",
+  "accBalanceNow": "Баланс сейчас",
+  "accArchiveHint": "Счёт исчезнет из выбора, а его операции останутся в истории и отчётах. Вернуть — «Счета → Архив».",
+  "catArchiveHint": "Категория исчезнет из выбора, а её операции останутся в истории и отчётах. Вернуть — «Категории → Архив».",
+  "txNoteLabel": "Заметка",
+  "optional": "необязательно"
 }

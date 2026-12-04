@@ -18,6 +18,7 @@ class CategoryAvatar extends StatelessWidget {
     this.iconSize,
     this.fallback,
     this.tile = false,
+    this.icon,
   });
 
   final int? iconCodePoint;
@@ -30,6 +31,9 @@ class CategoryAvatar extends StatelessWidget {
   /// Цвет категории без цвета; по умолчанию — `outline` схемы.
   final Color? fallback;
   final bool tile;
+
+  /// Свой значок вместо значка категории (например, у перевода).
+  final IconData? icon;
 
   /// Непрозрачность подложки (как в макете — 18 %).
   static const double tintAlpha = 0.18;
@@ -54,7 +58,7 @@ class CategoryAvatar extends StatelessWidget {
         color: solid ? color : color.withValues(alpha: tintAlpha),
       ),
       child: Icon(
-        CategoryVisuals.iconFromCodePoint(iconCodePoint),
+        icon ?? CategoryVisuals.iconFromCodePoint(iconCodePoint),
         size: iconSize ?? size * 0.52,
         color: solid ? skin.onCategory : color,
       ),

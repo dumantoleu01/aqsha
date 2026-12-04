@@ -14,11 +14,30 @@ class Money extends Equatable {
 
   static const Money zero = Money(0);
 
+  /// Сумма из ввода пользователя в тенге: «3 500,5» → 3 500,50 ₸. Пробелы
+  /// (и неразрывные) убираются, запятая — как точка; не число — `null`.
+  static Money? tryParse(String text, {String currency = 'KZT'}) {
+    final String cleaned = text
+        .replaceAll(RegExp(r'[\s\u00A0]'), '')
+        .replaceAll(',', '.');
+    final double? major = double.tryParse(cleaned);
+    return major == null ? null : Money.fromMajor(major, currency: currency);
+  }
+
   final int minorUnits;
   final String currency;
 
   /// Значение в тенге (для форматирования/отображения).
   double get major => minorUnits / 100;
+
+  /// Сумма для поля ввода: «3500», «3500.5» — без группировки и нулей.
+  String get inputText {
+    final int whole = minorUnits ~/ 100;
+    final int cents = minorUnits.abs() % 100;
+    if (cents == 0) return '$whole';
+    final String fraction = cents.toString().padLeft(2, '0');
+    return '$whole.${fraction.endsWith('0') ? fraction[0] : fraction}';
+  }
 
   bool get isNegative => minorUnits < 0;
   bool get isZero => minorUnits == 0;
@@ -51,6 +70,13 @@ class Money extends Equatable {
       decimalDigits: whole ? 0 : 2,
     );
     return formatter.format(major);
+  }
+
+  /// Со знаком через пробел: «− 4 750 ₸», «+ 1 250 ₸»; ноль — «0 ₸».
+  String formatSigned() {
+    final String abs = Money(minorUnits.abs(), currency: currency).format();
+    if (minorUnits == 0) return abs;
+    return '${minorUnits < 0 ? '− ' : '+ '}$abs';
   }
 
   void _assertSameCurrency(Money other) {

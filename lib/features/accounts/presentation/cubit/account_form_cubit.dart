@@ -1,0 +1,79 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
+
+import '../../../../core/enums.dart';
+import '../../../../core/money/money.dart';
+import '../../domain/account.dart';
+import '../../domain/accounts_repository.dart';
+import 'account_form_state.dart';
+
+/// Форма счёта: новый или правка, в архив и обратно.
+@injectable
+class AccountFormCubit extends Cubit<AccountFormState> {
+  AccountFormCubit(this._repo) : super(const AccountFormState.loading());
+
+  final AccountsRepository _repo;
+
+  /// [accountId] — правка этого счёта (в том числе архивного).
+  Future<void> load({int? accountId}) async {
+    if (accountId == null) {
+      return _emit(const AccountFormState.ready(type: AccountType.cash));
+    }
+    final Account? account = await _repo.findAccount(accountId);
+    _emit(
+      account == null
+          ? const AccountFormState.notFound()
+          : AccountFormState.ready(original: account, type: account.type),
+    );
+  }
+
+  void setType(AccountType type) {
+    final AccountFormState s = state;
+    if (s is AccountFormReady) emit(s.copyWith(type: type));
+  }
+
+  /// Пустой остаток — ноль.
+  Future<void> save({required String name, required String balanceText}) async {
+    final AccountFormState s = state;
+    if (s is! AccountFormReady || s.saving) return;
+    final String trimmed = name.trim();
+    if (trimmed.isEmpty) return emit(s.copyWith(nameMissing: true));
+    emit(s.copyWith(nameMissing: false, saving: true));
+    final int balance = Money.tryParse(balanceText)?.minorUnits ?? 0;
+    final Account? original = s.original;
+    if (original == null) {
+      await _repo.createAccount(
+        name: trimmed,
+        type: s.type,
+        currency: 'KZT',
+        initialBalanceMinor: balance,
+      );
+    } else {
+      await _repo.updateAccount(
+        original.copyWith(
+          name: trimmed,
+          type: s.type,
+          initialBalanceMinor: balance,
+        ),
+      );
+    }
+    _emit(const AccountFormState.done());
+  }
+
+  Future<void> archive() => _apply(_repo.archiveAccount);
+
+  Future<void> restore() => _apply(_repo.restoreAccount);
+
+  Future<void> _apply(Future<void> Function(int id) action) async {
+    final AccountFormState s = state;
+    if (s is! AccountFormReady) return;
+    final Account? original = s.original;
+    if (original == null) return;
+    await action(original.id);
+    _emit(const AccountFormState.done());
+  }
+
+  void _emit(AccountFormState next) {
+    if (!isClosed) emit(next);
+  }
+}

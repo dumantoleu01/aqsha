@@ -105,4 +105,49 @@ void main() {
     await states;
     await c.close();
   });
+
+  test('перевод не меняет траты, остаток и «можно сегодня»', () async {
+    final int cash = await db
+        .into(db.accounts)
+        .insert(
+          AccountsCompanion.insert(name: 'Наличные', type: AccountType.cash),
+        );
+    await spend(DateTime(2026, 12, 2, 10), 400000);
+    await tx.createTransaction(
+      accountId: accountId,
+      transferAccountId: cash,
+      amountMinor: 5000000,
+      type: EntryType.transfer,
+      date: DateTime(2026, 12, 3, 12),
+    );
+
+    final MonthOverviewCubit c = cubit();
+    await expectLater(
+      c.stream,
+      emitsThrough(
+        loaded(spent: 400000, paceTarget: null, source: AllowanceSource.none),
+      ),
+    );
+    final MonthOverview o = (c.state as MonthOverviewLoaded).overview;
+    expect(o.daily.byDayMinor.take(4), <int>[0, 400000, 0, 0]);
+    expect(o.left.incomeMinor, 0);
+    await c.close();
+  });
+
+  test('трата задним числом — в своём дне месяца и в темпе', () async {
+    // Сегодня 4 декабря; трату 1 декабря записали только сейчас.
+    await spend(DateTime(2026, 12, 1, 18), 250000);
+
+    final MonthOverviewCubit c = cubit();
+    await expectLater(
+      c.stream,
+      emitsThrough(
+        loaded(spent: 250000, paceTarget: null, source: AllowanceSource.none),
+      ),
+    );
+    final MonthOverview o = (c.state as MonthOverviewLoaded).overview;
+    expect(o.daily.byDayMinor.take(4), <int>[250000, 0, 0, 0]);
+    expect(o.pace.cumulativeMinor, <int>[0, 250000, 250000, 250000, 250000]);
+    await c.close();
+  });
 }

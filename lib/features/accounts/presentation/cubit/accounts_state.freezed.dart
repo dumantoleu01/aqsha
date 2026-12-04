@@ -119,11 +119,11 @@ return loaded(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<Account> accounts)?  loaded,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<Account> accounts,  List<Account> archived)?  loaded,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case AccountsLoading() when loading != null:
 return loading();case AccountsLoaded() when loaded != null:
-return loaded(_that.accounts);case _:
+return loaded(_that.accounts,_that.archived);case _:
   return orElse();
 
 }
@@ -141,11 +141,11 @@ return loaded(_that.accounts);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<Account> accounts)  loaded,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<Account> accounts,  List<Account> archived)  loaded,}) {final _that = this;
 switch (_that) {
 case AccountsLoading():
 return loading();case AccountsLoaded():
-return loaded(_that.accounts);}
+return loaded(_that.accounts,_that.archived);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -159,11 +159,11 @@ return loaded(_that.accounts);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<Account> accounts)?  loaded,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<Account> accounts,  List<Account> archived)?  loaded,}) {final _that = this;
 switch (_that) {
 case AccountsLoading() when loading != null:
 return loading();case AccountsLoaded() when loaded != null:
-return loaded(_that.accounts);case _:
+return loaded(_that.accounts,_that.archived);case _:
   return null;
 
 }
@@ -207,7 +207,7 @@ String toString() {
 
 
 class AccountsLoaded implements AccountsState {
-  const AccountsLoaded(final  List<Account> accounts): _accounts = accounts;
+  const AccountsLoaded(final  List<Account> accounts, {final  List<Account> archived = const <Account>[]}): _accounts = accounts,_archived = archived;
   
 
  final  List<Account> _accounts;
@@ -215,6 +215,13 @@ class AccountsLoaded implements AccountsState {
   if (_accounts is EqualUnmodifiableListView) return _accounts;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_accounts);
+}
+
+ final  List<Account> _archived;
+@JsonKey() List<Account> get archived {
+  if (_archived is EqualUnmodifiableListView) return _archived;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_archived);
 }
 
 
@@ -228,16 +235,16 @@ $AccountsLoadedCopyWith<AccountsLoaded> get copyWith => _$AccountsLoadedCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AccountsLoaded&&const DeepCollectionEquality().equals(other._accounts, _accounts));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AccountsLoaded&&const DeepCollectionEquality().equals(other._accounts, _accounts)&&const DeepCollectionEquality().equals(other._archived, _archived));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_accounts));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_accounts),const DeepCollectionEquality().hash(_archived));
 
 @override
 String toString() {
-  return 'AccountsState.loaded(accounts: $accounts)';
+  return 'AccountsState.loaded(accounts: $accounts, archived: $archived)';
 }
 
 
@@ -248,7 +255,7 @@ abstract mixin class $AccountsLoadedCopyWith<$Res> implements $AccountsStateCopy
   factory $AccountsLoadedCopyWith(AccountsLoaded value, $Res Function(AccountsLoaded) _then) = _$AccountsLoadedCopyWithImpl;
 @useResult
 $Res call({
- List<Account> accounts
+ List<Account> accounts, List<Account> archived
 });
 
 
@@ -265,9 +272,10 @@ class _$AccountsLoadedCopyWithImpl<$Res>
 
 /// Create a copy of AccountsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? accounts = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? accounts = null,Object? archived = null,}) {
   return _then(AccountsLoaded(
 null == accounts ? _self._accounts : accounts // ignore: cast_nullable_to_non_nullable
+as List<Account>,archived: null == archived ? _self._archived : archived // ignore: cast_nullable_to_non_nullable
 as List<Account>,
   ));
 }

@@ -119,11 +119,11 @@ return loaded(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<Category> categories)?  loaded,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<Category> categories,  List<Category> archived)?  loaded,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case CategoriesLoading() when loading != null:
 return loading();case CategoriesLoaded() when loaded != null:
-return loaded(_that.categories);case _:
+return loaded(_that.categories,_that.archived);case _:
   return orElse();
 
 }
@@ -141,11 +141,11 @@ return loaded(_that.categories);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<Category> categories)  loaded,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<Category> categories,  List<Category> archived)  loaded,}) {final _that = this;
 switch (_that) {
 case CategoriesLoading():
 return loading();case CategoriesLoaded():
-return loaded(_that.categories);}
+return loaded(_that.categories,_that.archived);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -159,11 +159,11 @@ return loaded(_that.categories);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<Category> categories)?  loaded,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<Category> categories,  List<Category> archived)?  loaded,}) {final _that = this;
 switch (_that) {
 case CategoriesLoading() when loading != null:
 return loading();case CategoriesLoaded() when loaded != null:
-return loaded(_that.categories);case _:
+return loaded(_that.categories,_that.archived);case _:
   return null;
 
 }
@@ -207,7 +207,7 @@ String toString() {
 
 
 class CategoriesLoaded implements CategoriesState {
-  const CategoriesLoaded(final  List<Category> categories): _categories = categories;
+  const CategoriesLoaded(final  List<Category> categories, {final  List<Category> archived = const <Category>[]}): _categories = categories,_archived = archived;
   
 
  final  List<Category> _categories;
@@ -215,6 +215,13 @@ class CategoriesLoaded implements CategoriesState {
   if (_categories is EqualUnmodifiableListView) return _categories;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_categories);
+}
+
+ final  List<Category> _archived;
+@JsonKey() List<Category> get archived {
+  if (_archived is EqualUnmodifiableListView) return _archived;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_archived);
 }
 
 
@@ -228,16 +235,16 @@ $CategoriesLoadedCopyWith<CategoriesLoaded> get copyWith => _$CategoriesLoadedCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CategoriesLoaded&&const DeepCollectionEquality().equals(other._categories, _categories));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CategoriesLoaded&&const DeepCollectionEquality().equals(other._categories, _categories)&&const DeepCollectionEquality().equals(other._archived, _archived));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_categories));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_archived));
 
 @override
 String toString() {
-  return 'CategoriesState.loaded(categories: $categories)';
+  return 'CategoriesState.loaded(categories: $categories, archived: $archived)';
 }
 
 
@@ -248,7 +255,7 @@ abstract mixin class $CategoriesLoadedCopyWith<$Res> implements $CategoriesState
   factory $CategoriesLoadedCopyWith(CategoriesLoaded value, $Res Function(CategoriesLoaded) _then) = _$CategoriesLoadedCopyWithImpl;
 @useResult
 $Res call({
- List<Category> categories
+ List<Category> categories, List<Category> archived
 });
 
 
@@ -265,9 +272,10 @@ class _$CategoriesLoadedCopyWithImpl<$Res>
 
 /// Create a copy of CategoriesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? categories = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? categories = null,Object? archived = null,}) {
   return _then(CategoriesLoaded(
 null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
+as List<Category>,archived: null == archived ? _self._archived : archived // ignore: cast_nullable_to_non_nullable
 as List<Category>,
   ));
 }

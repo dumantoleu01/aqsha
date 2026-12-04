@@ -8,8 +8,11 @@ String accountTypeLabel(AppLocalizations l, AccountType type) => switch (type) {
       AccountType.savings => l.accTypeSavings,
     };
 
-String entryTypeLabel(AppLocalizations l, EntryType type) =>
-    type == EntryType.expense ? l.entryExpense : l.entryIncome;
+String entryTypeLabel(AppLocalizations l, EntryType type) => switch (type) {
+      EntryType.expense => l.entryExpense,
+      EntryType.income => l.entryIncome,
+      EntryType.transfer => l.entryTransfer,
+    };
 
 String budgetPeriodLabel(AppLocalizations l, BudgetPeriod period) =>
     period == BudgetPeriod.week ? l.budPeriodWeek : l.budPeriodMonth;

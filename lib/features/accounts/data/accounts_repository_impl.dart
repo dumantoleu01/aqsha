@@ -13,44 +13,67 @@ class AccountsRepositoryImpl implements AccountsRepository {
   final AppDatabase _db;
 
   @override
-  Stream<List<Account>> watchAccounts() {
-    // Текущий баланс = стартовый остаток + сумма подтверждённых операций
-    // (доход «+», расход «−»).
+  Stream<List<Account>> watchAccounts() => _watch(archived: false);
+
+  @override
+  Stream<List<Account>> watchArchivedAccounts() => _watch(archived: true);
+
+  @override
+  Future<Account?> findAccount(int id) async {
+    final QueryRow? row = await _select(
+      'a.id = ?4',
+      Variable.withInt(id),
+    ).getSingleOrNull();
+    return row == null ? null : _mapRow(row);
+  }
+
+  Stream<List<Account>> _watch({required bool archived}) => _select(
+    'a.is_archived = ?4',
+    Variable.withBool(archived),
+  ).watch().map((List<QueryRow> rows) => rows.map(_mapRow).toList());
+
+  /// Счета с текущим балансом: стартовый остаток + подтверждённые операции
+  /// счёта (доход «+», расход и перевод со счёта «−») + переводы на него.
+  /// [where] — условие на счёт `a` с параметром `?4` = [arg].
+  Selectable<QueryRow> _select(String where, Variable<Object> arg) {
     return _db.customSelect(
-      'SELECT a.*, '
-      '(a.initial_balance_minor + COALESCE(SUM('
-      'CASE WHEN t.type = ? THEN t.amount_minor ELSE -t.amount_minor END'
-      '), 0)) AS balance '
+      'SELECT a.*, (a.initial_balance_minor'
+      ' + COALESCE((SELECT SUM(CASE WHEN t.type = ?1'
+      '   THEN t.amount_minor ELSE -t.amount_minor END)'
+      '   FROM transactions t'
+      '   WHERE t.account_id = a.id AND t.status = ?2), 0)'
+      ' + COALESCE((SELECT SUM(t.amount_minor) FROM transactions t'
+      '   WHERE t.transfer_account_id = a.id AND t.type = ?3'
+      '     AND t.status = ?2), 0)'
+      ') AS balance '
       'FROM accounts a '
-      'LEFT JOIN transactions t '
-      '  ON t.account_id = a.id AND t.status = ? '
-      'WHERE a.is_archived = 0 '
-      'GROUP BY a.id '
+      'WHERE $where '
       'ORDER BY a.sort_order, a.id',
       variables: <Variable<Object>>[
         Variable.withInt(EntryType.income.index),
         Variable.withInt(TransactionStatus.confirmed.index),
+        Variable.withInt(EntryType.transfer.index),
+        arg,
       ],
       readsFrom: <ResultSetImplementation<dynamic, dynamic>>{
         _db.accounts,
         _db.transactions,
       },
-    ).watch().map(
-          (List<QueryRow> rows) => rows.map(_mapRow).toList(),
-        );
+    );
   }
 
   Account _mapRow(QueryRow r) => Account(
-        id: r.read<int>('id'),
-        name: r.read<String>('name'),
-        type: AccountType.values[r.read<int>('type')],
-        currency: r.read<String>('currency'),
-        initialBalanceMinor: r.read<int>('initial_balance_minor'),
-        balanceMinor: r.read<int>('balance'),
-        iconCodePoint: r.readNullable<int>('icon_code_point'),
-        colorValue: r.readNullable<int>('color_value'),
-        sortOrder: r.read<int>('sort_order'),
-      );
+    id: r.read<int>('id'),
+    name: r.read<String>('name'),
+    type: AccountType.values[r.read<int>('type')],
+    currency: r.read<String>('currency'),
+    initialBalanceMinor: r.read<int>('initial_balance_minor'),
+    balanceMinor: r.read<int>('balance'),
+    iconCodePoint: r.readNullable<int>('icon_code_point'),
+    colorValue: r.readNullable<int>('color_value'),
+    isArchived: r.read<bool>('is_archived'),
+    sortOrder: r.read<int>('sort_order'),
+  );
 
   @override
   Future<int> createAccount({
@@ -61,7 +84,9 @@ class AccountsRepositoryImpl implements AccountsRepository {
     int? iconCodePoint,
     int? colorValue,
   }) {
-    return _db.into(_db.accounts).insert(
+    return _db
+        .into(_db.accounts)
+        .insert(
           AccountsCompanion.insert(
             name: name,
             type: type,
@@ -75,9 +100,9 @@ class AccountsRepositoryImpl implements AccountsRepository {
 
   @override
   Future<void> updateAccount(Account account) async {
-    await (_db.update(_db.accounts)
-          ..where(($AccountsTable t) => t.id.equals(account.id)))
-        .write(
+    await (_db.update(
+      _db.accounts,
+    )..where(($AccountsTable t) => t.id.equals(account.id))).write(
       AccountsCompanion(
         name: Value<String>(account.name),
         type: Value<AccountType>(account.type),
@@ -91,8 +116,14 @@ class AccountsRepositoryImpl implements AccountsRepository {
   }
 
   @override
-  Future<void> archiveAccount(int id) async {
-    await (_db.update(_db.accounts)..where(($AccountsTable t) => t.id.equals(id)))
-        .write(const AccountsCompanion(isArchived: Value<bool>(true)));
+  Future<void> archiveAccount(int id) => _setArchived(id, archived: true);
+
+  @override
+  Future<void> restoreAccount(int id) => _setArchived(id, archived: false);
+
+  Future<void> _setArchived(int id, {required bool archived}) async {
+    await (_db.update(_db.accounts)
+          ..where(($AccountsTable t) => t.id.equals(id)))
+        .write(AccountsCompanion(isArchived: Value<bool>(archived)));
   }
 }

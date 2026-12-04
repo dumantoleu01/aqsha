@@ -39,4 +39,28 @@ void main() {
   test('пустая лента — пусто', () {
     expect(groupLedgerByDay(const <TransactionListItem>[]), isEmpty);
   });
+
+  test('перевод в итог дня не входит', () {
+    final List<LedgerDay> days = groupLedgerByDay(<TransactionListItem>[
+      _item(1, DateTime(2026, 12, 4, 18), 5000000, EntryType.transfer),
+      _item(2, DateTime(2026, 12, 4, 9), 125000, EntryType.expense),
+    ]);
+
+    expect(days.single.netMinor, -125000);
+  });
+
+  test('заголовок перевода — «со счёта → на счёт»', () {
+    final TransactionListItem transfer = TransactionListItem(
+      id: 1,
+      amountMinor: 5000000,
+      type: EntryType.transfer,
+      date: DateTime(2026, 12, 4),
+      accountName: 'Kaspi Gold',
+      transferAccountName: 'Наличные',
+      note: 'на мелочи',
+    );
+
+    expect(transfer.title('ru'), 'Kaspi Gold → Наличные');
+    expect(transfer.title('kk'), 'Kaspi Gold → Наличные');
+  });
 }

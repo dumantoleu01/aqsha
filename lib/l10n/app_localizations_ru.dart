@@ -731,4 +731,139 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mpNoCategory => 'категория удалена';
+
+  @override
+  String get entryTransfer => 'Перевод';
+
+  @override
+  String get undo => 'Отменить';
+
+  @override
+  String get archive => 'В архив';
+
+  @override
+  String get restore => 'Восстановить';
+
+  @override
+  String get archiveSection => 'Архив';
+
+  @override
+  String get txEdit => 'Операция';
+
+  @override
+  String get txFromAccount => 'Со счёта';
+
+  @override
+  String get txToAccount => 'На счёт';
+
+  @override
+  String get txNeedSecondAccount => 'Для перевода нужен второй счёт';
+
+  @override
+  String get txSameAccounts => 'Выберите разные счета';
+
+  @override
+  String get txDate => 'Дата';
+
+  @override
+  String get txDeleteTitle => 'Удалить операцию?';
+
+  @override
+  String get txNotFound => 'Операция уже удалена';
+
+  @override
+  String txDeleted(int count) {
+    return 'Удалено операций: $count';
+  }
+
+  @override
+  String txSelected(int count) {
+    return 'Выбрано: $count';
+  }
+
+  @override
+  String get txSelectDay => 'Выбрать день';
+
+  @override
+  String txDeleteSelectedTitle(int count) {
+    return 'Удалить операции ($count)?';
+  }
+
+  @override
+  String txChanged(int count) {
+    return 'Изменено операций: $count';
+  }
+
+  @override
+  String get txMixedTypes =>
+      'Чтобы сменить категорию, выберите только расходы или только доходы';
+
+  @override
+  String get txPickAccount => 'Выберите счёт';
+
+  @override
+  String get accEdit => 'Счёт';
+
+  @override
+  String get accArchived =>
+      'Счёт в архиве: в формах его нет, старые операции остаются.';
+
+  @override
+  String get accNotFound => 'Счёт не найден';
+
+  @override
+  String get catEdit => 'Категория';
+
+  @override
+  String get catArchived =>
+      'Категория в архиве: в формах её нет, старые операции остаются.';
+
+  @override
+  String get catNotFound => 'Категория не найдена';
+
+  @override
+  String get catTypeFixed => 'Тип сохранённой категории не меняется';
+
+  @override
+  String txSelectedSum(String amount) {
+    return 'на сумму $amount';
+  }
+
+  @override
+  String get txSelectAll => 'Все';
+
+  @override
+  String get txDeleteButton => 'Удалить операцию';
+
+  @override
+  String get txTransferHint =>
+      'Перевод не входит в расходы и доходы — меняются только остатки счетов.';
+
+  @override
+  String txBalanceAfter(String amount) {
+    return 'после: $amount';
+  }
+
+  @override
+  String get txAutoRecorded => 'записано автоматически';
+
+  @override
+  String get txSwapAccounts => 'Поменять счета местами';
+
+  @override
+  String get accBalanceNow => 'Баланс сейчас';
+
+  @override
+  String get accArchiveHint =>
+      'Счёт исчезнет из выбора, а его операции останутся в истории и отчётах. Вернуть — «Счета → Архив».';
+
+  @override
+  String get catArchiveHint =>
+      'Категория исчезнет из выбора, а её операции останутся в истории и отчётах. Вернуть — «Категории → Архив».';
+
+  @override
+  String get txNoteLabel => 'Заметка';
+
+  @override
+  String get optional => 'необязательно';
 }

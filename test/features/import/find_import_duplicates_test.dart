@@ -112,4 +112,15 @@ void main() {
     );
     expect(await find(<ParsedEntry>[e]), <int>{0});
   });
+
+  test('перевод между своими счетами не закрывает трату из выписки', () async {
+    await auto(DateTime(2026, 12, 3, 14), type: EntryType.transfer);
+    expect(await find(<ParsedEntry>[row(DateTime(2026, 12, 3))]), isEmpty);
+    expect(
+      await find(<ParsedEntry>[
+        row(DateTime(2026, 12, 3), type: EntryType.income),
+      ]),
+      isEmpty,
+    );
+  });
 }

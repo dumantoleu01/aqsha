@@ -7,5 +7,10 @@ part 'accounts_state.freezed.dart';
 @freezed
 sealed class AccountsState with _$AccountsState {
   const factory AccountsState.loading() = AccountsLoading;
-  const factory AccountsState.loaded(List<Account> accounts) = AccountsLoaded;
+
+  /// [archived] — секция «Архив» внизу списка.
+  const factory AccountsState.loaded(
+    List<Account> accounts, {
+    @Default(<Account>[]) List<Account> archived,
+  }) = AccountsLoaded;
 }

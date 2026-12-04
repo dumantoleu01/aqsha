@@ -5,7 +5,9 @@ import 'package:aqsha/features/capture/data/capture_settings_repository_impl.dar
 import 'package:aqsha/features/capture/domain/capture_settings.dart';
 import 'package:aqsha/features/capture/presentation/auto_capture_screen.dart';
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import 'capture_test_env.dart';
 import 'capture_widget_harness.dart';
@@ -84,6 +86,35 @@ void main() {
       await disposeScreen(tester, env);
     },
   );
+
+  testWidgets('тап по оплате открывает её правку', (WidgetTester tester) async {
+    final int id = await draft(tester);
+    final GoRouter router = GoRouter(
+      initialLocation: '/settings/capture',
+      routes: <RouteBase>[
+        GoRoute(
+          path: '/settings/capture',
+          builder: (_, _) => const AutoCaptureScreen(),
+          routes: <RouteBase>[
+            GoRoute(
+              path: 'payment/:id',
+              builder: (_, GoRouterState s) =>
+                  Text('правка ${s.pathParameters['id']}'),
+            ),
+          ],
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(captureApp(null, router: router));
+    await pumpFor(tester);
+
+    await tester.tap(find.text('MAGNUM'));
+    await pumpFor(tester);
+
+    expect(find.text('правка $id'), findsOneWidget);
+    await disposeScreen(tester, env);
+  });
 
   testWidgets('iOS: настройка, «Мои места», режим окошка и «Записано»', (
     WidgetTester tester,

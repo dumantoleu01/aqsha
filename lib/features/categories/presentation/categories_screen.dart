@@ -4,12 +4,16 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
 import '../../../core/enums.dart';
+import '../../../core/theme/skin_context.dart';
+import '../../../core/ui/form_rows.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/category.dart';
 import 'cubit/categories_cubit.dart';
 import 'cubit/categories_state.dart';
 import 'widgets/category_avatar.dart';
 
+/// Категории расходов и доходов по вкладкам; внизу вкладки — «Архив».
+/// Тап — правка категории.
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
 
@@ -37,23 +41,26 @@ class CategoriesScreen extends StatelessWidget {
           body: BlocBuilder<CategoriesCubit, CategoriesState>(
             builder: (BuildContext context, CategoriesState state) =>
                 switch (state) {
-              CategoriesLoading() =>
-                const Center(child: CircularProgressIndicator()),
-              CategoriesLoaded(:final List<Category> categories) => TabBarView(
-                  children: <Widget>[
-                    _CategoryList(
-                      items: categories
-                          .where((Category c) => c.type == EntryType.expense)
-                          .toList(),
-                    ),
-                    _CategoryList(
-                      items: categories
-                          .where((Category c) => c.type == EntryType.income)
-                          .toList(),
-                    ),
-                  ],
-                ),
-            },
+                  CategoriesLoading() => const Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                  final CategoriesLoaded s => TabBarView(
+                    children: <Widget>[
+                      for (final EntryType t in <EntryType>[
+                        EntryType.expense,
+                        EntryType.income,
+                      ])
+                        _CategoryList(
+                          items: s.categories.where(
+                            (Category c) => c.type == t,
+                          ),
+                          archived: s.archived.where(
+                            (Category c) => c.type == t,
+                          ),
+                        ),
+                    ],
+                  ),
+                },
           ),
         ),
       ),
@@ -62,64 +69,70 @@ class CategoriesScreen extends StatelessWidget {
 }
 
 class _CategoryList extends StatelessWidget {
-  const _CategoryList({required this.items});
+  const _CategoryList({required this.items, required this.archived});
 
-  final List<Category> items;
+  final Iterable<Category> items;
+  final Iterable<Category> archived;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
-    if (items.isEmpty) {
+    if (items.isEmpty && archived.isEmpty) {
       return Center(child: Text(l.catEmpty));
     }
-    final String lang = Localizations.localeOf(context).languageCode;
-    return ListView.separated(
-      itemCount: items.length,
-      separatorBuilder: (_, _) => const Divider(height: 1),
-      itemBuilder: (BuildContext context, int i) {
-        final Category c = items[i];
-        return ListTile(
-          leading: CategoryAvatar(
-            iconCodePoint: c.iconCodePoint,
-            colorValue: c.colorValue,
-            size: 40,
-            iconSize: 24,
-            fallback: Theme.of(context).colorScheme.primary,
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 96),
+      children: <Widget>[
+        for (final (int i, Category c) in items.indexed) ...<Widget>[
+          if (i > 0) const Divider(height: 1),
+          _CategoryTile(category: c),
+        ],
+        if (archived.isNotEmpty) ...<Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+            child: FormSectionLabel(l.archiveSection),
           ),
-          title: Text(c.localizedName(lang)),
-          trailing: IconButton(
-            icon: const Icon(Icons.delete_outline),
-            tooltip: l.delete,
-            onPressed: () => _confirmArchive(context, c, lang),
-          ),
-        );
-      },
+          for (final Category c in archived) _CategoryTile(category: c),
+        ],
+      ],
     );
   }
+}
 
-  Future<void> _confirmArchive(
-      BuildContext context, Category c, String lang) async {
+class _CategoryTile extends StatelessWidget {
+  const _CategoryTile({required this.category});
+
+  final Category category;
+
+  @override
+  Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
-    final CategoriesCubit cubit = context.read<CategoriesCubit>();
-    final bool? ok = await showDialog<bool>(
-      context: context,
-      builder: (BuildContext ctx) => AlertDialog(
-        title: Text(l.catDeleteTitle),
-        content: Text(c.localizedName(lang)),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l.delete),
-          ),
-        ],
+    final String lang = Localizations.localeOf(context).languageCode;
+    final bool archived = category.isArchived;
+    return ListTile(
+      onTap: () => context.push('/settings/categories/${category.id}'),
+      leading: Opacity(
+        opacity: archived ? 0.5 : 1,
+        child: CategoryAvatar(
+          iconCodePoint: category.iconCodePoint,
+          colorValue: category.colorValue,
+          size: 40,
+          iconSize: 24,
+          fallback: Theme.of(context).colorScheme.primary,
+        ),
       ),
+      title: Text(
+        category.localizedName(lang),
+        style: archived ? TextStyle(color: context.skin.muted) : null,
+      ),
+      trailing: archived
+          ? IconButton(
+              tooltip: l.restore,
+              icon: const Icon(Icons.unarchive_outlined),
+              onPressed: () =>
+                  context.read<CategoriesCubit>().restore(category.id),
+            )
+          : Icon(Icons.chevron_right, color: context.skin.muted),
     );
-    if (ok ?? false) {
-      await cubit.archive(c.id);
-    }
   }
 }

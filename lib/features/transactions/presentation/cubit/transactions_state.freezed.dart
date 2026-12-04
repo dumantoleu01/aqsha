@@ -119,11 +119,11 @@ return loaded(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<TransactionListItem> items)?  loaded,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<TransactionListItem> items,  Set<int> selected)?  loaded,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case TransactionsLoading() when loading != null:
 return loading();case TransactionsLoaded() when loaded != null:
-return loaded(_that.items);case _:
+return loaded(_that.items,_that.selected);case _:
   return orElse();
 
 }
@@ -141,11 +141,11 @@ return loaded(_that.items);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<TransactionListItem> items)  loaded,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<TransactionListItem> items,  Set<int> selected)  loaded,}) {final _that = this;
 switch (_that) {
 case TransactionsLoading():
 return loading();case TransactionsLoaded():
-return loaded(_that.items);}
+return loaded(_that.items,_that.selected);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -159,11 +159,11 @@ return loaded(_that.items);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<TransactionListItem> items)?  loaded,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<TransactionListItem> items,  Set<int> selected)?  loaded,}) {final _that = this;
 switch (_that) {
 case TransactionsLoading() when loading != null:
 return loading();case TransactionsLoaded() when loaded != null:
-return loaded(_that.items);case _:
+return loaded(_that.items,_that.selected);case _:
   return null;
 
 }
@@ -207,7 +207,7 @@ String toString() {
 
 
 class TransactionsLoaded implements TransactionsState {
-  const TransactionsLoaded(final  List<TransactionListItem> items): _items = items;
+  const TransactionsLoaded(final  List<TransactionListItem> items, {final  Set<int> selected = const <int>{}}): _items = items,_selected = selected;
   
 
  final  List<TransactionListItem> _items;
@@ -215,6 +215,13 @@ class TransactionsLoaded implements TransactionsState {
   if (_items is EqualUnmodifiableListView) return _items;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_items);
+}
+
+ final  Set<int> _selected;
+@JsonKey() Set<int> get selected {
+  if (_selected is EqualUnmodifiableSetView) return _selected;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_selected);
 }
 
 
@@ -228,16 +235,16 @@ $TransactionsLoadedCopyWith<TransactionsLoaded> get copyWith => _$TransactionsLo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsLoaded&&const DeepCollectionEquality().equals(other._items, _items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsLoaded&&const DeepCollectionEquality().equals(other._items, _items)&&const DeepCollectionEquality().equals(other._selected, _selected));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),const DeepCollectionEquality().hash(_selected));
 
 @override
 String toString() {
-  return 'TransactionsState.loaded(items: $items)';
+  return 'TransactionsState.loaded(items: $items, selected: $selected)';
 }
 
 
@@ -248,7 +255,7 @@ abstract mixin class $TransactionsLoadedCopyWith<$Res> implements $TransactionsS
   factory $TransactionsLoadedCopyWith(TransactionsLoaded value, $Res Function(TransactionsLoaded) _then) = _$TransactionsLoadedCopyWithImpl;
 @useResult
 $Res call({
- List<TransactionListItem> items
+ List<TransactionListItem> items, Set<int> selected
 });
 
 
@@ -265,10 +272,11 @@ class _$TransactionsLoadedCopyWithImpl<$Res>
 
 /// Create a copy of TransactionsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? items = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? items = null,Object? selected = null,}) {
   return _then(TransactionsLoaded(
 null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<TransactionListItem>,
+as List<TransactionListItem>,selected: null == selected ? _self._selected : selected // ignore: cast_nullable_to_non_nullable
+as Set<int>,
   ));
 }
 

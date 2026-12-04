@@ -6,6 +6,12 @@ abstract interface class AccountsRepository {
   /// Поток активных счетов с уже посчитанным текущим балансом.
   Stream<List<Account>> watchAccounts();
 
+  /// Поток архивных счетов (с балансом) — для секции «Архив».
+  Stream<List<Account>> watchArchivedAccounts();
+
+  /// Счёт по id, в том числе архивный; `null` — нет такого.
+  Future<Account?> findAccount(int id);
+
   Future<int> createAccount({
     required String name,
     required AccountType type,
@@ -15,7 +21,11 @@ abstract interface class AccountsRepository {
     int? colorValue,
   });
 
+  /// Сохраняет имя, тип, валюту, стартовый остаток, вид и порядок
+  /// (архивность меняется только [archiveAccount] / [restoreAccount]).
   Future<void> updateAccount(Account account);
 
   Future<void> archiveAccount(int id);
+
+  Future<void> restoreAccount(int id);
 }

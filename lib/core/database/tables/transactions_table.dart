@@ -31,4 +31,12 @@ class Transactions extends Table {
 
   /// Сигнатура операции из импорта выписки — для защиты от дублей.
   TextColumn get importHash => text().nullable()();
+
+  /// Счёт, на который переводят (только у [EntryType.transfer]): с
+  /// [accountId] сумма уходит, сюда — приходит.
+  IntColumn get transferAccountId => integer().nullable().references(
+    Accounts,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
 }

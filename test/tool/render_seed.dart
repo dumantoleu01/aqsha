@@ -36,8 +36,8 @@ const List<List<_Spend>> _daily = <List<_Spend>>[
 ];
 
 /// Данные для рендера: два счёта, зарплата 1-го числа, траты с 1-го числа
-/// по [today] включительно, бюджеты (месячные и недельный) и траты
-/// прошлого месяца.
+/// по [today] включительно, перевод сегодня утром, бюджеты (месячные и
+/// недельный) и траты прошлого месяца.
 Future<void> seedRenderData({
   required AppDatabase db,
   required AccountsRepository accounts,
@@ -55,7 +55,7 @@ Future<void> seedRenderData({
     currency: 'KZT',
     initialBalanceMinor: 18000000,
   );
-  await accounts.createAccount(
+  final int cash = await accounts.createAccount(
     name: 'Наличные',
     type: AccountType.cash,
     currency: 'KZT',
@@ -87,6 +87,15 @@ Future<void> seedRenderData({
       );
     }
   }
+  // Перевод между своими счетами: не расход и не доход.
+  await transactions.createTransaction(
+    accountId: kaspi,
+    transferAccountId: cash,
+    amountMinor: 2000000,
+    type: EntryType.transfer,
+    date: DateTime(today.year, today.month, today.day, 8),
+    note: 'на мелочи',
+  );
   // Прошлый месяц — для темпа без бюджетов (здесь бюджеты есть).
   await add(DateTime(today.year, today.month - 1, 15, 12), (
     category: 'Продукты',

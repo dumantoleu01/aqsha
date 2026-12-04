@@ -1227,6 +1227,20 @@ class $TransactionsTable extends Transactions
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _transferAccountIdMeta = const VerificationMeta(
+    'transferAccountId',
+  );
+  @override
+  late final GeneratedColumn<int> transferAccountId = GeneratedColumn<int>(
+    'transfer_account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES accounts (id) ON DELETE CASCADE',
+    ),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1241,6 +1255,7 @@ class $TransactionsTable extends Transactions
     status,
     createdAt,
     importHash,
+    transferAccountId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1314,6 +1329,15 @@ class $TransactionsTable extends Transactions
         importHash.isAcceptableOrUnknown(data['import_hash']!, _importHashMeta),
       );
     }
+    if (data.containsKey('transfer_account_id')) {
+      context.handle(
+        _transferAccountIdMeta,
+        transferAccountId.isAcceptableOrUnknown(
+          data['transfer_account_id']!,
+          _transferAccountIdMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1377,6 +1401,10 @@ class $TransactionsTable extends Transactions
         DriftSqlType.string,
         data['${effectivePrefix}import_hash'],
       ),
+      transferAccountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}transfer_account_id'],
+      ),
     );
   }
 
@@ -1410,6 +1438,10 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
 
   /// Сигнатура операции из импорта выписки — для защиты от дублей.
   final String? importHash;
+
+  /// Счёт, на который переводят (только у [EntryType.transfer]): с
+  /// [accountId] сумма уходит, сюда — приходит.
+  final int? transferAccountId;
   const TransactionRow({
     required this.id,
     required this.accountId,
@@ -1423,6 +1455,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     required this.status,
     required this.createdAt,
     this.importHash,
+    this.transferAccountId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1459,6 +1492,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     if (!nullToAbsent || importHash != null) {
       map['import_hash'] = Variable<String>(importHash);
     }
+    if (!nullToAbsent || transferAccountId != null) {
+      map['transfer_account_id'] = Variable<int>(transferAccountId);
+    }
     return map;
   }
 
@@ -1482,6 +1518,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       importHash: importHash == null && nullToAbsent
           ? const Value.absent()
           : Value(importHash),
+      transferAccountId: transferAccountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(transferAccountId),
     );
   }
 
@@ -1509,6 +1548,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       ),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       importHash: serializer.fromJson<String?>(json['importHash']),
+      transferAccountId: serializer.fromJson<int?>(json['transferAccountId']),
     );
   }
   @override
@@ -1533,6 +1573,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       ),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'importHash': serializer.toJson<String?>(importHash),
+      'transferAccountId': serializer.toJson<int?>(transferAccountId),
     };
   }
 
@@ -1549,6 +1590,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     TransactionStatus? status,
     DateTime? createdAt,
     Value<String?> importHash = const Value.absent(),
+    Value<int?> transferAccountId = const Value.absent(),
   }) => TransactionRow(
     id: id ?? this.id,
     accountId: accountId ?? this.accountId,
@@ -1562,6 +1604,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     status: status ?? this.status,
     createdAt: createdAt ?? this.createdAt,
     importHash: importHash.present ? importHash.value : this.importHash,
+    transferAccountId: transferAccountId.present
+        ? transferAccountId.value
+        : this.transferAccountId,
   );
   TransactionRow copyWithCompanion(TransactionsCompanion data) {
     return TransactionRow(
@@ -1583,6 +1628,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       importHash: data.importHash.present
           ? data.importHash.value
           : this.importHash,
+      transferAccountId: data.transferAccountId.present
+          ? data.transferAccountId.value
+          : this.transferAccountId,
     );
   }
 
@@ -1600,7 +1648,8 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
           ..write('source: $source, ')
           ..write('status: $status, ')
           ..write('createdAt: $createdAt, ')
-          ..write('importHash: $importHash')
+          ..write('importHash: $importHash, ')
+          ..write('transferAccountId: $transferAccountId')
           ..write(')'))
         .toString();
   }
@@ -1619,6 +1668,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     status,
     createdAt,
     importHash,
+    transferAccountId,
   );
   @override
   bool operator ==(Object other) =>
@@ -1635,7 +1685,8 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
           other.source == this.source &&
           other.status == this.status &&
           other.createdAt == this.createdAt &&
-          other.importHash == this.importHash);
+          other.importHash == this.importHash &&
+          other.transferAccountId == this.transferAccountId);
 }
 
 class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
@@ -1651,6 +1702,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
   final Value<TransactionStatus> status;
   final Value<DateTime> createdAt;
   final Value<String?> importHash;
+  final Value<int?> transferAccountId;
   const TransactionsCompanion({
     this.id = const Value.absent(),
     this.accountId = const Value.absent(),
@@ -1664,6 +1716,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     this.status = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.importHash = const Value.absent(),
+    this.transferAccountId = const Value.absent(),
   });
   TransactionsCompanion.insert({
     this.id = const Value.absent(),
@@ -1678,6 +1731,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     this.status = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.importHash = const Value.absent(),
+    this.transferAccountId = const Value.absent(),
   }) : accountId = Value(accountId),
        amountMinor = Value(amountMinor),
        type = Value(type),
@@ -1695,6 +1749,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     Expression<int>? status,
     Expression<DateTime>? createdAt,
     Expression<String>? importHash,
+    Expression<int>? transferAccountId,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1709,6 +1764,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
       if (status != null) 'status': status,
       if (createdAt != null) 'created_at': createdAt,
       if (importHash != null) 'import_hash': importHash,
+      if (transferAccountId != null) 'transfer_account_id': transferAccountId,
     });
   }
 
@@ -1725,6 +1781,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     Value<TransactionStatus>? status,
     Value<DateTime>? createdAt,
     Value<String?>? importHash,
+    Value<int?>? transferAccountId,
   }) {
     return TransactionsCompanion(
       id: id ?? this.id,
@@ -1739,6 +1796,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
       status: status ?? this.status,
       createdAt: createdAt ?? this.createdAt,
       importHash: importHash ?? this.importHash,
+      transferAccountId: transferAccountId ?? this.transferAccountId,
     );
   }
 
@@ -1787,6 +1845,9 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     if (importHash.present) {
       map['import_hash'] = Variable<String>(importHash.value);
     }
+    if (transferAccountId.present) {
+      map['transfer_account_id'] = Variable<int>(transferAccountId.value);
+    }
     return map;
   }
 
@@ -1804,7 +1865,8 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
           ..write('source: $source, ')
           ..write('status: $status, ')
           ..write('createdAt: $createdAt, ')
-          ..write('importHash: $importHash')
+          ..write('importHash: $importHash, ')
+          ..write('transferAccountId: $transferAccountId')
           ..write(')'))
         .toString();
   }
@@ -2821,6 +2883,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
+        'accounts',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('transactions', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
         'categories',
         limitUpdateKind: UpdateKind.delete,
       ),
@@ -2871,24 +2940,6 @@ typedef $$AccountsTableUpdateCompanionBuilder =
 final class $$AccountsTableReferences
     extends BaseReferences<_$AppDatabase, $AccountsTable, AccountRow> {
   $$AccountsTableReferences(super.$_db, super.$_table, super.$_typedResult);
-
-  static MultiTypedResultKey<$TransactionsTable, List<TransactionRow>>
-  _transactionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.transactions,
-    aliasName: $_aliasNameGenerator(db.accounts.id, db.transactions.accountId),
-  );
-
-  $$TransactionsTableProcessedTableManager get transactionsRefs {
-    final manager = $$TransactionsTableTableManager(
-      $_db,
-      $_db.transactions,
-    ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<int>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(_transactionsRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
 
   static MultiTypedResultKey<$SourceAccountsTable, List<SourceAccountRow>>
   _sourceAccountsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
@@ -2966,31 +3017,6 @@ class $$AccountsTableFilterComposer
     column: $table.sortOrder,
     builder: (column) => ColumnFilters(column),
   );
-
-  Expression<bool> transactionsRefs(
-    Expression<bool> Function($$TransactionsTableFilterComposer f) f,
-  ) {
-    final $$TransactionsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.transactions,
-      getReferencedColumn: (t) => t.accountId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$TransactionsTableFilterComposer(
-            $db: $db,
-            $table: $db.transactions,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
 
   Expression<bool> sourceAccountsRefs(
     Expression<bool> Function($$SourceAccountsTableFilterComposer f) f,
@@ -3117,31 +3143,6 @@ class $$AccountsTableAnnotationComposer
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
 
-  Expression<T> transactionsRefs<T extends Object>(
-    Expression<T> Function($$TransactionsTableAnnotationComposer a) f,
-  ) {
-    final $$TransactionsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.transactions,
-      getReferencedColumn: (t) => t.accountId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$TransactionsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.transactions,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
   Expression<T> sourceAccountsRefs<T extends Object>(
     Expression<T> Function($$SourceAccountsTableAnnotationComposer a) f,
   ) {
@@ -3181,10 +3182,7 @@ class $$AccountsTableTableManager
           $$AccountsTableUpdateCompanionBuilder,
           (AccountRow, $$AccountsTableReferences),
           AccountRow,
-          PrefetchHooks Function({
-            bool transactionsRefs,
-            bool sourceAccountsRefs,
-          })
+          PrefetchHooks Function({bool sourceAccountsRefs})
         > {
   $$AccountsTableTableManager(_$AppDatabase db, $AccountsTable table)
     : super(
@@ -3249,63 +3247,37 @@ class $$AccountsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback:
-              ({transactionsRefs = false, sourceAccountsRefs = false}) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [
-                    if (transactionsRefs) db.transactions,
-                    if (sourceAccountsRefs) db.sourceAccounts,
-                  ],
-                  addJoins: null,
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (transactionsRefs)
-                        await $_getPrefetchedData<
-                          AccountRow,
-                          $AccountsTable,
-                          TransactionRow
-                        >(
-                          currentTable: table,
-                          referencedTable: $$AccountsTableReferences
-                              ._transactionsRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$AccountsTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).transactionsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.accountId == item.id,
-                              ),
-                          typedResults: items,
-                        ),
-                      if (sourceAccountsRefs)
-                        await $_getPrefetchedData<
-                          AccountRow,
-                          $AccountsTable,
-                          SourceAccountRow
-                        >(
-                          currentTable: table,
-                          referencedTable: $$AccountsTableReferences
-                              ._sourceAccountsRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$AccountsTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).sourceAccountsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.accountId == item.id,
-                              ),
-                          typedResults: items,
-                        ),
-                    ];
-                  },
-                );
+          prefetchHooksCallback: ({sourceAccountsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (sourceAccountsRefs) db.sourceAccounts,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (sourceAccountsRefs)
+                    await $_getPrefetchedData<
+                      AccountRow,
+                      $AccountsTable,
+                      SourceAccountRow
+                    >(
+                      currentTable: table,
+                      referencedTable: $$AccountsTableReferences
+                          ._sourceAccountsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$AccountsTableReferences(
+                        db,
+                        table,
+                        p0,
+                      ).sourceAccountsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.accountId == item.id),
+                      typedResults: items,
+                    ),
+                ];
               },
+            );
+          },
         ),
       );
 }
@@ -3322,7 +3294,7 @@ typedef $$AccountsTableProcessedTableManager =
       $$AccountsTableUpdateCompanionBuilder,
       (AccountRow, $$AccountsTableReferences),
       AccountRow,
-      PrefetchHooks Function({bool transactionsRefs, bool sourceAccountsRefs})
+      PrefetchHooks Function({bool sourceAccountsRefs})
     >;
 typedef $$CategoriesTableCreateCompanionBuilder =
     CategoriesCompanion Function({
@@ -3901,6 +3873,7 @@ typedef $$TransactionsTableCreateCompanionBuilder =
       Value<TransactionStatus> status,
       Value<DateTime> createdAt,
       Value<String?> importHash,
+      Value<int?> transferAccountId,
     });
 typedef $$TransactionsTableUpdateCompanionBuilder =
     TransactionsCompanion Function({
@@ -3916,6 +3889,7 @@ typedef $$TransactionsTableUpdateCompanionBuilder =
       Value<TransactionStatus> status,
       Value<DateTime> createdAt,
       Value<String?> importHash,
+      Value<int?> transferAccountId,
     });
 
 final class $$TransactionsTableReferences
@@ -3954,6 +3928,25 @@ final class $$TransactionsTableReferences
       $_db.categories,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_categoryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $AccountsTable _transferAccountIdTable(_$AppDatabase db) =>
+      db.accounts.createAlias(
+        $_aliasNameGenerator(db.transactions.transferAccountId, db.accounts.id),
+      );
+
+  $$AccountsTableProcessedTableManager? get transferAccountId {
+    final $_column = $_itemColumn<int>('transfer_account_id');
+    if ($_column == null) return null;
+    final manager = $$AccountsTableTableManager(
+      $_db,
+      $_db.accounts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_transferAccountIdTable($_db));
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
@@ -4068,6 +4061,29 @@ class $$TransactionsTableFilterComposer
     );
     return composer;
   }
+
+  $$AccountsTableFilterComposer get transferAccountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.transferAccountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$TransactionsTableOrderingComposer
@@ -4174,6 +4190,29 @@ class $$TransactionsTableOrderingComposer
     );
     return composer;
   }
+
+  $$AccountsTableOrderingComposer get transferAccountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.transferAccountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$TransactionsTableAnnotationComposer
@@ -4264,6 +4303,29 @@ class $$TransactionsTableAnnotationComposer
     );
     return composer;
   }
+
+  $$AccountsTableAnnotationComposer get transferAccountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.transferAccountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$TransactionsTableTableManager
@@ -4279,7 +4341,11 @@ class $$TransactionsTableTableManager
           $$TransactionsTableUpdateCompanionBuilder,
           (TransactionRow, $$TransactionsTableReferences),
           TransactionRow,
-          PrefetchHooks Function({bool accountId, bool categoryId})
+          PrefetchHooks Function({
+            bool accountId,
+            bool categoryId,
+            bool transferAccountId,
+          })
         > {
   $$TransactionsTableTableManager(_$AppDatabase db, $TransactionsTable table)
     : super(
@@ -4306,6 +4372,7 @@ class $$TransactionsTableTableManager
                 Value<TransactionStatus> status = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<String?> importHash = const Value.absent(),
+                Value<int?> transferAccountId = const Value.absent(),
               }) => TransactionsCompanion(
                 id: id,
                 accountId: accountId,
@@ -4319,6 +4386,7 @@ class $$TransactionsTableTableManager
                 status: status,
                 createdAt: createdAt,
                 importHash: importHash,
+                transferAccountId: transferAccountId,
               ),
           createCompanionCallback:
               ({
@@ -4334,6 +4402,7 @@ class $$TransactionsTableTableManager
                 Value<TransactionStatus> status = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<String?> importHash = const Value.absent(),
+                Value<int?> transferAccountId = const Value.absent(),
               }) => TransactionsCompanion.insert(
                 id: id,
                 accountId: accountId,
@@ -4347,6 +4416,7 @@ class $$TransactionsTableTableManager
                 status: status,
                 createdAt: createdAt,
                 importHash: importHash,
+                transferAccountId: transferAccountId,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -4356,60 +4426,84 @@ class $$TransactionsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({accountId = false, categoryId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (accountId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.accountId,
-                                referencedTable: $$TransactionsTableReferences
-                                    ._accountIdTable(db),
-                                referencedColumn: $$TransactionsTableReferences
-                                    ._accountIdTable(db)
-                                    .id,
-                              )
-                              as T;
-                    }
-                    if (categoryId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.categoryId,
-                                referencedTable: $$TransactionsTableReferences
-                                    ._categoryIdTable(db),
-                                referencedColumn: $$TransactionsTableReferences
-                                    ._categoryIdTable(db)
-                                    .id,
-                              )
-                              as T;
-                    }
+          prefetchHooksCallback:
+              ({
+                accountId = false,
+                categoryId = false,
+                transferAccountId = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (accountId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.accountId,
+                                    referencedTable:
+                                        $$TransactionsTableReferences
+                                            ._accountIdTable(db),
+                                    referencedColumn:
+                                        $$TransactionsTableReferences
+                                            ._accountIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (categoryId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.categoryId,
+                                    referencedTable:
+                                        $$TransactionsTableReferences
+                                            ._categoryIdTable(db),
+                                    referencedColumn:
+                                        $$TransactionsTableReferences
+                                            ._categoryIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (transferAccountId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.transferAccountId,
+                                    referencedTable:
+                                        $$TransactionsTableReferences
+                                            ._transferAccountIdTable(db),
+                                    referencedColumn:
+                                        $$TransactionsTableReferences
+                                            ._transferAccountIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -4426,7 +4520,11 @@ typedef $$TransactionsTableProcessedTableManager =
       $$TransactionsTableUpdateCompanionBuilder,
       (TransactionRow, $$TransactionsTableReferences),
       TransactionRow,
-      PrefetchHooks Function({bool accountId, bool categoryId})
+      PrefetchHooks Function({
+        bool accountId,
+        bool categoryId,
+        bool transferAccountId,
+      })
     >;
 typedef $$BudgetsTableCreateCompanionBuilder =
     BudgetsCompanion Function({

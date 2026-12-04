@@ -20,7 +20,23 @@ abstract interface class TransactionsRepository {
     String? importHash,
     TransactionStatus? status,
     TransactionSource? source,
+
+    /// Счёт-получатель перевода (только для [EntryType.transfer]).
+    int? transferAccountId,
   });
+
+  /// Операция по id (любой статус и источник); `null` — нет такой.
+  Future<Transaction?> findById(int id);
+
+  /// Сохраняет правку: счёт, категорию, сумму, тип, дату, заметку, место и
+  /// счёт перевода. Источник, хэш автозаписи и статус не меняются.
+  Future<void> updateTransaction(Transaction transaction);
+
+  /// Массово: одна категория для операций [ids].
+  Future<void> setCategory(Set<int> ids, int categoryId);
+
+  /// Массово: один счёт для операций [ids] (у перевода — со счёта).
+  Future<void> setAccount(Set<int> ids, int accountId);
 
   /// Подтверждает черновик (статус → confirmed), опц. меняя счёт/категорию.
   Future<void> confirmDraft(int id, {int? categoryId, int? accountId});
@@ -32,6 +48,12 @@ abstract interface class TransactionsRepository {
   Stream<DateTime?> watchLatestAutoCaptureAt();
 
   Future<void> deleteTransaction(int id);
+
+  /// Удаляет операции [ids] и возвращает их целиком — для «Отменить».
+  Future<List<Transaction>> deleteTransactions(Set<int> ids);
+
+  /// Возвращает удалённые операции как были (те же id, источник, хэш).
+  Future<void> restoreTransactions(List<Transaction> deleted);
 
   /// Возвращает те из переданных хэшей импорта, что уже есть в БД.
   Future<Set<String>> findExistingHashes(List<String> hashes);

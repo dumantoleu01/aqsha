@@ -99,7 +99,10 @@ class NewPaymentsCubit extends Cubit<NewPaymentsState> {
       BuildCaptureSnapshot.usageWindow,
     );
     final Map<int, int> usage = <int, int>{};
-    for (final EntryType type in EntryType.values) {
+    for (final EntryType type in <EntryType>[
+      EntryType.expense,
+      EntryType.income,
+    ]) {
       usage.addAll(
         await _transactions.countConfirmedByCategory(since: since, type: type),
       );

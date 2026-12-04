@@ -16,6 +16,7 @@ class PaymentCard extends StatefulWidget {
     required this.onMore,
     required this.onConfirm,
     required this.onDiscard,
+    this.onOpen,
     this.selectedId,
   });
 
@@ -30,6 +31,9 @@ class PaymentCard extends StatefulWidget {
   /// `false` — подтвердить не удалось, карточка разворачивается обратно.
   final Future<bool> Function() onConfirm;
   final Future<void> Function() onDiscard;
+
+  /// Тап по продавцу и сумме — открыть оплату целиком (правка).
+  final VoidCallback? onOpen;
 
   @override
   State<PaymentCard> createState() => _PaymentCardState();
@@ -105,7 +109,11 @@ class _PaymentCardState extends State<PaymentCard>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            PaymentHeader(draft: widget.draft),
+            InkWell(
+              onTap: widget.onOpen,
+              borderRadius: BorderRadius.circular(8),
+              child: PaymentHeader(draft: widget.draft),
+            ),
             const SizedBox(height: 10),
             Row(
               children: <Widget>[
