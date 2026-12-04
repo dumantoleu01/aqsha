@@ -425,7 +425,8 @@ class AppLocalizationsKk extends AppLocalizations {
   String get skinTun => 'Түн';
 
   @override
-  String get skinTunHint => 'Күңгірт әрі байсалды: көкшіл-қара, аспан түсі';
+  String get skinTunHint =>
+      'Байсалды, премиум: түнде көкшіл-қара, күндіз салқын ақ, аспан түсі';
 
   @override
   String get skinDala => 'Дала';

@@ -434,7 +434,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get skinTun => 'Түн';
 
   @override
-  String get skinTunHint => 'Тёмный и спокойный: сине-чёрный, небесный акцент';
+  String get skinTunHint =>
+      'Спокойный, премиальный: сине-чёрный ночью, холодный белый днём, небесный акцент';
 
   @override
   String get skinDala => 'Дала';

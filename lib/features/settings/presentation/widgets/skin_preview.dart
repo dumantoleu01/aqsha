@@ -10,11 +10,18 @@ import '../../../../core/ui/category_visuals.dart';
 /// Живое превью стиля: фон, карточка с крупной суммой шрифтом стиля,
 /// четыре цвета категорий и кнопка акцента — настоящими токенами под темой
 /// самого стиля. Картинка: без семантики и без масштаба текста.
+/// [compact] — уменьшенный вариант, когда светлое и тёмное превью стоят рядом.
 class SkinPreview extends StatelessWidget {
-  const SkinPreview({super.key, required this.skin, required this.brightness});
+  const SkinPreview({
+    super.key,
+    required this.skin,
+    required this.brightness,
+    this.compact = false,
+  });
 
   final AppSkin skin;
   final Brightness brightness;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +29,7 @@ class SkinPreview extends StatelessWidget {
       child: MediaQuery.withNoTextScaling(
         child: Theme(
           data: AppTheme.of(skin, brightness),
-          child: const _PreviewArt(),
+          child: _PreviewArt(compact: compact),
         ),
       ),
     );
@@ -30,7 +37,9 @@ class SkinPreview extends StatelessWidget {
 }
 
 class _PreviewArt extends StatelessWidget {
-  const _PreviewArt();
+  const _PreviewArt({required this.compact});
+
+  final bool compact;
 
   /// Сумма, как на дашборде макета.
   static const Money _amount = Money(18640000);
@@ -43,8 +52,8 @@ class _PreviewArt extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final SkinTokens t = context.skin;
     return Container(
-      height: 112,
-      padding: const EdgeInsets.all(12),
+      height: compact ? 92 : 112,
+      padding: EdgeInsets.all(compact ? 8 : 12),
       decoration: BoxDecoration(
         color: theme.scaffoldBackgroundColor,
         borderRadius: BorderRadius.circular(14),
@@ -52,10 +61,14 @@ class _PreviewArt extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Expanded(
-            child: _MiniCard(amount: _amount.format(), tokens: t),
+            child: _MiniCard(
+              amount: _amount.format(),
+              tokens: t,
+              compact: compact,
+            ),
           ),
-          const SizedBox(width: 12),
-          _AccentButton(tokens: t),
+          SizedBox(width: compact ? 8 : 12),
+          _AccentButton(tokens: t, size: compact ? 28 : 40),
         ],
       ),
     );
@@ -63,16 +76,24 @@ class _PreviewArt extends StatelessWidget {
 }
 
 class _MiniCard extends StatelessWidget {
-  const _MiniCard({required this.amount, required this.tokens});
+  const _MiniCard({
+    required this.amount,
+    required this.tokens,
+    required this.compact,
+  });
 
   final String amount;
   final SkinTokens tokens;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final SkinTokens t = tokens;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: EdgeInsets.symmetric(
+        horizontal: compact ? 8 : 12,
+        vertical: compact ? 8 : 10,
+      ),
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color ?? t.surface,
         borderRadius: BorderRadius.circular(t.cardRadius * 0.75),
@@ -97,7 +118,7 @@ class _MiniCard extends StatelessWidget {
               maxLines: 1,
               style: t.display(
                 TextStyle(
-                  fontSize: 22,
+                  fontSize: compact ? 17 : 22,
                   height: 1.15,
                   fontWeight: FontWeight.w800,
                   color: t.ink,
@@ -105,17 +126,18 @@ class _MiniCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: compact ? 6 : 8),
           Row(
             children: <Widget>[
               for (final int i in _PreviewArt._categories) ...<Widget>[
                 _Dot(
+                  size: compact ? 9 : 14,
                   color: t.categoryColor(
                     CategoryVisuals.colors[i],
                     fallback: t.muted,
                   ),
                 ),
-                const SizedBox(width: 6),
+                SizedBox(width: compact ? 4 : 6),
               ],
             ],
           ),
@@ -126,16 +148,17 @@ class _MiniCard extends StatelessWidget {
 }
 
 class _Dot extends StatelessWidget {
-  const _Dot({required this.color});
+  const _Dot({required this.color, required this.size});
 
   final Color color;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       key: const ValueKey<String>('skin-dot'),
-      width: 14,
-      height: 14,
+      width: size,
+      height: size,
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     );
   }
@@ -143,20 +166,23 @@ class _Dot extends StatelessWidget {
 
 /// Кнопка «+» цвета акцента с радиусом стиля.
 class _AccentButton extends StatelessWidget {
-  const _AccentButton({required this.tokens});
+  const _AccentButton({required this.tokens, required this.size});
 
   final SkinTokens tokens;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 40,
-      height: 40,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
         color: tokens.accent,
-        borderRadius: BorderRadius.circular(tokens.controlRadius * 0.85),
+        borderRadius: BorderRadius.circular(
+          tokens.controlRadius * 0.85 * size / 40,
+        ),
       ),
-      child: Icon(Icons.add, color: tokens.onAccent, size: 22),
+      child: Icon(Icons.add, color: tokens.onAccent, size: size * 0.55),
     );
   }
 }

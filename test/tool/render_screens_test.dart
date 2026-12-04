@@ -68,6 +68,9 @@ void main() {
         await tester.tap(find.byType(NavigationDestination).at(1));
         await _settle(tester);
         await _capture(tester, dir, '02-operations');
+        appRouter.go('/settings/skin');
+        await _settle(tester);
+        await _capture(tester, dir, '03-style');
         debugDisableShadows = true;
 
         appRouter.go('/dashboard');

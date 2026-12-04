@@ -869,7 +869,7 @@ abstract class AppLocalizations {
   /// No description provided for @skinTunHint.
   ///
   /// In ru, this message translates to:
-  /// **'Тёмный и спокойный: сине-чёрный, небесный акцент'**
+  /// **'Спокойный, премиальный: сине-чёрный ночью, холодный белый днём, небесный акцент'**
   String get skinTunHint;
 
   /// No description provided for @skinDala.
