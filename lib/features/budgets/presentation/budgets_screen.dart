@@ -4,9 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
 import '../../../core/money/money.dart';
-import '../../../core/ui/category_visuals.dart';
+import '../../../core/theme/skin_context.dart';
 import '../../../core/ui/enum_labels.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../categories/presentation/widgets/category_avatar.dart';
 import '../domain/budget_progress.dart';
 import 'cubit/budgets_cubit.dart';
 import 'cubit/budgets_state.dart';
@@ -62,7 +63,7 @@ class _BudgetCard extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context);
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final String lang = Localizations.localeOf(context).languageCode;
-    final Color catColor = CategoryVisuals.colorFrom(
+    final Color catColor = context.skin.categoryColor(
       budget.colorValue,
       fallback: scheme.primary,
     );
@@ -90,14 +91,12 @@ class _BudgetCard extends StatelessWidget {
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  CircleAvatar(
-                    radius: 18,
-                    backgroundColor: catColor.withValues(alpha: 0.18),
-                    foregroundColor: catColor,
-                    child: Icon(
-                      CategoryVisuals.iconFromCodePoint(budget.iconCodePoint),
-                      size: 18,
-                    ),
+                  CategoryAvatar(
+                    iconCodePoint: budget.iconCodePoint,
+                    colorValue: budget.colorValue,
+                    size: 36,
+                    iconSize: 18,
+                    fallback: scheme.primary,
                   ),
                   const SizedBox(width: 12),
                   Expanded(

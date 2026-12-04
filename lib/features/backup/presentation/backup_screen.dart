@@ -109,9 +109,9 @@ class _BackupScreenState extends State<BackupScreen> {
             ],
           ),
           if (_busy)
-            const ColoredBox(
-              color: Color(0x55000000),
-              child: Center(child: CircularProgressIndicator()),
+            ColoredBox(
+              color: Theme.of(context).colorScheme.scrim.withAlpha(0x55),
+              child: const Center(child: CircularProgressIndicator()),
             ),
         ],
       ),

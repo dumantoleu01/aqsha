@@ -51,6 +51,70 @@ class AppLocalizationsKk extends AppLocalizations {
   String get dashNoExpenses => 'Кезеңде шығыс жоқ';
 
   @override
+  String dashSpentInMonth(String month) {
+    return '$month · жұмсалды';
+  }
+
+  @override
+  String dashPaceBelow(String amount) {
+    return 'қарқыннан $amount аз';
+  }
+
+  @override
+  String dashPaceAbove(String amount) {
+    return 'қарқыннан $amount көп';
+  }
+
+  @override
+  String get dashPaceChart => 'Айдағы шығын күндер бойынша және қарқын сызығы';
+
+  @override
+  String get dashTodayMark => 'бүгін';
+
+  @override
+  String get dashGreetingMorning => 'Қайырлы таң';
+
+  @override
+  String get dashGreetingDay => 'Қайырлы күн';
+
+  @override
+  String get dashGreetingEvening => 'Қайырлы кеш';
+
+  @override
+  String get dashGreetingNight => 'Қайырлы түн';
+
+  @override
+  String get dashSpentThisMonth => 'осы айда жұмсалды';
+
+  @override
+  String dashLeftInMonth(int days) {
+    return 'Айда қалды · $days күн';
+  }
+
+  @override
+  String dashPerDay(String amount) {
+    return 'күніне ≈ $amount';
+  }
+
+  @override
+  String get dashSpendByDay => 'күндер бойынша шығын';
+
+  @override
+  String get dashCanSpendToday => 'Бүгін жұмсауға болады';
+
+  @override
+  String dashOfAmount(String amount) {
+    return '$amount ішінен';
+  }
+
+  @override
+  String get dashAllowanceNoBase =>
+      'Табыс не бюджет қосыңыз — күніне қанша жұмсауға болатынын есептейміз';
+
+  @override
+  String get dashOverLimit => 'лимиттен асты';
+
+  @override
   String get periodDay => 'Күн';
 
   @override
@@ -353,6 +417,34 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get themeDark => 'Қараңғы';
+
+  @override
+  String get setSkin => 'Стиль';
+
+  @override
+  String get skinTun => 'Түн';
+
+  @override
+  String get skinTunHint => 'Күңгірт әрі байсалды: көкшіл-қара, аспан түсі';
+
+  @override
+  String get skinDala => 'Дала';
+
+  @override
+  String get skinDalaHint =>
+      'Жылы, «қағаз» сияқты: кілегей мен терракота, сандар антиквамен';
+
+  @override
+  String get skinPop => 'Pop';
+
+  @override
+  String get skinPopHint => 'Ашық әрі ойнақы: шырынды жасыл, дөңгелек пішіндер';
+
+  @override
+  String get skinClassic => 'Классика';
+
+  @override
+  String get skinClassicHint => 'Стильдерге дейінгідей';
 
   @override
   String get npTitle => 'Жаңа төлемдер';

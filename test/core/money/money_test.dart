@@ -20,4 +20,12 @@ void main() {
     expect(s.contains('200'), isTrue);
     expect(s.contains('₸'), isTrue);
   });
+
+  test('roundedToMajor — до целых тенге, половина — от нуля', () {
+    expect(const Money(1234549).roundedToMajor().minorUnits, 1234500);
+    expect(const Money(1234550).roundedToMajor().minorUnits, 1234600);
+    expect(const Money(-250).roundedToMajor().minorUnits, -300);
+    expect(const Money(-249).roundedToMajor().minorUnits, -200);
+    expect(const Money(49).roundedToMajor().minorUnits, 0);
+  });
 }

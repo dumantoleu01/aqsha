@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_motion.dart';
-import '../../../../core/ui/category_visuals.dart';
+import '../../../../core/theme/skin_context.dart';
 
 /// Чип категории в карточке оплаты. Подсказанная — с обводкой primary,
 /// выбранная — заливка secondaryContainer и лёгкое увеличение (150 мс).
@@ -27,7 +27,7 @@ class QuickCategoryChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final Duration duration = AppMotion.of(context, AppMotion.short);
-    final Color tint = CategoryVisuals.colorFrom(
+    final Color tint = context.skin.categoryColor(
       colorValue,
       fallback: scheme.onSurfaceVariant,
     );

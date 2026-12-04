@@ -1,6 +1,11 @@
+import 'dart:ui' show Brightness;
+
 import 'package:injectable/injectable.dart';
 
 import '../../../core/enums.dart';
+import '../../../core/theme/app_skin.dart';
+import '../../../core/theme/skin_category_palette.dart';
+import '../../../core/theme/skin_tokens.dart';
 import '../../../core/ui/category_visuals.dart';
 import '../../categories/domain/categories_repository.dart';
 import '../../categories/domain/category.dart';
@@ -14,7 +19,7 @@ import 'capture_settings_repository.dart';
 import 'capture_snapshot.dart';
 
 /// Собирает снимок для Swift: расходные категории по популярности,
-/// запомненные места, ключевые слова и настройки окошка.
+/// запомненные места, ключевые слова, настройки окошка и цвета стиля.
 @lazySingleton
 class BuildCaptureSnapshot {
   BuildCaptureSnapshot(
@@ -38,6 +43,7 @@ class BuildCaptureSnapshot {
   Future<CaptureSnapshot> call({
     required String lang,
     String theme = 'system',
+    AppSkin skin = AppSkin.fallback,
     DateTime? now,
   }) async {
     final List<Category> expense = await _categories
@@ -56,7 +62,12 @@ class BuildCaptureSnapshot {
       popupMode: settings.popupMode,
       showRecordedToast: settings.showRecordedToast,
       theme: theme,
-      categories: _byUsage(expense, usage, lang),
+      skin: skin.name,
+      palette: SnapshotPalette(
+        light: _colors(SkinTokens.of(skin, Brightness.light)),
+        dark: _colors(SkinTokens.of(skin, Brightness.dark)),
+      ),
+      categories: _byUsage(expense, usage, lang, skin),
       rules: <SnapshotKey>[
         for (final MerchantRule r in rules)
           if (ids.contains(r.categoryId))
@@ -71,19 +82,33 @@ class BuildCaptureSnapshot {
     );
   }
 
+  static SnapshotColors _colors(SkinTokens t) => SnapshotColors(
+    surface: t.surface.toARGB32(),
+    ink: t.ink.toARGB32(),
+    muted: t.muted.toARGB32(),
+    accent: t.accent.toARGB32(),
+    accentContainer: t.accentContainer.toARGB32(),
+    onAccentContainer: t.onAccentContainer.toARGB32(),
+  );
+
   /// По убыванию usage; при равенстве — исходный порядок категорий.
+  /// Цвета — уже в оттенках стиля [skin].
   List<SnapshotCategory> _byUsage(
     List<Category> categories,
     Map<int, int> usage,
     String lang,
+    AppSkin skin,
   ) {
+    int color(Category c, Brightness b) =>
+        SkinCategoryPalette.resolve(c.colorValue ?? fallbackColor, skin, b);
     final List<SnapshotCategory> result = <SnapshotCategory>[
       for (final Category c in categories)
         SnapshotCategory(
           id: c.id,
           name: c.localizedName(lang),
           symbol: CategoryVisuals.sfSymbolFor(c.iconCodePoint),
-          color: c.colorValue ?? fallbackColor,
+          color: color(c, Brightness.light),
+          colorDark: color(c, Brightness.dark),
           usage: usage[c.id] ?? 0,
         ),
     ];

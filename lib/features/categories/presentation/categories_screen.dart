@@ -4,11 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
 import '../../../core/enums.dart';
-import '../../../core/ui/category_visuals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/category.dart';
 import 'cubit/categories_cubit.dart';
 import 'cubit/categories_state.dart';
+import 'widgets/category_avatar.dart';
 
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
@@ -78,15 +78,13 @@ class _CategoryList extends StatelessWidget {
       separatorBuilder: (_, _) => const Divider(height: 1),
       itemBuilder: (BuildContext context, int i) {
         final Category c = items[i];
-        final Color color = CategoryVisuals.colorFrom(
-          c.colorValue,
-          fallback: Theme.of(context).colorScheme.primary,
-        );
         return ListTile(
-          leading: CircleAvatar(
-            backgroundColor: color.withValues(alpha: 0.18),
-            foregroundColor: color,
-            child: Icon(CategoryVisuals.iconFromCodePoint(c.iconCodePoint)),
+          leading: CategoryAvatar(
+            iconCodePoint: c.iconCodePoint,
+            colorValue: c.colorValue,
+            size: 40,
+            iconSize: 24,
+            fallback: Theme.of(context).colorScheme.primary,
           ),
           title: Text(c.localizedName(lang)),
           trailing: IconButton(

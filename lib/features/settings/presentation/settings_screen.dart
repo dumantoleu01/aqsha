@@ -3,7 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/locale/locale_cubit.dart';
+import '../../../core/theme/app_skin.dart';
+import '../../../core/theme/skin_cubit.dart';
 import '../../../core/theme/theme_cubit.dart';
+import '../../../core/ui/enum_labels.dart';
 import '../../../l10n/app_localizations.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -21,6 +24,7 @@ class SettingsScreen extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context);
     final Locale? current = context.watch<LocaleCubit>().state;
     final ThemeMode themeMode = context.watch<ThemeCubit>().state;
+    final AppSkin skin = context.watch<SkinCubit>().state;
     return Scaffold(
       appBar: AppBar(title: Text(l.navSettings)),
       body: ListView(
@@ -59,6 +63,14 @@ class SettingsScreen extends StatelessWidget {
             subtitle: Text(_languageName(l, current)),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => _pickLanguage(context, l, current),
+          ),
+          const Divider(height: 1),
+          ListTile(
+            leading: const Icon(Icons.palette_outlined),
+            title: Text(l.setSkin),
+            subtitle: Text(skinLabel(l, skin)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/settings/skin'),
           ),
           const Divider(height: 1),
           ListTile(

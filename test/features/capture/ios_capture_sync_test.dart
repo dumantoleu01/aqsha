@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:aqsha/core/enums.dart';
+import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/features/capture/data/capture_directory.dart';
 import 'package:aqsha/features/capture/data/capture_inbox_source.dart';
 import 'package:aqsha/features/capture/data/capture_settings_repository_impl.dart';
@@ -149,6 +150,23 @@ void main() {
     sync.updateTheme('dark');
     await sync.idle;
     expect(readSnapshot()['theme'], 'dark');
+  });
+
+  test('смена стиля перезаписывает снимок: имя и палитра стиля', () async {
+    sync = create();
+    sync.start();
+    sync.updateLanguage('ru');
+    await sync.idle;
+    expect(readSnapshot()['skin'], 'tun');
+
+    sync.updateSkin(AppSkin.pop);
+    await sync.idle;
+    final Map<String, dynamic> snapshot = readSnapshot();
+    expect(snapshot['skin'], 'pop');
+    final Map<String, dynamic> palette =
+        snapshot['palette'] as Map<String, dynamic>;
+    expect((palette['light'] as Map<String, dynamic>)['accent'], 0xFF12A65E);
+    expect((palette['dark'] as Map<String, dynamic>)['accent'], 0xFF3DDC84);
   });
 
   test('новое правило перезаписывает снимок', () async {

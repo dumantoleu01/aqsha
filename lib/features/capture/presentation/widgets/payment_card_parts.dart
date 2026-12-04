@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/skin_context.dart';
 import '../../../../core/ui/category_visuals.dart';
 import '../../../../core/ui/pill_label.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -58,9 +59,11 @@ class PaymentHeader extends StatelessWidget {
       noAmount
           ? l.npMissingAmount
           : '${draft.isExpense ? '− ' : '+ '}${draft.amount.format()}',
-      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        fontWeight: FontWeight.w800,
-        color: noAmount ? Theme.of(context).colorScheme.error : null,
+      style: context.skin.amount(
+        Theme.of(context).textTheme.titleSmall!.copyWith(
+          fontWeight: FontWeight.w800,
+          color: noAmount ? Theme.of(context).colorScheme.error : null,
+        ),
       ),
     );
   }

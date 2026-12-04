@@ -1,5 +1,6 @@
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/enums.dart';
+import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/features/capture/data/capture_settings_repository_impl.dart';
 import 'package:aqsha/features/capture/domain/build_capture_snapshot.dart';
 import 'package:aqsha/features/capture/domain/capture_settings.dart';
@@ -63,11 +64,79 @@ void main() {
     expect(s.popupMode, CapturePopupMode.choice);
     expect(s.showRecordedToast, isFalse);
     expect(s.theme, 'system');
+    expect(s.skin, 'tun');
   });
 
   test('тема приложения попадает в снимок (окошко в той же теме)', () async {
     final CaptureSnapshot s = await build(lang: 'ru', theme: 'dark', now: now);
     expect(s.theme, 'dark');
+  });
+
+  test(
+    'стиль и его палитра попадают в снимок (окошко в цветах стиля)',
+    () async {
+      final CaptureSnapshot s = await build(
+        lang: 'ru',
+        skin: AppSkin.dala,
+        now: now,
+      );
+      expect(s.skin, 'dala');
+      expect(
+        s.palette.light,
+        const SnapshotColors(
+          surface: 0xFFFFFBF4,
+          ink: 0xFF2A2118,
+          muted: 0xFF8A7C6A,
+          accent: 0xFFC8553D,
+          accentContainer: 0xFFF7E4DA,
+          onAccentContainer: 0xFF713829,
+        ),
+      );
+      expect(
+        s.palette.dark,
+        const SnapshotColors(
+          surface: 0xFF241F19,
+          ink: 0xFFF3EADC,
+          muted: 0xFFA8998A,
+          accent: 0xFFE07A5F,
+          accentContainer: 0xFF4D3328,
+          onAccentContainer: 0xFFE9AC97,
+        ),
+      );
+    },
+  );
+
+  test('«Классика»: палитра — цвета прежней темы окошка', () async {
+    final CaptureSnapshot s = await build(
+      lang: 'ru',
+      skin: AppSkin.classic,
+      now: now,
+    );
+    expect(s.palette.light.surface, 0xFFF6FBF4);
+    expect(s.palette.light.accent, 0xFF296A47);
+    expect(s.palette.light.accentContainer, 0xFFAEF2C5);
+    expect(s.palette.light.onAccentContainer, 0xFF002111);
+    expect(s.palette.dark.accent, 0xFF93D5AB);
+    expect(s.palette.dark.accentContainer, 0xFF085131);
+    expect(s.palette.dark.onAccentContainer, 0xFFAEF2C5);
+  });
+
+  test('цвет категории — в оттенках стиля, для светлой и тёмной', () async {
+    final int cafe = await cat('Кафе и рестораны');
+    SnapshotCategory cafeIn(CaptureSnapshot s) =>
+        s.categories.firstWhere((SnapshotCategory c) => c.id == cafe);
+
+    final SnapshotCategory tun = cafeIn(
+      await build(lang: 'ru', skin: AppSkin.tun, now: now),
+    );
+    expect(tun.color, 0xFFF08A24);
+    expect(tun.colorDark, 0xFFFFA24A);
+
+    final SnapshotCategory classic = cafeIn(
+      await build(lang: 'ru', skin: AppSkin.classic, now: now),
+    );
+    expect(classic.color, 0xFFFF9800);
+    expect(classic.colorDark, 0xFFFF9800);
   });
 
   test(
@@ -82,7 +151,11 @@ void main() {
       await spend(food, now.subtract(const Duration(days: 120))); // вне окна
       await categories.archiveCategory(health);
 
-      final CaptureSnapshot s = await build(lang: 'ru', now: now);
+      final CaptureSnapshot s = await build(
+        lang: 'ru',
+        skin: AppSkin.classic,
+        now: now,
+      );
       final List<int> ids = s.categories
           .map((SnapshotCategory c) => c.id)
           .toList();
@@ -141,13 +214,35 @@ void main() {
       'popupMode',
       'showRecordedToast',
       'theme',
+      'skin',
+      'palette',
       'categories',
       'rules',
       'keywords',
     });
     expect(json['popupMode'], 'choice');
+    final Map<String, dynamic> palette =
+        json['palette'] as Map<String, dynamic>;
+    expect(palette.keys.toSet(), <String>{'light', 'dark'});
+    for (final Object? mode in palette.values) {
+      expect((mode! as Map<String, dynamic>).keys.toSet(), <String>{
+        'surface',
+        'ink',
+        'muted',
+        'accent',
+        'accentContainer',
+        'onAccentContainer',
+      });
+    }
     final Map<String, dynamic> c =
         (json['categories'] as List<dynamic>).first as Map<String, dynamic>;
-    expect(c.keys.toSet(), <String>{'id', 'name', 'symbol', 'color', 'usage'});
+    expect(c.keys.toSet(), <String>{
+      'id',
+      'name',
+      'symbol',
+      'color',
+      'colorDark',
+      'usage',
+    });
   });
 }

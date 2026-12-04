@@ -35,6 +35,7 @@ class AnalyticsRepositoryImpl implements AnalyticsRepository {
     int income = 0;
     int expense = 0;
     final Map<int?, CategorySpending> byCategory = <int?, CategorySpending>{};
+    final Map<DateTime, int> byDate = <DateTime, int>{};
 
     for (final TypedResult row in rows) {
       final TransactionRow t = row.readTable(_db.transactions);
@@ -43,6 +44,11 @@ class AnalyticsRepositoryImpl implements AnalyticsRepository {
         continue;
       }
       expense += t.amountMinor;
+      byDate.update(
+        DateTime(t.date.year, t.date.month, t.date.day),
+        (int sum) => sum + t.amountMinor,
+        ifAbsent: () => t.amountMinor,
+      );
       final CategoryRow? c = row.readTableOrNull(_db.categories);
       final int? key = t.categoryId;
       final CategorySpending? prev = byCategory[key];
@@ -64,6 +70,7 @@ class AnalyticsRepositoryImpl implements AnalyticsRepository {
       incomeMinor: income,
       expenseMinor: expense,
       expenseByCategory: list,
+      expenseByDate: byDate,
     );
   }
 }

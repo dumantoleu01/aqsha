@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
 import '../../../core/enums.dart';
+import '../../../core/theme/skin_context.dart';
+import '../../../core/theme/skin_tokens.dart';
 import '../../../core/ui/category_visuals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../accounts/domain/account.dart';
@@ -315,8 +317,8 @@ class _RowTile extends StatelessWidget {
         .where((Category c) => c.type == row.entry.type)
         .toList();
     final String sign = row.entry.isExpense ? '− ' : '+ ';
-    final Color amountColor =
-        row.entry.isExpense ? scheme.error : const Color(0xFF2E7D32);
+    final SkinTokens skin = context.skin;
+    final Color amountColor = row.entry.isExpense ? skin.expense : skin.income;
 
     return Opacity(
       opacity: row.include ? 1 : 0.5,
@@ -370,7 +372,8 @@ class _RowTile extends StatelessWidget {
         ),
         trailing: Text(
           '$sign${row.entry.amount.format()}',
-          style: TextStyle(color: amountColor, fontWeight: FontWeight.w600),
+          style: skin.amount(
+              TextStyle(color: amountColor, fontWeight: FontWeight.w600)),
         ),
       ),
     );

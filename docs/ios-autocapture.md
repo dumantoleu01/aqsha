@@ -51,8 +51,13 @@ Flutter в момент оплаты не запущен. Swift (App Intent «З
   "popupMode": "snippet",
   "showRecordedToast": true,
   "theme": "system",
+  "skin": "tun",
+  "palette": {
+    "light": { "surface": 4294967295, "ink": 4278915876, "muted": 4284180608, "accent": 4278879446, "accentContainer": 4292734713, "onAccentContainer": 4278929012 },
+    "dark":  { "surface": 4279376426, "ink": 4293850111, "muted": 4287272883, "accent": 4283220991, "accentContainer": 4280237913, "onAccentContainer": 4288010751 }
+  },
   "categories": [
-    { "id": 1, "name": "Продукты", "symbol": "cart.fill", "color": 4283215696, "usage": 12 }
+    { "id": 1, "name": "Продукты", "symbol": "cart.fill", "color": 4279740516, "colorDark": 4281915786, "usage": 12 }
   ],
   "rules": [ { "key": "magnum", "categoryId": 1 } ],
   "keywords": [ { "key": "magnum", "categoryId": 1 } ]
@@ -62,6 +67,11 @@ Flutter в момент оплаты не запущен. Swift (App Intent «З
 - `categories` — только расходные и не архивные, по убыванию `usage` (сколько подтверждённых трат за 90 дней), имя на языке `lang`.
 - `rules` — запомненные места: совпадение по **ключу целиком**.
 - `keywords` — подсказки из `category_matcher` (уже с id категорий): совпадение, если ключ **содержится** в ключе продавца.
+- `theme` — тема Aqsha: `system` / `light` / `dark`.
+- `skin` — стиль Aqsha: `tun` / `dala` / `pop` / `classic` (`AppSkin.name`).
+- `palette` — цвета стиля для окошка, отдельно для светлой (`light`) и тёмной (`dark`) темы: `surface` (фон окошка), `ink` (текст), `muted` (подписи), `accent`, `accentContainer` (подложка акцента), `onAccentContainer` (текст на ней). Все цвета — ARGB `int`, как `Color.toARGB32()` в Dart. У `classic` — цвета прежней темы (`ColorScheme.fromSeed(#1B8E5A)`).
+- `color` / `colorDark` категории — уже в оттенках стиля `skin` для светлой и тёмной темы (цвет из палитры Aqsha перекрашивается, свой цвет вне палитры — как есть). У `classic` оба равны цвету из БД.
+- Снимок перезаписывается и при смене темы или стиля в «Настройках».
 - `popupMode`: `snippet` (карточка с кнопками, iOS 26+), `choice` (системный список, iOS 26+), `none` (только черновик). Переключатель нужен для Фазы 0.
 
 ## 3. Ключ продавца (одинаково в Dart и Swift)

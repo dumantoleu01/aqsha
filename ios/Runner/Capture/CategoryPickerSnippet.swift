@@ -33,6 +33,7 @@ struct CategoryPickerView: View {
   @Environment(\.colorScheme) private var systemScheme
 
   private var text: CaptureText { CaptureText(lang: snapshot.lang) }
+  private var colors: AqshaColors { AqshaColors(palette: snapshot.palette) }
 
   /// Тема Aqsha важнее темы iPhone: окошко тёмное, если тёмная Aqsha.
   private var scheme: ColorScheme {
@@ -43,16 +44,22 @@ struct CategoryPickerView: View {
     }
   }
 
+  /// Свой фон: у новых стилей своя поверхность; «Классика» — как раньше,
+  /// только если тема Aqsha расходится с темой iPhone.
+  private var ownBackground: Bool {
+    scheme != systemScheme || (snapshot.palette != nil && snapshot.skin != "classic")
+  }
+
   var body: some View {
     if let pending {
       content(pending)
-        .padding(scheme == systemScheme ? 0 : 12)
+        .padding(ownBackground ? 12 : 0)
         .background {
-          // Тема Aqsha отличается от темы iPhone — рисуем свой фон,
-          // иначе тёмный текст окажется на тёмной подложке iOS (и наоборот).
-          if scheme != systemScheme {
+          // Свой фон: у стиля своя бумага/поверхность, либо тема Aqsha
+          // отличается от темы iPhone (иначе тёмный текст на тёмной подложке).
+          if ownBackground {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-              .fill(AqshaColors.surface)
+              .fill(colors.surface)
           }
         }
         .environment(\.colorScheme, scheme)
@@ -104,20 +111,23 @@ struct CategoryPickerView: View {
           Label(text.hint, systemImage: "sparkles")
             .font(.caption2.weight(.semibold))
             .padding(.horizontal, 8).padding(.vertical, 3)
-            .background(Capsule().fill(AqshaColors.primaryContainer))
-            .foregroundStyle(AqshaColors.onPrimaryContainer)
+            .background(Capsule().fill(colors.primaryContainer))
+            .foregroundStyle(colors.onPrimaryContainer)
         }
       }
       LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 4), spacing: 10) {
         ForEach(categories, id: \.id) { category in
           Button(intent: ChooseCategoryIntent(paymentId: pending.record.id, categoryId: category.id)) {
             CategoryChip(name: category.name, symbol: category.symbol,
-                         color: AqshaColors.argb(category.color), highlighted: category.id == suggested?.id)
+                         color: AqshaColors.adaptiveColor(light: category.color, dark: category.colorDark ?? category.color),
+                         highlighted: category.id == suggested?.id,
+                         solid: snapshot.skin == "pop")
           }
           .buttonStyle(.plain)
         }
         Button(intent: OpenAqshaIntent()) {
-          CategoryChip(name: text.more, symbol: "ellipsis", color: .secondary, highlighted: false)
+          CategoryChip(name: text.more, symbol: "ellipsis", color: .secondary, highlighted: false,
+                       solid: false)
         }
         .buttonStyle(.plain)
       }
@@ -128,7 +138,7 @@ struct CategoryPickerView: View {
     VStack(spacing: 6) {
       Image(systemName: "checkmark.circle.fill")
         .font(.system(size: 46, weight: .semibold))
-        .foregroundStyle(AqshaColors.primary)
+        .foregroundStyle(colors.primary)
         .symbolEffect(.bounce, value: category.id)
       Text(text.recorded(category.name)).font(.subheadline.weight(.bold))
       Text(caption(category, pending))
@@ -137,8 +147,8 @@ struct CategoryPickerView: View {
         Label(text.otherCategory, systemImage: "arrow.triangle.2.circlepath")
           .font(.subheadline.weight(.semibold))
           .padding(.horizontal, 16).padding(.vertical, 9)
-          .background(Capsule().fill(AqshaColors.primaryContainer))
-          .foregroundStyle(AqshaColors.onPrimaryContainer)
+          .background(Capsule().fill(colors.primaryContainer))
+          .foregroundStyle(colors.onPrimaryContainer)
       }
       .buttonStyle(.plain)
       .padding(.top, 4)
@@ -160,14 +170,16 @@ private struct CategoryChip: View {
   let symbol: String
   let color: Color
   let highlighted: Bool
+  /// Стиль Pop: плитка залита цветом категории, значок белый.
+  let solid: Bool
 
   var body: some View {
     VStack(spacing: 5) {
       ZStack {
-        Circle().fill(color.opacity(0.18))
+        Circle().fill(solid ? color : color.opacity(0.18))
         Image(systemName: symbol)
           .font(.system(size: 19, weight: .semibold))
-          .foregroundStyle(color)
+          .foregroundStyle(solid ? Color.white : color)
       }
       .frame(width: 46, height: 46)
       .overlay {
@@ -185,15 +197,33 @@ private struct CategoryChip: View {
   }
 }
 
-/// Цвета темы Aqsha (ColorScheme.fromSeed(#1B8E5A)) для светлой и тёмной темы.
-enum AqshaColors {
-  static let primary = adaptive(light: 0x296A47, dark: 0x93D5AB)
-  static let primaryContainer = adaptive(light: 0xAEF2C5, dark: 0x085131)
-  static let onPrimaryContainer = adaptive(light: 0x002111, dark: 0xAEF2C5)
-  static let surface = adaptive(light: 0xF6FBF4, dark: 0x1B211D)
+/// Цвета окошка: из палитры стиля в снимке, иначе — классическая тема Aqsha.
+struct AqshaColors {
+  let primary: Color
+  let primaryContainer: Color
+  let onPrimaryContainer: Color
+  let surface: Color
+
+  init(palette: SkinPalette?) {
+    guard let palette else {
+      primary = Self.adaptive(light: 0xFF296A47, dark: 0xFF93D5AB)
+      primaryContainer = Self.adaptive(light: 0xFFAEF2C5, dark: 0xFF085131)
+      onPrimaryContainer = Self.adaptive(light: 0xFF002111, dark: 0xFFAEF2C5)
+      surface = Self.adaptive(light: 0xFFF6FBF4, dark: 0xFF1B211D)
+      return
+    }
+    primary = Self.adaptive(light: palette.light.accent, dark: palette.dark.accent)
+    primaryContainer = Self.adaptive(light: palette.light.accentContainer, dark: palette.dark.accentContainer)
+    onPrimaryContainer = Self.adaptive(light: palette.light.onAccentContainer, dark: palette.dark.onAccentContainer)
+    surface = Self.adaptive(light: palette.light.surface, dark: palette.dark.surface)
+  }
 
   static func argb(_ value: Int) -> Color {
-    Color(uiColor: uiColor(value & 0xFFFFFF))
+    Color(uiColor: uiColor(value))
+  }
+
+  static func adaptiveColor(light: Int, dark: Int) -> Color {
+    adaptive(light: light, dark: dark)
   }
 
   private static func adaptive(light: Int, dark: Int) -> Color {
@@ -202,11 +232,11 @@ enum AqshaColors {
     })
   }
 
-  private static func uiColor(_ rgb: Int) -> UIColor {
+  private static func uiColor(_ argb: Int) -> UIColor {
     UIColor(
-      red: CGFloat((rgb >> 16) & 0xFF) / 255,
-      green: CGFloat((rgb >> 8) & 0xFF) / 255,
-      blue: CGFloat(rgb & 0xFF) / 255,
+      red: CGFloat((argb >> 16) & 0xFF) / 255,
+      green: CGFloat((argb >> 8) & 0xFF) / 255,
+      blue: CGFloat(argb & 0xFF) / 255,
       alpha: 1)
   }
 }

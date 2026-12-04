@@ -14,7 +14,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PeriodSummary {
 
- int get incomeMinor; int get expenseMinor; List<CategorySpending> get expenseByCategory;
+ int get incomeMinor; int get expenseMinor; List<CategorySpending> get expenseByCategory;/// Расходы по датам: дата (полночь) → сумма в тиынах; дней без
+/// расходов нет.
+ Map<DateTime, int> get expenseByDate;
 /// Create a copy of PeriodSummary
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +27,16 @@ $PeriodSummaryCopyWith<PeriodSummary> get copyWith => _$PeriodSummaryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PeriodSummary&&(identical(other.incomeMinor, incomeMinor) || other.incomeMinor == incomeMinor)&&(identical(other.expenseMinor, expenseMinor) || other.expenseMinor == expenseMinor)&&const DeepCollectionEquality().equals(other.expenseByCategory, expenseByCategory));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PeriodSummary&&(identical(other.incomeMinor, incomeMinor) || other.incomeMinor == incomeMinor)&&(identical(other.expenseMinor, expenseMinor) || other.expenseMinor == expenseMinor)&&const DeepCollectionEquality().equals(other.expenseByCategory, expenseByCategory)&&const DeepCollectionEquality().equals(other.expenseByDate, expenseByDate));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,incomeMinor,expenseMinor,const DeepCollectionEquality().hash(expenseByCategory));
+int get hashCode => Object.hash(runtimeType,incomeMinor,expenseMinor,const DeepCollectionEquality().hash(expenseByCategory),const DeepCollectionEquality().hash(expenseByDate));
 
 @override
 String toString() {
-  return 'PeriodSummary(incomeMinor: $incomeMinor, expenseMinor: $expenseMinor, expenseByCategory: $expenseByCategory)';
+  return 'PeriodSummary(incomeMinor: $incomeMinor, expenseMinor: $expenseMinor, expenseByCategory: $expenseByCategory, expenseByDate: $expenseByDate)';
 }
 
 
@@ -45,7 +47,7 @@ abstract mixin class $PeriodSummaryCopyWith<$Res>  {
   factory $PeriodSummaryCopyWith(PeriodSummary value, $Res Function(PeriodSummary) _then) = _$PeriodSummaryCopyWithImpl;
 @useResult
 $Res call({
- int incomeMinor, int expenseMinor, List<CategorySpending> expenseByCategory
+ int incomeMinor, int expenseMinor, List<CategorySpending> expenseByCategory, Map<DateTime, int> expenseByDate
 });
 
 
@@ -62,12 +64,13 @@ class _$PeriodSummaryCopyWithImpl<$Res>
 
 /// Create a copy of PeriodSummary
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? incomeMinor = null,Object? expenseMinor = null,Object? expenseByCategory = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? incomeMinor = null,Object? expenseMinor = null,Object? expenseByCategory = null,Object? expenseByDate = null,}) {
   return _then(_self.copyWith(
 incomeMinor: null == incomeMinor ? _self.incomeMinor : incomeMinor // ignore: cast_nullable_to_non_nullable
 as int,expenseMinor: null == expenseMinor ? _self.expenseMinor : expenseMinor // ignore: cast_nullable_to_non_nullable
 as int,expenseByCategory: null == expenseByCategory ? _self.expenseByCategory : expenseByCategory // ignore: cast_nullable_to_non_nullable
-as List<CategorySpending>,
+as List<CategorySpending>,expenseByDate: null == expenseByDate ? _self.expenseByDate : expenseByDate // ignore: cast_nullable_to_non_nullable
+as Map<DateTime, int>,
   ));
 }
 
@@ -152,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int incomeMinor,  int expenseMinor,  List<CategorySpending> expenseByCategory)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int incomeMinor,  int expenseMinor,  List<CategorySpending> expenseByCategory,  Map<DateTime, int> expenseByDate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PeriodSummary() when $default != null:
-return $default(_that.incomeMinor,_that.expenseMinor,_that.expenseByCategory);case _:
+return $default(_that.incomeMinor,_that.expenseMinor,_that.expenseByCategory,_that.expenseByDate);case _:
   return orElse();
 
 }
@@ -173,10 +176,10 @@ return $default(_that.incomeMinor,_that.expenseMinor,_that.expenseByCategory);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int incomeMinor,  int expenseMinor,  List<CategorySpending> expenseByCategory)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int incomeMinor,  int expenseMinor,  List<CategorySpending> expenseByCategory,  Map<DateTime, int> expenseByDate)  $default,) {final _that = this;
 switch (_that) {
 case _PeriodSummary():
-return $default(_that.incomeMinor,_that.expenseMinor,_that.expenseByCategory);case _:
+return $default(_that.incomeMinor,_that.expenseMinor,_that.expenseByCategory,_that.expenseByDate);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -193,10 +196,10 @@ return $default(_that.incomeMinor,_that.expenseMinor,_that.expenseByCategory);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int incomeMinor,  int expenseMinor,  List<CategorySpending> expenseByCategory)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int incomeMinor,  int expenseMinor,  List<CategorySpending> expenseByCategory,  Map<DateTime, int> expenseByDate)?  $default,) {final _that = this;
 switch (_that) {
 case _PeriodSummary() when $default != null:
-return $default(_that.incomeMinor,_that.expenseMinor,_that.expenseByCategory);case _:
+return $default(_that.incomeMinor,_that.expenseMinor,_that.expenseByCategory,_that.expenseByDate);case _:
   return null;
 
 }
@@ -208,7 +211,7 @@ return $default(_that.incomeMinor,_that.expenseMinor,_that.expenseByCategory);ca
 
 
 class _PeriodSummary extends PeriodSummary {
-  const _PeriodSummary({this.incomeMinor = 0, this.expenseMinor = 0, final  List<CategorySpending> expenseByCategory = const <CategorySpending>[]}): _expenseByCategory = expenseByCategory,super._();
+  const _PeriodSummary({this.incomeMinor = 0, this.expenseMinor = 0, final  List<CategorySpending> expenseByCategory = const <CategorySpending>[], final  Map<DateTime, int> expenseByDate = const <DateTime, int>{}}): _expenseByCategory = expenseByCategory,_expenseByDate = expenseByDate,super._();
   
 
 @override@JsonKey() final  int incomeMinor;
@@ -218,6 +221,17 @@ class _PeriodSummary extends PeriodSummary {
   if (_expenseByCategory is EqualUnmodifiableListView) return _expenseByCategory;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_expenseByCategory);
+}
+
+/// Расходы по датам: дата (полночь) → сумма в тиынах; дней без
+/// расходов нет.
+ final  Map<DateTime, int> _expenseByDate;
+/// Расходы по датам: дата (полночь) → сумма в тиынах; дней без
+/// расходов нет.
+@override@JsonKey() Map<DateTime, int> get expenseByDate {
+  if (_expenseByDate is EqualUnmodifiableMapView) return _expenseByDate;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_expenseByDate);
 }
 
 
@@ -231,16 +245,16 @@ _$PeriodSummaryCopyWith<_PeriodSummary> get copyWith => __$PeriodSummaryCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PeriodSummary&&(identical(other.incomeMinor, incomeMinor) || other.incomeMinor == incomeMinor)&&(identical(other.expenseMinor, expenseMinor) || other.expenseMinor == expenseMinor)&&const DeepCollectionEquality().equals(other._expenseByCategory, _expenseByCategory));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PeriodSummary&&(identical(other.incomeMinor, incomeMinor) || other.incomeMinor == incomeMinor)&&(identical(other.expenseMinor, expenseMinor) || other.expenseMinor == expenseMinor)&&const DeepCollectionEquality().equals(other._expenseByCategory, _expenseByCategory)&&const DeepCollectionEquality().equals(other._expenseByDate, _expenseByDate));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,incomeMinor,expenseMinor,const DeepCollectionEquality().hash(_expenseByCategory));
+int get hashCode => Object.hash(runtimeType,incomeMinor,expenseMinor,const DeepCollectionEquality().hash(_expenseByCategory),const DeepCollectionEquality().hash(_expenseByDate));
 
 @override
 String toString() {
-  return 'PeriodSummary(incomeMinor: $incomeMinor, expenseMinor: $expenseMinor, expenseByCategory: $expenseByCategory)';
+  return 'PeriodSummary(incomeMinor: $incomeMinor, expenseMinor: $expenseMinor, expenseByCategory: $expenseByCategory, expenseByDate: $expenseByDate)';
 }
 
 
@@ -251,7 +265,7 @@ abstract mixin class _$PeriodSummaryCopyWith<$Res> implements $PeriodSummaryCopy
   factory _$PeriodSummaryCopyWith(_PeriodSummary value, $Res Function(_PeriodSummary) _then) = __$PeriodSummaryCopyWithImpl;
 @override @useResult
 $Res call({
- int incomeMinor, int expenseMinor, List<CategorySpending> expenseByCategory
+ int incomeMinor, int expenseMinor, List<CategorySpending> expenseByCategory, Map<DateTime, int> expenseByDate
 });
 
 
@@ -268,12 +282,13 @@ class __$PeriodSummaryCopyWithImpl<$Res>
 
 /// Create a copy of PeriodSummary
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? incomeMinor = null,Object? expenseMinor = null,Object? expenseByCategory = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? incomeMinor = null,Object? expenseMinor = null,Object? expenseByCategory = null,Object? expenseByDate = null,}) {
   return _then(_PeriodSummary(
 incomeMinor: null == incomeMinor ? _self.incomeMinor : incomeMinor // ignore: cast_nullable_to_non_nullable
 as int,expenseMinor: null == expenseMinor ? _self.expenseMinor : expenseMinor // ignore: cast_nullable_to_non_nullable
 as int,expenseByCategory: null == expenseByCategory ? _self._expenseByCategory : expenseByCategory // ignore: cast_nullable_to_non_nullable
-as List<CategorySpending>,
+as List<CategorySpending>,expenseByDate: null == expenseByDate ? _self._expenseByDate : expenseByDate // ignore: cast_nullable_to_non_nullable
+as Map<DateTime, int>,
   ));
 }
 

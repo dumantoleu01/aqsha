@@ -71,6 +71,8 @@ import 'package:aqsha/features/dashboard/domain/analytics_repository.dart'
     as _i494;
 import 'package:aqsha/features/dashboard/presentation/cubit/dashboard_cubit.dart'
     as _i593;
+import 'package:aqsha/features/dashboard/presentation/cubit/month_overview_cubit.dart'
+    as _i390;
 import 'package:aqsha/features/import/data/kaspi_statement_parser.dart'
     as _i505;
 import 'package:aqsha/features/import/data/statement_text_extractor.dart'
@@ -163,6 +165,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1043.AccountsRepository>(
       () => _i361.AccountsRepositoryImpl(gh<_i633.AppDatabase>()),
+    );
+    gh.factory<_i390.MonthOverviewCubit>(
+      () => _i390.MonthOverviewCubit(
+        gh<_i494.AnalyticsRepository>(),
+        gh<_i194.BudgetsRepository>(),
+      ),
     );
     gh.factory<_i1040.BudgetsCubit>(
       () => _i1040.BudgetsCubit(gh<_i194.BudgetsRepository>()),

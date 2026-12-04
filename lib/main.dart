@@ -6,7 +6,9 @@ import 'core/di/injection.dart';
 import 'core/locale/app_language_listener.dart';
 import 'core/locale/locale_cubit.dart';
 import 'core/router/app_router.dart';
+import 'core/theme/app_skin.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/skin_cubit.dart';
 import 'core/theme/theme_cubit.dart';
 import 'features/capture/data/ios_capture_sync.dart';
 import 'features/capture/data/notification_capture_service.dart';
@@ -37,11 +39,16 @@ Future<void> main() async {
   themeCubit.stream.listen(
     (ThemeMode mode) => iosCapture.updateTheme(mode.name),
   );
+  // …и в цветах выбранного стиля.
+  final SkinCubit skinCubit = SkinCubit(prefs);
+  iosCapture.updateSkin(skinCubit.state);
+  skinCubit.stream.listen(iosCapture.updateSkin);
 
   runApp(
     AqshaApp(
       localeCubit: LocaleCubit(prefs),
       themeCubit: themeCubit,
+      skinCubit: skinCubit,
       onLanguageResolved: iosCapture.updateLanguage,
     ),
   );
@@ -52,11 +59,15 @@ class AqshaApp extends StatelessWidget {
     super.key,
     required this.localeCubit,
     required this.themeCubit,
+    required this.skinCubit,
     this.onLanguageResolved,
   });
 
   final LocaleCubit localeCubit;
   final ThemeCubit themeCubit;
+
+  /// Стиль приложения; светлую или тёмную тему стиля выбирает [themeCubit].
+  final SkinCubit skinCubit;
 
   /// Действующий язык интерфейса (нужен снимку автозаписи iOS).
   final ValueChanged<String>? onLanguageResolved;
@@ -67,16 +78,18 @@ class AqshaApp extends StatelessWidget {
       providers: <BlocProvider<dynamic>>[
         BlocProvider<LocaleCubit>.value(value: localeCubit),
         BlocProvider<ThemeCubit>.value(value: themeCubit),
+        BlocProvider<SkinCubit>.value(value: skinCubit),
       ],
       child: Builder(
         builder: (BuildContext context) {
           final Locale? locale = context.watch<LocaleCubit>().state;
           final ThemeMode mode = context.watch<ThemeCubit>().state;
+          final AppSkin skin = context.watch<SkinCubit>().state;
           return MaterialApp.router(
             title: 'Aqsha',
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
-            darkTheme: AppTheme.dark,
+            theme: AppTheme.of(skin, Brightness.light),
+            darkTheme: AppTheme.of(skin, Brightness.dark),
             themeMode: mode,
             locale: locale,
             supportedLocales: AppLocalizations.supportedLocales,

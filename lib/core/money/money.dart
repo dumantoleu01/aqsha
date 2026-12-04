@@ -35,6 +35,13 @@ class Money extends Equatable {
 
   Money operator -() => Money(-minorUnits, currency: currency);
 
+  /// Сумма в целых тенге (половина — от нуля): для расчётных сумм вроде
+  /// «≈ N ₸ в день», где тиыны — шум.
+  Money roundedToMajor() {
+    final int major = (minorUnits.abs() + 50) ~/ 100;
+    return Money(major * 100 * minorUnits.sign, currency: currency);
+  }
+
   /// Форматирует сумму с символом валюты, например `3 500 ₸`.
   String format({String locale = 'ru', String symbol = '₸'}) {
     final bool whole = minorUnits % 100 == 0;

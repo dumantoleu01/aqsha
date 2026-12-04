@@ -1,0 +1,156 @@
+// «Фотоаппарат» для сверки с макетом redesign-directions.html без
+// симулятора: дашборд и «Операции» в каждом стиле × светлая и тёмная тема,
+// на экране 390×844 (iPhone 14/15) с вырезами 47 / 34, на одних и тех же
+// данных (render_seed.dart, даты — от сегодняшнего дня). Платформа — iOS.
+// Шрифты настоящие, из macOS: системный — Helvetica Neue (SF на Mac
+// вариативный, а flutter_tester не ставит ему вес по `FontWeight`; в
+// Roboto нет «₸»), Georgia, Arial Rounded, New York (фолбэк антиквы);
+// значки Material — из Flutter SDK. PNG —
+// build/screens/<стиль>-<тема>/NN-экран.png в масштабе 2 (780×1688):
+// координаты ÷ 2 = логические пиксели.
+//
+// В обычном прогоне пропускается. Запуск (язык — RENDER_LOCALE, по
+// умолчанию ru):
+//   RENDER=1 flutter test test/tool/render_screens_test.dart
+@TestOn('vm')
+library;
+
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:aqsha/core/database/app_database.dart';
+import 'package:aqsha/core/di/injection.dart';
+import 'package:aqsha/core/locale/locale_cubit.dart';
+import 'package:aqsha/core/router/app_router.dart';
+import 'package:aqsha/core/theme/app_skin.dart';
+import 'package:aqsha/core/theme/skin_cubit.dart';
+import 'package:aqsha/core/theme/theme_cubit.dart';
+import 'package:aqsha/main.dart';
+import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'render_seed.dart';
+import 'render_fonts.dart';
+
+final bool _enabled = Platform.environment['RENDER'] == '1';
+final String _locale = Platform.environment['RENDER_LOCALE'] ?? 'ru';
+
+/// Шрифты, которые нашлись (для подписи в выводе).
+List<String> _loadedFonts = <String>[];
+
+void main() {
+  setUpAll(() async {
+    if (_enabled) _loadedFonts = await loadRenderFonts();
+  });
+
+  for (final AppSkin skin in AppSkin.values) {
+    for (final Brightness brightness in Brightness.values) {
+      final String dir = '${skin.name}-${brightness.name}';
+      testWidgets('рендер $dir', (WidgetTester tester) async {
+        _phone(tester);
+        debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+        final SharedPreferences prefs = await _setUp(tester, skin, brightness);
+        await tester.pumpWidget(
+          AqshaApp(
+            localeCubit: LocaleCubit(prefs),
+            themeCubit: ThemeCubit(prefs),
+            skinCubit: SkinCubit(prefs),
+          ),
+        );
+        debugDisableShadows = false;
+        await _settle(tester);
+        await _capture(tester, dir, '01-dashboard');
+        await tester.tap(find.byType(NavigationDestination).at(1));
+        await _settle(tester);
+        await _capture(tester, dir, '02-operations');
+        debugDisableShadows = true;
+
+        appRouter.go('/dashboard');
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 1));
+        await getIt<AppDatabase>().close();
+        await getIt.reset();
+        debugDefaultTargetPlatformOverride = null;
+      }, skip: !_enabled);
+    }
+  }
+
+  tearDownAll(() {
+    if (_enabled) debugPrint('Шрифты: ${_loadedFonts.join(', ')}');
+  });
+}
+
+/// Зависимости приложения на in-memory БД с данными сида.
+Future<SharedPreferences> _setUp(
+  WidgetTester tester,
+  AppSkin skin,
+  Brightness brightness,
+) async {
+  SharedPreferences.setMockInitialValues(<String, Object>{
+    'locale_code': _locale,
+    'theme_mode': brightness.name,
+    'app_skin': skin.name,
+  });
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+  await getIt.reset();
+  getIt.registerSingleton<SharedPreferences>(prefs);
+  await configureDependencies();
+  getIt
+    ..unregister<AppDatabase>()
+    ..registerSingleton<AppDatabase>(
+      AppDatabase.forTesting(NativeDatabase.memory()),
+    );
+  onboardingCompleted = true;
+  await tester.runAsync(
+    () => seedRenderData(
+      db: getIt(),
+      accounts: getIt(),
+      transactions: getIt(),
+      budgets: getIt(),
+      today: DateTime.now(),
+    ),
+  );
+  return prefs;
+}
+
+/// Экран iPhone 14/15: 390×844, плотность 3, вырезы 47 / 34.
+void _phone(WidgetTester tester) {
+  tester.view
+    ..physicalSize = const Size(390 * 3, 844 * 3)
+    ..devicePixelRatio = 3
+    ..padding = const FakeViewPadding(top: 47 * 3, bottom: 34 * 3)
+    ..viewPadding = const FakeViewPadding(top: 47 * 3, bottom: 34 * 3);
+  addTearDown(tester.view.reset);
+}
+
+/// Данные из БД приходят асинхронно; дальше — до конца анимаций.
+Future<void> _settle(WidgetTester tester) async {
+  for (int i = 0; i < 5; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  await tester.pumpAndSettle();
+}
+
+/// Кадр всего окна в PNG.
+Future<void> _capture(WidgetTester tester, String dir, String name) async {
+  final RenderView view = tester.binding.renderViews.first;
+  final OffsetLayer layer = view.debugLayer! as OffsetLayer;
+  await tester.runAsync(() async {
+    final ui.Image image = await layer.toImage(
+      view.paintBounds,
+      pixelRatio: 2 / 3,
+    );
+    final ByteData? png = await image.toByteData(
+      format: ui.ImageByteFormat.png,
+    );
+    image.dispose();
+    File('build/screens/$dir/$name.png')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(png!.buffer.asUint8List());
+  });
+}

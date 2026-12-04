@@ -1,16 +1,20 @@
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
 import '../../../core/money/money.dart';
-import '../../../core/ui/category_visuals.dart';
+import '../../../core/theme/app_skin.dart';
+import '../../../core/theme/skin_context.dart';
 import '../../../l10n/app_localizations.dart';
-import '../domain/category_spending.dart';
 import '../domain/period_summary.dart';
 import 'cubit/dashboard_cubit.dart';
 import 'cubit/dashboard_state.dart';
+import 'cubit/month_overview_cubit.dart';
 import 'dashboard_period.dart';
+import 'widgets/dashboard_signature.dart';
+import 'widgets/expense_pie.dart';
+import 'widgets/summary_cards.dart';
 
 String _periodLabel(AppLocalizations l, DashboardPeriod p) => switch (p) {
       DashboardPeriod.day => l.periodDay,
@@ -18,21 +22,31 @@ String _periodLabel(AppLocalizations l, DashboardPeriod p) => switch (p) {
       DashboardPeriod.month => l.periodMonth,
     };
 
+/// Дашборд: сверху — фирменный блок стиля (у «Классики» — карточка
+/// баланса), ниже — общий дашборд периода в токенах стиля.
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<DashboardCubit>(
-      create: (_) => getIt<DashboardCubit>(),
+    final AppSkin skin = context.skin.skin;
+    return MultiBlocProvider(
+      providers: <BlocProvider<dynamic>>[
+        BlocProvider<DashboardCubit>(create: (_) => getIt<DashboardCubit>()),
+        // Ленивый: «Классике» сводка месяца не нужна.
+        BlocProvider<MonthOverviewCubit>(
+          create: (_) => getIt<MonthOverviewCubit>(),
+        ),
+      ],
       child: Scaffold(
         appBar: AppBar(title: const Text('Aqsha')),
+        floatingActionButton: skin == AppSkin.pop ? const _AddButton() : null,
         body: BlocBuilder<DashboardCubit, DashboardState>(
           builder: (BuildContext context, DashboardState state) =>
               switch (state) {
             DashboardLoading() =>
               const Center(child: CircularProgressIndicator()),
-            DashboardLoaded() => _DashboardBody(state: state),
+            DashboardLoaded() => _DashboardBody(state: state, skin: skin),
           },
         ),
       ),
@@ -40,20 +54,45 @@ class DashboardScreen extends StatelessWidget {
   }
 }
 
+/// «+» на добавление операции — у «Pop», как в макете.
+class _AddButton extends StatelessWidget {
+  const _AddButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return FloatingActionButton(
+      heroTag: null,
+      tooltip: AppLocalizations.of(context).txAdd,
+      onPressed: () => context.go('/transactions/new'),
+      child: const Icon(Icons.add),
+    );
+  }
+}
+
 class _DashboardBody extends StatelessWidget {
-  const _DashboardBody({required this.state});
+  const _DashboardBody({required this.state, required this.skin});
 
   final DashboardLoaded state;
+  final AppSkin skin;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final String lang = Localizations.localeOf(context).languageCode;
     final PeriodSummary s = state.summary;
+    final Money balance = Money(state.totalBalanceMinor);
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: skin == AppSkin.pop
+          ? const EdgeInsets.fromLTRB(16, 16, 16, 96)
+          : const EdgeInsets.all(16),
       children: <Widget>[
-        _BalanceCard(label: l.dashTotalBalance, balance: Money(state.totalBalanceMinor)),
+        if (skin == AppSkin.classic)
+          BalanceCard(label: l.dashTotalBalance, balance: balance)
+        else ...<Widget>[
+          DashboardSignature(skin: skin),
+          const SizedBox(height: 16),
+          BalanceRow(label: l.dashTotalBalance, balance: balance),
+        ],
         const SizedBox(height: 16),
         SegmentedButton<DashboardPeriod>(
           segments: <ButtonSegment<DashboardPeriod>>[
@@ -66,27 +105,7 @@ class _DashboardBody extends StatelessWidget {
               context.read<DashboardCubit>().setPeriod(sel.first),
         ),
         const SizedBox(height: 16),
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: _MiniCard(
-                label: l.dashIncome,
-                amount: s.income,
-                color: const Color(0xFF2E7D32),
-                icon: Icons.north_east,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _MiniCard(
-                label: l.dashExpense,
-                amount: s.expense,
-                color: Theme.of(context).colorScheme.error,
-                icon: Icons.south_west,
-              ),
-            ),
-          ],
-        ),
+        PeriodTotals(summary: s),
         const SizedBox(height: 24),
         Text(l.dashExpenseByCategory,
             style: Theme.of(context).textTheme.titleMedium),
@@ -97,174 +116,8 @@ class _DashboardBody extends StatelessWidget {
             child: Center(child: Text(l.dashNoExpenses)),
           )
         else
-          _ExpensePie(summary: s, lang: lang),
+          ExpensePie(summary: s, lang: lang),
       ],
-    );
-  }
-}
-
-class _BalanceCard extends StatelessWidget {
-  const _BalanceCard({required this.label, required this.balance});
-
-  final String label;
-  final Money balance;
-
-  @override
-  Widget build(BuildContext context) {
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-    return Card(
-      color: scheme.primaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(label,
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: scheme.onPrimaryContainer,
-                    )),
-            const SizedBox(height: 8),
-            Text(
-              balance.format(),
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: scheme.onPrimaryContainer,
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _MiniCard extends StatelessWidget {
-  const _MiniCard({
-    required this.label,
-    required this.amount,
-    required this.color,
-    required this.icon,
-  });
-
-  final String label;
-  final Money amount;
-  final Color color;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Icon(icon, color: color, size: 18),
-                const SizedBox(width: 6),
-                Text(label, style: Theme.of(context).textTheme.labelMedium),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              amount.format(),
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(color: color, fontWeight: FontWeight.w600),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ExpensePie extends StatelessWidget {
-  const _ExpensePie({required this.summary, required this.lang});
-
-  final PeriodSummary summary;
-  final String lang;
-
-  Color _colorFor(CategorySpending c, int index) {
-    return CategoryVisuals.colorFrom(
-      c.colorValue,
-      fallback: Color(
-        CategoryVisuals.colors[index % CategoryVisuals.colors.length],
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final int total = summary.expenseMinor;
-    final List<CategorySpending> items = summary.expenseByCategory;
-    return Column(
-      children: <Widget>[
-        SizedBox(
-          height: 200,
-          child: PieChart(
-            PieChartData(
-              sectionsSpace: 2,
-              centerSpaceRadius: 48,
-              sections: <PieChartSectionData>[
-                for (int i = 0; i < items.length; i++)
-                  PieChartSectionData(
-                    value: items[i].totalMinor.toDouble(),
-                    color: _colorFor(items[i], i),
-                    radius: 52,
-                    showTitle: false,
-                  ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        for (int i = 0; i < items.length; i++)
-          _LegendRow(
-            color: _colorFor(items[i], i),
-            name: items[i].name(lang),
-            amount: items[i].total,
-            percent: total == 0 ? 0 : items[i].totalMinor / total * 100,
-          ),
-      ],
-    );
-  }
-}
-
-class _LegendRow extends StatelessWidget {
-  const _LegendRow({
-    required this.color,
-    required this.name,
-    required this.amount,
-    required this.percent,
-  });
-
-  final Color color;
-  final String name;
-  final Money amount;
-  final double percent;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        children: <Widget>[
-          Container(
-            width: 12,
-            height: 12,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 10),
-          Expanded(child: Text(name)),
-          Text('${percent.toStringAsFixed(0)}%  ',
-              style: Theme.of(context).textTheme.bodySmall),
-          Text(amount.format(),
-              style: const TextStyle(fontWeight: FontWeight.w600)),
-        ],
-      ),
     );
   }
 }

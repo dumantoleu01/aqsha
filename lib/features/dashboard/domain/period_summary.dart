@@ -13,6 +13,10 @@ abstract class PeriodSummary with _$PeriodSummary {
     @Default(0) int incomeMinor,
     @Default(0) int expenseMinor,
     @Default(<CategorySpending>[]) List<CategorySpending> expenseByCategory,
+
+    /// Расходы по датам: дата (полночь) → сумма в тиынах; дней без
+    /// расходов нет.
+    @Default(<DateTime, int>{}) Map<DateTime, int> expenseByDate,
   }) = _PeriodSummary;
 
   Money get income => Money(incomeMinor);

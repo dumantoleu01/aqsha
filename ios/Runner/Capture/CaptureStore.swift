@@ -25,6 +25,8 @@ struct CaptureSnapshot: Codable {
     let name: String
     let symbol: String
     let color: Int
+    /// Цвет категории для тёмной темы стиля (нет в старых снимках).
+    let colorDark: Int?
     let usage: Int
   }
   struct KeyRule: Codable {
@@ -37,6 +39,9 @@ struct CaptureSnapshot: Codable {
   var showRecordedToast: Bool = true
   /// Тема Aqsha: system / light / dark (нет в старых снимках).
   var theme: String?
+  /// Стиль Aqsha (tun / dala / pop / classic) и его цвета для окошка.
+  var skin: String?
+  var palette: SkinPalette?
   var categories: [Category] = []
   var rules: [KeyRule] = []
   var keywords: [KeyRule] = []
@@ -57,6 +62,20 @@ struct CaptureSnapshot: Codable {
     guard !key.isEmpty else { return nil }
     return category(keywords.first { key.contains($0.key) }?.categoryId)
   }
+}
+
+/// Цвета стиля Aqsha для светлой и тёмной темы (ARGB, как в Dart).
+struct SkinPalette: Codable {
+  struct Colors: Codable {
+    let surface: Int
+    let ink: Int
+    let muted: Int
+    let accent: Int
+    let accentContainer: Int
+    let onAccentContainer: Int
+  }
+  let light: Colors
+  let dark: Colors
 }
 
 /// Файлы обмена со Flutter в Library/Application Support.

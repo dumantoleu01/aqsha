@@ -51,6 +51,14 @@ abstract final class CategoryVisuals {
     0xFF1565C0,
   ];
 
+  /// Цвета, которые есть только у стартовых категорий («Подарок» в
+  /// доходах), а в палитре выбора их нет.
+  static const List<int> seedOnlyColors = <int>[0xFFAD1457];
+
+  /// Все «свои» цвета категорий: стили перекрашивают их по индексу
+  /// (см. `SkinCategoryPalette`). Остальные цвета остаются как есть.
+  static const List<int> knownColors = <int>[...colors, ...seedOnlyColors];
+
   /// Иконка по codePoint из БД. Ищем среди [icons]; если codePoint незнакомый
   /// (например, из старой версии палитры) — отдаём нейтральную заглушку.
   static IconData iconFromCodePoint(int? codePoint) {
@@ -96,8 +104,4 @@ abstract final class CategoryVisuals {
   /// SF Symbol по codePoint из БД; незнакомый или `null` → [fallbackSfSymbol].
   static String sfSymbolFor(int? codePoint) =>
       _sfSymbols[codePoint] ?? fallbackSfSymbol;
-
-  static Color colorFrom(int? value, {required Color fallback}) {
-    return value == null ? fallback : Color(value);
-  }
 }

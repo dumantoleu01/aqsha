@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
 import '../../../core/enums.dart';
+import '../../../core/theme/skin_context.dart';
 import '../../../core/ui/enum_labels.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/account.dart';
@@ -66,10 +67,10 @@ class _AccountTile extends StatelessWidget {
       subtitle: Text(accountTypeLabel(l, account.type)),
       trailing: Text(
         account.balance.format(),
-        style: Theme.of(context)
+        style: context.skin.amount(Theme.of(context)
             .textTheme
-            .titleMedium
-            ?.copyWith(color: color, fontWeight: FontWeight.w600),
+            .titleMedium!
+            .copyWith(color: color, fontWeight: FontWeight.w600)),
       ),
     );
   }

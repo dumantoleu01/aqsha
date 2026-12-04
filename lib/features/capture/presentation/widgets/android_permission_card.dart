@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/skin_context.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// Android: доступ к уведомлениям для автозахвата пушей банков.
@@ -26,7 +27,7 @@ class AndroidPermissionCard extends StatelessWidget {
               Icon(
                 enabled ? Icons.check_circle : Icons.notifications_active,
                 color: enabled
-                    ? const Color(0xFF2E7D32)
+                    ? context.skin.income
                     : Theme.of(context).colorScheme.primary,
               ),
               const SizedBox(width: 8),

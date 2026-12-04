@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
 import '../../../core/enums.dart';
+import '../../../core/theme/skin_context.dart';
+import '../../../core/theme/skin_tokens.dart';
 import '../../../core/ui/category_visuals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/categories_repository.dart';
@@ -61,7 +63,10 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
-    final Color selectedColor = Color(CategoryVisuals.colors[_colorIndex]);
+    final Color selectedColor = context.skin.categoryColor(
+      CategoryVisuals.colors[_colorIndex],
+      fallback: Theme.of(context).colorScheme.primary,
+    );
     return Scaffold(
       appBar: AppBar(title: Text(l.catNew)),
       body: ListView(
@@ -174,6 +179,7 @@ class _ColorPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final SkinTokens skin = context.skin;
     return Wrap(
       spacing: 10,
       runSpacing: 10,
@@ -185,7 +191,11 @@ class _ColorPicker extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Color(CategoryVisuals.colors[i]),
+                // Свотч — в оттенке стиля; в БД уходит цвет палитры.
+                color: skin.categoryColor(
+                  CategoryVisuals.colors[i],
+                  fallback: Theme.of(context).colorScheme.primary,
+                ),
                 shape: BoxShape.circle,
                 border: i == selected
                     ? Border.all(
@@ -195,7 +205,7 @@ class _ColorPicker extends StatelessWidget {
                     : null,
               ),
               child: i == selected
-                  ? const Icon(Icons.check, color: Colors.white, size: 20)
+                  ? Icon(Icons.check, color: skin.onCategory, size: 20)
                   : null,
             ),
           ),

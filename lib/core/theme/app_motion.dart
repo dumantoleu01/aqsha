@@ -13,6 +13,9 @@ abstract final class AppMotion {
   /// Галочка, успех.
   static const Duration long = Duration(milliseconds: 400);
 
+  /// Прорисовка графиков, колец и заливок на дашборде.
+  static const Duration draw = Duration(milliseconds: 1200);
+
   /// Шаг «лесенки» при появлении элементов списка.
   static const Duration stagger = Duration(milliseconds: 40);
 

@@ -1,19 +1,45 @@
 import 'package:flutter/material.dart';
 
-/// Темы приложения (Material 3). Светлая и тёмная с единым зелёным акцентом.
+import 'app_skin.dart';
+import 'skin_theme.dart';
+import 'skin_tokens.dart';
+import 'skin_tokens_catalog.dart';
+
+/// Темы приложения (Material 3): стиль ([AppSkin]) × яркость. Токены стиля —
+/// в расширении [SkinTokens] (есть в каждой теме).
+///
+/// Темы кэшируются: та же пара — тот же объект, поэтому `AnimatedTheme` в
+/// `MaterialApp` запускает переход только при настоящей смене темы.
 abstract final class AppTheme {
-  /// Зелёный seed — ассоциация с деньгами.
-  static const Color _seed = Color(0xFF1B8E5A);
+  static final Map<(AppSkin, Brightness), ThemeData> _cache =
+      <(AppSkin, Brightness), ThemeData>{};
 
-  static ThemeData get light => _build(Brightness.light);
-  static ThemeData get dark => _build(Brightness.dark);
+  /// Светлая «Классика».
+  static ThemeData get light => of(AppSkin.classic, Brightness.light);
 
-  static ThemeData _build(Brightness brightness) {
+  /// Тёмная «Классика».
+  static ThemeData get dark => of(AppSkin.classic, Brightness.dark);
+
+  /// Тема стиля [skin] для яркости [brightness].
+  static ThemeData of(AppSkin skin, Brightness brightness) =>
+      _cache.putIfAbsent(
+        (skin, brightness),
+        () => skin == AppSkin.classic
+            ? _buildClassic(brightness)
+            : buildSkinTheme(SkinTokens.of(skin, brightness)),
+      );
+
+  /// «Классика» — вид до стилей, без изменений: светлая и тёмная с единым
+  /// зелёным акцентом.
+  static ThemeData _buildClassic(Brightness brightness) {
     final ColorScheme scheme = ColorScheme.fromSeed(
-      seedColor: _seed,
+      seedColor: classicSeedColor,
       brightness: brightness,
     );
-    final ThemeData base = ThemeData(colorScheme: scheme, brightness: brightness);
+    final ThemeData base = ThemeData(
+      colorScheme: scheme,
+      brightness: brightness,
+    );
 
     return base.copyWith(
       scaffoldBackgroundColor: scheme.surface,
@@ -54,29 +80,30 @@ abstract final class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         elevation: 2,
         backgroundColor: scheme.surface,
         indicatorColor: scheme.primaryContainer,
-        labelTextStyle: WidgetStateProperty.all(
-          base.textTheme.labelMedium,
-        ),
+        labelTextStyle: WidgetStateProperty.all(base.textTheme.labelMedium),
       ),
       dividerTheme: DividerThemeData(
         color: scheme.outlineVariant.withValues(alpha: 0.5),
         space: 1,
       ),
+      extensions: <ThemeExtension<dynamic>>[classicSkinTokens(scheme)],
     );
   }
 }

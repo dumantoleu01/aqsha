@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../../core/theme/app_skin.dart';
 import '../../categories/domain/categories_repository.dart';
 import '../../merchant_rules/domain/merchant_rules_repository.dart';
 import '../domain/build_capture_snapshot.dart';
@@ -18,7 +19,8 @@ import 'capture_snapshot_writer.dart';
 ///
 /// При старте и при возврате в приложение забирает «входящие» через
 /// [SaveCapturedPayment] и обновляет снимок для Swift. Снимок также
-/// перезаписывается при изменении категорий, правил, языка и настроек.
+/// перезаписывается при изменении категорий, правил, языка, темы, стиля и
+/// настроек.
 /// На других платформах [start] — no-op.
 @lazySingleton
 class IosCaptureSync {
@@ -47,6 +49,7 @@ class IosCaptureSync {
   bool _refreshQueued = false;
   String? _lang;
   String _theme = 'system';
+  AppSkin _skin = AppSkin.fallback;
 
   /// Задачи (разбор входящих, запись снимка) выполняются строго по очереди.
   Future<void> _queue = Future<void>.value();
@@ -79,6 +82,13 @@ class IosCaptureSync {
   void updateTheme(String mode) {
     if (mode == _theme) return;
     _theme = mode;
+    if (_started) refreshSnapshot();
+  }
+
+  /// Стиль Aqsha — окошко рисуется в его цветах.
+  void updateSkin(AppSkin skin) {
+    if (skin == _skin) return;
+    _skin = skin;
     if (_started) refreshSnapshot();
   }
 
@@ -115,7 +125,9 @@ class IosCaptureSync {
   Future<void> _writeSnapshot() async {
     final String? lang = _lang;
     if (lang == null) return;
-    await _writer.write(await _buildSnapshot(lang: lang, theme: _theme));
+    await _writer.write(
+      await _buildSnapshot(lang: lang, theme: _theme, skin: _skin),
+    );
   }
 
   Future<void> _enqueue(Future<void> Function() job) =>

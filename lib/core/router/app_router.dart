@@ -15,6 +15,7 @@ import '../../features/import/presentation/import_screen.dart';
 import '../../features/merchant_rules/presentation/merchant_rules_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/settings/presentation/skin_screen.dart';
 import '../../features/transactions/presentation/transaction_form_screen.dart';
 import '../../features/transactions/presentation/transactions_screen.dart';
 import 'app_shell.dart';
@@ -135,6 +136,11 @@ final GoRouter appRouter = GoRouter(
                           const MerchantRulesScreen(),
                     ),
                   ],
+                ),
+                GoRoute(
+                  path: 'skin',
+                  builder: (BuildContext context, GoRouterState state) =>
+                      const SkinScreen(),
                 ),
                 GoRoute(
                   path: 'backup',

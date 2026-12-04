@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/skin_context.dart';
 import '../../domain/category.dart';
 import 'category_avatar.dart';
 
@@ -87,6 +88,8 @@ class _CategoryCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ColorScheme scheme = Theme.of(context).colorScheme;
+    // Рамка выбранной плитки повторяет её форму (46 + 2 × 4 = 54).
+    final BorderRadius? ring = context.skin.tileBorderRadius(54);
     return InkWell(
       borderRadius: BorderRadius.circular(14),
       onTap: () => Navigator.of(context).pop(category.id),
@@ -95,7 +98,8 @@ class _CategoryCell extends StatelessWidget {
         children: <Widget>[
           DecoratedBox(
             decoration: BoxDecoration(
-              shape: BoxShape.circle,
+              shape: ring == null ? BoxShape.circle : BoxShape.rectangle,
+              borderRadius: ring,
               border: Border.all(
                 color: selected ? scheme.primary : Colors.transparent,
                 width: 2,
@@ -107,6 +111,7 @@ class _CategoryCell extends StatelessWidget {
                 iconCodePoint: category.iconCodePoint,
                 colorValue: category.colorValue,
                 size: 46,
+                tile: true,
               ),
             ),
           ),

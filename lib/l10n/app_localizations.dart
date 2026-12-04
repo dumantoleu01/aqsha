@@ -182,6 +182,108 @@ abstract class AppLocalizations {
   /// **'Нет расходов за период'**
   String get dashNoExpenses;
 
+  /// No description provided for @dashSpentInMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'{month} · потрачено'**
+  String dashSpentInMonth(String month);
+
+  /// No description provided for @dashPaceBelow.
+  ///
+  /// In ru, this message translates to:
+  /// **'на {amount} меньше темпа'**
+  String dashPaceBelow(String amount);
+
+  /// No description provided for @dashPaceAbove.
+  ///
+  /// In ru, this message translates to:
+  /// **'на {amount} больше темпа'**
+  String dashPaceAbove(String amount);
+
+  /// No description provided for @dashPaceChart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Траты месяца по дням и линия темпа'**
+  String get dashPaceChart;
+
+  /// No description provided for @dashTodayMark.
+  ///
+  /// In ru, this message translates to:
+  /// **'сегодня'**
+  String get dashTodayMark;
+
+  /// No description provided for @dashGreetingMorning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доброе утро'**
+  String get dashGreetingMorning;
+
+  /// No description provided for @dashGreetingDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добрый день'**
+  String get dashGreetingDay;
+
+  /// No description provided for @dashGreetingEvening.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добрый вечер'**
+  String get dashGreetingEvening;
+
+  /// No description provided for @dashGreetingNight.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доброй ночи'**
+  String get dashGreetingNight;
+
+  /// No description provided for @dashSpentThisMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'потрачено в этом месяце'**
+  String get dashSpentThisMonth;
+
+  /// No description provided for @dashLeftInMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'Осталось в месяце · {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}'**
+  String dashLeftInMonth(int days);
+
+  /// No description provided for @dashPerDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'≈ {amount} в день'**
+  String dashPerDay(String amount);
+
+  /// No description provided for @dashSpendByDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'траты по дням'**
+  String get dashSpendByDay;
+
+  /// No description provided for @dashCanSpendToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Можно потратить сегодня'**
+  String get dashCanSpendToday;
+
+  /// No description provided for @dashOfAmount.
+  ///
+  /// In ru, this message translates to:
+  /// **'из {amount}'**
+  String dashOfAmount(String amount);
+
+  /// No description provided for @dashAllowanceNoBase.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавьте доход или бюджет — посчитаем, сколько можно тратить в день'**
+  String get dashAllowanceNoBase;
+
+  /// No description provided for @dashOverLimit.
+  ///
+  /// In ru, this message translates to:
+  /// **'сверх лимита'**
+  String get dashOverLimit;
+
   /// No description provided for @periodDay.
   ///
   /// In ru, this message translates to:
@@ -751,6 +853,60 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Тёмная'**
   String get themeDark;
+
+  /// No description provided for @setSkin.
+  ///
+  /// In ru, this message translates to:
+  /// **'Стиль'**
+  String get setSkin;
+
+  /// No description provided for @skinTun.
+  ///
+  /// In ru, this message translates to:
+  /// **'Түн'**
+  String get skinTun;
+
+  /// No description provided for @skinTunHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тёмный и спокойный: сине-чёрный, небесный акцент'**
+  String get skinTunHint;
+
+  /// No description provided for @skinDala.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дала'**
+  String get skinDala;
+
+  /// No description provided for @skinDalaHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тёплый, «бумажный»: крем и терракота, цифры антиквой'**
+  String get skinDalaHint;
+
+  /// No description provided for @skinPop.
+  ///
+  /// In ru, this message translates to:
+  /// **'Pop'**
+  String get skinPop;
+
+  /// No description provided for @skinPopHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Яркий и игровой: сочный зелёный, округлые формы'**
+  String get skinPopHint;
+
+  /// No description provided for @skinClassic.
+  ///
+  /// In ru, this message translates to:
+  /// **'Классика'**
+  String get skinClassic;
+
+  /// No description provided for @skinClassicHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как было до стилей'**
+  String get skinClassicHint;
 
   /// No description provided for @npTitle.
   ///

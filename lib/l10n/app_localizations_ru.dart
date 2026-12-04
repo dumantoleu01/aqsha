@@ -51,6 +51,78 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dashNoExpenses => 'Нет расходов за период';
 
   @override
+  String dashSpentInMonth(String month) {
+    return '$month · потрачено';
+  }
+
+  @override
+  String dashPaceBelow(String amount) {
+    return 'на $amount меньше темпа';
+  }
+
+  @override
+  String dashPaceAbove(String amount) {
+    return 'на $amount больше темпа';
+  }
+
+  @override
+  String get dashPaceChart => 'Траты месяца по дням и линия темпа';
+
+  @override
+  String get dashTodayMark => 'сегодня';
+
+  @override
+  String get dashGreetingMorning => 'Доброе утро';
+
+  @override
+  String get dashGreetingDay => 'Добрый день';
+
+  @override
+  String get dashGreetingEvening => 'Добрый вечер';
+
+  @override
+  String get dashGreetingNight => 'Доброй ночи';
+
+  @override
+  String get dashSpentThisMonth => 'потрачено в этом месяце';
+
+  @override
+  String dashLeftInMonth(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дня',
+      many: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    return 'Осталось в месяце · $_temp0';
+  }
+
+  @override
+  String dashPerDay(String amount) {
+    return '≈ $amount в день';
+  }
+
+  @override
+  String get dashSpendByDay => 'траты по дням';
+
+  @override
+  String get dashCanSpendToday => 'Можно потратить сегодня';
+
+  @override
+  String dashOfAmount(String amount) {
+    return 'из $amount';
+  }
+
+  @override
+  String get dashAllowanceNoBase =>
+      'Добавьте доход или бюджет — посчитаем, сколько можно тратить в день';
+
+  @override
+  String get dashOverLimit => 'сверх лимита';
+
+  @override
   String get periodDay => 'День';
 
   @override
@@ -354,6 +426,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get themeDark => 'Тёмная';
+
+  @override
+  String get setSkin => 'Стиль';
+
+  @override
+  String get skinTun => 'Түн';
+
+  @override
+  String get skinTunHint => 'Тёмный и спокойный: сине-чёрный, небесный акцент';
+
+  @override
+  String get skinDala => 'Дала';
+
+  @override
+  String get skinDalaHint =>
+      'Тёплый, «бумажный»: крем и терракота, цифры антиквой';
+
+  @override
+  String get skinPop => 'Pop';
+
+  @override
+  String get skinPopHint => 'Яркий и игровой: сочный зелёный, округлые формы';
+
+  @override
+  String get skinClassic => 'Классика';
+
+  @override
+  String get skinClassicHint => 'Как было до стилей';
 
   @override
   String get npTitle => 'Новые оплаты';

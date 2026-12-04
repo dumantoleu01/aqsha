@@ -15,6 +15,41 @@
   "dashExpense": "Расходы",
   "dashExpenseByCategory": "Расходы по категориям",
   "dashNoExpenses": "Нет расходов за период",
+  "dashSpentInMonth": "{month} · потрачено",
+  "@dashSpentInMonth": {
+    "placeholders": { "month": { "type": "String" } }
+  },
+  "dashPaceBelow": "на {amount} меньше темпа",
+  "@dashPaceBelow": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "dashPaceAbove": "на {amount} больше темпа",
+  "@dashPaceAbove": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "dashPaceChart": "Траты месяца по дням и линия темпа",
+  "dashTodayMark": "сегодня",
+  "dashGreetingMorning": "Доброе утро",
+  "dashGreetingDay": "Добрый день",
+  "dashGreetingEvening": "Добрый вечер",
+  "dashGreetingNight": "Доброй ночи",
+  "dashSpentThisMonth": "потрачено в этом месяце",
+  "dashLeftInMonth": "Осталось в месяце · {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}",
+  "@dashLeftInMonth": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "dashPerDay": "≈ {amount} в день",
+  "@dashPerDay": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "dashSpendByDay": "траты по дням",
+  "dashCanSpendToday": "Можно потратить сегодня",
+  "dashOfAmount": "из {amount}",
+  "@dashOfAmount": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "dashAllowanceNoBase": "Добавьте доход или бюджет — посчитаем, сколько можно тратить в день",
+  "dashOverLimit": "сверх лимита",
   "periodDay": "День",
   "periodWeek": "Неделя",
   "periodMonth": "Месяц",
@@ -141,6 +176,15 @@
   "themeSystem": "Системная",
   "themeLight": "Светлая",
   "themeDark": "Тёмная",
+  "setSkin": "Стиль",
+  "skinTun": "Түн",
+  "skinTunHint": "Тёмный и спокойный: сине-чёрный, небесный акцент",
+  "skinDala": "Дала",
+  "skinDalaHint": "Тёплый, «бумажный»: крем и терракота, цифры антиквой",
+  "skinPop": "Pop",
+  "skinPopHint": "Яркий и игровой: сочный зелёный, округлые формы",
+  "skinClassic": "Классика",
+  "skinClassicHint": "Как было до стилей",
 
   "npTitle": "Новые оплаты",
   "npWaiting": "Ждут категорию · {count}",
