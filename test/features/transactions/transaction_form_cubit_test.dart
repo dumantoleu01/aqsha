@@ -4,6 +4,7 @@ import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart';
 import 'package:aqsha/features/accounts/domain/account.dart';
 import 'package:aqsha/features/categories/data/categories_repository_impl.dart';
 import 'package:aqsha/features/categories/domain/category.dart';
+import 'package:aqsha/features/merchant_rules/data/merchant_rules_repository_impl.dart';
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
 import 'package:aqsha/features/transactions/domain/transaction.dart';
 import 'package:aqsha/features/transactions/domain/transaction_input.dart';
@@ -17,6 +18,7 @@ void main() {
   late TransactionsRepositoryImpl tx;
   late AccountsRepositoryImpl accounts;
   late CategoriesRepositoryImpl categories;
+  late MerchantRulesRepositoryImpl rules;
   late int gold;
   late int cash;
   late int food;
@@ -27,6 +29,7 @@ void main() {
     tx = TransactionsRepositoryImpl(db);
     accounts = AccountsRepositoryImpl(db);
     categories = CategoriesRepositoryImpl(db);
+    rules = MerchantRulesRepositoryImpl(db);
     Future<int> account(String name) => accounts.createAccount(
       name: name,
       type: AccountType.card,
@@ -42,7 +45,7 @@ void main() {
   tearDown(() => db.close());
 
   TransactionFormCubit cubit() =>
-      TransactionFormCubit(tx, accounts, categories, clock: () => now);
+      TransactionFormCubit(tx, accounts, categories, rules, clock: () => now);
 
   Matcher ready(Matcher input, {TransactionInputError? error}) =>
       isA<TransactionFormReady>()

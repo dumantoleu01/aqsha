@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// No description provided for @navDashboard.
   ///
   /// In ru, this message translates to:
-  /// **'Дашборд'**
+  /// **'Главная'**
   String get navDashboard;
 
   /// No description provided for @navTransactions.
@@ -115,12 +115,6 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Операции'**
   String get navTransactions;
-
-  /// No description provided for @navBudgets.
-  ///
-  /// In ru, this message translates to:
-  /// **'Бюджеты'**
-  String get navBudgets;
 
   /// No description provided for @navSettings.
   ///
@@ -307,18 +301,6 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Операции'**
   String get txTitle;
-
-  /// No description provided for @txAdd.
-  ///
-  /// In ru, this message translates to:
-  /// **'Операция'**
-  String get txAdd;
-
-  /// No description provided for @txEmpty.
-  ///
-  /// In ru, this message translates to:
-  /// **'Операций пока нет.\nНажмите «Операция», чтобы добавить первую.'**
-  String get txEmpty;
 
   /// No description provided for @txNew.
   ///
@@ -1621,6 +1603,198 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'необязательно'**
   String get optional;
+
+  /// No description provided for @navReports.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отчёты'**
+  String get navReports;
+
+  /// No description provided for @txMonthPick.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать месяц'**
+  String get txMonthPick;
+
+  /// No description provided for @txMonthEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'В этом месяце записей нет'**
+  String get txMonthEmpty;
+
+  /// No description provided for @txMonthEmptyHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нажмите «+», чтобы добавить запись, или листайте к другому месяцу.'**
+  String get txMonthEmptyHint;
+
+  /// No description provided for @txSearch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск'**
+  String get txSearch;
+
+  /// No description provided for @txCalendar.
+  ///
+  /// In ru, this message translates to:
+  /// **'Календарь'**
+  String get txCalendar;
+
+  /// No description provided for @txBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'Баланс'**
+  String get txBalance;
+
+  /// No description provided for @monthThis.
+  ///
+  /// In ru, this message translates to:
+  /// **'Этот месяц'**
+  String get monthThis;
+
+  /// No description provided for @monthPrevYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прошлый год'**
+  String get monthPrevYear;
+
+  /// No description provided for @monthNextYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Следующий год'**
+  String get monthNextYear;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметка, место, категория, сумма'**
+  String get searchHint;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить'**
+  String get searchClear;
+
+  /// No description provided for @searchIdle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ищите по заметке, месту, категории или сумме — сразу во всех месяцах.'**
+  String get searchIdle;
+
+  /// No description provided for @searchNothing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не нашлось'**
+  String get searchNothing;
+
+  /// No description provided for @searchFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найдено {count} · за все месяцы'**
+  String searchFound(int count);
+
+  /// No description provided for @filterType.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тип'**
+  String get filterType;
+
+  /// No description provided for @filterSource.
+  ///
+  /// In ru, this message translates to:
+  /// **'Источник'**
+  String get filterSource;
+
+  /// No description provided for @filterValue.
+  ///
+  /// In ru, this message translates to:
+  /// **'{filter}: {value}'**
+  String filterValue(String filter, String value);
+
+  /// No description provided for @filterClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать фильтр'**
+  String get filterClear;
+
+  /// No description provided for @filterDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get filterDone;
+
+  /// No description provided for @filterReset.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сбросить'**
+  String get filterReset;
+
+  /// No description provided for @srcApplePay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Apple Pay'**
+  String get srcApplePay;
+
+  /// No description provided for @srcPush.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пуш банка'**
+  String get srcPush;
+
+  /// No description provided for @srcImport.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выписка'**
+  String get srcImport;
+
+  /// No description provided for @srcManual.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вручную'**
+  String get srcManual;
+
+  /// No description provided for @entrySrcImport.
+  ///
+  /// In ru, this message translates to:
+  /// **'выписка'**
+  String get entrySrcImport;
+
+  /// No description provided for @entrySrcManual.
+  ///
+  /// In ru, this message translates to:
+  /// **'вручную'**
+  String get entrySrcManual;
+
+  /// No description provided for @calPlanned.
+  ///
+  /// In ru, this message translates to:
+  /// **'платёж по графику'**
+  String get calPlanned;
+
+  /// No description provided for @dayEntriesTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записи за {date}'**
+  String dayEntriesTitle(String date);
+
+  /// No description provided for @dayNoEntries.
+  ///
+  /// In ru, this message translates to:
+  /// **'В этот день записей нет'**
+  String get dayNoEntries;
+
+  /// No description provided for @amountThousands.
+  ///
+  /// In ru, this message translates to:
+  /// **'{value}к'**
+  String amountThousands(String value);
+
+  /// No description provided for @amountMillions.
+  ///
+  /// In ru, this message translates to:
+  /// **'{value} млн'**
+  String amountMillions(String value);
 }
 
 class _AppLocalizationsDelegate

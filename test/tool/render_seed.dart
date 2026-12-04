@@ -4,35 +4,74 @@ import 'package:aqsha/features/accounts/domain/accounts_repository.dart';
 import 'package:aqsha/features/budgets/domain/budgets_repository.dart';
 import 'package:aqsha/features/transactions/domain/transactions_repository.dart';
 
-/// Трата сида: категория (русское имя по умолчанию), сумма в тенге, место.
-typedef _Spend = ({String category, int tenge, String merchant});
+/// Трата сида: категория (русское имя по умолчанию), сумма в тенге, место,
+/// заметка и источник.
+typedef _Spend = ({
+  String category,
+  int tenge,
+  String merchant,
+  String? note,
+  TransactionSource source,
+});
+
+_Spend _s(
+  String category,
+  int tenge,
+  String merchant, {
+  String? note,
+  TransactionSource source = TransactionSource.manual,
+}) => (
+  category: category,
+  tenge: tenge,
+  merchant: merchant,
+  note: note,
+  source: source,
+);
+
+const TransactionSource _applePay = TransactionSource.walletPay;
 
 /// Траты по дням месяца: 1-е число — [0], 2-е — [1] … По кругу, если
 /// дней больше. Суммы — как в макете: продукты, кафе, такси, аптека.
-const List<List<_Spend>> _daily = <List<_Spend>>[
+final List<List<_Spend>> _daily = <List<_Spend>>[
   <_Spend>[
-    (category: 'Жильё', tenge: 120000, merchant: 'Аренда'),
-    (category: 'Продукты', tenge: 7990, merchant: 'SMALL'),
+    _s('Жильё', 120000, 'Аренда'),
+    _s('Продукты', 7990, 'SMALL', source: _applePay),
   ],
   <_Spend>[
-    (category: 'Транспорт', tenge: 1890, merchant: 'Yandex Go'),
-    (category: 'Кафе и рестораны', tenge: 1250, merchant: 'Coffee Boom'),
+    _s(
+      'Транспорт',
+      1890,
+      'Yandex Go',
+      note: 'такси до работы',
+      source: _applePay,
+    ),
+    _s(
+      'Кафе и рестораны',
+      1250,
+      'Coffee Boom',
+      source: TransactionSource.autoPush,
+    ),
   ],
   <_Spend>[
-    (category: 'Продукты', tenge: 12400, merchant: 'MAGNUM'),
-    (category: 'Здоровье', tenge: 4300, merchant: 'Europharma'),
+    _s('Продукты', 12400, 'MAGNUM', source: _applePay),
+    _s('Здоровье', 4300, 'Europharma'),
   ],
   <_Spend>[
-    (category: 'Продукты', tenge: 3500, merchant: 'MAGNUM'),
-    (category: 'Транспорт', tenge: 1890, merchant: 'Yandex Go'),
-    (category: 'Кафе и рестораны', tenge: 1250, merchant: 'Coffee Boom'),
+    _s('Продукты', 3500, 'MAGNUM', source: _applePay),
+    _s('Транспорт', 2100, 'Yandex Go', note: 'такси домой', source: _applePay),
+    _s(
+      'Кафе и рестораны',
+      1250,
+      'Coffee Boom',
+      source: TransactionSource.autoPush,
+    ),
   ],
-  <_Spend>[(category: 'Подарки', tenge: 5000, merchant: 'Айгерим С.')],
+  <_Spend>[_s('Подарки', 5000, 'Айгерим С.', note: 'на день рождения')],
   <_Spend>[
-    (category: 'Кафе и рестораны', tenge: 8600, merchant: 'Del Papa'),
-    (category: 'Продукты', tenge: 6100, merchant: 'Galmart'),
+    _s('Кафе и рестораны', 8600, 'Del Papa', source: _applePay),
+    _s('Продукты', 6100, 'Galmart', source: _applePay),
   ],
-  <_Spend>[(category: 'Одежда', tenge: 24900, merchant: 'LC Waikiki')],
+  <_Spend>[_s('Одежда', 24900, 'LC Waikiki', source: _applePay)],
 ];
 
 /// Данные для рендера: два счёта, зарплата 1-го числа, траты с 1-го числа
@@ -70,13 +109,15 @@ Future<void> seedRenderData({
         type: type,
         date: date,
         merchant: s.merchant,
+        note: s.note,
+        source: s.source,
       );
 
-  await add(DateTime(today.year, today.month, 1, 9), (
-    category: 'Зарплата',
-    tenge: 450000,
-    merchant: 'ТОО «Работа»',
-  ), EntryType.income);
+  await add(
+    DateTime(today.year, today.month, 1, 9),
+    _s('Зарплата', 450000, 'ТОО «Работа»'),
+    EntryType.income,
+  );
   for (int day = 1; day <= today.day; day++) {
     final List<_Spend> spends = _daily[(day - 1) % _daily.length];
     for (int i = 0; i < spends.length; i++) {
@@ -96,12 +137,23 @@ Future<void> seedRenderData({
     date: DateTime(today.year, today.month, today.day, 8),
     note: 'на мелочи',
   );
-  // Прошлый месяц — для темпа без бюджетов (здесь бюджеты есть).
-  await add(DateTime(today.year, today.month - 1, 15, 12), (
-    category: 'Продукты',
-    tenge: 310000,
-    merchant: 'MAGNUM',
-  ), EntryType.expense);
+  // Прошлый месяц — для темпа без бюджетов (здесь бюджеты есть) и для
+  // поиска «такси» по нескольким месяцам.
+  await add(
+    DateTime(today.year, today.month - 1, 15, 12),
+    _s('Продукты', 310000, 'MAGNUM'),
+    EntryType.expense,
+  );
+  for (final (int day, int tenge, String note) in <(int, int, String)>[
+    (28, 1650, 'такси до работы'),
+    (27, 2300, 'такси на вокзал'),
+  ]) {
+    await add(
+      DateTime(today.year, today.month - 1, day, 8),
+      _s('Транспорт', tenge, 'Yandex Go', note: note, source: _applePay),
+      EntryType.expense,
+    );
+  }
 
   await budgets.createBudget(
     categoryId: cat['Продукты']!,

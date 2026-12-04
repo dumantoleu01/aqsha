@@ -9,7 +9,8 @@ import 'parsed_entry.dart';
 ///
 /// Строка выписки — дубль, если её уже импортировали (тот же `importHash`)
 /// или её уже записала автозапись: та же сумма и тип, дата ±1 день.
-/// Одна автозапись закрывает только одну строку выписки.
+/// Автозапись, которую поправили на перевод, для выписки — списание: она
+/// закрывает строку расхода. Одна автозапись закрывает только одну строку.
 @lazySingleton
 class FindImportDuplicates {
   FindImportDuplicates(this._transactions);
@@ -61,8 +62,12 @@ class FindImportDuplicates {
 
   static bool _sameSpend(Transaction t, ParsedEntry e) =>
       t.amountMinor == e.amountMinor &&
-      t.type == e.type &&
+      _statementType(t) == e.type &&
       _daysBetween(t.date, e.date) <= 1;
+
+  /// Как запись выглядит в выписке её счёта: перевод — списание.
+  static EntryType _statementType(Transaction t) =>
+      t.type == EntryType.transfer ? EntryType.expense : t.type;
 
   static int _daysBetween(DateTime a, DateTime b) =>
       _utcDay(a).difference(_utcDay(b)).inDays.abs();

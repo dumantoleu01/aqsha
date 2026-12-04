@@ -18,9 +18,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String get navTransactions => 'Операциялар';
 
   @override
-  String get navBudgets => 'Бюджеттер';
-
-  @override
   String get navSettings => 'Баптаулар';
 
   @override
@@ -125,13 +122,6 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get txTitle => 'Операциялар';
-
-  @override
-  String get txAdd => 'Операция';
-
-  @override
-  String get txEmpty =>
-      'Әзірге операция жоқ.\nБіріншісін қосу үшін «Операция» басыңыз.';
 
   @override
   String get txNew => 'Жаңа операция';
@@ -858,4 +848,112 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get optional => 'міндетті емес';
+
+  @override
+  String get navReports => 'Есептер';
+
+  @override
+  String get txMonthPick => 'Айды таңдау';
+
+  @override
+  String get txMonthEmpty => 'Бұл айда жазба жоқ';
+
+  @override
+  String get txMonthEmptyHint =>
+      'Жазба қосу үшін «+» басыңыз немесе басқа айға парақтаңыз.';
+
+  @override
+  String get txSearch => 'Іздеу';
+
+  @override
+  String get txCalendar => 'Күнтізбе';
+
+  @override
+  String get txBalance => 'Баланс';
+
+  @override
+  String get monthThis => 'Осы ай';
+
+  @override
+  String get monthPrevYear => 'Өткен жыл';
+
+  @override
+  String get monthNextYear => 'Келесі жыл';
+
+  @override
+  String get searchHint => 'Ескертпе, орын, санат, сома';
+
+  @override
+  String get searchClear => 'Тазалау';
+
+  @override
+  String get searchIdle =>
+      'Ескертпе, орын, санат немесе сома бойынша — барлық айлардан бірден іздеңіз.';
+
+  @override
+  String get searchNothing => 'Ештеңе табылмады';
+
+  @override
+  String searchFound(int count) {
+    return 'Табылды: $count · барлық айлар';
+  }
+
+  @override
+  String get filterType => 'Түрі';
+
+  @override
+  String get filterSource => 'Көзі';
+
+  @override
+  String filterValue(String filter, String value) {
+    return '$filter: $value';
+  }
+
+  @override
+  String get filterClear => 'Сүзгіні алып тастау';
+
+  @override
+  String get filterDone => 'Дайын';
+
+  @override
+  String get filterReset => 'Тазалау';
+
+  @override
+  String get srcApplePay => 'Apple Pay';
+
+  @override
+  String get srcPush => 'Банк хабарламасы';
+
+  @override
+  String get srcImport => 'Үзінді көшірме';
+
+  @override
+  String get srcManual => 'Қолмен';
+
+  @override
+  String get entrySrcImport => 'үзінді көшірме';
+
+  @override
+  String get entrySrcManual => 'қолмен';
+
+  @override
+  String get calPlanned => 'кесте бойынша төлем';
+
+  @override
+  String dayEntriesTitle(String date) {
+    return '$date жазбалары';
+  }
+
+  @override
+  String get dayNoEntries => 'Бұл күні жазба жоқ';
+
+  @override
+  String amountThousands(String value) {
+    return '$value мың';
+  }
+
+  @override
+  String amountMillions(String value) {
+    return '$value млн';
+  }
 }

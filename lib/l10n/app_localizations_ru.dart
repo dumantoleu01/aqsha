@@ -12,13 +12,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Aqsha';
 
   @override
-  String get navDashboard => 'Дашборд';
+  String get navDashboard => 'Главная';
 
   @override
   String get navTransactions => 'Операции';
-
-  @override
-  String get navBudgets => 'Бюджеты';
 
   @override
   String get navSettings => 'Настройки';
@@ -133,13 +130,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get txTitle => 'Операции';
-
-  @override
-  String get txAdd => 'Операция';
-
-  @override
-  String get txEmpty =>
-      'Операций пока нет.\nНажмите «Операция», чтобы добавить первую.';
 
   @override
   String get txNew => 'Новая операция';
@@ -866,4 +856,112 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get optional => 'необязательно';
+
+  @override
+  String get navReports => 'Отчёты';
+
+  @override
+  String get txMonthPick => 'Выбрать месяц';
+
+  @override
+  String get txMonthEmpty => 'В этом месяце записей нет';
+
+  @override
+  String get txMonthEmptyHint =>
+      'Нажмите «+», чтобы добавить запись, или листайте к другому месяцу.';
+
+  @override
+  String get txSearch => 'Поиск';
+
+  @override
+  String get txCalendar => 'Календарь';
+
+  @override
+  String get txBalance => 'Баланс';
+
+  @override
+  String get monthThis => 'Этот месяц';
+
+  @override
+  String get monthPrevYear => 'Прошлый год';
+
+  @override
+  String get monthNextYear => 'Следующий год';
+
+  @override
+  String get searchHint => 'Заметка, место, категория, сумма';
+
+  @override
+  String get searchClear => 'Очистить';
+
+  @override
+  String get searchIdle =>
+      'Ищите по заметке, месту, категории или сумме — сразу во всех месяцах.';
+
+  @override
+  String get searchNothing => 'Ничего не нашлось';
+
+  @override
+  String searchFound(int count) {
+    return 'Найдено $count · за все месяцы';
+  }
+
+  @override
+  String get filterType => 'Тип';
+
+  @override
+  String get filterSource => 'Источник';
+
+  @override
+  String filterValue(String filter, String value) {
+    return '$filter: $value';
+  }
+
+  @override
+  String get filterClear => 'Убрать фильтр';
+
+  @override
+  String get filterDone => 'Готово';
+
+  @override
+  String get filterReset => 'Сбросить';
+
+  @override
+  String get srcApplePay => 'Apple Pay';
+
+  @override
+  String get srcPush => 'Пуш банка';
+
+  @override
+  String get srcImport => 'Выписка';
+
+  @override
+  String get srcManual => 'Вручную';
+
+  @override
+  String get entrySrcImport => 'выписка';
+
+  @override
+  String get entrySrcManual => 'вручную';
+
+  @override
+  String get calPlanned => 'платёж по графику';
+
+  @override
+  String dayEntriesTitle(String date) {
+    return 'Записи за $date';
+  }
+
+  @override
+  String get dayNoEntries => 'В этот день записей нет';
+
+  @override
+  String amountThousands(String value) {
+    return '$valueк';
+  }
+
+  @override
+  String amountMillions(String value) {
+    return '$value млн';
+  }
 }

@@ -1,10 +1,27 @@
 import '../../../core/enums.dart';
 import 'transaction.dart';
+import 'transaction_filter.dart';
 import 'transaction_list_item.dart';
 
 abstract interface class TransactionsRepository {
   /// Лента подтверждённых операций (свежие сверху) с данными счёта/категории.
   Stream<List<TransactionListItem>> watchTransactions();
+
+  /// Подтверждённые операции с датой в `[from, to)` (свежие сверху) — месяц
+  /// «Операций», календарь, записи дня.
+  Stream<List<TransactionListItem>> watchTransactionsBetween(
+    DateTime from,
+    DateTime to,
+  );
+
+  /// Подтверждённые операции по всем месяцам, подходящие под [filter]
+  /// (свежие сверху). Текст ищется в заметке, месте, названии категории
+  /// (kk и ru) без учёта регистра; текст-число — ещё и как сумма в тенге.
+  Stream<List<TransactionListItem>> watchSearch(TransactionFilter filter);
+
+  /// Подтверждённые расходы по месяцам года [year]: номер месяца (1…12) →
+  /// сумма в тиынах; месяцев без расходов в ответе нет.
+  Future<Map<int, int>> expenseByMonth(int year);
 
   /// Черновики из автозахвата, ожидающие подтверждения.
   Stream<List<TransactionListItem>> watchDrafts();

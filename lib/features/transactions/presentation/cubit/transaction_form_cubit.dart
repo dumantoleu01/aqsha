@@ -7,19 +7,27 @@ import '../../../accounts/domain/account.dart';
 import '../../../accounts/domain/accounts_repository.dart';
 import '../../../categories/domain/categories_repository.dart';
 import '../../../categories/domain/category.dart';
+import '../../../categories/domain/category_usage.dart';
+import '../../../merchant_rules/domain/merchant_key.dart';
+import '../../../merchant_rules/domain/merchant_rules_repository.dart';
 import '../../domain/transaction.dart';
+import '../../domain/edit_choices.dart';
+import '../../domain/recent_category_usage.dart';
 import '../../domain/transaction_input.dart';
 import '../../domain/transactions_repository.dart';
 import 'transaction_form_state.dart';
 
 /// Форма операции: новая или правка (расход, доход, перевод), проверка,
-/// сохранение и удаление.
+/// сохранение и удаление. Категории — самые частые за 90 дней первыми.
+/// «Сохранить» у черновика автозаписи с категорией (или перевода) сразу
+/// подтверждает его и запоминает место, как в «Новых оплатах».
 @injectable
 class TransactionFormCubit extends Cubit<TransactionFormState> {
   TransactionFormCubit(
     this._transactions,
     this._accounts,
-    this._categories, {
+    this._categories,
+    this._rules, {
     @ignoreParam DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now,
        super(const TransactionFormState.loading());
@@ -27,12 +35,16 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
   final TransactionsRepository _transactions;
   final AccountsRepository _accounts;
   final CategoriesRepository _categories;
+  final MerchantRulesRepository _rules;
   final DateTime Function() _clock;
 
   /// [transactionId] — правка этой операции; `null` — новая.
   Future<void> load({int? transactionId}) async {
     final List<Account> accounts = await _accounts.watchAccounts().first;
-    final List<Category> categories = await _categories.watchCategories().first;
+    final List<Category> categories = orderByUsage(
+      await _categories.watchCategories().first,
+      await recentCategoryUsage(_transactions, now: _clock()),
+    );
     if (transactionId == null) {
       return _emitReady(
         TransactionInput(
@@ -52,8 +64,12 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
     _emitReady(
       TransactionInput.of(original),
       original: original,
-      accounts: await _withArchived(accounts, original),
-      categories: await _withArchivedCategory(categories, original.categoryId),
+      accounts: await accountsForEdit(original, accounts, _accounts),
+      categories: await categoriesForEdit(
+        original.categoryId,
+        categories,
+        _categories,
+      ),
     );
   }
 
@@ -108,8 +124,24 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
       await _create(input);
     } else {
       await _transactions.updateTransaction(input.applyTo(original));
+      await _confirmIfDraft(original, input);
     }
     if (!isClosed) emit(const TransactionFormState.done());
+  }
+
+  /// Черновик с выбранной категорией (или ставший переводом) больше не ждёт
+  /// в «Новых оплатах»; место запоминает категорию.
+  Future<void> _confirmIfDraft(
+    Transaction original,
+    TransactionInput input,
+  ) async {
+    if (original.status != TransactionStatus.draft) return;
+    final int? categoryId = input.isTransfer ? null : input.categoryId;
+    if (categoryId == null && !input.isTransfer) return;
+    await _transactions.confirmDraft(original.id);
+    final String key = MerchantKey.normalize(original.merchant ?? '');
+    if (categoryId == null || key.isEmpty) return;
+    await _rules.remember(key: key, categoryId: categoryId);
   }
 
   Future<void> delete() async {
@@ -162,30 +194,5 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
         .where((Account a) => a.id != accountId)
         .firstOrNull
         ?.id;
-  }
-
-  /// Архивные счета операции остаются в выборе — правка их не теряет.
-  Future<List<Account>> _withArchived(
-    List<Account> active,
-    Transaction t,
-  ) async {
-    final List<Account> result = <Account>[...active];
-    for (final int? id in <int?>{t.accountId, t.transferAccountId}) {
-      if (id == null || result.any((Account a) => a.id == id)) continue;
-      final Account? archived = await _accounts.findAccount(id);
-      if (archived != null) result.add(archived);
-    }
-    return result;
-  }
-
-  Future<List<Category>> _withArchivedCategory(
-    List<Category> active,
-    int? categoryId,
-  ) async {
-    if (categoryId == null || active.any((Category c) => c.id == categoryId)) {
-      return active;
-    }
-    final Category? archived = await _categories.findCategory(categoryId);
-    return archived == null ? active : <Category>[...active, archived];
   }
 }

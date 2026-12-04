@@ -7,11 +7,12 @@ String formatDayHeader(
   required String today,
   required String yesterday,
   String locale = 'ru',
+  DateTime? now,
 }) {
-  final DateTime now = DateUtils.dateOnly(DateTime.now());
+  final DateTime current = DateUtils.dateOnly(now ?? DateTime.now());
   final DateTime day = DateUtils.dateOnly(date);
-  if (day == now) return today;
-  if (day == now.subtract(const Duration(days: 1))) return yesterday;
+  if (day == current) return today;
+  if (day == DateUtils.addDaysToDate(current, -1)) return yesterday;
   return formatFullDate(date, locale);
 }
 
@@ -32,6 +33,22 @@ String monthTitle(DateTime date, String locale) =>
 /// Число и короткий месяц: «1 дек.».
 String shortDayMonth(DateTime date, String locale) =>
     DateFormat.MMMd(locale).format(date);
+
+/// Число и месяц: «17 декабря» — заголовок дня внутри месяца.
+String dayAndMonth(DateTime date, String locale) =>
+    DateFormat.MMMMd(locale).format(date);
+
+/// День недели коротко: «чт».
+String weekdayShort(DateTime date, String locale) =>
+    DateFormat.E(locale).format(date).toLowerCase();
+
+/// Месяц коротко для сетки месяцев: «Янв», «Май».
+String shortMonthName(DateTime date, String locale) {
+  final String name = DateFormat.LLL(locale).format(date);
+  return _capitalized(
+    name.endsWith('.') ? name.substring(0, name.length - 1) : name,
+  );
+}
 
 /// День недели, число и месяц: «пятница, 4 декабря».
 String weekdayDate(DateTime date, String locale) =>

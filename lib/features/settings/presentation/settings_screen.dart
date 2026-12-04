@@ -28,6 +28,8 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.navSettings)),
       body: ListView(
+        // Снизу — место под «+» нижней панели.
+        padding: const EdgeInsets.only(bottom: 40),
         children: <Widget>[
           ListTile(
             leading: const Icon(Icons.account_balance_wallet_outlined),

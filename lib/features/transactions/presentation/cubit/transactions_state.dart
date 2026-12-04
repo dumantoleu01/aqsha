@@ -1,25 +1,34 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../../core/calendar/calendar_month.dart';
 import '../../../../core/enums.dart';
 import '../../domain/bulk_edit_transactions.dart';
 import '../../domain/ledger_day.dart';
+import '../../domain/ledger_month.dart';
 import '../../domain/transaction_list_item.dart';
 
 part 'transactions_state.freezed.dart';
 
 @freezed
 sealed class TransactionsState with _$TransactionsState {
-  const factory TransactionsState.loading() = TransactionsLoading;
+  /// Записи месяца [month] ещё грузятся.
+  const factory TransactionsState.loading(CalendarMonth month) =
+      TransactionsLoading;
 
-  /// [selected] — id выбранных операций; не пусто — режим выбора.
+  /// Записи месяца [month] (свежие сверху). [selected] — id выбранных;
+  /// не пусто — режим выбора.
   const factory TransactionsState.loaded(
     List<TransactionListItem> items, {
+    required CalendarMonth month,
     @Default(<int>{}) Set<int> selected,
   }) = TransactionsLoaded;
 }
 
 extension TransactionsLoadedView on TransactionsLoaded {
   bool get isSelecting => selected.isNotEmpty;
+
+  /// Расходы, доходы и баланс месяца (без переводов).
+  MonthTotals get totals => MonthTotals.of(items);
 
   List<TransactionListItem> get selectedItems =>
       items.where((TransactionListItem i) => selected.contains(i.id)).toList();

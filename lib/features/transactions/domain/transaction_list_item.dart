@@ -45,10 +45,13 @@ abstract class TransactionListItem with _$TransactionListItem {
   String? categoryName(String languageCode) =>
       languageCode == 'kk' ? categoryNameKk : categoryNameRu;
 
-  /// Что показать заголовком строки. Перевод — «со счёта → на счёт»;
-  /// остальное — категория → мерчант → заметка → «—».
+  /// Перевод: «со счёта → на счёт».
+  String get transferRoute => '$accountName → ${transferAccountName ?? '—'}';
+
+  /// Заголовок записи: заметка → место → категория → «—». У перевода без
+  /// заметки — «со счёта → на счёт».
   String title(String languageCode) {
-    if (isTransfer) return '$accountName → ${transferAccountName ?? '—'}';
-    return categoryName(languageCode) ?? merchant ?? note ?? '—';
+    if (isTransfer) return note ?? transferRoute;
+    return note ?? merchant ?? categoryName(languageCode) ?? '—';
   }
 }

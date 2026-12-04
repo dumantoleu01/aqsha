@@ -1,23 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../../core/calendar/calendar_month.dart';
 import '../../../core/di/injection.dart';
-import '../../../core/theme/app_skin.dart';
-import '../../../core/theme/skin_context.dart';
-import '../../../core/ui/ornament_divider.dart';
-import '../../../l10n/app_localizations.dart';
-import '../domain/ledger_day.dart';
+import '../../../core/router/hide_nav_bar_notification.dart';
 import 'cubit/transactions_cubit.dart';
 import 'cubit/transactions_state.dart';
-import 'widgets/classic_ledger.dart';
-import 'widgets/ledger_day_section.dart';
+import 'widgets/month_app_bar.dart';
+import 'widgets/month_ledger_page.dart';
+import 'widgets/month_picker_sheet.dart';
 import 'widgets/selection_action_bar.dart';
 import 'widgets/selection_app_bar.dart';
 
-/// Лента операций по дням. В новых стилях день — карточка с итогом дня в
-/// заголовке, у «Дала» под заголовком экрана — орнамент; «Классика» — как
-/// до стилей. Долгий тап — режим выбора с панелью действий внизу.
+/// «Операции» за месяц: шапка с месяцем, итоги месяца, записи по дням.
+/// Свайп влево-вправо — соседний месяц (будущих нет). Долгий тап — режим
+/// выбора: своя шапка и панель действий, нижняя панель приложения
+/// прячется.
 class TransactionsScreen extends StatelessWidget {
   const TransactionsScreen({super.key});
 
@@ -25,98 +23,110 @@ class TransactionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<TransactionsCubit>(
       create: (_) => getIt<TransactionsCubit>(),
+      child: const _MonthsView(),
+    );
+  }
+}
+
+class _MonthsView extends StatefulWidget {
+  const _MonthsView();
+
+  @override
+  State<_MonthsView> createState() => _MonthsViewState();
+}
+
+class _MonthsViewState extends State<_MonthsView> {
+  late final TransactionsCubit _cubit = context.read<TransactionsCubit>();
+
+  /// Страница 0 — текущий месяц, 1 — прошлый и т. д. (PageView с
+  /// `reverse`: свайп вправо уводит в прошлое).
+  late final PageController _pages = PageController(
+    initialPage: _pageOf(_cubit.state.month),
+  );
+
+  int _pageOf(CalendarMonth month) => month.monthsUntil(_cubit.currentMonth);
+
+  CalendarMonth _monthAt(int page) => _cubit.currentMonth.plus(-page);
+
+  static bool _selecting(TransactionsState s) =>
+      s is TransactionsLoaded && s.isSelecting;
+
+  /// Месяц сменили не свайпом (выбор месяца) — листаем к нему.
+  void _followMonth(BuildContext context, TransactionsState s) {
+    final int page = _pageOf(s.month);
+    if (_pages.hasClients && _pages.page?.round() != page) {
+      _pages.jumpToPage(page);
+    }
+  }
+
+  Future<void> _pickMonth() async {
+    final CalendarMonth? month = await showMonthPicker(
+      context,
+      selected: _cubit.state.month,
+    );
+    if (month != null) _cubit.showMonth(month);
+  }
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocListener(
+      listeners: <BlocListener<TransactionsCubit, TransactionsState>>[
+        BlocListener<TransactionsCubit, TransactionsState>(
+          listenWhen: (TransactionsState a, TransactionsState b) =>
+              a.month != b.month,
+          listener: _followMonth,
+        ),
+        BlocListener<TransactionsCubit, TransactionsState>(
+          listenWhen: (TransactionsState a, TransactionsState b) =>
+              _selecting(a) != _selecting(b),
+          listener: (BuildContext context, TransactionsState s) =>
+              HideNavBarNotification(hidden: _selecting(s)).dispatch(context),
+        ),
+      ],
       child: BlocBuilder<TransactionsCubit, TransactionsState>(
         builder: (BuildContext context, TransactionsState state) =>
-            switch (state) {
-              TransactionsLoading() => const _Frame(
-                body: Center(child: CircularProgressIndicator()),
-              ),
-              final TransactionsLoaded loaded => _Loaded(state: loaded),
-            },
-      ),
-    );
-  }
-}
-
-class _Loaded extends StatelessWidget {
-  const _Loaded({required this.state});
-
-  final TransactionsLoaded state;
-
-  @override
-  Widget build(BuildContext context) {
-    final TransactionsCubit cubit = context.read<TransactionsCubit>();
-    if (!state.isSelecting) {
-      return _Frame(body: _body(context));
-    }
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (bool didPop, Object? _) {
-        if (!didPop) cubit.clearSelection();
-      },
-      child: Scaffold(
-        appBar: SelectionAppBar(state: state, cubit: cubit),
-        bottomNavigationBar: SelectionActionBar(
-          cubit: cubit,
-          count: state.selected.length,
-        ),
-        body: _body(context),
+            state is TransactionsLoaded && state.isSelecting
+            ? _selection(state)
+            : _months(state),
       ),
     );
   }
 
-  Widget _body(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context);
-    if (state.items.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(l.txEmpty, textAlign: TextAlign.center),
-        ),
+  Widget _months(TransactionsState state) => Scaffold(
+    appBar: MonthAppBar(month: state.month, onPick: _pickMonth),
+    body: _pager(state, selecting: false),
+  );
+
+  Widget _selection(TransactionsLoaded state) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (bool didPop, Object? _) {
+      if (!didPop) _cubit.clearSelection();
+    },
+    child: Scaffold(
+      appBar: SelectionAppBar(state: state, cubit: _cubit),
+      bottomNavigationBar: SelectionActionBar(
+        cubit: _cubit,
+        count: state.selected.length,
+      ),
+      body: _pager(state, selecting: true),
+    ),
+  );
+
+  Widget _pager(TransactionsState state, {required bool selecting}) =>
+      PageView.builder(
+        controller: _pages,
+        reverse: true,
+        physics: selecting ? const NeverScrollableScrollPhysics() : null,
+        onPageChanged: (int page) => _cubit.showMonth(_monthAt(page)),
+        itemBuilder: (BuildContext context, int page) =>
+            state is TransactionsLoaded && state.month == _monthAt(page)
+            ? MonthLedgerPage(state: state, today: _cubit.today)
+            : const SizedBox.shrink(),
       );
-    }
-    final String lang = Localizations.localeOf(context).languageCode;
-    final List<LedgerDay> days = groupLedgerByDay(state.items);
-    if (context.skin.skin == AppSkin.classic) {
-      return ClassicLedger(days: days, lang: lang, selected: state.selected);
-    }
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 96),
-      children: <Widget>[
-        for (final LedgerDay day in days)
-          LedgerDaySection(
-            key: ValueKey<DateTime>(day.date),
-            day: day,
-            lang: lang,
-            selected: state.selected,
-          ),
-      ],
-    );
-  }
-}
-
-/// Обычный режим: заголовок экрана и кнопка «Операция».
-class _Frame extends StatelessWidget {
-  const _Frame({required this.body});
-
-  final Widget body;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l.txTitle),
-        bottom: context.skin.skin == AppSkin.dala
-            ? const OrnamentDivider()
-            : null,
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.go('/transactions/new'),
-        icon: const Icon(Icons.add),
-        label: Text(l.txAdd),
-      ),
-      body: body,
-    );
-  }
 }

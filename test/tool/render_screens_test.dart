@@ -18,14 +18,20 @@ library;
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:aqsha/core/calendar/calendar_month.dart';
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/di/injection.dart';
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/core/locale/locale_cubit.dart';
 import 'package:aqsha/core/router/app_router.dart';
+import 'package:aqsha/core/router/app_routes.dart';
 import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/skin_cubit.dart';
 import 'package:aqsha/core/theme/theme_cubit.dart';
+import 'package:aqsha/features/transactions/presentation/widgets/filter_chip_button.dart';
+import 'package:aqsha/features/transactions/presentation/widgets/month_calendar_grid.dart';
+import 'package:aqsha/features/transactions/presentation/widgets/month_picker_cell.dart';
+import 'package:aqsha/features/transactions/presentation/widgets/month_title.dart';
 import 'package:aqsha/main.dart';
 import 'package:drift/drift.dart' hide Column;
 import 'package:drift/native.dart';
@@ -67,13 +73,15 @@ void main() {
         debugDisableShadows = false;
         await _settle(tester);
         await _capture(tester, dir, '01-dashboard');
-        await tester.tap(find.byType(NavigationDestination).at(1));
+        appRouter.go('/transactions');
         await _settle(tester);
+        // Фаза B, B1: месяц в шапке, итоги, дни, нижняя панель с «+».
         await _capture(tester, dir, '02-operations');
         appRouter.go('/settings/skin');
         await _settle(tester);
         await _capture(tester, dir, '03-style');
         await _captureEditing(tester, dir);
+        await _captureRecords(tester, dir);
         debugDisableShadows = true;
 
         appRouter.go('/dashboard');
@@ -115,7 +123,8 @@ Future<void> _captureEditing(WidgetTester tester, String dir) async {
 
   appRouter.go('/transactions');
   await _settle(tester);
-  await tester.longPress(find.text('Kaspi Gold → Наличные'));
+  // Перевод с заметкой: заголовок — заметка.
+  await tester.longPress(find.text('на мелочи'));
   await tester.pump();
   await tester.tap(find.byType(ListTile).at(1));
   await _settle(tester);
@@ -126,6 +135,39 @@ Future<void> _captureEditing(WidgetTester tester, String dir) async {
   appRouter.go('/settings/accounts/1');
   await _settle(tester);
   await _capture(tester, dir, '07-account-edit');
+}
+
+/// Этап 8, фаза B: выбор месяца (B2), поиск «такси» с фильтром «Источник:
+/// Apple Pay» (B3), календарь месяца и шторка дня (B4).
+Future<void> _captureRecords(WidgetTester tester, String dir) async {
+  appRouter.go('/transactions');
+  await _settle(tester);
+  await tester.tap(find.byType(MonthTitle));
+  await _settle(tester);
+  await _capture(tester, dir, '08-b2-month-picker');
+  Navigator.of(tester.element(find.byType(MonthPickerCell).first)).pop();
+  await _settle(tester);
+
+  appRouter.push(AppRoutes.search);
+  await _settle(tester);
+  await tester.enterText(find.byType(TextField), 'такси');
+  await _settle(tester);
+  await tester.tap(find.byType(FilterChipButton).at(3)); // «Источник»
+  await _settle(tester);
+  await tester.tap(find.text('Apple Pay'));
+  await tester.tap(find.byType(FilledButton).last); // «Готово»
+  await _settle(tester);
+  await _capture(tester, dir, '09-b3-search');
+  appRouter.pop();
+  await _settle(tester);
+
+  final DateTime today = DateTime.now();
+  appRouter.push(AppRoutes.calendar(CalendarMonth.of(today)));
+  await _settle(tester);
+  await _capture(tester, dir, '10-b4-calendar');
+  await tester.tap(find.byKey(MonthCalendarGrid.dayKey(today.day)));
+  await _settle(tester);
+  await _capture(tester, dir, '11-b4-day-sheet');
 }
 
 /// Зависимости приложения на in-memory БД с данными сида.

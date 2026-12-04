@@ -4,21 +4,48 @@ import 'package:injectable/injectable.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/enums.dart';
 import '../domain/transaction.dart';
+import '../domain/transaction_filter.dart';
 import '../domain/transaction_list_item.dart';
 import '../domain/transactions_repository.dart';
 import 'ledger_query.dart';
+import 'ledger_stats_query.dart';
+import 'search_condition.dart';
 import 'transaction_row_mapping.dart';
 
 @LazySingleton(as: TransactionsRepository)
 class TransactionsRepositoryImpl implements TransactionsRepository {
-  TransactionsRepositoryImpl(this._db) : _ledger = LedgerQuery(_db);
+  TransactionsRepositoryImpl(this._db)
+    : _ledger = LedgerQuery(_db),
+      _stats = LedgerStatsQuery(_db);
 
   final AppDatabase _db;
   final LedgerQuery _ledger;
+  final LedgerStatsQuery _stats;
 
   @override
   Stream<List<TransactionListItem>> watchTransactions() =>
       _ledger.watch(TransactionStatus.confirmed);
+
+  @override
+  Stream<List<TransactionListItem>> watchTransactionsBetween(
+    DateTime from,
+    DateTime to,
+  ) => _ledger.watch(
+    TransactionStatus.confirmed,
+    where:
+        _db.transactions.date.isBiggerOrEqualValue(from) &
+        _db.transactions.date.isSmallerThanValue(to),
+  );
+
+  @override
+  Stream<List<TransactionListItem>> watchSearch(TransactionFilter filter) =>
+      _ledger.watch(
+        TransactionStatus.confirmed,
+        where: searchCondition(_db, filter),
+      );
+
+  @override
+  Future<Map<int, int>> expenseByMonth(int year) => _stats.expenseByMonth(year);
 
   @override
   Stream<List<TransactionListItem>> watchDrafts() =>
@@ -113,17 +140,8 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
   }
 
   @override
-  Stream<DateTime?> watchLatestAutoCaptureAt() {
-    final Expression<DateTime> latest = _db.transactions.date.max();
-    final JoinedSelectStatement<$TransactionsTable, TransactionRow> query =
-        _db.selectOnly(_db.transactions)
-          ..addColumns(<Expression<Object>>[latest])
-          ..where(
-            _db.transactions.source.equalsValue(TransactionSource.walletPay) |
-                _db.transactions.source.equalsValue(TransactionSource.autoPush),
-          );
-    return query.watchSingle().map((TypedResult r) => r.read(latest));
-  }
+  Stream<DateTime?> watchLatestAutoCaptureAt() =>
+      _stats.watchLatestAutoCaptureAt();
 
   @override
   Future<void> deleteTransaction(int id) => deleteTransactions(<int>{id});
@@ -188,27 +206,5 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
   Future<Map<int, int>> countConfirmedByCategory({
     required DateTime since,
     required EntryType type,
-  }) async {
-    final Expression<int> count = _db.transactions.id.count();
-    final List<TypedResult> rows =
-        await (_db.selectOnly(_db.transactions)
-              ..addColumns(<Expression<Object>>[
-                _db.transactions.categoryId,
-                count,
-              ])
-              ..where(
-                _db.transactions.categoryId.isNotNull() &
-                    _db.transactions.type.equalsValue(type) &
-                    _db.transactions.status.equalsValue(
-                      TransactionStatus.confirmed,
-                    ) &
-                    _db.transactions.date.isBiggerOrEqualValue(since),
-              )
-              ..groupBy(<Expression<Object>>[_db.transactions.categoryId]))
-            .get();
-    return <int, int>{
-      for (final TypedResult r in rows)
-        r.read(_db.transactions.categoryId)!: r.read(count)!,
-    };
-  }
+  }) => _stats.countConfirmedByCategory(since: since, type: type);
 }

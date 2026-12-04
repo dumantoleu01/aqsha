@@ -1,3 +1,4 @@
+import 'package:aqsha/core/calendar/calendar_month.dart';
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart';
@@ -21,6 +22,7 @@ void main() {
   late int a;
   late int b;
   late int c;
+  late int november;
 
   setUp(() async {
     db = AppDatabase.forTesting(NativeDatabase.memory());
@@ -43,6 +45,7 @@ void main() {
     a = await spend(DateTime(2026, 12, 4, 18));
     b = await spend(DateTime(2026, 12, 4, 9));
     c = await spend(DateTime(2026, 12, 3, 12));
+    november = await spend(DateTime(2026, 11, 30, 23));
   });
   tearDown(() => db.close());
 
@@ -51,6 +54,7 @@ void main() {
     BulkEditTransactions(tx),
     AccountsRepositoryImpl(db),
     CategoriesRepositoryImpl(db),
+    clock: () => DateTime(2026, 12, 4, 14),
   );
 
   Matcher selected(Set<int> ids) => isA<TransactionsLoaded>().having(
@@ -64,6 +68,61 @@ void main() {
     await cubit_.stream.first;
     return cubit_;
   }
+
+  Matcher month(CalendarMonth m, List<int> ids) => isA<TransactionsLoaded>()
+      .having((TransactionsLoaded s) => s.month, 'месяц', m)
+      .having(
+        (TransactionsLoaded s) => s.items.map((TransactionListItem i) => i.id),
+        'записи',
+        ids,
+      )
+      .having((TransactionsLoaded s) => s.selected, 'выбрано', isEmpty);
+
+  test('сначала — текущий месяц и только его записи', () async {
+    final TransactionsCubit cub = cubit();
+    await expectLater(
+      cub.stream,
+      emits(month(const CalendarMonth(2026, 12), <int>[a, b, c])),
+    );
+    expect(cub.currentMonth, const CalendarMonth(2026, 12));
+    await cub.close();
+  });
+
+  test('другой месяц — его записи; выбор снимается', () async {
+    final TransactionsCubit cub = await loaded();
+    cub.toggle(a);
+    final Future<void> states = expectLater(
+      cub.stream,
+      emitsInOrder(<Matcher>[
+        isA<TransactionsLoading>().having(
+          (TransactionsLoading s) => s.month,
+          'месяц',
+          const CalendarMonth(2026, 11),
+        ),
+        month(const CalendarMonth(2026, 11), <int>[november]),
+      ]),
+    );
+    cub.showMonth(const CalendarMonth(2026, 11));
+    await states;
+    await cub.close();
+  });
+
+  test('будущий месяц недоступен, тот же месяц — без перезагрузки', () async {
+    final TransactionsCubit cub = await loaded();
+    final Future<void> states = expectLater(
+      cub.stream,
+      emitsInOrder(<Matcher>[
+        isA<TransactionsLoading>(),
+        month(const CalendarMonth(2026, 11), <int>[november]),
+      ]),
+    );
+    cub
+      ..showMonth(const CalendarMonth(2027, 1))
+      ..showMonth(const CalendarMonth(2026, 12))
+      ..showMonth(const CalendarMonth(2026, 11));
+    await states;
+    await cub.close();
+  });
 
   test(
     'долгий тап выбирает, повторный тап снимает — режим кончается',
@@ -128,7 +187,10 @@ void main() {
 
     await cub.undoDelete(deleted);
     expect(
-      (await tx.watchTransactions().first).map((TransactionListItem i) => i.id),
+      (await tx
+              .watchTransactionsBetween(DateTime(2026, 12), DateTime(2027))
+              .first)
+          .map((TransactionListItem i) => i.id),
       <int>[a, b, c],
     );
     await cub.close();

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
 import '../../../core/money/money.dart';
@@ -40,7 +39,6 @@ class DashboardScreen extends StatelessWidget {
       ],
       child: Scaffold(
         appBar: AppBar(title: const Text('Aqsha')),
-        floatingActionButton: skin == AppSkin.pop ? const _AddButton() : null,
         body: BlocBuilder<DashboardCubit, DashboardState>(
           builder: (BuildContext context, DashboardState state) =>
               switch (state) {
@@ -50,21 +48,6 @@ class DashboardScreen extends StatelessWidget {
           },
         ),
       ),
-    );
-  }
-}
-
-/// «+» на добавление операции — у «Pop», как в макете.
-class _AddButton extends StatelessWidget {
-  const _AddButton();
-
-  @override
-  Widget build(BuildContext context) {
-    return FloatingActionButton(
-      heroTag: null,
-      tooltip: AppLocalizations.of(context).txAdd,
-      onPressed: () => context.go('/transactions/new'),
-      child: const Icon(Icons.add),
     );
   }
 }
@@ -82,9 +65,8 @@ class _DashboardBody extends StatelessWidget {
     final PeriodSummary s = state.summary;
     final Money balance = Money(state.totalBalanceMinor);
     return ListView(
-      padding: skin == AppSkin.pop
-          ? const EdgeInsets.fromLTRB(16, 16, 16, 96)
-          : const EdgeInsets.all(16),
+      // Снизу — место под «+» нижней панели.
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
       children: <Widget>[
         if (skin == AppSkin.classic)
           BalanceCard(label: l.dashTotalBalance, balance: balance)

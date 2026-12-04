@@ -1,5 +1,6 @@
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/di/injection.dart';
+import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/app_theme.dart';
 import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart';
@@ -13,7 +14,11 @@ import 'package:aqsha/features/dashboard/presentation/cubit/month_overview_cubit
 import 'package:aqsha/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/dala_month_block.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/pop_today_block.dart';
+import 'package:aqsha/features/dashboard/presentation/widgets/spend_calendar.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/tun_pace_block.dart';
+import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
+import 'package:aqsha/features/transactions/domain/transactions_repository.dart';
+import 'package:aqsha/features/transactions/presentation/cubit/day_entries_cubit.dart';
 import 'package:aqsha/l10n/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +41,10 @@ void main() {
       ..registerLazySingleton<BudgetsRepository>(
         () => BudgetsRepositoryImpl(getIt()),
       )
+      ..registerLazySingleton<TransactionsRepository>(
+        () => TransactionsRepositoryImpl(getIt()),
+      )
+      ..registerFactory<DayEntriesCubit>(() => DayEntriesCubit(getIt()))
       ..registerFactory<DashboardCubit>(() => DashboardCubit(getIt(), getIt()))
       ..registerFactory<MonthOverviewCubit>(
         () => MonthOverviewCubit(getIt(), getIt()),
@@ -122,17 +131,43 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('только у Pop «+» на дашборде — открывает новую операцию', (
+  testWidgets(
+    'своей «+» на главной нет ни в одном стиле — она в нижней панели',
+    (WidgetTester tester) async {
+      for (final AppSkin skin in AppSkin.values) {
+        await pumpDashboard(tester, skin);
+        expect(find.byType(FloatingActionButton), findsNothing);
+        await unmount(tester);
+      }
+    },
+  );
+
+  testWidgets('Дала: тап по дню календаря — шторка с записями дня', (
     WidgetTester tester,
   ) async {
-    await pumpDashboard(tester, AppSkin.tun);
-    expect(find.byType(FloatingActionButton), findsNothing);
-    await unmount(tester);
+    final AppDatabase db = getIt<AppDatabase>();
+    final int gold = await db
+        .into(db.accounts)
+        .insert(
+          AccountsCompanion.insert(name: 'Kaspi', type: AccountType.card),
+        );
+    final DateTime now = DateTime.now();
+    await getIt<TransactionsRepository>().createTransaction(
+      accountId: gold,
+      amountMinor: 189000,
+      type: EntryType.expense,
+      date: DateTime(now.year, now.month, now.day, 0, 5),
+      note: 'такси до работы',
+    );
+    await pumpDashboard(tester, AppSkin.dala);
 
-    await pumpDashboard(tester, AppSkin.pop);
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byKey(SpendCalendar.dayKey(now.day)));
+    for (int i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     await tester.pumpAndSettle();
-    expect(find.text('новая операция'), findsOneWidget);
+    expect(find.textContaining('Записи за'), findsOneWidget);
+    expect(find.text('такси до работы'), findsOneWidget);
     await unmount(tester);
   });
 }

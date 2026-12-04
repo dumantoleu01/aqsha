@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../../../core/calendar/calendar_month.dart';
 import '../../../../core/enums.dart';
 import '../../../accounts/domain/account.dart';
 import '../../../accounts/domain/accounts_repository.dart';
@@ -14,23 +15,45 @@ import '../../domain/transaction_list_item.dart';
 import '../../domain/transactions_repository.dart';
 import 'transactions_state.dart';
 
-/// Лента операций и режим выбора: выбрать операции или день целиком,
-/// сменить им категорию или счёт, удалить с «Отменить».
+/// «Операции» за выбранный месяц и режим выбора: выбрать операции или
+/// день целиком, сменить им категорию или счёт, удалить с «Отменить».
+/// Сначала — текущий месяц; будущие месяцы недоступны.
 @injectable
 class TransactionsCubit extends Cubit<TransactionsState> {
-  TransactionsCubit(this._repo, this._bulk, this._accounts, this._categories)
-    : super(const TransactionsState.loading()) {
-    _sub = _repo.watchTransactions().listen(_onItems);
+  TransactionsCubit(
+    this._repo,
+    this._bulk,
+    this._accounts,
+    this._categories, {
+    @ignoreParam DateTime Function()? clock,
+  }) : _clock = clock ?? DateTime.now,
+       super(
+         TransactionsState.loading(CalendarMonth.of((clock ?? DateTime.now)())),
+       ) {
+    _watch(state.month);
   }
 
   final TransactionsRepository _repo;
   final BulkEditTransactions _bulk;
   final AccountsRepository _accounts;
   final CategoriesRepository _categories;
-  late final StreamSubscription<List<TransactionListItem>> _sub;
+  final DateTime Function() _clock;
+  StreamSubscription<List<TransactionListItem>>? _sub;
 
-  /// Смахивание одной операции; вернёт удалённое — для «Отменить».
-  Future<List<Transaction>> delete(int id) => _bulk.delete(<int>{id});
+  /// Сейчас (для «Сегодня» и «Вчера» в заголовках дней).
+  DateTime get today => _clock();
+
+  /// Месяц сегодняшней даты — последний доступный.
+  CalendarMonth get currentMonth => CalendarMonth.of(_clock());
+
+  /// Открыть месяц [month]: выбор снимается. Будущий месяц и тот же — мимо.
+  void showMonth(CalendarMonth month) {
+    if (month.isAfter(currentMonth) || month == state.month || isClosed) {
+      return;
+    }
+    emit(TransactionsState.loading(month));
+    _watch(month);
+  }
 
   /// Долгий тап или тап в режиме выбора.
   void toggle(int id) => _select((TransactionsLoaded s) {
@@ -98,10 +121,18 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     TransactionsLoading() => null,
   };
 
-  void _onItems(List<TransactionListItem> items) {
+  void _watch(CalendarMonth month) {
+    _sub?.cancel();
+    _sub = _repo
+        .watchTransactionsBetween(month.start, month.end)
+        .listen((List<TransactionListItem> items) => _onItems(month, items));
+  }
+
+  void _onItems(CalendarMonth month, List<TransactionListItem> items) {
+    if (isClosed || month != state.month) return;
     final Set<int> ids = items.map((TransactionListItem i) => i.id).toSet();
     final Set<int> selected = _loaded?.selected.intersection(ids) ?? <int>{};
-    emit(TransactionsState.loaded(items, selected: selected));
+    emit(TransactionsState.loaded(items, month: month, selected: selected));
   }
 
   void _select(Set<int> Function(TransactionsLoaded) change) {
@@ -114,8 +145,8 @@ class TransactionsCubit extends Cubit<TransactionsState> {
       a.year == b.year && a.month == b.month && a.day == b.day;
 
   @override
-  Future<void> close() {
-    _sub.cancel();
+  Future<void> close() async {
+    await _sub?.cancel();
     return super.close();
   }
 }

@@ -26,4 +26,16 @@ void main() {
     expect(shortWeekdays('kk', firstDayOfWeekIndex: 1).first, 'Дс');
     expect(shortWeekdays('ru', firstDayOfWeekIndex: 0).first, 'Вс');
   });
+
+  test('заголовок дня в месяце: число и месяц, день недели коротко', () {
+    expect(dayAndMonth(DateTime(2026, 12, 17), 'ru'), '17 декабря');
+    expect(weekdayShort(DateTime(2026, 12, 17), 'ru'), 'чт');
+    expect(dayAndMonth(DateTime(2026, 12, 17), 'kk'), contains('17'));
+  });
+
+  test('короткое имя месяца для сетки — с заглавной, без точки', () {
+    expect(shortMonthName(DateTime(2026, 1), 'ru'), 'Янв');
+    expect(shortMonthName(DateTime(2026, 5), 'ru'), 'Май');
+    expect(shortMonthName(DateTime(2026, 12), 'kk').endsWith('.'), isFalse);
+  });
 }

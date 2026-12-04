@@ -5,6 +5,7 @@ import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/app_theme.dart';
 import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart';
 import 'package:aqsha/features/categories/data/categories_repository_impl.dart';
+import 'package:aqsha/features/merchant_rules/data/merchant_rules_repository_impl.dart';
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
 import 'package:aqsha/features/transactions/domain/transaction.dart';
 import 'package:aqsha/features/transactions/presentation/cubit/transaction_form_cubit.dart';
@@ -30,6 +31,7 @@ void main() {
         tx,
         AccountsRepositoryImpl(db),
         CategoriesRepositoryImpl(db),
+        MerchantRulesRepositoryImpl(db),
       ),
     );
     gold = await db

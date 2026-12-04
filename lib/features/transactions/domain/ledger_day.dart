@@ -18,7 +18,18 @@ abstract class LedgerDay with _$LedgerDay {
 
   /// Итог дня (см. [netMinorOf]).
   int get netMinor => netMinorOf(items);
+
+  /// Расходы дня (без переводов), в тиынах.
+  int get expenseMinor => sumOfType(items, EntryType.expense);
+
+  /// Доходы дня (без переводов), в тиынах.
+  int get incomeMinor => sumOfType(items, EntryType.income);
 }
+
+/// Сумма операций типа [type], в тиынах.
+int sumOfType(Iterable<TransactionListItem> items, EntryType type) => items
+    .where((TransactionListItem i) => i.type == type)
+    .fold(0, (int sum, TransactionListItem i) => sum + i.amountMinor);
 
 /// Итог операций: доходы плюс, расходы минус, в тиынах. Переводы между
 /// своими счетами в итог не входят.

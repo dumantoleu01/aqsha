@@ -1,4 +1,5 @@
 import '../../categories/domain/category.dart';
+import '../../categories/domain/category_usage.dart';
 
 /// Категории для быстрых чипов карточки «Новых оплат».
 ///
@@ -17,13 +18,8 @@ List<int> quickCategoryIds({
     for (final int? id in <int?>[suggestedId, selectedId])
       if (id != null && ids.contains(id)) id,
   ];
-  // `sort` нестабилен — при равном usage сравниваем исходные позиции.
-  final List<int> byUsage = List<int>.of(ids)
-    ..sort((int a, int b) {
-      final int byCount = (usage[b] ?? 0).compareTo(usage[a] ?? 0);
-      return byCount != 0 ? byCount : ids.indexOf(a).compareTo(ids.indexOf(b));
-    });
-  for (final int id in byUsage) {
+  for (final Category c in orderByUsage(categories, usage)) {
+    final int id = c.id;
     if (result.length >= limit) break;
     if (!result.contains(id)) result.add(id);
   }

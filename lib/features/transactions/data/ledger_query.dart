@@ -5,7 +5,8 @@ import '../../../core/enums.dart';
 import '../domain/transaction_list_item.dart';
 
 /// Лента операций одного статуса (свежие сверху) с именем счёта, счёта
-/// перевода и данными категории.
+/// перевода и данными категории; [where] — доп. условие на операции и
+/// категории (период, поиск).
 class LedgerQuery {
   LedgerQuery(this._db) : _to = _db.alias(_db.accounts, 'transfer_account');
 
@@ -14,7 +15,10 @@ class LedgerQuery {
   /// Счёт-получатель перевода (та же таблица счетов под другим именем).
   final $AccountsTable _to;
 
-  Stream<List<TransactionListItem>> watch(TransactionStatus status) {
+  Stream<List<TransactionListItem>> watch(
+    TransactionStatus status, {
+    Expression<bool>? where,
+  }) {
     final JoinedSelectStatement<HasResultSet, dynamic> query =
         (_db.select(_db.transactions)
               ..where(($TransactionsTable t) => t.status.equalsValue(status))
@@ -38,6 +42,7 @@ class LedgerQuery {
                 _db.categories.id.equalsExp(_db.transactions.categoryId),
               ),
             ]);
+    if (where != null) query.where(where);
 
     return query.watch().map(
       (List<TypedResult> rows) => rows.map(_mapRow).toList(),

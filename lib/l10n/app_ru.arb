@@ -1,9 +1,8 @@
 {
   "@@locale": "ru",
   "appTitle": "Aqsha",
-  "navDashboard": "Дашборд",
+  "navDashboard": "Главная",
   "navTransactions": "Операции",
-  "navBudgets": "Бюджеты",
   "navSettings": "Настройки",
   "save": "Сохранить",
   "cancel": "Отмена",
@@ -55,8 +54,6 @@
   "periodMonth": "Месяц",
 
   "txTitle": "Операции",
-  "txAdd": "Операция",
-  "txEmpty": "Операций пока нет.\nНажмите «Операция», чтобы добавить первую.",
   "txNew": "Новая операция",
   "txAmount": "Сумма, ₸",
   "txNote": "Заметка (необязательно)",
@@ -356,5 +353,52 @@
   "accArchiveHint": "Счёт исчезнет из выбора, а его операции останутся в истории и отчётах. Вернуть — «Счета → Архив».",
   "catArchiveHint": "Категория исчезнет из выбора, а её операции останутся в истории и отчётах. Вернуть — «Категории → Архив».",
   "txNoteLabel": "Заметка",
-  "optional": "необязательно"
+  "optional": "необязательно",
+  "navReports": "Отчёты",
+  "txMonthPick": "Выбрать месяц",
+  "txMonthEmpty": "В этом месяце записей нет",
+  "txMonthEmptyHint": "Нажмите «+», чтобы добавить запись, или листайте к другому месяцу.",
+  "txSearch": "Поиск",
+  "txCalendar": "Календарь",
+  "txBalance": "Баланс",
+  "monthThis": "Этот месяц",
+  "monthPrevYear": "Прошлый год",
+  "monthNextYear": "Следующий год",
+  "searchHint": "Заметка, место, категория, сумма",
+  "searchClear": "Очистить",
+  "searchIdle": "Ищите по заметке, месту, категории или сумме — сразу во всех месяцах.",
+  "searchNothing": "Ничего не нашлось",
+  "searchFound": "Найдено {count} · за все месяцы",
+  "@searchFound": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "filterType": "Тип",
+  "filterSource": "Источник",
+  "filterValue": "{filter}: {value}",
+  "@filterValue": {
+    "placeholders": { "filter": { "type": "String" }, "value": { "type": "String" } }
+  },
+  "filterClear": "Убрать фильтр",
+  "filterDone": "Готово",
+  "filterReset": "Сбросить",
+  "srcApplePay": "Apple Pay",
+  "srcPush": "Пуш банка",
+  "srcImport": "Выписка",
+  "srcManual": "Вручную",
+  "entrySrcImport": "выписка",
+  "entrySrcManual": "вручную",
+  "calPlanned": "платёж по графику",
+  "dayEntriesTitle": "Записи за {date}",
+  "@dayEntriesTitle": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "dayNoEntries": "В этот день записей нет",
+  "amountThousands": "{value}к",
+  "@amountThousands": {
+    "placeholders": { "value": { "type": "String" } }
+  },
+  "amountMillions": "{value} млн",
+  "@amountMillions": {
+    "placeholders": { "value": { "type": "String" } }
+  }
 }

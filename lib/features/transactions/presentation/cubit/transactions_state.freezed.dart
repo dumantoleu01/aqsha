@@ -14,30 +14,61 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TransactionsState {
 
-
+ CalendarMonth get month;
+/// Create a copy of TransactionsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TransactionsStateCopyWith<TransactionsState> get copyWith => _$TransactionsStateCopyWithImpl<TransactionsState>(this as TransactionsState, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsState);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsState&&(identical(other.month, month) || other.month == month));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,month);
 
 @override
 String toString() {
-  return 'TransactionsState()';
+  return 'TransactionsState(month: $month)';
 }
 
 
 }
 
 /// @nodoc
-class $TransactionsStateCopyWith<$Res>  {
-$TransactionsStateCopyWith(TransactionsState _, $Res Function(TransactionsState) __);
+abstract mixin class $TransactionsStateCopyWith<$Res>  {
+  factory $TransactionsStateCopyWith(TransactionsState value, $Res Function(TransactionsState) _then) = _$TransactionsStateCopyWithImpl;
+@useResult
+$Res call({
+ CalendarMonth month
+});
+
+
+
+
+}
+/// @nodoc
+class _$TransactionsStateCopyWithImpl<$Res>
+    implements $TransactionsStateCopyWith<$Res> {
+  _$TransactionsStateCopyWithImpl(this._self, this._then);
+
+  final TransactionsState _self;
+  final $Res Function(TransactionsState) _then;
+
+/// Create a copy of TransactionsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? month = null,}) {
+  return _then(_self.copyWith(
+month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
+as CalendarMonth,
+  ));
+}
+
 }
 
 
@@ -119,11 +150,11 @@ return loaded(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<TransactionListItem> items,  Set<int> selected)?  loaded,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( CalendarMonth month)?  loading,TResult Function( List<TransactionListItem> items,  CalendarMonth month,  Set<int> selected)?  loaded,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case TransactionsLoading() when loading != null:
-return loading();case TransactionsLoaded() when loaded != null:
-return loaded(_that.items,_that.selected);case _:
+return loading(_that.month);case TransactionsLoaded() when loaded != null:
+return loaded(_that.items,_that.month,_that.selected);case _:
   return orElse();
 
 }
@@ -141,11 +172,11 @@ return loaded(_that.items,_that.selected);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<TransactionListItem> items,  Set<int> selected)  loaded,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( CalendarMonth month)  loading,required TResult Function( List<TransactionListItem> items,  CalendarMonth month,  Set<int> selected)  loaded,}) {final _that = this;
 switch (_that) {
 case TransactionsLoading():
-return loading();case TransactionsLoaded():
-return loaded(_that.items,_that.selected);}
+return loading(_that.month);case TransactionsLoaded():
+return loaded(_that.items,_that.month,_that.selected);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -159,11 +190,11 @@ return loaded(_that.items,_that.selected);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<TransactionListItem> items,  Set<int> selected)?  loaded,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( CalendarMonth month)?  loading,TResult? Function( List<TransactionListItem> items,  CalendarMonth month,  Set<int> selected)?  loaded,}) {final _that = this;
 switch (_that) {
 case TransactionsLoading() when loading != null:
-return loading();case TransactionsLoaded() when loaded != null:
-return loaded(_that.items,_that.selected);case _:
+return loading(_that.month);case TransactionsLoaded() when loaded != null:
+return loaded(_that.items,_that.month,_that.selected);case _:
   return null;
 
 }
@@ -175,39 +206,73 @@ return loaded(_that.items,_that.selected);case _:
 
 
 class TransactionsLoading implements TransactionsState {
-  const TransactionsLoading();
+  const TransactionsLoading(this.month);
   
 
+@override final  CalendarMonth month;
 
-
+/// Create a copy of TransactionsState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TransactionsLoadingCopyWith<TransactionsLoading> get copyWith => _$TransactionsLoadingCopyWithImpl<TransactionsLoading>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsLoading);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsLoading&&(identical(other.month, month) || other.month == month));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,month);
 
 @override
 String toString() {
-  return 'TransactionsState.loading()';
+  return 'TransactionsState.loading(month: $month)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class $TransactionsLoadingCopyWith<$Res> implements $TransactionsStateCopyWith<$Res> {
+  factory $TransactionsLoadingCopyWith(TransactionsLoading value, $Res Function(TransactionsLoading) _then) = _$TransactionsLoadingCopyWithImpl;
+@override @useResult
+$Res call({
+ CalendarMonth month
+});
 
 
+
+
+}
+/// @nodoc
+class _$TransactionsLoadingCopyWithImpl<$Res>
+    implements $TransactionsLoadingCopyWith<$Res> {
+  _$TransactionsLoadingCopyWithImpl(this._self, this._then);
+
+  final TransactionsLoading _self;
+  final $Res Function(TransactionsLoading) _then;
+
+/// Create a copy of TransactionsState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? month = null,}) {
+  return _then(TransactionsLoading(
+null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
+as CalendarMonth,
+  ));
+}
+
+
+}
 
 /// @nodoc
 
 
 class TransactionsLoaded implements TransactionsState {
-  const TransactionsLoaded(final  List<TransactionListItem> items, {final  Set<int> selected = const <int>{}}): _items = items,_selected = selected;
+  const TransactionsLoaded(final  List<TransactionListItem> items, {required this.month, final  Set<int> selected = const <int>{}}): _items = items,_selected = selected;
   
 
  final  List<TransactionListItem> _items;
@@ -217,6 +282,7 @@ class TransactionsLoaded implements TransactionsState {
   return EqualUnmodifiableListView(_items);
 }
 
+@override final  CalendarMonth month;
  final  Set<int> _selected;
 @JsonKey() Set<int> get selected {
   if (_selected is EqualUnmodifiableSetView) return _selected;
@@ -227,7 +293,7 @@ class TransactionsLoaded implements TransactionsState {
 
 /// Create a copy of TransactionsState
 /// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
+@override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $TransactionsLoadedCopyWith<TransactionsLoaded> get copyWith => _$TransactionsLoadedCopyWithImpl<TransactionsLoaded>(this, _$identity);
 
@@ -235,16 +301,16 @@ $TransactionsLoadedCopyWith<TransactionsLoaded> get copyWith => _$TransactionsLo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsLoaded&&const DeepCollectionEquality().equals(other._items, _items)&&const DeepCollectionEquality().equals(other._selected, _selected));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsLoaded&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.month, month) || other.month == month)&&const DeepCollectionEquality().equals(other._selected, _selected));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),const DeepCollectionEquality().hash(_selected));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),month,const DeepCollectionEquality().hash(_selected));
 
 @override
 String toString() {
-  return 'TransactionsState.loaded(items: $items, selected: $selected)';
+  return 'TransactionsState.loaded(items: $items, month: $month, selected: $selected)';
 }
 
 
@@ -253,9 +319,9 @@ String toString() {
 /// @nodoc
 abstract mixin class $TransactionsLoadedCopyWith<$Res> implements $TransactionsStateCopyWith<$Res> {
   factory $TransactionsLoadedCopyWith(TransactionsLoaded value, $Res Function(TransactionsLoaded) _then) = _$TransactionsLoadedCopyWithImpl;
-@useResult
+@override @useResult
 $Res call({
- List<TransactionListItem> items, Set<int> selected
+ List<TransactionListItem> items, CalendarMonth month, Set<int> selected
 });
 
 
@@ -272,10 +338,11 @@ class _$TransactionsLoadedCopyWithImpl<$Res>
 
 /// Create a copy of TransactionsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? items = null,Object? selected = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? month = null,Object? selected = null,}) {
   return _then(TransactionsLoaded(
 null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<TransactionListItem>,selected: null == selected ? _self._selected : selected // ignore: cast_nullable_to_non_nullable
+as List<TransactionListItem>,month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
+as CalendarMonth,selected: null == selected ? _self._selected : selected // ignore: cast_nullable_to_non_nullable
 as Set<int>,
   ));
 }

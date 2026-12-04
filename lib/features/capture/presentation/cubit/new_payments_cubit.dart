@@ -3,14 +3,13 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-import '../../../../core/enums.dart';
 import '../../../categories/domain/categories_repository.dart';
 import '../../../categories/domain/category.dart';
 import '../../../merchant_rules/domain/merchant_key.dart';
 import '../../../merchant_rules/domain/merchant_rules_repository.dart';
 import '../../../transactions/domain/transaction_list_item.dart';
+import '../../../transactions/domain/recent_category_usage.dart';
 import '../../../transactions/domain/transactions_repository.dart';
-import '../../domain/build_capture_snapshot.dart';
 import 'new_payments_state.dart';
 
 export 'new_payments_state.dart' show ConfirmedPayment;
@@ -95,19 +94,7 @@ class NewPaymentsCubit extends Cubit<NewPaymentsState> {
   }
 
   Future<void> _loadUsage() async {
-    final DateTime since = DateTime.now().subtract(
-      BuildCaptureSnapshot.usageWindow,
-    );
-    final Map<int, int> usage = <int, int>{};
-    for (final EntryType type in <EntryType>[
-      EntryType.expense,
-      EntryType.income,
-    ]) {
-      usage.addAll(
-        await _transactions.countConfirmedByCategory(since: since, type: type),
-      );
-    }
-    _usage = usage;
+    _usage = await recentCategoryUsage(_transactions, now: DateTime.now());
     _publish();
   }
 

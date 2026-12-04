@@ -6,6 +6,7 @@ import '../../../../core/theme/skin_context.dart';
 import '../../../../core/theme/skin_tokens.dart';
 import '../../../../core/ui/date_labels.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../transactions/presentation/widgets/day_entries_sheet.dart';
 import '../../domain/month_left.dart';
 import '../../domain/month_overview.dart';
 import '../day_part.dart';
@@ -67,7 +68,8 @@ class DalaMonthBlock extends StatelessWidget {
   };
 }
 
-/// Карточка «Декабрь · траты по дням» с календарём.
+/// Карточка «Декабрь · траты по дням» с календарём; тап по дню — шторка
+/// с записями дня.
 class _CalendarCard extends StatelessWidget {
   const _CalendarCard({required this.overview});
 
@@ -104,7 +106,11 @@ class _CalendarCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            SpendCalendar(daily: overview.daily, month: overview.today),
+            SpendCalendar(
+              daily: overview.daily,
+              month: overview.today,
+              onDay: (DateTime day) => showDayEntriesSheet(context, day),
+            ),
           ],
         ),
       ),

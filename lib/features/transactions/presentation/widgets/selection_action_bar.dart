@@ -6,7 +6,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../cubit/transactions_cubit.dart';
 import 'bulk_actions.dart';
 
-/// Нижняя панель режима выбора: сменить категорию, счёт или удалить.
+/// Нижняя панель режима выбора: сменить категорию, счёт или удалить. Стоит
+/// вместо нижней панели приложения — сама отступает от выреза снизу.
 class SelectionActionBar extends StatelessWidget {
   const SelectionActionBar({
     super.key,
@@ -26,8 +27,9 @@ class SelectionActionBar extends StatelessWidget {
         color: skin.surface,
         border: Border(top: BorderSide(color: skin.line)),
       ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      child: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         child: Row(
           children: <Widget>[
             _Action(

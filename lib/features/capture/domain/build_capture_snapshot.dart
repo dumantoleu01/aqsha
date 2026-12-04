@@ -9,6 +9,7 @@ import '../../../core/theme/skin_tokens.dart';
 import '../../../core/ui/category_visuals.dart';
 import '../../categories/domain/categories_repository.dart';
 import '../../categories/domain/category.dart';
+import '../../categories/domain/category_usage.dart';
 import '../../import/domain/category_matcher.dart';
 import '../../merchant_rules/domain/merchant_key.dart';
 import '../../merchant_rules/domain/merchant_rule.dart';
@@ -35,7 +36,7 @@ class BuildCaptureSnapshot {
   final CaptureSettingsRepository _settings;
 
   /// За какой период считается популярность категории (`usage`).
-  static const Duration usageWindow = Duration(days: 90);
+  static const Duration usageWindow = categoryUsageWindow;
 
   /// Цвет категории без своего цвета (серый «Другое»).
   static const int fallbackColor = 0xFF607D8B;
@@ -101,8 +102,8 @@ class BuildCaptureSnapshot {
   ) {
     int color(Category c, Brightness b) =>
         SkinCategoryPalette.resolve(c.colorValue ?? fallbackColor, skin, b);
-    final List<SnapshotCategory> result = <SnapshotCategory>[
-      for (final Category c in categories)
+    return <SnapshotCategory>[
+      for (final Category c in orderByUsage(categories, usage))
         SnapshotCategory(
           id: c.id,
           name: c.localizedName(lang),
@@ -112,13 +113,5 @@ class BuildCaptureSnapshot {
           usage: usage[c.id] ?? 0,
         ),
     ];
-    final Map<int, int> order = <int, int>{
-      for (int i = 0; i < result.length; i++) result[i].id: i,
-    };
-    result.sort((SnapshotCategory a, SnapshotCategory b) {
-      final int byUsage = b.usage.compareTo(a.usage);
-      return byUsage != 0 ? byUsage : order[a.id]!.compareTo(order[b.id]!);
-    });
-    return result;
   }
 }

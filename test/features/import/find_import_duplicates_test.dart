@@ -113,12 +113,32 @@ void main() {
     expect(await find(<ParsedEntry>[e]), <int>{0});
   });
 
-  test('перевод между своими счетами не закрывает трату из выписки', () async {
+  test(
+    'перевод из автозаписи закрывает расход выписки: та же сумма, ±1 день',
+    () async {
+      // Пуш «Перевод на депозит» записался тратой, его поправили на перевод:
+      // в выписке это всё равно списание со счёта.
+      await auto(DateTime(2026, 12, 3, 23, 50), type: EntryType.transfer);
+      expect(await find(<ParsedEntry>[row(DateTime(2026, 12, 4))]), <int>{0});
+      expect(
+        await find(<ParsedEntry>[row(DateTime(2026, 12, 3), amount: 350001)]),
+        isEmpty,
+      );
+    },
+  );
+
+  test('перевод не закрывает доход выписки; ручной перевод — ничего', () async {
     await auto(DateTime(2026, 12, 3, 14), type: EntryType.transfer);
-    expect(await find(<ParsedEntry>[row(DateTime(2026, 12, 3))]), isEmpty);
+    await auto(
+      DateTime(2026, 12, 3, 15),
+      amount: 1000,
+      type: EntryType.transfer,
+      source: TransactionSource.manual,
+    );
     expect(
       await find(<ParsedEntry>[
         row(DateTime(2026, 12, 3), type: EntryType.income),
+        row(DateTime(2026, 12, 3), amount: 1000),
       ]),
       isEmpty,
     );

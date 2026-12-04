@@ -49,18 +49,54 @@ void main() {
     expect(days.single.netMinor, -125000);
   });
 
-  test('заголовок перевода — «со счёта → на счёт»', () {
-    final TransactionListItem transfer = TransactionListItem(
-      id: 1,
-      amountMinor: 5000000,
-      type: EntryType.transfer,
-      date: DateTime(2026, 12, 4),
-      accountName: 'Kaspi Gold',
-      transferAccountName: 'Наличные',
-      note: 'на мелочи',
-    );
+  test('итог дня по отдельности: расходы и доходы, перевод не в счёт', () {
+    final LedgerDay day = groupLedgerByDay(<TransactionListItem>[
+      _item(1, DateTime(2026, 12, 16, 18), 45000000, EntryType.income),
+      _item(2, DateTime(2026, 12, 16, 12), 799000, EntryType.expense),
+      _item(3, DateTime(2026, 12, 16, 10), 5000000, EntryType.transfer),
+      _item(4, DateTime(2026, 12, 16, 9), 500000, EntryType.expense),
+    ]).single;
 
-    expect(transfer.title('ru'), 'Kaspi Gold → Наличные');
-    expect(transfer.title('kk'), 'Kaspi Gold → Наличные');
+    expect((day.expenseMinor, day.incomeMinor), (1299000, 45000000));
+  });
+
+  group('заголовок записи', () {
+    TransactionListItem entry({String? note, String? merchant}) =>
+        TransactionListItem(
+          id: 1,
+          amountMinor: 189000,
+          type: EntryType.expense,
+          date: DateTime(2026, 12, 17),
+          accountName: 'Kaspi Gold',
+          note: note,
+          merchant: merchant,
+          categoryNameKk: 'Көлік',
+          categoryNameRu: 'Транспорт',
+        );
+
+    test('заметка → место → категория', () {
+      expect(
+        entry(note: 'такси до работы', merchant: 'Yandex Go').title('ru'),
+        'такси до работы',
+      );
+      expect(entry(merchant: 'Yandex Go').title('ru'), 'Yandex Go');
+      expect(entry().title('ru'), 'Транспорт');
+      expect(entry().title('kk'), 'Көлік');
+    });
+
+    test('перевод: заметка, без неё — «со счёта → на счёт»', () {
+      TransactionListItem transfer({String? note}) => TransactionListItem(
+        id: 1,
+        amountMinor: 5000000,
+        type: EntryType.transfer,
+        date: DateTime(2026, 12, 4),
+        accountName: 'Kaspi Gold',
+        transferAccountName: 'Наличные',
+        note: note,
+      );
+
+      expect(transfer(note: 'на мелочи').title('ru'), 'на мелочи');
+      expect(transfer().title('kk'), 'Kaspi Gold → Наличные');
+    });
   });
 }

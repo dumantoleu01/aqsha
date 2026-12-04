@@ -10,48 +10,49 @@ import 'ledger_day_section.dart';
 import 'select_circle.dart';
 import 'transaction_tile.dart';
 
-/// Лента «Классики»: заголовок дня и строки без карточек. В режиме выбора
-/// тап по заголовку выбирает весь день.
-class ClassicLedger extends StatelessWidget {
-  const ClassicLedger({
+/// День ленты «Классики»: заголовок дня и строки без карточек, как до
+/// стилей. В режиме выбора тап по заголовку выбирает весь день.
+class ClassicLedgerDay extends StatelessWidget {
+  const ClassicLedgerDay({
     super.key,
-    required this.days,
+    required this.day,
     required this.lang,
+    required this.today,
     required this.selected,
   });
 
-  final List<LedgerDay> days;
+  final LedgerDay day;
   final String lang;
+  final DateTime today;
   final Set<int> selected;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final bool selecting = selected.isNotEmpty;
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 96),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        for (final LedgerDay day in days) ...<Widget>[
-          _DayHeader(
-            label: formatDayHeader(
-              day.date,
-              today: l.dayToday,
-              yesterday: l.dayYesterday,
-              locale: lang,
-            ),
-            onTap: selecting
-                ? () => context.read<TransactionsCubit>().toggleDay(day.date)
-                : null,
-            allSelected: selecting ? day.isAllSelected(selected) : null,
+        _DayHeader(
+          label: formatDayHeader(
+            day.date,
+            today: l.dayToday,
+            yesterday: l.dayYesterday,
+            locale: lang,
+            now: today,
           ),
-          for (final TransactionListItem item in day.items)
-            TransactionTile(
-              item: item,
-              lang: lang,
-              selecting: selecting,
-              selected: selected.contains(item.id),
-            ),
-        ],
+          onTap: selecting
+              ? () => context.read<TransactionsCubit>().toggleDay(day.date)
+              : null,
+          allSelected: selecting ? day.isAllSelected(selected) : null,
+        ),
+        for (final TransactionListItem item in day.items)
+          TransactionTile(
+            item: item,
+            lang: lang,
+            selecting: selecting,
+            selected: selected.contains(item.id),
+          ),
       ],
     );
   }

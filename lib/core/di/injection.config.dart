@@ -98,8 +98,16 @@ import 'package:aqsha/features/transactions/domain/bulk_edit_transactions.dart'
     as _i930;
 import 'package:aqsha/features/transactions/domain/transactions_repository.dart'
     as _i1058;
+import 'package:aqsha/features/transactions/presentation/cubit/day_entries_cubit.dart'
+    as _i327;
+import 'package:aqsha/features/transactions/presentation/cubit/month_calendar_cubit.dart'
+    as _i640;
+import 'package:aqsha/features/transactions/presentation/cubit/month_picker_cubit.dart'
+    as _i824;
 import 'package:aqsha/features/transactions/presentation/cubit/transaction_form_cubit.dart'
     as _i746;
+import 'package:aqsha/features/transactions/presentation/cubit/transaction_search_cubit.dart'
+    as _i371;
 import 'package:aqsha/features/transactions/presentation/cubit/transactions_cubit.dart'
     as _i715;
 import 'package:get_it/get_it.dart' as _i174;
@@ -219,6 +227,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1043.AccountsRepository>(),
       ),
     );
+    gh.factory<_i371.TransactionSearchCubit>(
+      () => _i371.TransactionSearchCubit(
+        gh<_i1058.TransactionsRepository>(),
+        gh<_i1043.AccountsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+      ),
+    );
     gh.factory<_i464.NewPaymentsCubit>(
       () => _i464.NewPaymentsCubit(
         gh<_i1058.TransactionsRepository>(),
@@ -232,6 +247,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1031.MerchantRulesRepository>(),
       ),
     );
+    gh.factory<_i327.DayEntriesCubit>(
+      () => _i327.DayEntriesCubit(gh<_i1058.TransactionsRepository>()),
+    );
+    gh.factory<_i640.MonthCalendarCubit>(
+      () => _i640.MonthCalendarCubit(gh<_i1058.TransactionsRepository>()),
+    );
+    gh.factory<_i824.MonthPickerCubit>(
+      () => _i824.MonthPickerCubit(gh<_i1058.TransactionsRepository>()),
+    );
     gh.lazySingleton<_i778.SaveCapturedPayment>(
       () => _i778.SaveCapturedPayment(
         gh<_i1058.TransactionsRepository>(),
@@ -244,19 +268,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i987.NotificationCaptureService>(
       () => _i987.NotificationCaptureService(gh<_i778.SaveCapturedPayment>()),
     );
+    gh.factory<_i746.TransactionFormCubit>(
+      () => _i746.TransactionFormCubit(
+        gh<_i1058.TransactionsRepository>(),
+        gh<_i1043.AccountsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i1031.MerchantRulesRepository>(),
+      ),
+    );
     gh.lazySingleton<_i990.BuildCaptureSnapshot>(
       () => _i990.BuildCaptureSnapshot(
         gh<_i1041.CategoriesRepository>(),
         gh<_i1058.TransactionsRepository>(),
         gh<_i1031.MerchantRulesRepository>(),
         gh<_i1046.CaptureSettingsRepository>(),
-      ),
-    );
-    gh.factory<_i746.TransactionFormCubit>(
-      () => _i746.TransactionFormCubit(
-        gh<_i1058.TransactionsRepository>(),
-        gh<_i1043.AccountsRepository>(),
-        gh<_i1041.CategoriesRepository>(),
       ),
     );
     gh.factory<_i938.AccountFormCubit>(
