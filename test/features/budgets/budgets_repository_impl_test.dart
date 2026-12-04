@@ -2,7 +2,7 @@ import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/features/budgets/data/budgets_repository_impl.dart';
 import 'package:aqsha/features/budgets/domain/budget_progress.dart';
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -123,5 +123,92 @@ void main() {
         );
 
     expect((await repo.watchBudgets().first).single.spentMinor, 0);
+  });
+
+  group('общий бюджет месяца', () {
+    late int account;
+    late int food;
+
+    setUp(() async {
+      food = (await db.select(db.categories).get())
+          .firstWhere((CategoryRow c) => c.type == EntryType.expense)
+          .id;
+      account = await db
+          .into(db.accounts)
+          .insert(
+            AccountsCompanion.insert(
+              name: 'Kaspi Gold',
+              type: AccountType.card,
+            ),
+          );
+    });
+
+    Future<void> add(
+      int amount,
+      EntryType type, {
+      DateTime? date,
+      int? categoryId,
+      TransactionStatus status = TransactionStatus.confirmed,
+    }) => db
+        .into(db.transactions)
+        .insert(
+          TransactionsCompanion.insert(
+            accountId: account,
+            categoryId: Value<int?>(categoryId),
+            amountMinor: amount,
+            type: type,
+            date: date ?? DateTime.now(),
+            transferAccountId: Value<int?>(
+              type == EntryType.transfer ? account : null,
+            ),
+            status: Value<TransactionStatus>(status),
+          ),
+        );
+
+    test(
+      'без категории: все расходы месяца, без доходов и переводов',
+      () async {
+        final DateTime now = DateTime.now();
+        await repo.saveOverallBudget(limitMinor: 30000000);
+        await add(30000, EntryType.expense, categoryId: food);
+        await add(12000, EntryType.expense); // без категории — тоже трата
+        await add(4500000, EntryType.income);
+        await add(70000, EntryType.transfer);
+        await add(
+          99999,
+          EntryType.expense,
+          date: DateTime(now.year, now.month - 1, 15),
+        );
+        await add(5000, EntryType.expense, status: TransactionStatus.draft);
+
+        final BudgetProgress overall = (await repo.watchBudgets().first).single;
+        expect(overall.isOverall, isTrue);
+        expect(overall.categoryId, isNull);
+        expect(overall.period, BudgetPeriod.month);
+        expect(overall.limitMinor, 30000000);
+        expect(overall.spentMinor, 42000);
+      },
+    );
+
+    test('сохранить ещё раз — меняется лимит, общий бюджет один', () async {
+      await repo.saveOverallBudget(limitMinor: 30000000);
+      await repo.saveOverallBudget(limitMinor: 25000000);
+      await repo.createBudget(
+        categoryId: food,
+        period: BudgetPeriod.month,
+        limitMinor: 9000000,
+      );
+
+      final List<BudgetProgress> all = await repo.watchBudgets().first;
+      expect(all.where((BudgetProgress b) => b.isOverall), hasLength(1));
+      expect(
+        all.firstWhere((BudgetProgress b) => b.isOverall).limitMinor,
+        25000000,
+      );
+      expect(
+        all.where((BudgetProgress b) => !b.isOverall).single.categoryId,
+        food,
+      );
+    });
   });
 }

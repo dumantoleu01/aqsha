@@ -3,8 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/calendar/calendar_month.dart';
 import '../../../../core/di/injection.dart';
-import '../../../../core/theme/skin_context.dart';
-import '../../../../core/theme/skin_tokens.dart';
+import '../../../../core/ui/year_switcher.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../cubit/month_picker_cubit.dart';
 import '../cubit/month_picker_state.dart';
@@ -40,7 +39,13 @@ class _MonthPicker extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              _YearRow(state: state),
+              YearSwitcher(
+                year: state.year,
+                onPrevious: context.read<MonthPickerCubit>().previousYear,
+                onNext: state.canGoNextYear
+                    ? context.read<MonthPickerCubit>().nextYear
+                    : null,
+              ),
               const SizedBox(height: 10),
               GridView.count(
                 crossAxisCount: 3,
@@ -69,46 +74,6 @@ class _MonthPicker extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// «◂ 2026 ▸»: вперёд дальше текущего года — нельзя.
-class _YearRow extends StatelessWidget {
-  const _YearRow({required this.state});
-
-  final MonthPickerState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context);
-    final SkinTokens skin = context.skin;
-    final MonthPickerCubit cubit = context.read<MonthPickerCubit>();
-    return Row(
-      children: <Widget>[
-        IconButton.filledTonal(
-          tooltip: l.monthPrevYear,
-          onPressed: cubit.previousYear,
-          icon: const Icon(Icons.chevron_left_rounded),
-        ),
-        Expanded(
-          child: Text(
-            '${state.year}',
-            textAlign: TextAlign.center,
-            style: skin.display(
-              Theme.of(context).textTheme.titleLarge!.copyWith(
-                fontWeight: FontWeight.w700,
-                color: skin.ink,
-              ),
-            ),
-          ),
-        ),
-        IconButton.filledTonal(
-          tooltip: l.monthNextYear,
-          onPressed: state.canGoNextYear ? cubit.nextYear : null,
-          icon: const Icon(Icons.chevron_right_rounded),
-        ),
-      ],
     );
   }
 }

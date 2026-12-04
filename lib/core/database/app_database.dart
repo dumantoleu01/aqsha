@@ -37,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -55,6 +55,11 @@ class AppDatabase extends _$AppDatabase {
           }
           if (from < 4) {
             await m.addColumn(transactions, transactions.transferAccountId);
+          }
+          if (from < 5) {
+            // Общий бюджет месяца — бюджет без категории: category_id
+            // теперь может быть пустым (таблица пересоздаётся с данными).
+            await m.alterTable(TableMigration(budgets));
           }
         },
         beforeOpen: (OpeningDetails details) async {

@@ -1,5 +1,5 @@
-// «Фотоаппарат» для сверки с макетом redesign-directions.html без
-// симулятора: дашборд и «Операции» в каждом стиле × светлая и тёмная тема,
+// «Фотоаппарат» для сверки с макетами без симулятора: дашборд,
+// «Операции», записи и «Отчёты» в каждом стиле × светлая и тёмная тема,
 // на экране 390×844 (iPhone 14/15) с вырезами 47 / 34, на одних и тех же
 // данных (render_seed.dart, даты — от сегодняшнего дня). Платформа — iOS.
 // Шрифты настоящие, из macOS: системный — Helvetica Neue (SF на Mac
@@ -42,8 +42,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'render_seed.dart';
 import 'render_fonts.dart';
+import 'render_reports.dart';
+import 'render_seed.dart';
 
 final bool _enabled = Platform.environment['RENDER'] == '1';
 final String _locale = Platform.environment['RENDER_LOCALE'] ?? 'ru';
@@ -82,6 +83,11 @@ void main() {
         await _capture(tester, dir, '03-style');
         await _captureEditing(tester, dir);
         await _captureRecords(tester, dir);
+        await captureReports(
+          tester,
+          settle: () => _settle(tester),
+          capture: (String name) => _capture(tester, dir, name),
+        );
         debugDisableShadows = true;
 
         appRouter.go('/dashboard');

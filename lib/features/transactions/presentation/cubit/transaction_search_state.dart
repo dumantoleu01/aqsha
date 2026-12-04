@@ -31,6 +31,9 @@ abstract class TransactionSearchState with _$TransactionSearchState {
 
   int get found => results?.length ?? 0;
 
+  /// Поиск ограничен периодом дат (открыт из «Отчётов»).
+  bool get hasPeriod => filter.hasPeriod;
+
   /// Итог найденного: доходы плюс, расходы минус, переводы не в счёт.
   int get netMinor => netMinorOf(results ?? const <TransactionListItem>[]);
 }

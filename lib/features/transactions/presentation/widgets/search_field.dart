@@ -6,9 +6,16 @@ import '../../../../l10n/app_localizations.dart';
 
 /// Строка поиска с автофокусом и «✕» — очистить.
 class SearchField extends StatefulWidget {
-  const SearchField({super.key, required this.onChanged});
+  const SearchField({
+    super.key,
+    required this.onChanged,
+    this.autofocus = true,
+  });
 
   final ValueChanged<String> onChanged;
+
+  /// Сразу поднять клавиатуру (нет, если поиск открыт с готовым фильтром).
+  final bool autofocus;
 
   @override
   State<SearchField> createState() => _SearchFieldState();
@@ -38,7 +45,7 @@ class _SearchFieldState extends State<SearchField> {
     );
     return TextField(
       controller: _text,
-      autofocus: true,
+      autofocus: widget.autofocus,
       textInputAction: TextInputAction.search,
       onChanged: _changed,
       decoration: InputDecoration(

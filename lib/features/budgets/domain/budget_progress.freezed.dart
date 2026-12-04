@@ -14,7 +14,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BudgetProgress {
 
- int get id; int get categoryId; BudgetPeriod get period; int get limitMinor; int get spentMinor; String? get categoryNameKk; String? get categoryNameRu; int? get iconCodePoint; int? get colorValue;
+ int get id;/// Категория; `null` — общий бюджет месяца.
+ int? get categoryId; BudgetPeriod get period; int get limitMinor; int get spentMinor; String? get categoryNameKk; String? get categoryNameRu; int? get iconCodePoint; int? get colorValue;
 /// Create a copy of BudgetProgress
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,7 +46,7 @@ abstract mixin class $BudgetProgressCopyWith<$Res>  {
   factory $BudgetProgressCopyWith(BudgetProgress value, $Res Function(BudgetProgress) _then) = _$BudgetProgressCopyWithImpl;
 @useResult
 $Res call({
- int id, int categoryId, BudgetPeriod period, int limitMinor, int spentMinor, String? categoryNameKk, String? categoryNameRu, int? iconCodePoint, int? colorValue
+ int id, int? categoryId, BudgetPeriod period, int limitMinor, int spentMinor, String? categoryNameKk, String? categoryNameRu, int? iconCodePoint, int? colorValue
 });
 
 
@@ -62,11 +63,11 @@ class _$BudgetProgressCopyWithImpl<$Res>
 
 /// Create a copy of BudgetProgress
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = null,Object? period = null,Object? limitMinor = null,Object? spentMinor = null,Object? categoryNameKk = freezed,Object? categoryNameRu = freezed,Object? iconCodePoint = freezed,Object? colorValue = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = freezed,Object? period = null,Object? limitMinor = null,Object? spentMinor = null,Object? categoryNameKk = freezed,Object? categoryNameRu = freezed,Object? iconCodePoint = freezed,Object? colorValue = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
-as int,period: null == period ? _self.period : period // ignore: cast_nullable_to_non_nullable
+as int,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as int?,period: null == period ? _self.period : period // ignore: cast_nullable_to_non_nullable
 as BudgetPeriod,limitMinor: null == limitMinor ? _self.limitMinor : limitMinor // ignore: cast_nullable_to_non_nullable
 as int,spentMinor: null == spentMinor ? _self.spentMinor : spentMinor // ignore: cast_nullable_to_non_nullable
 as int,categoryNameKk: freezed == categoryNameKk ? _self.categoryNameKk : categoryNameKk // ignore: cast_nullable_to_non_nullable
@@ -158,7 +159,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int categoryId,  BudgetPeriod period,  int limitMinor,  int spentMinor,  String? categoryNameKk,  String? categoryNameRu,  int? iconCodePoint,  int? colorValue)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int? categoryId,  BudgetPeriod period,  int limitMinor,  int spentMinor,  String? categoryNameKk,  String? categoryNameRu,  int? iconCodePoint,  int? colorValue)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BudgetProgress() when $default != null:
 return $default(_that.id,_that.categoryId,_that.period,_that.limitMinor,_that.spentMinor,_that.categoryNameKk,_that.categoryNameRu,_that.iconCodePoint,_that.colorValue);case _:
@@ -179,7 +180,7 @@ return $default(_that.id,_that.categoryId,_that.period,_that.limitMinor,_that.sp
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int categoryId,  BudgetPeriod period,  int limitMinor,  int spentMinor,  String? categoryNameKk,  String? categoryNameRu,  int? iconCodePoint,  int? colorValue)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int? categoryId,  BudgetPeriod period,  int limitMinor,  int spentMinor,  String? categoryNameKk,  String? categoryNameRu,  int? iconCodePoint,  int? colorValue)  $default,) {final _that = this;
 switch (_that) {
 case _BudgetProgress():
 return $default(_that.id,_that.categoryId,_that.period,_that.limitMinor,_that.spentMinor,_that.categoryNameKk,_that.categoryNameRu,_that.iconCodePoint,_that.colorValue);case _:
@@ -199,7 +200,7 @@ return $default(_that.id,_that.categoryId,_that.period,_that.limitMinor,_that.sp
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int categoryId,  BudgetPeriod period,  int limitMinor,  int spentMinor,  String? categoryNameKk,  String? categoryNameRu,  int? iconCodePoint,  int? colorValue)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int? categoryId,  BudgetPeriod period,  int limitMinor,  int spentMinor,  String? categoryNameKk,  String? categoryNameRu,  int? iconCodePoint,  int? colorValue)?  $default,) {final _that = this;
 switch (_that) {
 case _BudgetProgress() when $default != null:
 return $default(_that.id,_that.categoryId,_that.period,_that.limitMinor,_that.spentMinor,_that.categoryNameKk,_that.categoryNameRu,_that.iconCodePoint,_that.colorValue);case _:
@@ -214,11 +215,12 @@ return $default(_that.id,_that.categoryId,_that.period,_that.limitMinor,_that.sp
 
 
 class _BudgetProgress extends BudgetProgress {
-  const _BudgetProgress({required this.id, required this.categoryId, required this.period, required this.limitMinor, required this.spentMinor, this.categoryNameKk, this.categoryNameRu, this.iconCodePoint, this.colorValue}): super._();
+  const _BudgetProgress({required this.id, this.categoryId, required this.period, required this.limitMinor, required this.spentMinor, this.categoryNameKk, this.categoryNameRu, this.iconCodePoint, this.colorValue}): super._();
   
 
 @override final  int id;
-@override final  int categoryId;
+/// Категория; `null` — общий бюджет месяца.
+@override final  int? categoryId;
 @override final  BudgetPeriod period;
 @override final  int limitMinor;
 @override final  int spentMinor;
@@ -257,7 +259,7 @@ abstract mixin class _$BudgetProgressCopyWith<$Res> implements $BudgetProgressCo
   factory _$BudgetProgressCopyWith(_BudgetProgress value, $Res Function(_BudgetProgress) _then) = __$BudgetProgressCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int categoryId, BudgetPeriod period, int limitMinor, int spentMinor, String? categoryNameKk, String? categoryNameRu, int? iconCodePoint, int? colorValue
+ int id, int? categoryId, BudgetPeriod period, int limitMinor, int spentMinor, String? categoryNameKk, String? categoryNameRu, int? iconCodePoint, int? colorValue
 });
 
 
@@ -274,11 +276,11 @@ class __$BudgetProgressCopyWithImpl<$Res>
 
 /// Create a copy of BudgetProgress
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? categoryId = null,Object? period = null,Object? limitMinor = null,Object? spentMinor = null,Object? categoryNameKk = freezed,Object? categoryNameRu = freezed,Object? iconCodePoint = freezed,Object? colorValue = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? categoryId = freezed,Object? period = null,Object? limitMinor = null,Object? spentMinor = null,Object? categoryNameKk = freezed,Object? categoryNameRu = freezed,Object? iconCodePoint = freezed,Object? colorValue = freezed,}) {
   return _then(_BudgetProgress(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
-as int,period: null == period ? _self.period : period // ignore: cast_nullable_to_non_nullable
+as int,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as int?,period: null == period ? _self.period : period // ignore: cast_nullable_to_non_nullable
 as BudgetPeriod,limitMinor: null == limitMinor ? _self.limitMinor : limitMinor // ignore: cast_nullable_to_non_nullable
 as int,spentMinor: null == spentMinor ? _self.spentMinor : spentMinor // ignore: cast_nullable_to_non_nullable
 as int,categoryNameKk: freezed == categoryNameKk ? _self.categoryNameKk : categoryNameKk // ignore: cast_nullable_to_non_nullable

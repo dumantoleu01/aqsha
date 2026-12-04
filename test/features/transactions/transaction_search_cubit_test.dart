@@ -5,6 +5,7 @@ import 'package:aqsha/features/accounts/domain/account.dart';
 import 'package:aqsha/features/categories/data/categories_repository_impl.dart';
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
 import 'package:aqsha/features/transactions/domain/ledger_month.dart';
+import 'package:aqsha/features/transactions/domain/transaction_filter.dart';
 import 'package:aqsha/features/transactions/domain/transaction_list_item.dart';
 import 'package:aqsha/features/transactions/presentation/cubit/transaction_search_cubit.dart';
 import 'package:aqsha/features/transactions/presentation/cubit/transaction_search_state.dart';
@@ -136,6 +137,70 @@ void main() {
     await c.stream.firstWhere((TransactionSearchState s) => s.results != null);
     c.setTypes(<EntryType>{});
     await states;
+    await c.close();
+  });
+
+  test('открыт с готовым фильтром (из «Отчётов») — ищет сразу', () async {
+    final TransactionSearchCubit c = await ready();
+    final Future<void> states = expectLater(
+      c.stream,
+      emitsInOrder(<Matcher>[
+        isA<TransactionSearchState>()
+            .having(
+              (TransactionSearchState s) => s.filter.isEmpty,
+              'пусто',
+              false,
+            )
+            .having((TransactionSearchState s) => s.hasPeriod, 'период', true),
+        isA<TransactionSearchState>().having(
+          (TransactionSearchState s) =>
+              s.results?.map((TransactionListItem i) => i.id),
+          'найдено',
+          <int>[taxiDec],
+        ),
+      ]),
+    );
+    c.open(
+      TransactionFilter(
+        types: const <EntryType>{EntryType.expense},
+        from: DateTime(2026, 12),
+        to: DateTime(2027),
+      ),
+    );
+    await states;
+    await c.close();
+  });
+
+  test('убрать период — снова по всем месяцам', () async {
+    final TransactionSearchCubit c = await ready();
+    c.open(
+      TransactionFilter(
+        types: const <EntryType>{EntryType.expense},
+        from: DateTime(2026, 12),
+        to: DateTime(2027),
+      ),
+    );
+    await c.stream.firstWhere((TransactionSearchState s) => s.results != null);
+    c.clearPeriod();
+    final TransactionSearchState s = await c.stream.firstWhere(
+      (TransactionSearchState s) => s.results?.length == 2,
+    );
+    expect(s.hasPeriod, isFalse);
+    await c.close();
+  });
+
+  test('свой период: дни включительно', () async {
+    final TransactionSearchCubit c = await ready();
+    c.setPeriod(DateTime(2026, 11, 28), DateTime(2026, 12, 16));
+    final TransactionSearchState s = await c.stream.firstWhere(
+      (TransactionSearchState s) => s.results != null,
+    );
+    expect(s.filter.from, DateTime(2026, 11, 28));
+    expect(s.filter.to, DateTime(2026, 12, 17));
+    expect(s.results!.map((TransactionListItem i) => i.id), <int>[
+      salary,
+      taxiNov,
+    ]);
     await c.close();
   });
 }

@@ -5,7 +5,7 @@ import '../../features/accounts/presentation/account_form_screen.dart';
 import '../../features/accounts/presentation/accounts_screen.dart';
 import '../../features/backup/presentation/backup_screen.dart';
 import '../../features/budgets/presentation/budget_form_screen.dart';
-import '../../features/budgets/presentation/budgets_screen.dart';
+import '../../features/budgets/presentation/overall_budget_form_screen.dart';
 import '../../features/capture/presentation/auto_capture_screen.dart';
 import '../../features/capture/presentation/ios_setup_screen.dart';
 import '../../features/categories/presentation/categories_screen.dart';
@@ -14,20 +14,25 @@ import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/import/presentation/import_screen.dart';
 import '../../features/merchant_rules/presentation/merchant_rules_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/reports/presentation/reports_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/settings/presentation/skin_screen.dart';
+import '../../features/transactions/domain/transaction_filter.dart';
 import '../../features/transactions/presentation/month_calendar_screen.dart';
 import '../../features/transactions/presentation/transaction_form_screen.dart';
 import '../../features/transactions/presentation/transaction_search_screen.dart';
 import '../../features/transactions/presentation/transactions_screen.dart';
 import '../calendar/calendar_month.dart';
+import 'app_routes.dart';
 import 'app_shell.dart';
+import 'reports_tab.dart';
 
 /// Выставляется в main() из сохранённого флага. false → показать онбординг.
 bool onboardingCompleted = true;
 
 /// Корневой роутер: онбординг, экраны поверх нижней панели (новая и
 /// правка операции, поиск, календарь) и ShellRoute с панелью на 4 ветки.
+/// Старый адрес бюджетов (`/budgets`) ведёт в «Отчёты → Бюджеты».
 ///
 /// Экраны записей — вне оболочки: `push` с любой вкладки кладёт их поверх,
 /// «Назад» возвращает на ту же вкладку. Пути — прежние (`/transactions/…`).
@@ -53,7 +58,26 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/transactions/search',
       builder: (BuildContext context, GoRouterState state) =>
-          const TransactionSearchScreen(),
+          TransactionSearchScreen(
+            initial: switch (state.extra) {
+              final TransactionFilter filter => filter,
+              _ => null,
+            },
+          ),
+    ),
+    GoRoute(
+      path: '/budgets',
+      redirect: (BuildContext context, GoRouterState state) =>
+          state.uri.path.endsWith('/new')
+          ? AppRoutes.newBudget
+          : AppRoutes.reportsAt(ReportsTab.budgets),
+      routes: <RouteBase>[
+        GoRoute(
+          path: 'new',
+          redirect: (BuildContext context, GoRouterState state) =>
+              AppRoutes.newBudget,
+        ),
+      ],
     ),
     GoRoute(
       path: '/transactions/calendar',
@@ -83,21 +107,33 @@ final GoRouter appRouter = GoRouter(
             GoRoute(
               path: '/transactions',
               builder: (BuildContext context, GoRouterState state) =>
-                  const TransactionsScreen(),
+                  TransactionsScreen(
+                    openRequest: switch (state.extra) {
+                      final LedgerMonthRequest request => request,
+                      _ => null,
+                    },
+                  ),
             ),
           ],
         ),
         StatefulShellBranch(
           routes: <RouteBase>[
             GoRoute(
-              path: '/budgets',
+              path: AppRoutes.reports,
               builder: (BuildContext context, GoRouterState state) =>
-                  const BudgetsScreen(),
+                  ReportsScreen(
+                    tab: ReportsTab.fromName(state.uri.queryParameters['tab']),
+                  ),
               routes: <RouteBase>[
                 GoRoute(
-                  path: 'new',
+                  path: 'budgets/new',
                   builder: (BuildContext context, GoRouterState state) =>
                       const BudgetFormScreen(),
+                ),
+                GoRoute(
+                  path: 'budgets/overall',
+                  builder: (BuildContext context, GoRouterState state) =>
+                      const OverallBudgetFormScreen(),
                 ),
               ],
             ),

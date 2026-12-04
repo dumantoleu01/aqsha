@@ -190,6 +190,34 @@ void main() {
       );
     });
 
+    test('период: с начала включительно до конца — не включая', () async {
+      expect(
+        await search(
+          TransactionFilter(
+            from: DateTime(2026, 12),
+            to: DateTime(2026, 12, 17),
+          ),
+        ),
+        <int>[salaryId],
+      );
+      // Категория за период — как из «Отчётов» по тапу на категорию.
+      expect(
+        await search(
+          TransactionFilter(
+            categoryIds: <int>{transport},
+            types: const <EntryType>{EntryType.expense},
+            from: DateTime(2026, 12),
+            to: DateTime(2027),
+          ),
+        ),
+        <int>[taxi],
+      );
+      expect(
+        await search(TransactionFilter(from: DateTime(2026, 12, 18))),
+        isEmpty,
+      );
+    });
+
     test('текст и фильтры вместе', () async {
       expect(
         await search(

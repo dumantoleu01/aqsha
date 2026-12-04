@@ -6,6 +6,7 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/skin_context.dart';
 import '../../../../core/theme/skin_tokens.dart';
 import '../../../../core/ui/date_labels.dart';
+import '../../../../core/ui/empty_hint.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/ledger_month.dart';
 import '../../domain/transaction_list_item.dart';
@@ -24,17 +25,22 @@ class SearchResults extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context);
     final List<TransactionListItem>? results = state.results;
     if (results == null) {
-      return _Hint(icon: Icons.manage_search_rounded, text: l.searchIdle);
+      return EmptyHint(icon: Icons.manage_search_rounded, text: l.searchIdle);
     }
     if (results.isEmpty) {
-      return _Hint(icon: Icons.search_off_rounded, text: l.searchNothing);
+      return EmptyHint(icon: Icons.search_off_rounded, text: l.searchNothing);
     }
     final String lang = Localizations.localeOf(context).languageCode;
     return ListView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       children: <Widget>[
-        _FoundLine(found: state.found, netMinor: state.netMinor),
+        _FoundLine(
+          label: state.hasPeriod
+              ? l.searchFoundPeriod(state.found)
+              : l.searchFound(state.found),
+          netMinor: state.netMinor,
+        ),
         for (final LedgerMonthGroup g in state.groups) ...<Widget>[
           _MonthLabel(
             text: '${monthTitle(g.month.start, lang)} ${g.month.year}'
@@ -67,9 +73,9 @@ class SearchResults extends StatelessWidget {
 
 /// «Найдено 9 · за все месяцы      − 17 640 ₸».
 class _FoundLine extends StatelessWidget {
-  const _FoundLine({required this.found, required this.netMinor});
+  const _FoundLine({required this.label, required this.netMinor});
 
-  final int found;
+  final String label;
   final int netMinor;
 
   @override
@@ -84,7 +90,7 @@ class _FoundLine extends StatelessWidget {
         children: <Widget>[
           Expanded(
             child: Text(
-              AppLocalizations.of(context).searchFound(found),
+              label,
               style: text.labelLarge?.copyWith(color: skin.muted),
             ),
           ),
@@ -120,32 +126,4 @@ class _MonthLabel extends StatelessWidget {
       ),
     ),
   );
-}
-
-class _Hint extends StatelessWidget {
-  const _Hint({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color muted = context.skin.muted;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(32, 64, 32, 0),
-      child: Column(
-        children: <Widget>[
-          Icon(icon, size: 44, color: muted),
-          const SizedBox(height: 12),
-          Text(
-            text,
-            textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(color: muted),
-          ),
-        ],
-      ),
-    );
-  }
 }

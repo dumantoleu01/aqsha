@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/enums.dart';
 import '../../../core/money/money.dart';
+import '../../../core/router/app_routes.dart';
+import '../../../core/router/reports_tab.dart';
 import '../../../core/ui/category_visuals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../categories/domain/categories_repository.dart';
@@ -69,7 +71,7 @@ class _BudgetFormScreenState extends State<BudgetFormScreen> {
     if (context.canPop()) {
       context.pop();
     } else {
-      context.go('/budgets');
+      context.go(AppRoutes.reportsAt(ReportsTab.budgets));
     }
   }
 
@@ -103,8 +105,10 @@ class _BudgetFormScreenState extends State<BudgetFormScreen> {
                       setState(() => _period = s.first),
                 ),
                 const SizedBox(height: 20),
-                Text(l.fieldCategory,
-                    style: Theme.of(context).textTheme.labelLarge),
+                Text(
+                  l.fieldCategory,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
                 const SizedBox(height: 8),
                 _CategoryChips(
                   categories: cats,
@@ -114,8 +118,9 @@ class _BudgetFormScreenState extends State<BudgetFormScreen> {
                 const SizedBox(height: 20),
                 TextField(
                   controller: _limit,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   decoration: InputDecoration(
                     labelText: l.budLimit,
                     hintText: '0',

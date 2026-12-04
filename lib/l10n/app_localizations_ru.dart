@@ -964,4 +964,157 @@ class AppLocalizationsRu extends AppLocalizations {
   String amountMillions(String value) {
     return '$value млн';
   }
+
+  @override
+  String get reportsCharts => 'Графики';
+
+  @override
+  String get reportsStats => 'Статистика';
+
+  @override
+  String get periodYear => 'Год';
+
+  @override
+  String get periodCustom => 'Свой';
+
+  @override
+  String get chartsThisWeek => 'Эта неделя';
+
+  @override
+  String get chartsThisYear => 'Этот год';
+
+  @override
+  String get chartsPickRange => 'Свой период';
+
+  @override
+  String get chartsCenterExpense => 'расходы';
+
+  @override
+  String get chartsCenterIncome => 'доходы';
+
+  @override
+  String get chartsOther => 'Другое';
+
+  @override
+  String get chartsNoCategory => 'Без категории';
+
+  @override
+  String get chartsRanking => 'Рейтинг категорий';
+
+  @override
+  String get chartsEmptyExpense => 'За этот период расходов нет';
+
+  @override
+  String get chartsEmptyIncome => 'За этот период доходов нет';
+
+  @override
+  String get chartsStructure => 'Структура';
+
+  @override
+  String get chartsDynamics => 'Динамика';
+
+  @override
+  String chartsForRange(String range) {
+    return 'за $range';
+  }
+
+  @override
+  String chartsCompareMore(String percent, String previous) {
+    return 'на $percent% больше, чем $previous';
+  }
+
+  @override
+  String chartsCompareLess(String percent, String previous) {
+    return 'на $percent% меньше, чем $previous';
+  }
+
+  @override
+  String chartsCompareSame(String previous) {
+    return 'столько же, сколько $previous';
+  }
+
+  @override
+  String get chartsPrevWeek => 'на предыдущей неделе';
+
+  @override
+  String get chartsPrevMonth => 'в предыдущем месяце';
+
+  @override
+  String get chartsPrevYear => 'в предыдущем году';
+
+  @override
+  String get chartsPrevPeriod => 'в предыдущем периоде';
+
+  @override
+  String chartsSameDays(String range, String amount) {
+    return 'те же дни: $range — $amount';
+  }
+
+  @override
+  String chartsAverage(String amount) {
+    return 'среднее $amount';
+  }
+
+  @override
+  String chartsForecast(String amount) {
+    return 'прогноз ≈ $amount';
+  }
+
+  @override
+  String get chartsChanges => 'Что изменилось';
+
+  @override
+  String get chartsBars => 'Суммы по периодам, выбранный выделен';
+
+  @override
+  String get statsMonthShort => 'Мес.';
+
+  @override
+  String get statsHint => 'Нажмите на месяц — откроются его операции';
+
+  @override
+  String get budOverallTitle => 'Общий бюджет месяца';
+
+  @override
+  String get budOverallLeft => 'Осталось до конца месяца';
+
+  @override
+  String get budSpentShort => 'потрачено';
+
+  @override
+  String get budOverallEmpty =>
+      'Задайте общий бюджет месяца — увидите, сколько можно тратить в день и успеваете ли по темпу.';
+
+  @override
+  String get budOverallSet => 'Задать общий бюджет';
+
+  @override
+  String get budByCategory => 'По категориям';
+
+  @override
+  String get budCategoryEmpty => 'Бюджетов по категориям пока нет';
+
+  @override
+  String get budAdd => 'Бюджет';
+
+  @override
+  String get budOverallForm => 'Общий бюджет';
+
+  @override
+  String get budOverallLimit => 'Лимит в месяц, ₸';
+
+  @override
+  String get budOverallHint =>
+      'На все расходы месяца. Главная считает от него темп и «можно потратить сегодня».';
+
+  @override
+  String get budOverallRemove => 'Убрать общий бюджет';
+
+  @override
+  String get filterPeriod => 'Период';
+
+  @override
+  String searchFoundPeriod(int count) {
+    return 'Найдено $count · за период';
+  }
 }

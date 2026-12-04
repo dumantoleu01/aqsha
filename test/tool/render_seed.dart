@@ -4,6 +4,8 @@ import 'package:aqsha/features/accounts/domain/accounts_repository.dart';
 import 'package:aqsha/features/budgets/domain/budgets_repository.dart';
 import 'package:aqsha/features/transactions/domain/transactions_repository.dart';
 
+import 'render_seed_history.dart';
+
 /// Трата сида: категория (русское имя по умолчанию), сумма в тенге, место,
 /// заметка и источник.
 typedef _Spend = ({
@@ -75,8 +77,8 @@ final List<List<_Spend>> _daily = <List<_Spend>>[
 ];
 
 /// Данные для рендера: два счёта, зарплата 1-го числа, траты с 1-го числа
-/// по [today] включительно, перевод сегодня утром, бюджеты (месячные и
-/// недельный) и траты прошлого месяца.
+/// по [today] включительно, перевод сегодня утром, общий бюджет месяца,
+/// бюджеты категорий (месячные и недельный) и полгода прошлых месяцев.
 Future<void> seedRenderData({
   required AppDatabase db,
   required AccountsRepository accounts,
@@ -137,13 +139,12 @@ Future<void> seedRenderData({
     date: DateTime(today.year, today.month, today.day, 8),
     note: 'на мелочи',
   );
-  // Прошлый месяц — для темпа без бюджетов (здесь бюджеты есть) и для
-  // поиска «такси» по нескольким месяцам.
-  await add(
-    DateTime(today.year, today.month - 1, 15, 12),
-    _s('Продукты', 310000, 'MAGNUM'),
-    EntryType.expense,
+  await seedPastMonths(
+    (DateTime date, String category, int tenge, String merchant, EntryType t) =>
+        add(date, _s(category, tenge, merchant), t),
+    today,
   );
+  // Поиск «такси» по нескольким месяцам.
   for (final (int day, int tenge, String note) in <(int, int, String)>[
     (28, 1650, 'такси до работы'),
     (27, 2300, 'такси на вокзал'),
@@ -155,6 +156,8 @@ Future<void> seedRenderData({
     );
   }
 
+  // Общий бюджет месяца — для «Отчётов → Бюджеты» и темпа на главной.
+  await budgets.saveOverallBudget(limitMinor: 30000000);
   await budgets.createBudget(
     categoryId: cat['Продукты']!,
     period: BudgetPeriod.month,

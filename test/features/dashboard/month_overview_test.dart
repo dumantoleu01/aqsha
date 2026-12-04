@@ -70,4 +70,30 @@ void main() {
     expect(o.allowance.source, AllowanceSource.income);
     expect(o.fills.every((CategoryFill f) => !f.hasBudget), isTrue);
   });
+
+  test('общий бюджет задан: темп и «можно сегодня» — от него', () {
+    final MonthOverview o = MonthOverview.build(
+      today: today,
+      month: _december,
+      previousMonthExpenseMinor: 9999999,
+      budgets: <BudgetProgress>[
+        _budget(1, BudgetPeriod.month, 2000000),
+        const BudgetProgress(
+          id: 7,
+          period: BudgetPeriod.month,
+          limitMinor: 3200000,
+          spentMinor: 600000,
+        ),
+      ],
+    );
+    expect(o.pace.targetMinor, 3200000);
+    expect(o.allowance.source, AllowanceSource.budgets);
+    // (3 200 000 − 400 000) / 28 = 100 000.
+    expect(o.allowance.dailyMinor, 100000);
+    // Пузыри категорий — по-прежнему от лимитов категорий.
+    expect(
+      o.fills.map((CategoryFill f) => (f.category.categoryId, f.limitMinor)),
+      <(int?, int?)>[(1, 2000000), (2, null)],
+    );
+  });
 }

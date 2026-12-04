@@ -29,7 +29,8 @@ abstract class MonthOverview with _$MonthOverview {
   }) = _MonthOverview;
 
   /// Из сводки месяца [month], расходов прошлого месяца и бюджетов
-  /// (лимиты приводятся к месяцу).
+  /// (лимиты приводятся к месяцу). Темп и «можно сегодня» — от общего
+  /// бюджета месяца, а без него — от суммы бюджетов категорий.
   factory MonthOverview.build({
     required DateTime today,
     required PeriodSummary month,
@@ -44,7 +45,10 @@ abstract class MonthOverview with _$MonthOverview {
       budgets,
       daysInMonth: daily.daysInMonth,
     );
-    final int budgetsMinor = limits.values.fold(0, (int a, int b) => a + b);
+    final int budgetsMinor = monthBudgetMinor(
+      budgets,
+      daysInMonth: daily.daysInMonth,
+    );
     return MonthOverview(
       today: today,
       spentMinor: month.expenseMinor,

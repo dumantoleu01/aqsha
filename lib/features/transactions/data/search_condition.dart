@@ -13,6 +13,8 @@ import '../domain/transaction_filter.dart';
 Expression<bool> searchCondition(AppDatabase db, TransactionFilter filter) {
   final $TransactionsTable t = db.transactions;
   final Set<int> accounts = filter.accountIds;
+  final DateTime? from = filter.from;
+  final DateTime? to = filter.to;
   final List<Expression<bool>> parts = <Expression<bool>>[
     if (filter.query.isNotEmpty) _textMatches(db, filter.query),
     if (accounts.isNotEmpty)
@@ -22,6 +24,8 @@ Expression<bool> searchCondition(AppDatabase db, TransactionFilter filter) {
       t.type.isIn(filter.types.map((Enum e) => e.index)),
     if (filter.sources.isNotEmpty)
       t.source.isIn(filter.sources.map((Enum e) => e.index)),
+    if (from != null) t.date.isBiggerOrEqualValue(from),
+    if (to != null) t.date.isSmallerThanValue(to),
   ];
   return parts.isEmpty ? const Constant<bool>(true) : Expression.and(parts);
 }

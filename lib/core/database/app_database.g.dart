@@ -1897,9 +1897,9 @@ class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, BudgetRow> {
   late final GeneratedColumn<int> categoryId = GeneratedColumn<int>(
     'category_id',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.int,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'REFERENCES categories (id) ON DELETE CASCADE',
     ),
@@ -1965,8 +1965,6 @@ class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, BudgetRow> {
         _categoryIdMeta,
         categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
       );
-    } else if (isInserting) {
-      context.missing(_categoryIdMeta);
     }
     if (data.containsKey('limit_minor')) {
       context.handle(
@@ -1998,7 +1996,7 @@ class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, BudgetRow> {
       categoryId: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}category_id'],
-      )!,
+      ),
       period: $BudgetsTable.$converterperiod.fromSql(
         attachedDatabase.typeMapping.read(
           DriftSqlType.int,
@@ -2027,7 +2025,9 @@ class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, BudgetRow> {
 
 class BudgetRow extends DataClass implements Insertable<BudgetRow> {
   final int id;
-  final int categoryId;
+
+  /// Категория бюджета; `null` — общий бюджет месяца (на все расходы).
+  final int? categoryId;
   final BudgetPeriod period;
 
   /// Лимит в тиынах.
@@ -2035,7 +2035,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
   final DateTime createdAt;
   const BudgetRow({
     required this.id,
-    required this.categoryId,
+    this.categoryId,
     required this.period,
     required this.limitMinor,
     required this.createdAt,
@@ -2044,7 +2044,9 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
-    map['category_id'] = Variable<int>(categoryId);
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<int>(categoryId);
+    }
     {
       map['period'] = Variable<int>(
         $BudgetsTable.$converterperiod.toSql(period),
@@ -2058,7 +2060,9 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
   BudgetsCompanion toCompanion(bool nullToAbsent) {
     return BudgetsCompanion(
       id: Value(id),
-      categoryId: Value(categoryId),
+      categoryId: categoryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryId),
       period: Value(period),
       limitMinor: Value(limitMinor),
       createdAt: Value(createdAt),
@@ -2072,7 +2076,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return BudgetRow(
       id: serializer.fromJson<int>(json['id']),
-      categoryId: serializer.fromJson<int>(json['categoryId']),
+      categoryId: serializer.fromJson<int?>(json['categoryId']),
       period: $BudgetsTable.$converterperiod.fromJson(
         serializer.fromJson<int>(json['period']),
       ),
@@ -2085,7 +2089,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
-      'categoryId': serializer.toJson<int>(categoryId),
+      'categoryId': serializer.toJson<int?>(categoryId),
       'period': serializer.toJson<int>(
         $BudgetsTable.$converterperiod.toJson(period),
       ),
@@ -2096,13 +2100,13 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
 
   BudgetRow copyWith({
     int? id,
-    int? categoryId,
+    Value<int?> categoryId = const Value.absent(),
     BudgetPeriod? period,
     int? limitMinor,
     DateTime? createdAt,
   }) => BudgetRow(
     id: id ?? this.id,
-    categoryId: categoryId ?? this.categoryId,
+    categoryId: categoryId.present ? categoryId.value : this.categoryId,
     period: period ?? this.period,
     limitMinor: limitMinor ?? this.limitMinor,
     createdAt: createdAt ?? this.createdAt,
@@ -2149,7 +2153,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
 
 class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
   final Value<int> id;
-  final Value<int> categoryId;
+  final Value<int?> categoryId;
   final Value<BudgetPeriod> period;
   final Value<int> limitMinor;
   final Value<DateTime> createdAt;
@@ -2162,12 +2166,11 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
   });
   BudgetsCompanion.insert({
     this.id = const Value.absent(),
-    required int categoryId,
+    this.categoryId = const Value.absent(),
     this.period = const Value.absent(),
     required int limitMinor,
     this.createdAt = const Value.absent(),
-  }) : categoryId = Value(categoryId),
-       limitMinor = Value(limitMinor);
+  }) : limitMinor = Value(limitMinor);
   static Insertable<BudgetRow> custom({
     Expression<int>? id,
     Expression<int>? categoryId,
@@ -2186,7 +2189,7 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
 
   BudgetsCompanion copyWith({
     Value<int>? id,
-    Value<int>? categoryId,
+    Value<int?>? categoryId,
     Value<BudgetPeriod>? period,
     Value<int>? limitMinor,
     Value<DateTime>? createdAt,
@@ -4529,7 +4532,7 @@ typedef $$TransactionsTableProcessedTableManager =
 typedef $$BudgetsTableCreateCompanionBuilder =
     BudgetsCompanion Function({
       Value<int> id,
-      required int categoryId,
+      Value<int?> categoryId,
       Value<BudgetPeriod> period,
       required int limitMinor,
       Value<DateTime> createdAt,
@@ -4537,7 +4540,7 @@ typedef $$BudgetsTableCreateCompanionBuilder =
 typedef $$BudgetsTableUpdateCompanionBuilder =
     BudgetsCompanion Function({
       Value<int> id,
-      Value<int> categoryId,
+      Value<int?> categoryId,
       Value<BudgetPeriod> period,
       Value<int> limitMinor,
       Value<DateTime> createdAt,
@@ -4552,9 +4555,9 @@ final class $$BudgetsTableReferences
         $_aliasNameGenerator(db.budgets.categoryId, db.categories.id),
       );
 
-  $$CategoriesTableProcessedTableManager get categoryId {
-    final $_column = $_itemColumn<int>('category_id')!;
-
+  $$CategoriesTableProcessedTableManager? get categoryId {
+    final $_column = $_itemColumn<int>('category_id');
+    if ($_column == null) return null;
     final manager = $$CategoriesTableTableManager(
       $_db,
       $_db.categories,
@@ -4750,7 +4753,7 @@ class $$BudgetsTableTableManager
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
-                Value<int> categoryId = const Value.absent(),
+                Value<int?> categoryId = const Value.absent(),
                 Value<BudgetPeriod> period = const Value.absent(),
                 Value<int> limitMinor = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -4764,7 +4767,7 @@ class $$BudgetsTableTableManager
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
-                required int categoryId,
+                Value<int?> categoryId = const Value.absent(),
                 Value<BudgetPeriod> period = const Value.absent(),
                 required int limitMinor,
                 Value<DateTime> createdAt = const Value.absent(),

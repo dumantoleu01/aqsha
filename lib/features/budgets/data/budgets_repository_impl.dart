@@ -20,7 +20,8 @@ class BudgetsRepositoryImpl implements BudgetsRepository {
     final DateTime monthStart = DateTime(now.year, now.month);
     int sec(DateTime d) => d.millisecondsSinceEpoch ~/ 1000;
 
-    // spent = расходы по категории бюджета с начала его текущего периода.
+    // spent = расходы по категории бюджета с начала его текущего периода;
+    // у общего бюджета (без категории) — все расходы.
     return _db.customSelect(
       'SELECT b.id AS id, b.category_id AS category_id, b.period AS period, '
       'b.limit_minor AS limit_minor, '
@@ -28,12 +29,12 @@ class BudgetsRepositoryImpl implements BudgetsRepository {
       'c.icon_code_point AS icon_code_point, c.color_value AS color_value, '
       'COALESCE(('
       '  SELECT SUM(t.amount_minor) FROM transactions t '
-      '  WHERE t.category_id = b.category_id '
+      '  WHERE (b.category_id IS NULL OR t.category_id = b.category_id) '
       '    AND t.type = ? AND t.status = ? '
       '    AND t.date >= (CASE WHEN b.period = ? THEN ? ELSE ? END)'
       '), 0) AS spent '
       'FROM budgets b '
-      'INNER JOIN categories c ON c.id = b.category_id '
+      'LEFT JOIN categories c ON c.id = b.category_id '
       'ORDER BY b.id',
       variables: <Variable<Object>>[
         Variable.withInt(EntryType.expense.index),
@@ -54,7 +55,7 @@ class BudgetsRepositoryImpl implements BudgetsRepository {
 
   BudgetProgress _mapRow(QueryRow r) => BudgetProgress(
         id: r.read<int>('id'),
-        categoryId: r.read<int>('category_id'),
+        categoryId: r.readNullable<int>('category_id'),
         period: BudgetPeriod.values[r.read<int>('period')],
         limitMinor: r.read<int>('limit_minor'),
         spentMinor: r.read<int>('spent'),
@@ -72,12 +73,30 @@ class BudgetsRepositoryImpl implements BudgetsRepository {
   }) {
     return _db.into(_db.budgets).insert(
           BudgetsCompanion.insert(
-            categoryId: categoryId,
+            categoryId: Value<int?>(categoryId),
             period: Value<BudgetPeriod>(period),
             limitMinor: limitMinor,
           ),
         );
   }
+
+  @override
+  Future<void> saveOverallBudget({required int limitMinor}) =>
+      _db.transaction(() async {
+        final BudgetRow? current = await (_db.select(_db.budgets)
+              ..where(($BudgetsTable t) => t.categoryId.isNull())
+              ..limit(1))
+            .getSingleOrNull();
+        if (current == null) {
+          await _db.into(_db.budgets).insert(
+                BudgetsCompanion.insert(limitMinor: limitMinor),
+              );
+          return;
+        }
+        await (_db.update(_db.budgets)
+              ..where(($BudgetsTable t) => t.id.equals(current.id)))
+            .write(BudgetsCompanion(limitMinor: Value<int>(limitMinor)));
+      });
 
   @override
   Future<void> deleteBudget(int id) async {

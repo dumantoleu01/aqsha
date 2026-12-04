@@ -400,5 +400,74 @@
   "amountMillions": "{value} млн",
   "@amountMillions": {
     "placeholders": { "value": { "type": "String" } }
+  },
+  "reportsCharts": "Графики",
+  "reportsStats": "Статистика",
+  "periodYear": "Год",
+  "periodCustom": "Свой",
+  "chartsThisWeek": "Эта неделя",
+  "chartsThisYear": "Этот год",
+  "chartsPickRange": "Свой период",
+  "chartsCenterExpense": "расходы",
+  "chartsCenterIncome": "доходы",
+  "chartsOther": "Другое",
+  "chartsNoCategory": "Без категории",
+  "chartsRanking": "Рейтинг категорий",
+  "chartsEmptyExpense": "За этот период расходов нет",
+  "chartsEmptyIncome": "За этот период доходов нет",
+  "chartsStructure": "Структура",
+  "chartsDynamics": "Динамика",
+  "chartsForRange": "за {range}",
+  "@chartsForRange": {
+    "placeholders": { "range": { "type": "String" } }
+  },
+  "chartsCompareMore": "на {percent}% больше, чем {previous}",
+  "@chartsCompareMore": {
+    "placeholders": { "percent": { "type": "String" }, "previous": { "type": "String" } }
+  },
+  "chartsCompareLess": "на {percent}% меньше, чем {previous}",
+  "@chartsCompareLess": {
+    "placeholders": { "percent": { "type": "String" }, "previous": { "type": "String" } }
+  },
+  "chartsCompareSame": "столько же, сколько {previous}",
+  "@chartsCompareSame": {
+    "placeholders": { "previous": { "type": "String" } }
+  },
+  "chartsPrevWeek": "на предыдущей неделе",
+  "chartsPrevMonth": "в предыдущем месяце",
+  "chartsPrevYear": "в предыдущем году",
+  "chartsPrevPeriod": "в предыдущем периоде",
+  "chartsSameDays": "те же дни: {range} — {amount}",
+  "@chartsSameDays": {
+    "placeholders": { "range": { "type": "String" }, "amount": { "type": "String" } }
+  },
+  "chartsAverage": "среднее {amount}",
+  "@chartsAverage": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "chartsForecast": "прогноз ≈ {amount}",
+  "@chartsForecast": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "chartsChanges": "Что изменилось",
+  "chartsBars": "Суммы по периодам, выбранный выделен",
+  "statsMonthShort": "Мес.",
+  "statsHint": "Нажмите на месяц — откроются его операции",
+  "budOverallTitle": "Общий бюджет месяца",
+  "budOverallLeft": "Осталось до конца месяца",
+  "budSpentShort": "потрачено",
+  "budOverallEmpty": "Задайте общий бюджет месяца — увидите, сколько можно тратить в день и успеваете ли по темпу.",
+  "budOverallSet": "Задать общий бюджет",
+  "budByCategory": "По категориям",
+  "budCategoryEmpty": "Бюджетов по категориям пока нет",
+  "budAdd": "Бюджет",
+  "budOverallForm": "Общий бюджет",
+  "budOverallLimit": "Лимит в месяц, ₸",
+  "budOverallHint": "На все расходы месяца. Главная считает от него темп и «можно потратить сегодня».",
+  "budOverallRemove": "Убрать общий бюджет",
+  "filterPeriod": "Период",
+  "searchFoundPeriod": "Найдено {count} · за период",
+  "@searchFoundPeriod": {
+    "placeholders": { "count": { "type": "int" } }
   }
 }

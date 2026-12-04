@@ -1,5 +1,6 @@
 // Интеграционный smoke-тест: приложение запускается на in-memory БД,
 // строится стартовый экран с нижней панелью (локаль ru).
+import 'package:aqsha/core/calendar/calendar_month.dart';
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/di/injection.dart';
 import 'package:aqsha/core/enums.dart';
@@ -7,6 +8,7 @@ import 'package:aqsha/core/locale/locale_cubit.dart';
 import 'package:aqsha/core/router/add_entry_button.dart';
 import 'package:aqsha/core/router/app_nav_bar.dart';
 import 'package:aqsha/core/router/app_router.dart';
+import 'package:aqsha/core/router/reports_tab.dart';
 import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/skin_cubit.dart';
 import 'package:aqsha/core/theme/skin_tokens.dart';
@@ -16,7 +18,7 @@ import 'package:aqsha/features/accounts/domain/accounts_repository.dart';
 import 'package:aqsha/features/accounts/presentation/cubit/accounts_cubit.dart';
 import 'package:aqsha/features/budgets/data/budgets_repository_impl.dart';
 import 'package:aqsha/features/budgets/domain/budgets_repository.dart';
-import 'package:aqsha/features/budgets/presentation/budgets_screen.dart';
+import 'package:aqsha/features/budgets/presentation/budget_form_screen.dart';
 import 'package:aqsha/features/budgets/presentation/cubit/budgets_cubit.dart';
 import 'package:aqsha/features/categories/data/categories_repository_impl.dart';
 import 'package:aqsha/features/categories/domain/categories_repository.dart';
@@ -28,6 +30,11 @@ import 'package:aqsha/features/dashboard/presentation/cubit/month_overview_cubit
 import 'package:aqsha/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:aqsha/features/merchant_rules/data/merchant_rules_repository_impl.dart';
 import 'package:aqsha/features/merchant_rules/domain/merchant_rules_repository.dart';
+import 'package:aqsha/features/reports/presentation/charts/charts_tab.dart';
+import 'package:aqsha/features/reports/presentation/cubit/charts_cubit.dart';
+import 'package:aqsha/features/reports/presentation/cubit/year_stats_cubit.dart';
+import 'package:aqsha/features/reports/presentation/reports_screen.dart';
+import 'package:aqsha/features/reports/presentation/stats/stats_month_row.dart';
 import 'package:aqsha/features/settings/presentation/skin_screen.dart';
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
 import 'package:aqsha/features/transactions/domain/bulk_edit_transactions.dart';
@@ -35,12 +42,17 @@ import 'package:aqsha/features/transactions/domain/transactions_repository.dart'
 import 'package:aqsha/features/transactions/presentation/cubit/transaction_form_cubit.dart';
 import 'package:aqsha/features/transactions/presentation/cubit/transactions_cubit.dart';
 import 'package:aqsha/features/transactions/presentation/transaction_form_screen.dart';
+import 'package:aqsha/features/transactions/presentation/transactions_screen.dart';
+import 'package:aqsha/features/transactions/presentation/widgets/month_title.dart';
 import 'package:aqsha/features/transactions/presentation/widgets/selection_action_bar.dart';
 import 'package:aqsha/main.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+/// «Сегодня» для экранов с часами: середина декабря 2026.
+final DateTime _today = DateTime(2026, 12, 17, 14);
 
 void main() {
   setUp(() async {
@@ -79,9 +91,23 @@ void main() {
         () => BulkEditTransactions(getIt()),
       )
       ..registerFactory<TransactionsCubit>(
-        () => TransactionsCubit(getIt(), getIt(), getIt(), getIt()),
+        () => TransactionsCubit(
+          getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
+          clock: () => _today,
+        ),
       )
-      ..registerFactory<BudgetsCubit>(() => BudgetsCubit(getIt()))
+      ..registerFactory<BudgetsCubit>(
+        () => BudgetsCubit(getIt(), clock: () => _today),
+      )
+      ..registerFactory<ChartsCubit>(
+        () => ChartsCubit(getIt(), clock: () => _today),
+      )
+      ..registerFactory<YearStatsCubit>(
+        () => YearStatsCubit(getIt(), clock: () => _today),
+      )
       ..registerFactory<DashboardCubit>(() => DashboardCubit(getIt(), getIt()))
       ..registerFactory<MonthOverviewCubit>(
         () => MonthOverviewCubit(getIt(), getIt()),
@@ -117,6 +143,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
   }
+
+  /// Выбранный сегмент «Отчётов».
+  int reportsTabIndex(WidgetTester tester) => DefaultTabController.maybeOf(
+    tester.element(find.byType(ChartsTab, skipOffstage: false)),
+  )!.index;
 
   Future<void> unmount(WidgetTester tester) async {
     appRouter.go('/dashboard');
@@ -162,12 +193,94 @@ void main() {
     },
   );
 
-  testWidgets('«Отчёты» — пока экран бюджетов', (WidgetTester tester) async {
+  testWidgets('«Отчёты»: сегменты Графики · Статистика · Бюджеты', (
+    WidgetTester tester,
+  ) async {
     await pumpApp(tester);
 
     await tester.tap(find.text('Отчёты'));
     await settle(tester);
-    expect(find.byType(BudgetsScreen), findsOneWidget);
+    expect(find.byType(ReportsScreen), findsOneWidget);
+    for (final String tab in <String>['Графики', 'Статистика', 'Бюджеты']) {
+      expect(
+        find.descendant(of: find.byType(TabBar), matching: find.text(tab)),
+        findsOneWidget,
+      );
+    }
+    expect(find.byType(ChartsTab), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('сегмент «Отчётов» запоминается при смене вкладок', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Отчёты'));
+    await settle(tester);
+    await tester.tap(find.text('Статистика'));
+    await settle(tester);
+
+    await tester.tap(find.text('Главная'));
+    await settle(tester);
+    await tester.tap(find.text('Отчёты'));
+    await settle(tester);
+    expect(reportsTabIndex(tester), ReportsTab.stats.index);
+    await unmount(tester);
+  });
+
+  testWidgets('старый адрес /budgets открывает «Отчёты → Бюджеты»', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(tester);
+    appRouter.go('/budgets');
+    await settle(tester);
+    expect(find.byType(ReportsScreen), findsOneWidget);
+    expect(reportsTabIndex(tester), ReportsTab.budgets.index);
+
+    appRouter.go('/budgets/new');
+    await settle(tester);
+    expect(find.byType(BudgetFormScreen), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('тап по месяцу в «Статистике» — «Операции» этого месяца', (
+    WidgetTester tester,
+  ) async {
+    final AppDatabase db = getIt<AppDatabase>();
+    final int account = await db
+        .into(db.accounts)
+        .insert(
+          AccountsCompanion.insert(name: 'Kaspi', type: AccountType.card),
+        );
+    await getIt<TransactionsRepository>().createTransaction(
+      accountId: account,
+      amountMinor: 350000,
+      type: EntryType.expense,
+      date: DateTime(2026, 5, 10),
+      merchant: 'MAGNUM',
+    );
+    await pumpApp(tester);
+    await tester.tap(find.text('Отчёты'));
+    await settle(tester);
+    await tester.tap(find.text('Статистика'));
+    await settle(tester);
+
+    final Finder may = find.byKey(
+      StatsMonthRow.keyOf(const CalendarMonth(2026, 5)),
+    );
+    // Строка может быть только построена в запасе списка под нижней
+    // панелью — докручиваем, пока не станет видна.
+    await tester.ensureVisible(may);
+    await settle(tester);
+    // По названию месяца слева — в центре строки может висеть «+».
+    await tester.tapAt(tester.getTopLeft(may) + const Offset(24, 16));
+    await settle(tester);
+    expect(find.byType(TransactionsScreen), findsOneWidget);
+    expect(
+      tester.widget<MonthTitle>(find.byType(MonthTitle)).month,
+      const CalendarMonth(2026, 5),
+    );
+    expect(find.text('MAGNUM'), findsOneWidget);
     await unmount(tester);
   });
 
@@ -184,7 +297,7 @@ void main() {
       accountId: account,
       amountMinor: 350000,
       type: EntryType.expense,
-      date: DateTime.now(),
+      date: _today,
       merchant: 'MAGNUM',
     );
     await pumpApp(tester);

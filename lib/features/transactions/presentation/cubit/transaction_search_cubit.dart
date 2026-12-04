@@ -13,8 +13,9 @@ import '../../domain/transaction_list_item.dart';
 import '../../domain/transactions_repository.dart';
 import 'transaction_search_state.dart';
 
-/// Поиск по всем месяцам: текст — с паузой [debounce] после последней
-/// буквы, фильтры (счёт, категория, тип, источник) — сразу. Найденное
+/// Поиск по всем месяцам (или по периоду): текст — с паузой [debounce]
+/// после последней буквы, фильтры (счёт, категория, тип, источник, период)
+/// — сразу. Найденное
 /// обновляется вживую (правка записи из результатов видна сразу).
 @injectable
 class TransactionSearchCubit extends Cubit<TransactionSearchState> {
@@ -51,6 +52,21 @@ class TransactionSearchCubit extends Cubit<TransactionSearchState> {
 
   void setSources(Set<TransactionSource> sources) =>
       _apply(_filter.copyWith(sources: sources));
+
+  /// Открыть поиск с готовым фильтром (из «Отчётов»: категория за период)
+  /// — ищет сразу, без паузы.
+  void open(TransactionFilter filter) => _apply(filter);
+
+  /// Период: с [first] по [last] включительно (дни).
+  void setPeriod(DateTime first, DateTime last) => _apply(
+    _filter.copyWith(
+      from: DateTime(first.year, first.month, first.day),
+      to: DateTime(last.year, last.month, last.day + 1),
+    ),
+  );
+
+  /// Убрать границы периода — снова по всем месяцам.
+  void clearPeriod() => _apply(_filter.copyWith(from: null, to: null));
 
   void _apply(TransactionFilter filter, {bool debounced = false}) {
     if (isClosed) return;

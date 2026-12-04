@@ -12,6 +12,14 @@ BudgetProgress _budget(int categoryId, BudgetPeriod period, int limitMinor) =>
       spentMinor: 0,
     );
 
+/// Общий бюджет месяца — без категории.
+BudgetProgress _overall(int limitMinor) => BudgetProgress(
+  id: 99,
+  period: BudgetPeriod.month,
+  limitMinor: limitMinor,
+  spentMinor: 0,
+);
+
 void main() {
   group('daysInMonth / daysLeftInMonth', () {
     test('число дней: декабрь, февраль обычного и високосного года', () {
@@ -60,5 +68,41 @@ void main() {
         isEmpty,
       );
     });
+  });
+
+  group('monthBudgetMinor', () {
+    test('общий бюджет задан — берётся он, категории не складываются', () {
+      expect(
+        monthBudgetMinor(<BudgetProgress>[
+          _budget(1, BudgetPeriod.month, 8000000),
+          _overall(30000000),
+        ], daysInMonth: 31),
+        30000000,
+      );
+    });
+
+    test('общего нет — сумма месячных лимитов категорий', () {
+      expect(
+        monthBudgetMinor(<BudgetProgress>[
+          _budget(1, BudgetPeriod.month, 8000000),
+          _budget(2, BudgetPeriod.week, 700000),
+        ], daysInMonth: 31),
+        8000000 + 3100000,
+      );
+    });
+
+    test('без бюджетов — ноль', () {
+      expect(monthBudgetMinor(const <BudgetProgress>[], daysInMonth: 31), 0);
+    });
+  });
+
+  test('лимиты по категориям — без общего бюджета', () {
+    expect(
+      monthlyLimitsByCategory(<BudgetProgress>[
+        _budget(1, BudgetPeriod.month, 5000),
+        _overall(30000000),
+      ], daysInMonth: 31),
+      <int, int>{1: 5000},
+    );
   });
 }

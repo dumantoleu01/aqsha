@@ -19,23 +19,47 @@ int monthlyLimitMinor(
 };
 
 /// Месячные лимиты по категориям: у категории с несколькими бюджетами —
-/// сумма их приведённых лимитов.
+/// сумма их приведённых лимитов. Общий бюджет (без категории) не входит.
 Map<int, int> monthlyLimitsByCategory(
   Iterable<BudgetProgress> budgets, {
   required int daysInMonth,
 }) {
   final Map<int, int> limits = <int, int>{};
   for (final BudgetProgress b in budgets) {
+    final int? category = b.categoryId;
+    if (category == null) continue;
     final int monthly = monthlyLimitMinor(
       b.period,
       b.limitMinor,
       daysInMonth: daysInMonth,
     );
     limits.update(
-      b.categoryId,
+      category,
       (int sum) => sum + monthly,
       ifAbsent: () => monthly,
     );
   }
   return limits;
+}
+
+/// Бюджет месяца для темпа и «можно сегодня»: общий бюджет, если задан,
+/// иначе сумма месячных лимитов категорий; без бюджетов — ноль.
+int monthBudgetMinor(
+  Iterable<BudgetProgress> budgets, {
+  required int daysInMonth,
+}) {
+  final BudgetProgress? overall = budgets
+      .where((BudgetProgress b) => b.isOverall)
+      .firstOrNull;
+  if (overall != null) {
+    return monthlyLimitMinor(
+      overall.period,
+      overall.limitMinor,
+      daysInMonth: daysInMonth,
+    );
+  }
+  return monthlyLimitsByCategory(
+    budgets,
+    daysInMonth: daysInMonth,
+  ).values.fold(0, (int a, int b) => a + b);
 }

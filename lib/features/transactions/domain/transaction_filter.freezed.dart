@@ -14,7 +14,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TransactionFilter {
 
- String get text; Set<int> get accountIds; Set<int> get categoryIds; Set<EntryType> get types; Set<TransactionSource> get sources;
+ String get text; Set<int> get accountIds; Set<int> get categoryIds; Set<EntryType> get types; Set<TransactionSource> get sources;/// Период: с [from] включительно до [to] не включая; `null` — без
+/// границы.
+ DateTime? get from; DateTime? get to;
 /// Create a copy of TransactionFilter
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +27,16 @@ $TransactionFilterCopyWith<TransactionFilter> get copyWith => _$TransactionFilte
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionFilter&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.accountIds, accountIds)&&const DeepCollectionEquality().equals(other.categoryIds, categoryIds)&&const DeepCollectionEquality().equals(other.types, types)&&const DeepCollectionEquality().equals(other.sources, sources));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionFilter&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.accountIds, accountIds)&&const DeepCollectionEquality().equals(other.categoryIds, categoryIds)&&const DeepCollectionEquality().equals(other.types, types)&&const DeepCollectionEquality().equals(other.sources, sources)&&(identical(other.from, from) || other.from == from)&&(identical(other.to, to) || other.to == to));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,text,const DeepCollectionEquality().hash(accountIds),const DeepCollectionEquality().hash(categoryIds),const DeepCollectionEquality().hash(types),const DeepCollectionEquality().hash(sources));
+int get hashCode => Object.hash(runtimeType,text,const DeepCollectionEquality().hash(accountIds),const DeepCollectionEquality().hash(categoryIds),const DeepCollectionEquality().hash(types),const DeepCollectionEquality().hash(sources),from,to);
 
 @override
 String toString() {
-  return 'TransactionFilter(text: $text, accountIds: $accountIds, categoryIds: $categoryIds, types: $types, sources: $sources)';
+  return 'TransactionFilter(text: $text, accountIds: $accountIds, categoryIds: $categoryIds, types: $types, sources: $sources, from: $from, to: $to)';
 }
 
 
@@ -45,7 +47,7 @@ abstract mixin class $TransactionFilterCopyWith<$Res>  {
   factory $TransactionFilterCopyWith(TransactionFilter value, $Res Function(TransactionFilter) _then) = _$TransactionFilterCopyWithImpl;
 @useResult
 $Res call({
- String text, Set<int> accountIds, Set<int> categoryIds, Set<EntryType> types, Set<TransactionSource> sources
+ String text, Set<int> accountIds, Set<int> categoryIds, Set<EntryType> types, Set<TransactionSource> sources, DateTime? from, DateTime? to
 });
 
 
@@ -62,14 +64,16 @@ class _$TransactionFilterCopyWithImpl<$Res>
 
 /// Create a copy of TransactionFilter
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? text = null,Object? accountIds = null,Object? categoryIds = null,Object? types = null,Object? sources = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? text = null,Object? accountIds = null,Object? categoryIds = null,Object? types = null,Object? sources = null,Object? from = freezed,Object? to = freezed,}) {
   return _then(_self.copyWith(
 text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,accountIds: null == accountIds ? _self.accountIds : accountIds // ignore: cast_nullable_to_non_nullable
 as Set<int>,categoryIds: null == categoryIds ? _self.categoryIds : categoryIds // ignore: cast_nullable_to_non_nullable
 as Set<int>,types: null == types ? _self.types : types // ignore: cast_nullable_to_non_nullable
 as Set<EntryType>,sources: null == sources ? _self.sources : sources // ignore: cast_nullable_to_non_nullable
-as Set<TransactionSource>,
+as Set<TransactionSource>,from: freezed == from ? _self.from : from // ignore: cast_nullable_to_non_nullable
+as DateTime?,to: freezed == to ? _self.to : to // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -154,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String text,  Set<int> accountIds,  Set<int> categoryIds,  Set<EntryType> types,  Set<TransactionSource> sources)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String text,  Set<int> accountIds,  Set<int> categoryIds,  Set<EntryType> types,  Set<TransactionSource> sources,  DateTime? from,  DateTime? to)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TransactionFilter() when $default != null:
-return $default(_that.text,_that.accountIds,_that.categoryIds,_that.types,_that.sources);case _:
+return $default(_that.text,_that.accountIds,_that.categoryIds,_that.types,_that.sources,_that.from,_that.to);case _:
   return orElse();
 
 }
@@ -175,10 +179,10 @@ return $default(_that.text,_that.accountIds,_that.categoryIds,_that.types,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String text,  Set<int> accountIds,  Set<int> categoryIds,  Set<EntryType> types,  Set<TransactionSource> sources)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String text,  Set<int> accountIds,  Set<int> categoryIds,  Set<EntryType> types,  Set<TransactionSource> sources,  DateTime? from,  DateTime? to)  $default,) {final _that = this;
 switch (_that) {
 case _TransactionFilter():
-return $default(_that.text,_that.accountIds,_that.categoryIds,_that.types,_that.sources);case _:
+return $default(_that.text,_that.accountIds,_that.categoryIds,_that.types,_that.sources,_that.from,_that.to);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +199,10 @@ return $default(_that.text,_that.accountIds,_that.categoryIds,_that.types,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String text,  Set<int> accountIds,  Set<int> categoryIds,  Set<EntryType> types,  Set<TransactionSource> sources)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String text,  Set<int> accountIds,  Set<int> categoryIds,  Set<EntryType> types,  Set<TransactionSource> sources,  DateTime? from,  DateTime? to)?  $default,) {final _that = this;
 switch (_that) {
 case _TransactionFilter() when $default != null:
-return $default(_that.text,_that.accountIds,_that.categoryIds,_that.types,_that.sources);case _:
+return $default(_that.text,_that.accountIds,_that.categoryIds,_that.types,_that.sources,_that.from,_that.to);case _:
   return null;
 
 }
@@ -210,7 +214,7 @@ return $default(_that.text,_that.accountIds,_that.categoryIds,_that.types,_that.
 
 
 class _TransactionFilter extends TransactionFilter {
-  const _TransactionFilter({this.text = '', final  Set<int> accountIds = const <int>{}, final  Set<int> categoryIds = const <int>{}, final  Set<EntryType> types = const <EntryType>{}, final  Set<TransactionSource> sources = const <TransactionSource>{}}): _accountIds = accountIds,_categoryIds = categoryIds,_types = types,_sources = sources,super._();
+  const _TransactionFilter({this.text = '', final  Set<int> accountIds = const <int>{}, final  Set<int> categoryIds = const <int>{}, final  Set<EntryType> types = const <EntryType>{}, final  Set<TransactionSource> sources = const <TransactionSource>{}, this.from, this.to}): _accountIds = accountIds,_categoryIds = categoryIds,_types = types,_sources = sources,super._();
   
 
 @override@JsonKey() final  String text;
@@ -242,6 +246,10 @@ class _TransactionFilter extends TransactionFilter {
   return EqualUnmodifiableSetView(_sources);
 }
 
+/// Период: с [from] включительно до [to] не включая; `null` — без
+/// границы.
+@override final  DateTime? from;
+@override final  DateTime? to;
 
 /// Create a copy of TransactionFilter
 /// with the given fields replaced by the non-null parameter values.
@@ -253,16 +261,16 @@ _$TransactionFilterCopyWith<_TransactionFilter> get copyWith => __$TransactionFi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransactionFilter&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other._accountIds, _accountIds)&&const DeepCollectionEquality().equals(other._categoryIds, _categoryIds)&&const DeepCollectionEquality().equals(other._types, _types)&&const DeepCollectionEquality().equals(other._sources, _sources));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransactionFilter&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other._accountIds, _accountIds)&&const DeepCollectionEquality().equals(other._categoryIds, _categoryIds)&&const DeepCollectionEquality().equals(other._types, _types)&&const DeepCollectionEquality().equals(other._sources, _sources)&&(identical(other.from, from) || other.from == from)&&(identical(other.to, to) || other.to == to));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,text,const DeepCollectionEquality().hash(_accountIds),const DeepCollectionEquality().hash(_categoryIds),const DeepCollectionEquality().hash(_types),const DeepCollectionEquality().hash(_sources));
+int get hashCode => Object.hash(runtimeType,text,const DeepCollectionEquality().hash(_accountIds),const DeepCollectionEquality().hash(_categoryIds),const DeepCollectionEquality().hash(_types),const DeepCollectionEquality().hash(_sources),from,to);
 
 @override
 String toString() {
-  return 'TransactionFilter(text: $text, accountIds: $accountIds, categoryIds: $categoryIds, types: $types, sources: $sources)';
+  return 'TransactionFilter(text: $text, accountIds: $accountIds, categoryIds: $categoryIds, types: $types, sources: $sources, from: $from, to: $to)';
 }
 
 
@@ -273,7 +281,7 @@ abstract mixin class _$TransactionFilterCopyWith<$Res> implements $TransactionFi
   factory _$TransactionFilterCopyWith(_TransactionFilter value, $Res Function(_TransactionFilter) _then) = __$TransactionFilterCopyWithImpl;
 @override @useResult
 $Res call({
- String text, Set<int> accountIds, Set<int> categoryIds, Set<EntryType> types, Set<TransactionSource> sources
+ String text, Set<int> accountIds, Set<int> categoryIds, Set<EntryType> types, Set<TransactionSource> sources, DateTime? from, DateTime? to
 });
 
 
@@ -290,14 +298,16 @@ class __$TransactionFilterCopyWithImpl<$Res>
 
 /// Create a copy of TransactionFilter
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? text = null,Object? accountIds = null,Object? categoryIds = null,Object? types = null,Object? sources = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? text = null,Object? accountIds = null,Object? categoryIds = null,Object? types = null,Object? sources = null,Object? from = freezed,Object? to = freezed,}) {
   return _then(_TransactionFilter(
 text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,accountIds: null == accountIds ? _self._accountIds : accountIds // ignore: cast_nullable_to_non_nullable
 as Set<int>,categoryIds: null == categoryIds ? _self._categoryIds : categoryIds // ignore: cast_nullable_to_non_nullable
 as Set<int>,types: null == types ? _self._types : types // ignore: cast_nullable_to_non_nullable
 as Set<EntryType>,sources: null == sources ? _self._sources : sources // ignore: cast_nullable_to_non_nullable
-as Set<TransactionSource>,
+as Set<TransactionSource>,from: freezed == from ? _self.from : from // ignore: cast_nullable_to_non_nullable
+as DateTime?,to: freezed == to ? _self.to : to // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 

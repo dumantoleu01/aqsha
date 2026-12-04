@@ -25,6 +25,8 @@ import 'package:aqsha/features/budgets/data/budgets_repository_impl.dart'
 import 'package:aqsha/features/budgets/domain/budgets_repository.dart' as _i194;
 import 'package:aqsha/features/budgets/presentation/cubit/budgets_cubit.dart'
     as _i1040;
+import 'package:aqsha/features/budgets/presentation/cubit/overall_budget_form_cubit.dart'
+    as _i858;
 import 'package:aqsha/features/capture/data/capture_directory.dart' as _i733;
 import 'package:aqsha/features/capture/data/capture_inbox_source.dart' as _i553;
 import 'package:aqsha/features/capture/data/capture_module.dart' as _i555;
@@ -90,6 +92,10 @@ import 'package:aqsha/features/merchant_rules/domain/merchant_rules_repository.d
     as _i1031;
 import 'package:aqsha/features/merchant_rules/presentation/cubit/merchant_rules_cubit.dart'
     as _i473;
+import 'package:aqsha/features/reports/presentation/cubit/charts_cubit.dart'
+    as _i885;
+import 'package:aqsha/features/reports/presentation/cubit/year_stats_cubit.dart'
+    as _i548;
 import 'package:aqsha/features/sync/data/in_memory_sync_service.dart' as _i13;
 import 'package:aqsha/features/sync/domain/sync_service.dart' as _i561;
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart'
@@ -197,6 +203,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1040.BudgetsCubit>(
       () => _i1040.BudgetsCubit(gh<_i194.BudgetsRepository>()),
     );
+    gh.factory<_i858.OverallBudgetFormCubit>(
+      () => _i858.OverallBudgetFormCubit(gh<_i194.BudgetsRepository>()),
+    );
     gh.factory<_i474.CaptureSettingsCubit>(
       () => _i474.CaptureSettingsCubit(gh<_i1046.CaptureSettingsRepository>()),
     );
@@ -246,6 +255,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1041.CategoriesRepository>(),
         gh<_i1031.MerchantRulesRepository>(),
       ),
+    );
+    gh.factory<_i885.ChartsCubit>(
+      () => _i885.ChartsCubit(gh<_i1058.TransactionsRepository>()),
+    );
+    gh.factory<_i548.YearStatsCubit>(
+      () => _i548.YearStatsCubit(gh<_i1058.TransactionsRepository>()),
     );
     gh.factory<_i327.DayEntriesCubit>(
       () => _i327.DayEntriesCubit(gh<_i1058.TransactionsRepository>()),

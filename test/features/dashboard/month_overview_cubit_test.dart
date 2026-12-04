@@ -106,6 +106,27 @@ void main() {
     await c.close();
   });
 
+  test('общий бюджет месяца главнее суммы бюджетов категорий', () async {
+    final BudgetsRepositoryImpl budgets = BudgetsRepositoryImpl(db);
+    await budgets.createBudget(
+      categoryId: food,
+      period: BudgetPeriod.month,
+      limitMinor: 6200000,
+    );
+    await budgets.saveOverallBudget(limitMinor: 30000000);
+
+    final MonthOverviewCubit c = cubit();
+    await expectLater(
+      c.stream,
+      emitsThrough(
+        loaded(spent: 0, paceTarget: 30000000, source: AllowanceSource.budgets),
+      ),
+    );
+    final MonthOverview o = (c.state as MonthOverviewLoaded).overview;
+    expect(o.allowance.dailyMinor, 30000000 ~/ 28);
+    await c.close();
+  });
+
   test('перевод не меняет траты, остаток и «можно сегодня»', () async {
     final int cash = await db
         .into(db.accounts)

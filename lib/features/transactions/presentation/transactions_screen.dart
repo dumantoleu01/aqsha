@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/calendar/calendar_month.dart';
 import '../../../core/di/injection.dart';
+import '../../../core/router/app_routes.dart';
 import '../../../core/router/hide_nav_bar_notification.dart';
 import 'cubit/transactions_cubit.dart';
 import 'cubit/transactions_state.dart';
@@ -15,21 +16,26 @@ import 'widgets/selection_app_bar.dart';
 /// «Операции» за месяц: шапка с месяцем, итоги месяца, записи по дням.
 /// Свайп влево-вправо — соседний месяц (будущих нет). Долгий тап — режим
 /// выбора: своя шапка и панель действий, нижняя панель приложения
-/// прячется.
+/// прячется. [openRequest] — открыть месяц по переходу с другой вкладки
+/// («Отчёты → Статистика»).
 class TransactionsScreen extends StatelessWidget {
-  const TransactionsScreen({super.key});
+  const TransactionsScreen({super.key, this.openRequest});
+
+  final LedgerMonthRequest? openRequest;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<TransactionsCubit>(
       create: (_) => getIt<TransactionsCubit>(),
-      child: const _MonthsView(),
+      child: _MonthsView(openRequest: openRequest),
     );
   }
 }
 
 class _MonthsView extends StatefulWidget {
-  const _MonthsView();
+  const _MonthsView({required this.openRequest});
+
+  final LedgerMonthRequest? openRequest;
 
   @override
   State<_MonthsView> createState() => _MonthsViewState();
@@ -37,6 +43,25 @@ class _MonthsView extends StatefulWidget {
 
 class _MonthsViewState extends State<_MonthsView> {
   late final TransactionsCubit _cubit = context.read<TransactionsCubit>();
+
+  @override
+  void initState() {
+    super.initState();
+    _open(widget.openRequest);
+  }
+
+  /// Новый переход «открыть месяц» — даже на тот же адрес.
+  @override
+  void didUpdateWidget(_MonthsView old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.openRequest, widget.openRequest)) {
+      _open(widget.openRequest);
+    }
+  }
+
+  void _open(LedgerMonthRequest? request) {
+    if (request != null) _cubit.showMonth(request.month);
+  }
 
   /// Страница 0 — текущий месяц, 1 — прошлый и т. д. (PageView с
   /// `reverse`: свайп вправо уводит в прошлое).

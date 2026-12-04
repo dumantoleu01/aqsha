@@ -6,19 +6,24 @@ import '../../../../core/theme/skin_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/ledger_month.dart';
 
-/// Итоги месяца в одной карточке: Расходы · Доходы · Баланс (без
-/// переводов).
+/// Итоги месяца (или года) в одной карточке: Расходы · Доходы · Баланс
+/// (без переводов).
 class MonthTotalsCard extends StatelessWidget {
-  const MonthTotalsCard({super.key, required this.totals});
+  const MonthTotalsCard({
+    super.key,
+    required this.totals,
+    this.margin = const EdgeInsets.fromLTRB(16, 4, 16, 2),
+  });
 
   final MonthTotals totals;
+  final EdgeInsetsGeometry margin;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final SkinTokens skin = context.skin;
     return Card(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 2),
+      margin: margin,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: IntrinsicHeight(

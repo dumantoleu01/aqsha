@@ -1795,6 +1795,276 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'{value} млн'**
   String amountMillions(String value);
+
+  /// No description provided for @reportsCharts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Графики'**
+  String get reportsCharts;
+
+  /// No description provided for @reportsStats.
+  ///
+  /// In ru, this message translates to:
+  /// **'Статистика'**
+  String get reportsStats;
+
+  /// No description provided for @periodYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Год'**
+  String get periodYear;
+
+  /// No description provided for @periodCustom.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свой'**
+  String get periodCustom;
+
+  /// No description provided for @chartsThisWeek.
+  ///
+  /// In ru, this message translates to:
+  /// **'Эта неделя'**
+  String get chartsThisWeek;
+
+  /// No description provided for @chartsThisYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Этот год'**
+  String get chartsThisYear;
+
+  /// No description provided for @chartsPickRange.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свой период'**
+  String get chartsPickRange;
+
+  /// No description provided for @chartsCenterExpense.
+  ///
+  /// In ru, this message translates to:
+  /// **'расходы'**
+  String get chartsCenterExpense;
+
+  /// No description provided for @chartsCenterIncome.
+  ///
+  /// In ru, this message translates to:
+  /// **'доходы'**
+  String get chartsCenterIncome;
+
+  /// No description provided for @chartsOther.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другое'**
+  String get chartsOther;
+
+  /// No description provided for @chartsNoCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без категории'**
+  String get chartsNoCategory;
+
+  /// No description provided for @chartsRanking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рейтинг категорий'**
+  String get chartsRanking;
+
+  /// No description provided for @chartsEmptyExpense.
+  ///
+  /// In ru, this message translates to:
+  /// **'За этот период расходов нет'**
+  String get chartsEmptyExpense;
+
+  /// No description provided for @chartsEmptyIncome.
+  ///
+  /// In ru, this message translates to:
+  /// **'За этот период доходов нет'**
+  String get chartsEmptyIncome;
+
+  /// No description provided for @chartsStructure.
+  ///
+  /// In ru, this message translates to:
+  /// **'Структура'**
+  String get chartsStructure;
+
+  /// No description provided for @chartsDynamics.
+  ///
+  /// In ru, this message translates to:
+  /// **'Динамика'**
+  String get chartsDynamics;
+
+  /// No description provided for @chartsForRange.
+  ///
+  /// In ru, this message translates to:
+  /// **'за {range}'**
+  String chartsForRange(String range);
+
+  /// No description provided for @chartsCompareMore.
+  ///
+  /// In ru, this message translates to:
+  /// **'на {percent}% больше, чем {previous}'**
+  String chartsCompareMore(String percent, String previous);
+
+  /// No description provided for @chartsCompareLess.
+  ///
+  /// In ru, this message translates to:
+  /// **'на {percent}% меньше, чем {previous}'**
+  String chartsCompareLess(String percent, String previous);
+
+  /// No description provided for @chartsCompareSame.
+  ///
+  /// In ru, this message translates to:
+  /// **'столько же, сколько {previous}'**
+  String chartsCompareSame(String previous);
+
+  /// No description provided for @chartsPrevWeek.
+  ///
+  /// In ru, this message translates to:
+  /// **'на предыдущей неделе'**
+  String get chartsPrevWeek;
+
+  /// No description provided for @chartsPrevMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'в предыдущем месяце'**
+  String get chartsPrevMonth;
+
+  /// No description provided for @chartsPrevYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'в предыдущем году'**
+  String get chartsPrevYear;
+
+  /// No description provided for @chartsPrevPeriod.
+  ///
+  /// In ru, this message translates to:
+  /// **'в предыдущем периоде'**
+  String get chartsPrevPeriod;
+
+  /// No description provided for @chartsSameDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'те же дни: {range} — {amount}'**
+  String chartsSameDays(String range, String amount);
+
+  /// No description provided for @chartsAverage.
+  ///
+  /// In ru, this message translates to:
+  /// **'среднее {amount}'**
+  String chartsAverage(String amount);
+
+  /// No description provided for @chartsForecast.
+  ///
+  /// In ru, this message translates to:
+  /// **'прогноз ≈ {amount}'**
+  String chartsForecast(String amount);
+
+  /// No description provided for @chartsChanges.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что изменилось'**
+  String get chartsChanges;
+
+  /// No description provided for @chartsBars.
+  ///
+  /// In ru, this message translates to:
+  /// **'Суммы по периодам, выбранный выделен'**
+  String get chartsBars;
+
+  /// No description provided for @statsMonthShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мес.'**
+  String get statsMonthShort;
+
+  /// No description provided for @statsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нажмите на месяц — откроются его операции'**
+  String get statsHint;
+
+  /// No description provided for @budOverallTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Общий бюджет месяца'**
+  String get budOverallTitle;
+
+  /// No description provided for @budOverallLeft.
+  ///
+  /// In ru, this message translates to:
+  /// **'Осталось до конца месяца'**
+  String get budOverallLeft;
+
+  /// No description provided for @budSpentShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'потрачено'**
+  String get budSpentShort;
+
+  /// No description provided for @budOverallEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задайте общий бюджет месяца — увидите, сколько можно тратить в день и успеваете ли по темпу.'**
+  String get budOverallEmpty;
+
+  /// No description provided for @budOverallSet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задать общий бюджет'**
+  String get budOverallSet;
+
+  /// No description provided for @budByCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'По категориям'**
+  String get budByCategory;
+
+  /// No description provided for @budCategoryEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бюджетов по категориям пока нет'**
+  String get budCategoryEmpty;
+
+  /// No description provided for @budAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бюджет'**
+  String get budAdd;
+
+  /// No description provided for @budOverallForm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Общий бюджет'**
+  String get budOverallForm;
+
+  /// No description provided for @budOverallLimit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лимит в месяц, ₸'**
+  String get budOverallLimit;
+
+  /// No description provided for @budOverallHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'На все расходы месяца. Главная считает от него темп и «можно потратить сегодня».'**
+  String get budOverallHint;
+
+  /// No description provided for @budOverallRemove.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать общий бюджет'**
+  String get budOverallRemove;
+
+  /// No description provided for @filterPeriod.
+  ///
+  /// In ru, this message translates to:
+  /// **'Период'**
+  String get filterPeriod;
+
+  /// No description provided for @searchFoundPeriod.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найдено {count} · за период'**
+  String searchFoundPeriod(int count);
 }
 
 class _AppLocalizationsDelegate

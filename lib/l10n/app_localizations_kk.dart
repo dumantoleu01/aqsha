@@ -956,4 +956,157 @@ class AppLocalizationsKk extends AppLocalizations {
   String amountMillions(String value) {
     return '$value млн';
   }
+
+  @override
+  String get reportsCharts => 'Графиктер';
+
+  @override
+  String get reportsStats => 'Статистика';
+
+  @override
+  String get periodYear => 'Жыл';
+
+  @override
+  String get periodCustom => 'Аралық';
+
+  @override
+  String get chartsThisWeek => 'Осы апта';
+
+  @override
+  String get chartsThisYear => 'Осы жыл';
+
+  @override
+  String get chartsPickRange => 'Өз аралығыңыз';
+
+  @override
+  String get chartsCenterExpense => 'шығыс';
+
+  @override
+  String get chartsCenterIncome => 'кіріс';
+
+  @override
+  String get chartsOther => 'Басқасы';
+
+  @override
+  String get chartsNoCategory => 'Санатсыз';
+
+  @override
+  String get chartsRanking => 'Санаттар рейтингі';
+
+  @override
+  String get chartsEmptyExpense => 'Бұл кезеңде шығыс жоқ';
+
+  @override
+  String get chartsEmptyIncome => 'Бұл кезеңде кіріс жоқ';
+
+  @override
+  String get chartsStructure => 'Құрылым';
+
+  @override
+  String get chartsDynamics => 'Динамика';
+
+  @override
+  String chartsForRange(String range) {
+    return '$range аралығында';
+  }
+
+  @override
+  String chartsCompareMore(String percent, String previous) {
+    return '$previous салыстырғанда $percent% көп';
+  }
+
+  @override
+  String chartsCompareLess(String percent, String previous) {
+    return '$previous салыстырғанда $percent% аз';
+  }
+
+  @override
+  String chartsCompareSame(String previous) {
+    return '$previous бірдей';
+  }
+
+  @override
+  String get chartsPrevWeek => 'алдыңғы аптамен';
+
+  @override
+  String get chartsPrevMonth => 'алдыңғы аймен';
+
+  @override
+  String get chartsPrevYear => 'алдыңғы жылмен';
+
+  @override
+  String get chartsPrevPeriod => 'алдыңғы кезеңмен';
+
+  @override
+  String chartsSameDays(String range, String amount) {
+    return 'сол күндер: $range — $amount';
+  }
+
+  @override
+  String chartsAverage(String amount) {
+    return 'орташа $amount';
+  }
+
+  @override
+  String chartsForecast(String amount) {
+    return 'болжам ≈ $amount';
+  }
+
+  @override
+  String get chartsChanges => 'Не өзгерді';
+
+  @override
+  String get chartsBars => 'Кезеңдер бойынша сомалар, таңдалғаны белгіленген';
+
+  @override
+  String get statsMonthShort => 'Ай';
+
+  @override
+  String get statsHint => 'Айды басыңыз — оның операциялары ашылады';
+
+  @override
+  String get budOverallTitle => 'Айдың жалпы бюджеті';
+
+  @override
+  String get budOverallLeft => 'Ай соңына дейін қалды';
+
+  @override
+  String get budSpentShort => 'жұмсалды';
+
+  @override
+  String get budOverallEmpty =>
+      'Айдың жалпы бюджетін белгілеңіз — күніне қанша жұмсауға болатынын және қарқынға үлгеретініңізді көресіз.';
+
+  @override
+  String get budOverallSet => 'Жалпы бюджетті белгілеу';
+
+  @override
+  String get budByCategory => 'Санаттар бойынша';
+
+  @override
+  String get budCategoryEmpty => 'Санаттар бойынша бюджет әзірге жоқ';
+
+  @override
+  String get budAdd => 'Бюджет';
+
+  @override
+  String get budOverallForm => 'Жалпы бюджет';
+
+  @override
+  String get budOverallLimit => 'Айлық лимит, ₸';
+
+  @override
+  String get budOverallHint =>
+      'Айдың барлық шығысына. Басты бет қарқынды және «бүгін жұмсауға болады» сомасын осыдан есептейді.';
+
+  @override
+  String get budOverallRemove => 'Жалпы бюджетті алып тастау';
+
+  @override
+  String get filterPeriod => 'Кезең';
+
+  @override
+  String searchFoundPeriod(int count) {
+    return 'Табылды: $count · кезеңде';
+  }
 }

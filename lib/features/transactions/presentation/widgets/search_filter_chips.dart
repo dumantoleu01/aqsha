@@ -13,9 +13,10 @@ import '../../domain/transaction_filter.dart';
 import '../cubit/transaction_search_cubit.dart';
 import '../cubit/transaction_search_state.dart';
 import 'filter_chip_button.dart';
+import 'search_period_chip.dart';
 
-/// Чипы фильтров поиска: Счёт · Категория · Тип · Источник. Тап —
-/// мультивыбор в шторке.
+/// Чипы фильтров поиска: Счёт · Категория · Тип · Источник · Период. Тап
+/// — мультивыбор в шторке (у периода — календарь).
 class SearchFilterChips extends StatelessWidget {
   const SearchFilterChips({super.key, required this.state});
 
@@ -96,6 +97,7 @@ class SearchFilterChips extends StatelessWidget {
             ],
             cubit.setSources,
           ),
+          SearchPeriodChip(filter: f),
         ],
       ),
     );

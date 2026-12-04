@@ -54,6 +54,37 @@ String shortMonthName(DateTime date, String locale) {
 String weekdayDate(DateTime date, String locale) =>
     DateFormat.MMMMEEEEd(locale).format(date);
 
+/// Дни с [first] по [last] включительно: «3 декабря», «1–17 декабря»,
+/// «28 нояб. – 4 дек.»; не в год [today] — с годом, через границу года —
+/// обе даты с годом.
+String dayRangeText(
+  DateTime first,
+  DateTime last,
+  String locale, {
+  required DateTime today,
+}) {
+  if (first.year != last.year) {
+    final DateFormat f = DateFormat.yMMMd(locale);
+    return '${f.format(first)} – ${f.format(last)}';
+  }
+  final String year = first.year == today.year ? '' : ' ${first.year}';
+  if (DateUtils.isSameDay(first, last)) {
+    return '${DateFormat.MMMMd(locale).format(last)}$year';
+  }
+  if (first.month == last.month) {
+    return '${first.day}–${DateFormat.MMMMd(locale).format(last)}$year';
+  }
+  return '${shortDayRange(first, last, locale)}$year';
+}
+
+/// Дни коротко: «23–29 нояб.» в одном месяце, иначе «28 сент. – 4 окт.».
+String shortDayRange(DateTime first, DateTime last, String locale) {
+  final DateFormat f = DateFormat.MMMd(locale);
+  return first.month == last.month
+      ? '${first.day}–${f.format(last)}'
+      : '${f.format(first)} – ${f.format(last)}';
+}
+
 /// Короткие дни недели с заглавной («Пн», «Дс»), начиная с
 /// [firstDayOfWeekIndex] (0 — воскресенье, как в `MaterialLocalizations`).
 List<String> shortWeekdays(String locale, {required int firstDayOfWeekIndex}) {
