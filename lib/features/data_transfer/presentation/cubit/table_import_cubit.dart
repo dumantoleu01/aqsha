@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 
 import '../../../accounts/domain/account.dart';
 import '../../../accounts/domain/accounts_repository.dart';
+import '../../../../core/ui/category_visuals.dart';
 import '../../../../core/xlsx/xlsx_exception.dart';
 import '../../domain/import_table.dart';
 import '../../domain/import_table_entries.dart';
@@ -10,7 +11,11 @@ import '../../domain/preview_table_import.dart';
 import '../../domain/table_columns.dart';
 import '../../domain/table_file_gateway.dart';
 import '../../domain/table_file_reader.dart';
+import '../../domain/table_import_store.dart';
 import '../../domain/table_import_preview.dart';
+import '../../domain/workbook_extras.dart';
+import '../../domain/workbook_extras_reader.dart';
+import '../../domain/workbook_labels.dart';
 import '../table_labels.dart';
 import '../workbook_label_texts.dart';
 import 'table_import_state.dart';
@@ -29,9 +34,11 @@ class TableImportCubit extends Cubit<TableImportState> {
     @ignoreParam List<List<String>>? aqshaHeaders,
     @ignoreParam List<String>? operationSheets,
     @ignoreParam XlsxDecode? decode,
+    @ignoreParam WorkbookLabels Function(String languageCode)? labelsFor,
   }) : _aqshaHeaders = aqshaHeaders ?? aqshaHeaderSets(),
        _operationSheets = operationSheets ?? operationSheetNames(),
        _decode = decode ?? decodeXlsxInIsolate,
+       _labelsFor = labelsFor ?? workbookLabelsFor,
        super(const TableImportState.choose());
 
   final TableFileGateway _files;
@@ -45,6 +52,10 @@ class TableImportCubit extends Cubit<TableImportState> {
   /// Имена листа «Операции» на ru и kk — его ищем в книге первым.
   final List<String> _operationSheets;
   final XlsxDecode _decode;
+  final WorkbookLabels Function(String languageCode) _labelsFor;
+
+  /// Счета и категории своей книги; чужой файл — `null`.
+  WorkbookExtras? _extras;
 
   /// Номер последнего запроса предпросмотра.
   int _generation = 0;
@@ -85,7 +96,20 @@ class TableImportCubit extends Cubit<TableImportState> {
       );
       return;
     }
-    final List<Account> accounts = await _accounts.watchAccounts().first;
+    _extras = readOwnWorkbook(
+      content?.book,
+      _labelsFor,
+      knownIcons: <int>{for (final i in CategoryVisuals.icons) i.codePoint},
+    );
+    final List<Account> existing = await _accounts.watchAccounts().first;
+    // Пустая база и своя книга — счёт по умолчанию из книги.
+    final List<Account> accounts = existing.isNotEmpty
+        ? existing
+        : <Account>[
+            for (final PlannedAccount a
+                in _extras?.accounts ?? <PlannedAccount>[])
+              if (!a.archived) plannedAccountRow(a),
+          ];
     if (accounts.isEmpty) {
       emit(
         const TableImportState.choose(problem: TableImportProblem.noAccount),
@@ -158,6 +182,7 @@ class TableImportCubit extends Cubit<TableImportState> {
       table: s.table,
       fields: s.fields,
       defaultAccountId: s.accountId,
+      extras: _extras,
     );
     final TableImportState current = state;
     if (isClosed || generation != _generation) return;
