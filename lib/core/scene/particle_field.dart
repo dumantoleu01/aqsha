@@ -141,6 +141,5 @@ class ParticleField {
     );
   }
 
-  static double _swayOf(SceneKind kind) =>
-      kind == SceneKind.snow ? 10 : 6;
+  static double _swayOf(SceneKind kind) => kind == SceneKind.snow ? 10 : 6;
 }
