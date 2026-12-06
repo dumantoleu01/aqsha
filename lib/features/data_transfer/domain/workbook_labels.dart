@@ -1,0 +1,76 @@
+import '../../../core/enums.dart';
+import 'table_export_labels.dart';
+
+/// Листы книги Excel по порядку.
+enum WorkbookSheet { operations, accounts, categories, budgets, payments }
+
+/// Колонки листа «Счета». Баланс — для сверки, обратно не читается.
+enum AccountColumn { name, type, currency, initialBalance, balance, archived }
+
+/// Колонки листа «Категории». Значок — код из набора приложения.
+enum CategoryColumn { nameKk, nameRu, type, icon, color, archived }
+
+/// Колонки листа «Бюджеты».
+enum BudgetColumn { category, period, limit }
+
+/// Колонки листа «Платежи».
+enum PaymentColumn {
+  name,
+  kind,
+  amount,
+  account,
+  category,
+  frequency,
+  day,
+  month,
+  start,
+  totalCount,
+  paidBefore,
+  reminder,
+  archived,
+}
+
+/// Подписи книги на языке интерфейса: имена листов, заголовки колонок,
+/// значения перечислений. Операции — те же подписи, что у CSV.
+class WorkbookLabels {
+  const WorkbookLabels({
+    required this.operations,
+    required this.sheets,
+    required this.accountHeaders,
+    required this.categoryHeaders,
+    required this.budgetHeaders,
+    required this.paymentHeaders,
+    required this.accountTypes,
+    required this.budgetPeriods,
+    required this.paymentKinds,
+    required this.frequencies,
+    required this.reminders,
+    required this.yes,
+    required this.no,
+    required this.overallBudget,
+  });
+
+  final TableExportLabels operations;
+  final Map<WorkbookSheet, String> sheets;
+  final Map<AccountColumn, String> accountHeaders;
+  final Map<CategoryColumn, String> categoryHeaders;
+  final Map<BudgetColumn, String> budgetHeaders;
+  final Map<PaymentColumn, String> paymentHeaders;
+  final Map<AccountType, String> accountTypes;
+  final Map<BudgetPeriod, String> budgetPeriods;
+  final Map<PaymentKind, String> paymentKinds;
+  final Map<PaymentFrequency, String> frequencies;
+  final Map<PaymentReminder, String> reminders;
+
+  /// «да» и «нет» — в колонке «В архиве».
+  final String yes;
+  final String no;
+
+  /// Категория общего бюджета месяца (у него категории нет).
+  final String overallBudget;
+
+  String get languageCode => operations.languageCode;
+
+  /// Тип категории — как тип операции: «Расход», «Доход».
+  Map<EntryType, String> get entryTypes => operations.types;
+}

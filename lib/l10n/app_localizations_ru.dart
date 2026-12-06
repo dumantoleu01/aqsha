@@ -1685,16 +1685,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get setData => 'Данные';
 
   @override
-  String get setDataHint => 'Экспорт и импорт CSV, резервная копия';
+  String get setDataHint => 'Экспорт и импорт Excel и CSV, резервная копия';
 
   @override
-  String get dataExportTitle => 'Экспорт в CSV';
+  String get dataExportTitle => 'Экспорт';
 
   @override
-  String get dataExportHint => 'UTF-8 · откроется в Excel';
+  String get dataExportHint => 'Операции, счета, категории, бюджеты и платежи';
 
   @override
-  String get dataExportSave => 'Сохранить CSV';
+  String get dataExportHintCsv => 'Только операции · UTF-8, разделитель «;»';
+
+  @override
+  String get dataExportSave => 'Сохранить';
 
   @override
   String get dataPeriodTitle => 'Период выгрузки';
@@ -1728,10 +1731,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dataExportFailed => 'Не удалось сохранить файл';
 
   @override
-  String get dataImportTitle => 'Импорт из CSV';
+  String get dataImportTitle => 'Импорт';
 
   @override
-  String get dataImportHint => 'из других приложений';
+  String get dataImportHint => 'из Excel, CSV и других приложений';
 
   @override
   String get dataImportPick => 'Выбрать файл';
@@ -1777,11 +1780,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get csvImpHint =>
-      'Подойдёт CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма.';
+      'Подойдёт файл Excel (.xlsx) или CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма.';
 
   @override
   String get csvImpUnreadable =>
-      'Не получилось прочитать таблицу. Нужен CSV с заголовками колонок.';
+      'Не получилось прочитать таблицу. Нужен файл Excel (.xlsx) или CSV с заголовками колонок.';
 
   @override
   String get csvImpNoAccount => 'Сначала добавьте счёт';
@@ -1861,6 +1864,102 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get csvPresetGeneric => 'CSV';
+
+  @override
+  String get impXlsLegacy =>
+      'Это старый формат .xls. Откройте файл в Excel и сохраните как .xlsx.';
+
+  @override
+  String get impXlsxEncrypted =>
+      'Файл защищён паролем. Снимите пароль в Excel и сохраните заново.';
+
+  @override
+  String get impXlsxTooLarge =>
+      'Файл слишком большой: можно до 20 МБ и 100 000 строк.';
+
+  @override
+  String impNewAccounts(String names) {
+    return 'Будут созданы счета: $names';
+  }
+
+  @override
+  String get impPeriodWarning =>
+      'Файл не за всё время — на новом телефоне балансы счетов не сойдутся. Для переезда выгрузите «Всё время».';
+
+  @override
+  String get xlsxSheetOperations => 'Операции';
+
+  @override
+  String get xlsxSheetAccounts => 'Счета';
+
+  @override
+  String get xlsxSheetCategories => 'Категории';
+
+  @override
+  String get xlsxSheetBudgets => 'Бюджеты';
+
+  @override
+  String get xlsxSheetPayments => 'Платежи';
+
+  @override
+  String get xlsxName => 'Название';
+
+  @override
+  String get xlsxInitialBalance => 'Начальный остаток';
+
+  @override
+  String get xlsxBalance => 'Баланс';
+
+  @override
+  String get xlsxArchived => 'В архиве';
+
+  @override
+  String get xlsxNameKk => 'Название (kk)';
+
+  @override
+  String get xlsxNameRu => 'Название (ru)';
+
+  @override
+  String get xlsxIcon => 'Значок (код)';
+
+  @override
+  String get xlsxColor => 'Цвет';
+
+  @override
+  String get xlsxPeriod => 'Период';
+
+  @override
+  String get xlsxLimit => 'Лимит';
+
+  @override
+  String get xlsxFrequency => 'Повтор';
+
+  @override
+  String get xlsxDay => 'День';
+
+  @override
+  String get xlsxMonth => 'Месяц';
+
+  @override
+  String get xlsxStart => 'Начало';
+
+  @override
+  String get xlsxTotalCount => 'Всего платежей';
+
+  @override
+  String get xlsxPaidBefore => 'Оплачено до учёта';
+
+  @override
+  String get xlsxReminder => 'Напоминание';
+
+  @override
+  String get xlsxYes => 'да';
+
+  @override
+  String get xlsxNo => 'нет';
+
+  @override
+  String get xlsxOverallBudget => 'Все расходы';
 
   @override
   String get widgetToday => 'Сегодня';

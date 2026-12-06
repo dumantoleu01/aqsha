@@ -1662,16 +1662,21 @@ class AppLocalizationsKk extends AppLocalizations {
   String get setData => 'Деректер';
 
   @override
-  String get setDataHint => 'CSV экспорты мен импорты, сақтық көшірме';
+  String get setDataHint =>
+      'Excel және CSV экспорты мен импорты, сақтық көшірме';
 
   @override
-  String get dataExportTitle => 'CSV-ге экспорттау';
+  String get dataExportTitle => 'Экспорттау';
 
   @override
-  String get dataExportHint => 'UTF-8 · Excel-де ашылады';
+  String get dataExportHint =>
+      'Операциялар, шоттар, санаттар, бюджеттер мен төлемдер';
 
   @override
-  String get dataExportSave => 'CSV сақтау';
+  String get dataExportHintCsv => 'Тек операциялар · UTF-8, бөлгіш «;»';
+
+  @override
+  String get dataExportSave => 'Сақтау';
 
   @override
   String get dataPeriodTitle => 'Экспорт кезеңі';
@@ -1705,10 +1710,10 @@ class AppLocalizationsKk extends AppLocalizations {
   String get dataExportFailed => 'Файлды сақтау мүмкін болмады';
 
   @override
-  String get dataImportTitle => 'CSV-ден импорттау';
+  String get dataImportTitle => 'Импорттау';
 
   @override
-  String get dataImportHint => 'басқа қолданбалардан';
+  String get dataImportHint => 'Excel, CSV және басқа қолданбалардан';
 
   @override
   String get dataImportPick => 'Файл таңдау';
@@ -1754,11 +1759,11 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get csvImpHint =>
-      'Aqsha, Monefy және басқа қолданбалардың CSV-і жарайды — кемінде күні мен сомасы керек.';
+      'Aqsha, Monefy және басқа қолданбалардың Excel (.xlsx) немесе CSV файлы жарайды — кемінде күні мен сомасы керек.';
 
   @override
   String get csvImpUnreadable =>
-      'Кестені оқу мүмкін болмады. Баған атаулары бар CSV керек.';
+      'Кестені оқу мүмкін болмады. Баған атаулары бар Excel (.xlsx) немесе CSV файлы керек.';
 
   @override
   String get csvImpNoAccount => 'Алдымен шот қосыңыз';
@@ -1830,6 +1835,102 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get csvPresetGeneric => 'CSV';
+
+  @override
+  String get impXlsLegacy =>
+      'Бұл ескі .xls пішімі. Файлды Excel-де ашып, .xlsx ретінде сақтаңыз.';
+
+  @override
+  String get impXlsxEncrypted =>
+      'Файл құпиясөзбен қорғалған. Excel-де құпиясөзді алып, қайта сақтаңыз.';
+
+  @override
+  String get impXlsxTooLarge =>
+      'Файл тым үлкен: 20 МБ және 100 000 жолға дейін болады.';
+
+  @override
+  String impNewAccounts(String names) {
+    return 'Жаңа шоттар қосылады: $names';
+  }
+
+  @override
+  String get impPeriodWarning =>
+      'Файл барлық уақытқа емес — жаңа телефонда шот қалдықтары сәйкес келмейді. Көшу үшін «Барлық уақыт» бойынша экспорттаңыз.';
+
+  @override
+  String get xlsxSheetOperations => 'Операциялар';
+
+  @override
+  String get xlsxSheetAccounts => 'Шоттар';
+
+  @override
+  String get xlsxSheetCategories => 'Санаттар';
+
+  @override
+  String get xlsxSheetBudgets => 'Бюджеттер';
+
+  @override
+  String get xlsxSheetPayments => 'Төлемдер';
+
+  @override
+  String get xlsxName => 'Атауы';
+
+  @override
+  String get xlsxInitialBalance => 'Бастапқы қалдық';
+
+  @override
+  String get xlsxBalance => 'Баланс';
+
+  @override
+  String get xlsxArchived => 'Мұрағатта';
+
+  @override
+  String get xlsxNameKk => 'Атауы (kk)';
+
+  @override
+  String get xlsxNameRu => 'Атауы (ru)';
+
+  @override
+  String get xlsxIcon => 'Белгіше (коды)';
+
+  @override
+  String get xlsxColor => 'Түсі';
+
+  @override
+  String get xlsxPeriod => 'Кезең';
+
+  @override
+  String get xlsxLimit => 'Лимит';
+
+  @override
+  String get xlsxFrequency => 'Қайталану';
+
+  @override
+  String get xlsxDay => 'Күні';
+
+  @override
+  String get xlsxMonth => 'Айы';
+
+  @override
+  String get xlsxStart => 'Басталуы';
+
+  @override
+  String get xlsxTotalCount => 'Барлық төлем саны';
+
+  @override
+  String get xlsxPaidBefore => 'Есепке дейін төленген';
+
+  @override
+  String get xlsxReminder => 'Еске салу';
+
+  @override
+  String get xlsxYes => 'иә';
+
+  @override
+  String get xlsxNo => 'жоқ';
+
+  @override
+  String get xlsxOverallBudget => 'Барлық шығыс';
 
   @override
   String get widgetToday => 'Бүгін';

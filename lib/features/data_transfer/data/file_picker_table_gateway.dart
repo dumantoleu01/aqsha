@@ -4,10 +4,12 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
+import 'package:path/path.dart' as p;
 
 import '../domain/table_file_gateway.dart';
 
 /// Системные окна файлов через `file_picker` — так же, как резервная копия.
+/// Сохранение — с расширением из имени файла (`.xlsx` или `.csv`).
 @LazySingleton(as: TableFileGateway)
 class FilePickerTableGateway implements TableFileGateway {
   @override
@@ -41,12 +43,18 @@ class FilePickerTableGateway implements TableFileGateway {
         fileName: fileName,
         bytes: bytes,
         type: FileType.custom,
-        allowedExtensions: const <String>['csv'],
+        allowedExtensions: <String>[_extension(fileName)],
       );
       return path != null;
     } on PlatformException catch (e) {
       throw TableFileException(e.message ?? e.code);
     }
+  }
+
+  /// `aqsha_2026.xlsx` → `xlsx`.
+  static String _extension(String fileName) {
+    final String ext = p.extension(fileName);
+    return ext.isEmpty ? 'csv' : ext.substring(1);
   }
 
   /// На части платформ байтов в ответе нет — читаем по пути.

@@ -1,6 +1,6 @@
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/features/data_transfer/domain/table_columns.dart';
-import 'package:aqsha/features/data_transfer/domain/csv_export.dart';
+import 'package:aqsha/features/data_transfer/domain/table_export_labels.dart';
 
 /// Подписи экспорта как в ARB — для тестов домена без локализации.
 const TableExportLabels tableLabelsRu = TableExportLabels(

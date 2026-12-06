@@ -14,7 +14,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TableExportState {
 
- TableExportPeriod get period;/// Свой период: первый и последний день.
+/// Excel — все данные, CSV — только операции.
+ ExportFormat get format; TableExportPeriod get period;/// Свой период: первый и последний день.
  DateTime? get customStart; DateTime? get customEnd; bool get busy; TableExportOutcome? get outcome;/// Сколько операций сохранено.
  int get exported;
 /// Create a copy of TableExportState
@@ -27,16 +28,16 @@ $TableExportStateCopyWith<TableExportState> get copyWith => _$TableExportStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TableExportState&&(identical(other.period, period) || other.period == period)&&(identical(other.customStart, customStart) || other.customStart == customStart)&&(identical(other.customEnd, customEnd) || other.customEnd == customEnd)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.outcome, outcome) || other.outcome == outcome)&&(identical(other.exported, exported) || other.exported == exported));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TableExportState&&(identical(other.format, format) || other.format == format)&&(identical(other.period, period) || other.period == period)&&(identical(other.customStart, customStart) || other.customStart == customStart)&&(identical(other.customEnd, customEnd) || other.customEnd == customEnd)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.outcome, outcome) || other.outcome == outcome)&&(identical(other.exported, exported) || other.exported == exported));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,period,customStart,customEnd,busy,outcome,exported);
+int get hashCode => Object.hash(runtimeType,format,period,customStart,customEnd,busy,outcome,exported);
 
 @override
 String toString() {
-  return 'TableExportState(period: $period, customStart: $customStart, customEnd: $customEnd, busy: $busy, outcome: $outcome, exported: $exported)';
+  return 'TableExportState(format: $format, period: $period, customStart: $customStart, customEnd: $customEnd, busy: $busy, outcome: $outcome, exported: $exported)';
 }
 
 
@@ -47,7 +48,7 @@ abstract mixin class $TableExportStateCopyWith<$Res>  {
   factory $TableExportStateCopyWith(TableExportState value, $Res Function(TableExportState) _then) = _$TableExportStateCopyWithImpl;
 @useResult
 $Res call({
- TableExportPeriod period, DateTime? customStart, DateTime? customEnd, bool busy, TableExportOutcome? outcome, int exported
+ ExportFormat format, TableExportPeriod period, DateTime? customStart, DateTime? customEnd, bool busy, TableExportOutcome? outcome, int exported
 });
 
 
@@ -64,9 +65,10 @@ class _$TableExportStateCopyWithImpl<$Res>
 
 /// Create a copy of TableExportState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? period = null,Object? customStart = freezed,Object? customEnd = freezed,Object? busy = null,Object? outcome = freezed,Object? exported = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? format = null,Object? period = null,Object? customStart = freezed,Object? customEnd = freezed,Object? busy = null,Object? outcome = freezed,Object? exported = null,}) {
   return _then(_self.copyWith(
-period: null == period ? _self.period : period // ignore: cast_nullable_to_non_nullable
+format: null == format ? _self.format : format // ignore: cast_nullable_to_non_nullable
+as ExportFormat,period: null == period ? _self.period : period // ignore: cast_nullable_to_non_nullable
 as TableExportPeriod,customStart: freezed == customStart ? _self.customStart : customStart // ignore: cast_nullable_to_non_nullable
 as DateTime?,customEnd: freezed == customEnd ? _self.customEnd : customEnd // ignore: cast_nullable_to_non_nullable
 as DateTime?,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
@@ -157,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TableExportPeriod period,  DateTime? customStart,  DateTime? customEnd,  bool busy,  TableExportOutcome? outcome,  int exported)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ExportFormat format,  TableExportPeriod period,  DateTime? customStart,  DateTime? customEnd,  bool busy,  TableExportOutcome? outcome,  int exported)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TableExportState() when $default != null:
-return $default(_that.period,_that.customStart,_that.customEnd,_that.busy,_that.outcome,_that.exported);case _:
+return $default(_that.format,_that.period,_that.customStart,_that.customEnd,_that.busy,_that.outcome,_that.exported);case _:
   return orElse();
 
 }
@@ -178,10 +180,10 @@ return $default(_that.period,_that.customStart,_that.customEnd,_that.busy,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TableExportPeriod period,  DateTime? customStart,  DateTime? customEnd,  bool busy,  TableExportOutcome? outcome,  int exported)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ExportFormat format,  TableExportPeriod period,  DateTime? customStart,  DateTime? customEnd,  bool busy,  TableExportOutcome? outcome,  int exported)  $default,) {final _that = this;
 switch (_that) {
 case _TableExportState():
-return $default(_that.period,_that.customStart,_that.customEnd,_that.busy,_that.outcome,_that.exported);case _:
+return $default(_that.format,_that.period,_that.customStart,_that.customEnd,_that.busy,_that.outcome,_that.exported);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +200,10 @@ return $default(_that.period,_that.customStart,_that.customEnd,_that.busy,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TableExportPeriod period,  DateTime? customStart,  DateTime? customEnd,  bool busy,  TableExportOutcome? outcome,  int exported)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ExportFormat format,  TableExportPeriod period,  DateTime? customStart,  DateTime? customEnd,  bool busy,  TableExportOutcome? outcome,  int exported)?  $default,) {final _that = this;
 switch (_that) {
 case _TableExportState() when $default != null:
-return $default(_that.period,_that.customStart,_that.customEnd,_that.busy,_that.outcome,_that.exported);case _:
+return $default(_that.format,_that.period,_that.customStart,_that.customEnd,_that.busy,_that.outcome,_that.exported);case _:
   return null;
 
 }
@@ -213,9 +215,11 @@ return $default(_that.period,_that.customStart,_that.customEnd,_that.busy,_that.
 
 
 class _TableExportState implements TableExportState {
-  const _TableExportState({this.period = TableExportPeriod.thisYear, this.customStart, this.customEnd, this.busy = false, this.outcome, this.exported = 0});
+  const _TableExportState({this.format = ExportFormat.xlsx, this.period = TableExportPeriod.thisYear, this.customStart, this.customEnd, this.busy = false, this.outcome, this.exported = 0});
   
 
+/// Excel — все данные, CSV — только операции.
+@override@JsonKey() final  ExportFormat format;
 @override@JsonKey() final  TableExportPeriod period;
 /// Свой период: первый и последний день.
 @override final  DateTime? customStart;
@@ -235,16 +239,16 @@ _$TableExportStateCopyWith<_TableExportState> get copyWith => __$TableExportStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TableExportState&&(identical(other.period, period) || other.period == period)&&(identical(other.customStart, customStart) || other.customStart == customStart)&&(identical(other.customEnd, customEnd) || other.customEnd == customEnd)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.outcome, outcome) || other.outcome == outcome)&&(identical(other.exported, exported) || other.exported == exported));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TableExportState&&(identical(other.format, format) || other.format == format)&&(identical(other.period, period) || other.period == period)&&(identical(other.customStart, customStart) || other.customStart == customStart)&&(identical(other.customEnd, customEnd) || other.customEnd == customEnd)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.outcome, outcome) || other.outcome == outcome)&&(identical(other.exported, exported) || other.exported == exported));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,period,customStart,customEnd,busy,outcome,exported);
+int get hashCode => Object.hash(runtimeType,format,period,customStart,customEnd,busy,outcome,exported);
 
 @override
 String toString() {
-  return 'TableExportState(period: $period, customStart: $customStart, customEnd: $customEnd, busy: $busy, outcome: $outcome, exported: $exported)';
+  return 'TableExportState(format: $format, period: $period, customStart: $customStart, customEnd: $customEnd, busy: $busy, outcome: $outcome, exported: $exported)';
 }
 
 
@@ -255,7 +259,7 @@ abstract mixin class _$TableExportStateCopyWith<$Res> implements $TableExportSta
   factory _$TableExportStateCopyWith(_TableExportState value, $Res Function(_TableExportState) _then) = __$TableExportStateCopyWithImpl;
 @override @useResult
 $Res call({
- TableExportPeriod period, DateTime? customStart, DateTime? customEnd, bool busy, TableExportOutcome? outcome, int exported
+ ExportFormat format, TableExportPeriod period, DateTime? customStart, DateTime? customEnd, bool busy, TableExportOutcome? outcome, int exported
 });
 
 
@@ -272,9 +276,10 @@ class __$TableExportStateCopyWithImpl<$Res>
 
 /// Create a copy of TableExportState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? period = null,Object? customStart = freezed,Object? customEnd = freezed,Object? busy = null,Object? outcome = freezed,Object? exported = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? format = null,Object? period = null,Object? customStart = freezed,Object? customEnd = freezed,Object? busy = null,Object? outcome = freezed,Object? exported = null,}) {
   return _then(_TableExportState(
-period: null == period ? _self.period : period // ignore: cast_nullable_to_non_nullable
+format: null == format ? _self.format : format // ignore: cast_nullable_to_non_nullable
+as ExportFormat,period: null == period ? _self.period : period // ignore: cast_nullable_to_non_nullable
 as TableExportPeriod,customStart: freezed == customStart ? _self.customStart : customStart // ignore: cast_nullable_to_non_nullable
 as DateTime?,customEnd: freezed == customEnd ? _self.customEnd : customEnd // ignore: cast_nullable_to_non_nullable
 as DateTime?,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable

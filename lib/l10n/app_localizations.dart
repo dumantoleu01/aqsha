@@ -3035,25 +3035,31 @@ abstract class AppLocalizations {
   /// No description provided for @setDataHint.
   ///
   /// In ru, this message translates to:
-  /// **'Экспорт и импорт CSV, резервная копия'**
+  /// **'Экспорт и импорт Excel и CSV, резервная копия'**
   String get setDataHint;
 
   /// No description provided for @dataExportTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Экспорт в CSV'**
+  /// **'Экспорт'**
   String get dataExportTitle;
 
   /// No description provided for @dataExportHint.
   ///
   /// In ru, this message translates to:
-  /// **'UTF-8 · откроется в Excel'**
+  /// **'Операции, счета, категории, бюджеты и платежи'**
   String get dataExportHint;
+
+  /// No description provided for @dataExportHintCsv.
+  ///
+  /// In ru, this message translates to:
+  /// **'Только операции · UTF-8, разделитель «;»'**
+  String get dataExportHintCsv;
 
   /// No description provided for @dataExportSave.
   ///
   /// In ru, this message translates to:
-  /// **'Сохранить CSV'**
+  /// **'Сохранить'**
   String get dataExportSave;
 
   /// No description provided for @dataPeriodTitle.
@@ -3113,13 +3119,13 @@ abstract class AppLocalizations {
   /// No description provided for @dataImportTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Импорт из CSV'**
+  /// **'Импорт'**
   String get dataImportTitle;
 
   /// No description provided for @dataImportHint.
   ///
   /// In ru, this message translates to:
-  /// **'из других приложений'**
+  /// **'из Excel, CSV и других приложений'**
   String get dataImportHint;
 
   /// No description provided for @dataImportPick.
@@ -3209,13 +3215,13 @@ abstract class AppLocalizations {
   /// No description provided for @csvImpHint.
   ///
   /// In ru, this message translates to:
-  /// **'Подойдёт CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма.'**
+  /// **'Подойдёт файл Excel (.xlsx) или CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма.'**
   String get csvImpHint;
 
   /// No description provided for @csvImpUnreadable.
   ///
   /// In ru, this message translates to:
-  /// **'Не получилось прочитать таблицу. Нужен CSV с заголовками колонок.'**
+  /// **'Не получилось прочитать таблицу. Нужен файл Excel (.xlsx) или CSV с заголовками колонок.'**
   String get csvImpUnreadable;
 
   /// No description provided for @csvImpNoAccount.
@@ -3325,6 +3331,186 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'CSV'**
   String get csvPresetGeneric;
+
+  /// No description provided for @impXlsLegacy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это старый формат .xls. Откройте файл в Excel и сохраните как .xlsx.'**
+  String get impXlsLegacy;
+
+  /// No description provided for @impXlsxEncrypted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл защищён паролем. Снимите пароль в Excel и сохраните заново.'**
+  String get impXlsxEncrypted;
+
+  /// No description provided for @impXlsxTooLarge.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл слишком большой: можно до 20 МБ и 100 000 строк.'**
+  String get impXlsxTooLarge;
+
+  /// No description provided for @impNewAccounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Будут созданы счета: {names}'**
+  String impNewAccounts(String names);
+
+  /// No description provided for @impPeriodWarning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл не за всё время — на новом телефоне балансы счетов не сойдутся. Для переезда выгрузите «Всё время».'**
+  String get impPeriodWarning;
+
+  /// No description provided for @xlsxSheetOperations.
+  ///
+  /// In ru, this message translates to:
+  /// **'Операции'**
+  String get xlsxSheetOperations;
+
+  /// No description provided for @xlsxSheetAccounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счета'**
+  String get xlsxSheetAccounts;
+
+  /// No description provided for @xlsxSheetCategories.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категории'**
+  String get xlsxSheetCategories;
+
+  /// No description provided for @xlsxSheetBudgets.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бюджеты'**
+  String get xlsxSheetBudgets;
+
+  /// No description provided for @xlsxSheetPayments.
+  ///
+  /// In ru, this message translates to:
+  /// **'Платежи'**
+  String get xlsxSheetPayments;
+
+  /// No description provided for @xlsxName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get xlsxName;
+
+  /// No description provided for @xlsxInitialBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начальный остаток'**
+  String get xlsxInitialBalance;
+
+  /// No description provided for @xlsxBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'Баланс'**
+  String get xlsxBalance;
+
+  /// No description provided for @xlsxArchived.
+  ///
+  /// In ru, this message translates to:
+  /// **'В архиве'**
+  String get xlsxArchived;
+
+  /// No description provided for @xlsxNameKk.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название (kk)'**
+  String get xlsxNameKk;
+
+  /// No description provided for @xlsxNameRu.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название (ru)'**
+  String get xlsxNameRu;
+
+  /// No description provided for @xlsxIcon.
+  ///
+  /// In ru, this message translates to:
+  /// **'Значок (код)'**
+  String get xlsxIcon;
+
+  /// No description provided for @xlsxColor.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цвет'**
+  String get xlsxColor;
+
+  /// No description provided for @xlsxPeriod.
+  ///
+  /// In ru, this message translates to:
+  /// **'Период'**
+  String get xlsxPeriod;
+
+  /// No description provided for @xlsxLimit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лимит'**
+  String get xlsxLimit;
+
+  /// No description provided for @xlsxFrequency.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повтор'**
+  String get xlsxFrequency;
+
+  /// No description provided for @xlsxDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'День'**
+  String get xlsxDay;
+
+  /// No description provided for @xlsxMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'Месяц'**
+  String get xlsxMonth;
+
+  /// No description provided for @xlsxStart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начало'**
+  String get xlsxStart;
+
+  /// No description provided for @xlsxTotalCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всего платежей'**
+  String get xlsxTotalCount;
+
+  /// No description provided for @xlsxPaidBefore.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплачено до учёта'**
+  String get xlsxPaidBefore;
+
+  /// No description provided for @xlsxReminder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминание'**
+  String get xlsxReminder;
+
+  /// No description provided for @xlsxYes.
+  ///
+  /// In ru, this message translates to:
+  /// **'да'**
+  String get xlsxYes;
+
+  /// No description provided for @xlsxNo.
+  ///
+  /// In ru, this message translates to:
+  /// **'нет'**
+  String get xlsxNo;
+
+  /// No description provided for @xlsxOverallBudget.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все расходы'**
+  String get xlsxOverallBudget;
 
   /// No description provided for @widgetToday.
   ///

@@ -5,21 +5,10 @@ import 'package:injectable/injectable.dart';
 import '../../transactions/domain/transaction_list_item.dart';
 import '../../transactions/domain/transactions_repository.dart';
 import 'csv_export.dart';
-import 'table_export_period.dart';
 import 'csv_text_decoder.dart';
-
-/// Готовый файл выгрузки: имя, байты и сколько в нём операций.
-class TableExportFile {
-  const TableExportFile({
-    required this.fileName,
-    required this.bytes,
-    required this.count,
-  });
-
-  final String fileName;
-  final Uint8List bytes;
-  final int count;
-}
+import 'table_export_file.dart';
+import 'table_export_labels.dart';
+import 'table_export_period.dart';
 
 /// Подтверждённые операции периода → CSV для Excel (UTF-8 с BOM, `;`).
 @lazySingleton
@@ -36,7 +25,7 @@ class ExportTransactionsCsv {
         .watchTransactionsBetween(range.start, range.end)
         .first;
     return TableExportFile(
-      fileName: range.fileName,
+      fileName: '${range.baseName}.csv',
       bytes: Uint8List.fromList(
         csvBytesWithBom(buildTransactionsCsv(items, labels)),
       ),

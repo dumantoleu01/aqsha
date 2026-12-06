@@ -6,7 +6,7 @@ import '../../../core/ui/enum_labels.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../transactions/presentation/widgets/search_filter_chips.dart';
 import '../domain/table_columns.dart';
-import '../domain/csv_export.dart';
+import '../domain/table_export_labels.dart';
 import '../domain/table_export_period.dart';
 import '../domain/table_rows.dart';
 import 'cubit/table_export_state.dart';

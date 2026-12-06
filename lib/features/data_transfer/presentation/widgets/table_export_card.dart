@@ -4,13 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/skin_context.dart';
 import '../../../../core/theme/skin_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/export_format.dart';
 import '../table_labels.dart';
+import '../workbook_label_texts.dart';
 import '../cubit/table_export_cubit.dart';
 import '../cubit/table_export_state.dart';
 import 'table_period_sheet.dart';
 import 'data_card.dart';
 
-/// «Экспорт в CSV»: чип периода и «Сохранить CSV».
+/// «Экспорт»: формат (Excel — все данные, CSV — только операции), чип
+/// периода и «Сохранить».
 class TableExportCard extends StatelessWidget {
   const TableExportCard({super.key});
 
@@ -24,15 +27,24 @@ class TableExportCard extends StatelessWidget {
       builder: (BuildContext context, TableExportState state) => DataCard(
         icon: Icons.download_rounded,
         title: l.dataExportTitle,
-        subtitle: l.dataExportHint,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        subtitle: state.format == ExportFormat.xlsx
+            ? l.dataExportHint
+            : l.dataExportHintCsv,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Flexible(child: _PeriodChip(state: state)),
-            const SizedBox(width: 8),
-            FilledButton(
-              onPressed: state.busy ? null : () => _export(context),
-              child: Text(l.dataExportSave),
+            _FormatSwitch(format: state.format),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Flexible(child: _PeriodChip(state: state)),
+                const SizedBox(width: 8),
+                FilledButton(
+                  onPressed: state.busy ? null : () => _export(context),
+                  child: Text(l.dataExportSave),
+                ),
+              ],
             ),
           ],
         ),
@@ -43,7 +55,7 @@ class TableExportCard extends StatelessWidget {
   void _export(BuildContext context) {
     final String lang = Localizations.localeOf(context).languageCode;
     context.read<TableExportCubit>().export(
-      tableExportLabels(AppLocalizations.of(context), lang),
+      workbookLabels(AppLocalizations.of(context), lang),
     );
   }
 
@@ -59,6 +71,35 @@ class TableExportCard extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
     }
     context.read<TableExportCubit>().outcomeShown();
+  }
+}
+
+/// «Excel · CSV».
+class _FormatSwitch extends StatelessWidget {
+  const _FormatSwitch({required this.format});
+
+  final ExportFormat format;
+
+  @override
+  Widget build(BuildContext context) {
+    return SegmentedButton<ExportFormat>(
+      showSelectedIcon: false,
+      segments: const <ButtonSegment<ExportFormat>>[
+        ButtonSegment<ExportFormat>(
+          value: ExportFormat.xlsx,
+          icon: Icon(Icons.grid_on_rounded, size: 18),
+          label: Text('Excel'),
+        ),
+        ButtonSegment<ExportFormat>(
+          value: ExportFormat.csv,
+          icon: Icon(Icons.notes_rounded, size: 18),
+          label: Text('CSV'),
+        ),
+      ],
+      selected: <ExportFormat>{format},
+      onSelectionChanged: (Set<ExportFormat> picked) =>
+          context.read<TableExportCubit>().setFormat(picked.first),
+    );
   }
 }
 

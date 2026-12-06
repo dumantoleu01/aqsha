@@ -93,6 +93,8 @@ import 'package:aqsha/features/data_transfer/data/file_picker_table_gateway.dart
     as _i384;
 import 'package:aqsha/features/data_transfer/domain/export_transactions_csv.dart'
     as _i1028;
+import 'package:aqsha/features/data_transfer/domain/export_workbook.dart'
+    as _i458;
 import 'package:aqsha/features/data_transfer/domain/find_table_duplicates.dart'
     as _i62;
 import 'package:aqsha/features/data_transfer/domain/import_table_entries.dart'
@@ -281,14 +283,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i372.AppLockSettingsRepository>(
       () => _i907.AppLockSettingsRepositoryImpl(gh<_i460.SharedPreferences>()),
     );
-    gh.factory<_i526.TableExportCubit>(
-      () => _i526.TableExportCubit(
-        gh<_i1028.ExportTransactionsCsv>(),
-        gh<_i186.TableFileGateway>(),
-      ),
-    );
     gh.lazySingleton<_i1043.AccountsRepository>(
       () => _i361.AccountsRepositoryImpl(gh<_i633.AppDatabase>()),
+    );
+    gh.lazySingleton<_i458.ExportWorkbook>(
+      () => _i458.ExportWorkbook(
+        gh<_i1058.TransactionsRepository>(),
+        gh<_i1043.AccountsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i194.BudgetsRepository>(),
+        gh<_i264.PaymentsRepository>(),
+      ),
     );
     gh.factory<_i390.MonthOverviewCubit>(
       () => _i390.MonthOverviewCubit(
@@ -459,6 +464,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1058.TransactionsRepository>(),
         gh<_i1041.CategoriesRepository>(),
         gh<_i709.PaydaySettingsRepository>(),
+      ),
+    );
+    gh.factory<_i526.TableExportCubit>(
+      () => _i526.TableExportCubit(
+        gh<_i1028.ExportTransactionsCsv>(),
+        gh<_i458.ExportWorkbook>(),
+        gh<_i186.TableFileGateway>(),
       ),
     );
     gh.factory<_i938.AccountFormCubit>(

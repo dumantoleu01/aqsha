@@ -10,7 +10,7 @@ import 'cubit/table_export_cubit.dart';
 import 'widgets/table_export_card.dart';
 import 'widgets/data_card.dart';
 
-/// «Настройки → Данные» (E2): экспорт в CSV, импорт из CSV, резервная
+/// «Настройки → Данные» (E2): экспорт в Excel и CSV, импорт, резервная
 /// копия.
 class DataScreen extends StatelessWidget {
   const DataScreen({super.key});

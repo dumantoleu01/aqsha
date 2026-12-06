@@ -77,7 +77,7 @@ void main() {
       );
       expect(year.start, DateTime(2026));
       expect(year.end, DateTime(2027));
-      expect(year.fileName, 'aqsha_2026.csv');
+      expect(year.baseName, 'aqsha_2026');
 
       final TableExportRange last = tableExportRange(
         TableExportPeriod.lastYear,
@@ -85,7 +85,7 @@ void main() {
       );
       expect(last.start, DateTime(2025));
       expect(last.end, DateTime(2026));
-      expect(last.fileName, 'aqsha_2025.csv');
+      expect(last.baseName, 'aqsha_2025');
 
       final TableExportRange all = tableExportRange(
         TableExportPeriod.allTime,
@@ -93,7 +93,7 @@ void main() {
       );
       expect(all.start.isBefore(DateTime(2000)), isTrue);
       expect(all.end.isAfter(DateTime(2100)), isTrue);
-      expect(all.fileName, 'aqsha_all.csv');
+      expect(all.baseName, 'aqsha_all');
     });
 
     test('свой период — по последний день включительно', () {
@@ -105,7 +105,7 @@ void main() {
       );
       expect(r.start, DateTime(2026, 3));
       expect(r.end, DateTime(2026, 4));
-      expect(r.fileName, 'aqsha_2026-03-01_2026-03-31.csv');
+      expect(r.baseName, 'aqsha_2026-03-01_2026-03-31');
     });
   });
 }
