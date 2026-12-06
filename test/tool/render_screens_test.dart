@@ -32,7 +32,7 @@ import 'package:aqsha/core/theme/skin_cubit.dart';
 import 'package:aqsha/core/theme/theme_cubit.dart';
 import 'package:aqsha/features/app_lock/data/app_lock_settings_repository_impl.dart';
 import 'package:aqsha/features/app_lock/presentation/cubit/app_lock_cubit.dart';
-import 'package:aqsha/features/data_transfer/domain/csv_file_gateway.dart';
+import 'package:aqsha/features/data_transfer/domain/table_file_gateway.dart';
 import 'package:aqsha/features/transactions/presentation/widgets/filter_chip_button.dart';
 import 'package:aqsha/features/transactions/presentation/widgets/month_calendar_grid.dart';
 import 'package:aqsha/features/transactions/presentation/widgets/month_picker_cell.dart';
@@ -254,8 +254,8 @@ Future<SharedPreferences> _setUp(
       AppDatabase.forTesting(NativeDatabase.memory()),
     );
   getIt
-    ..unregister<CsvFileGateway>()
-    ..registerSingleton<CsvFileGateway>(renderCsvFiles(DateTime.now()));
+    ..unregister<TableFileGateway>()
+    ..registerSingleton<TableFileGateway>(renderTableFiles(DateTime.now()));
   onboardingCompleted = true;
   await tester.runAsync(
     () => seedRenderData(

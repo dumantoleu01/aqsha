@@ -1,0 +1,50 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../../accounts/domain/account.dart';
+import '../../domain/table_columns.dart';
+import '../../domain/table_import_preview.dart';
+import '../../domain/import_table.dart';
+
+part 'table_import_state.freezed.dart';
+
+/// Почему файл не открыли.
+enum TableImportProblem {
+  /// Не таблица с заголовками.
+  unreadable,
+
+  /// Некуда записывать: нет ни одного счёта.
+  noAccount,
+}
+
+@freezed
+sealed class TableImportState with _$TableImportState {
+  /// «Выбрать файл» (и что пошло не так в прошлый раз).
+  const factory TableImportState.choose({TableImportProblem? problem}) =
+      TableImportChoose;
+
+  const factory TableImportState.reading() = TableImportReading;
+
+  /// Сопоставление колонок и предпросмотр.
+  const factory TableImportState.mapping({
+    required String fileName,
+    required ImportTable table,
+    required TablePreset preset,
+    required List<TableField> fields,
+
+    /// Активные счета — для «Счёта по умолчанию».
+    required List<Account> accounts,
+    required int accountId,
+
+    /// `null` — считается или не хватает даты и суммы.
+    TableImportPreview? preview,
+    @Default(false) bool importing,
+  }) = TableImportMapping;
+
+  /// Записано [count] операций.
+  const factory TableImportState.done(int count) = TableImportDone;
+}
+
+extension TableImportMappingReady on TableImportMapping {
+  /// Выбраны колонки даты и суммы.
+  bool get ready => hasRequiredTableFields(fields);
+}

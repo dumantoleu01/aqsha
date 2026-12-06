@@ -21,7 +21,7 @@ abstract final class AppRoutes {
 
   /// «Настройки → Данные»: экспорт и импорт CSV, резервная копия.
   static const String data = '/settings/data';
-  static const String csvImport = '/settings/data/import';
+  static const String tableImport = '/settings/data/import';
   static const String backup = '/settings/data/backup';
 
   /// Правка платежа [id].

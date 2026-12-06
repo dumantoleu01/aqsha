@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/backup/presentation/backup_screen.dart';
-import '../../features/data_transfer/presentation/csv_import_screen.dart';
+import '../../features/data_transfer/presentation/table_import_screen.dart';
 import '../../features/data_transfer/presentation/data_screen.dart';
 import 'app_routes.dart';
 
@@ -17,7 +17,7 @@ final List<RouteBase> dataRoutes = <RouteBase>[
       GoRoute(
         path: 'import',
         builder: (BuildContext context, GoRouterState state) =>
-            const CsvImportScreen(),
+            const TableImportScreen(),
       ),
       GoRoute(
         path: 'backup',

@@ -1,10 +1,10 @@
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/features/data_transfer/domain/csv_export.dart';
-import 'package:aqsha/features/data_transfer/domain/csv_export_period.dart';
+import 'package:aqsha/features/data_transfer/domain/table_export_period.dart';
 import 'package:aqsha/features/transactions/domain/transaction_list_item.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'csv_test_labels.dart';
+import 'table_test_labels.dart';
 
 void main() {
   group('buildTransactionsCsv', () {
@@ -38,7 +38,7 @@ void main() {
           accountName: 'Kaspi Gold',
           categoryNameRu: 'Зарплата',
         ),
-      ], csvLabelsRu);
+      ], tableLabelsRu);
       expect(
         csv,
         'Дата;Время;Тип;Сумма;Валюта;Счёт;Счёт получателя;Категория;'
@@ -61,34 +61,34 @@ void main() {
           categoryNameRu: 'Кафе',
           categoryNameKk: 'Кафелер',
         ),
-      ], csvLabelsKk);
+      ], tableLabelsKk);
       expect(csv, contains(';Кафелер;'));
       expect(csv, startsWith('Күні;'));
     });
   });
 
-  group('csvExportRange', () {
+  group('tableExportRange', () {
     final DateTime today = DateTime(2026, 12, 4, 15);
 
     test('этот и прошлый год, всё время', () {
-      final CsvExportRange year = csvExportRange(
-        CsvExportPeriod.thisYear,
+      final TableExportRange year = tableExportRange(
+        TableExportPeriod.thisYear,
         today: today,
       );
       expect(year.start, DateTime(2026));
       expect(year.end, DateTime(2027));
       expect(year.fileName, 'aqsha_2026.csv');
 
-      final CsvExportRange last = csvExportRange(
-        CsvExportPeriod.lastYear,
+      final TableExportRange last = tableExportRange(
+        TableExportPeriod.lastYear,
         today: today,
       );
       expect(last.start, DateTime(2025));
       expect(last.end, DateTime(2026));
       expect(last.fileName, 'aqsha_2025.csv');
 
-      final CsvExportRange all = csvExportRange(
-        CsvExportPeriod.allTime,
+      final TableExportRange all = tableExportRange(
+        TableExportPeriod.allTime,
         today: today,
       );
       expect(all.start.isBefore(DateTime(2000)), isTrue);
@@ -97,8 +97,8 @@ void main() {
     });
 
     test('свой период — по последний день включительно', () {
-      final CsvExportRange r = csvExportRange(
-        CsvExportPeriod.custom,
+      final TableExportRange r = tableExportRange(
+        TableExportPeriod.custom,
         today: today,
         customStart: DateTime(2026, 3),
         customEnd: DateTime(2026, 3, 31),

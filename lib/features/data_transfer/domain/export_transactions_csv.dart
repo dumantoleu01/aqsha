@@ -5,12 +5,12 @@ import 'package:injectable/injectable.dart';
 import '../../transactions/domain/transaction_list_item.dart';
 import '../../transactions/domain/transactions_repository.dart';
 import 'csv_export.dart';
-import 'csv_export_period.dart';
+import 'table_export_period.dart';
 import 'csv_text_decoder.dart';
 
 /// Готовый файл выгрузки: имя, байты и сколько в нём операций.
-class CsvExportFile {
-  const CsvExportFile({
+class TableExportFile {
+  const TableExportFile({
     required this.fileName,
     required this.bytes,
     required this.count,
@@ -28,14 +28,14 @@ class ExportTransactionsCsv {
 
   final TransactionsRepository _transactions;
 
-  Future<CsvExportFile> call(
-    CsvExportRange range,
-    CsvExportLabels labels,
+  Future<TableExportFile> call(
+    TableExportRange range,
+    TableExportLabels labels,
   ) async {
     final List<TransactionListItem> items = await _transactions
         .watchTransactionsBetween(range.start, range.end)
         .first;
-    return CsvExportFile(
+    return TableExportFile(
       fileName: range.fileName,
       bytes: Uint8List.fromList(
         csvBytesWithBom(buildTransactionsCsv(items, labels)),

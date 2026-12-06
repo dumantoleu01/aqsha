@@ -6,8 +6,8 @@ import '../../../core/di/injection.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/skin_context.dart';
 import '../../../l10n/app_localizations.dart';
-import 'cubit/csv_export_cubit.dart';
-import 'widgets/csv_export_card.dart';
+import 'cubit/table_export_cubit.dart';
+import 'widgets/table_export_card.dart';
 import 'widgets/data_card.dart';
 
 /// «Настройки → Данные» (E2): экспорт в CSV, импорт из CSV, резервная
@@ -18,14 +18,14 @@ class DataScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
-    return BlocProvider<CsvExportCubit>(
-      create: (_) => getIt<CsvExportCubit>(),
+    return BlocProvider<TableExportCubit>(
+      create: (_) => getIt<TableExportCubit>(),
       child: Scaffold(
         appBar: AppBar(title: Text(l.setData)),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
           children: <Widget>[
-            const CsvExportCard(),
+            const TableExportCard(),
             DataCard(
               icon: Icons.upload_rounded,
               title: l.dataImportTitle,
@@ -67,7 +67,7 @@ class _ImportBody extends StatelessWidget {
         Align(
           alignment: Alignment.centerRight,
           child: FilledButton.tonalIcon(
-            onPressed: () => context.push(AppRoutes.csvImport),
+            onPressed: () => context.push(AppRoutes.tableImport),
             icon: const Icon(Icons.file_open_outlined, size: 18),
             label: Text(action),
           ),

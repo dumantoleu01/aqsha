@@ -5,16 +5,16 @@ import 'package:aqsha/core/router/app_router.dart';
 import 'package:aqsha/core/router/app_routes.dart';
 import 'package:aqsha/features/app_lock/domain/device_authenticator.dart';
 import 'package:aqsha/features/app_lock/presentation/cubit/app_lock_cubit.dart';
-import 'package:aqsha/features/data_transfer/domain/csv_file_gateway.dart';
+import 'package:aqsha/features/data_transfer/domain/table_file_gateway.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../features/app_lock/fake_device_authenticator.dart';
-import '../features/data_transfer/fake_csv_file_gateway.dart';
+import '../features/data_transfer/fake_table_file_gateway.dart';
 
 /// Файл «из Monefy» для кадра сопоставления колонок: траты последних
 /// недель, зарплата и строка без даты.
-FakeCsvFileGateway renderCsvFiles(DateTime today) {
+FakeTableFileGateway renderTableFiles(DateTime today) {
   String d(int daysAgo) {
     final DateTime x = today.subtract(Duration(days: daysAgo));
     return '${_two(x.day)}/${_two(x.month)}/${x.year}';
@@ -31,8 +31,8 @@ FakeCsvFileGateway renderCsvFiles(DateTime today) {
       '${d(i)},Kaspi Gold,${i.isEven ? 'Продукты' : 'Кафе'},-${1500 + i * 130},KZT,-${1500 + i * 130},KZT,',
     ',Cash,Кафе,-700,KZT,-700,KZT,без даты',
   ];
-  return FakeCsvFileGateway(
-    picked: PickedCsvFile(
+  return FakeTableFileGateway(
+    picked: PickedTableFile(
       name: 'monefy_${today.year}.csv',
       bytes: Uint8List.fromList(utf8.encode(rows.join('\n'))),
     ),
@@ -64,7 +64,7 @@ Future<void> captureTrust(
   await settle();
   await capture('24-e2-data');
 
-  appRouter.push(AppRoutes.csvImport);
+  appRouter.push(AppRoutes.tableImport);
   await settle();
   await capture('25-e2-import-mapping');
   await tester.drag(find.byType(ListView).last, const Offset(0, -900));

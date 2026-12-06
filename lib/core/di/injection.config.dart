@@ -89,22 +89,22 @@ import 'package:aqsha/features/dashboard/presentation/cubit/dashboard_cubit.dart
     as _i593;
 import 'package:aqsha/features/dashboard/presentation/cubit/month_overview_cubit.dart'
     as _i390;
-import 'package:aqsha/features/data_transfer/data/file_picker_csv_gateway.dart'
-    as _i707;
-import 'package:aqsha/features/data_transfer/domain/csv_file_gateway.dart'
-    as _i19;
+import 'package:aqsha/features/data_transfer/data/file_picker_table_gateway.dart'
+    as _i384;
 import 'package:aqsha/features/data_transfer/domain/export_transactions_csv.dart'
     as _i1028;
-import 'package:aqsha/features/data_transfer/domain/find_csv_duplicates.dart'
-    as _i1052;
-import 'package:aqsha/features/data_transfer/domain/import_csv_entries.dart'
-    as _i252;
-import 'package:aqsha/features/data_transfer/domain/preview_csv_import.dart'
-    as _i58;
-import 'package:aqsha/features/data_transfer/presentation/cubit/csv_export_cubit.dart'
-    as _i480;
-import 'package:aqsha/features/data_transfer/presentation/cubit/csv_import_cubit.dart'
-    as _i1009;
+import 'package:aqsha/features/data_transfer/domain/find_table_duplicates.dart'
+    as _i62;
+import 'package:aqsha/features/data_transfer/domain/import_table_entries.dart'
+    as _i827;
+import 'package:aqsha/features/data_transfer/domain/preview_table_import.dart'
+    as _i401;
+import 'package:aqsha/features/data_transfer/domain/table_file_gateway.dart'
+    as _i186;
+import 'package:aqsha/features/data_transfer/presentation/cubit/table_export_cubit.dart'
+    as _i526;
+import 'package:aqsha/features/data_transfer/presentation/cubit/table_import_cubit.dart'
+    as _i722;
 import 'package:aqsha/features/home_widget/data/home_widget_sync.dart' as _i536;
 import 'package:aqsha/features/home_widget/data/plugin_home_widget_gateway.dart'
     as _i486;
@@ -202,8 +202,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i463.DeviceAuthenticator>(
       () => _i571.LocalDeviceAuthenticator(),
     );
-    gh.lazySingleton<_i19.CsvFileGateway>(() => _i707.FilePickerCsvGateway());
     gh.lazySingleton<_i896.StatementParser>(() => _i505.KaspiStatementParser());
+    gh.lazySingleton<_i186.TableFileGateway>(
+      () => _i384.FilePickerTableGateway(),
+    );
     gh.lazySingleton<_i430.HomeWidgetGateway>(
       () => _i486.PluginHomeWidgetGateway(),
     );
@@ -222,8 +224,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1041.CategoriesRepository>(
       () => _i1029.CategoriesRepositoryImpl(gh<_i633.AppDatabase>()),
     );
-    gh.lazySingleton<_i252.ImportCsvEntries>(
-      () => _i252.ImportCsvEntries(
+    gh.lazySingleton<_i827.ImportTableEntries>(
+      () => _i827.ImportTableEntries(
         gh<_i1058.TransactionsRepository>(),
         gh<_i1041.CategoriesRepository>(),
       ),
@@ -261,8 +263,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1028.ExportTransactionsCsv>(
       () => _i1028.ExportTransactionsCsv(gh<_i1058.TransactionsRepository>()),
     );
-    gh.lazySingleton<_i1052.FindCsvDuplicates>(
-      () => _i1052.FindCsvDuplicates(gh<_i1058.TransactionsRepository>()),
+    gh.lazySingleton<_i62.FindTableDuplicates>(
+      () => _i62.FindTableDuplicates(gh<_i1058.TransactionsRepository>()),
     );
     gh.lazySingleton<_i425.FindImportDuplicates>(
       () => _i425.FindImportDuplicates(gh<_i1058.TransactionsRepository>()),
@@ -278,6 +280,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i372.AppLockSettingsRepository>(
       () => _i907.AppLockSettingsRepositoryImpl(gh<_i460.SharedPreferences>()),
+    );
+    gh.factory<_i526.TableExportCubit>(
+      () => _i526.TableExportCubit(
+        gh<_i1028.ExportTransactionsCsv>(),
+        gh<_i186.TableFileGateway>(),
+      ),
     );
     gh.lazySingleton<_i1043.AccountsRepository>(
       () => _i361.AccountsRepositoryImpl(gh<_i633.AppDatabase>()),
@@ -338,13 +346,6 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           paymentsModule.reminderScheduler(gh<_i686.LocalReminderScheduler>()),
     );
-    gh.lazySingleton<_i58.PreviewCsvImport>(
-      () => _i58.PreviewCsvImport(
-        gh<_i1043.AccountsRepository>(),
-        gh<_i1041.CategoriesRepository>(),
-        gh<_i1052.FindCsvDuplicates>(),
-      ),
-    );
     gh.factory<_i593.DashboardCubit>(
       () => _i593.DashboardCubit(
         gh<_i494.AnalyticsRepository>(),
@@ -404,12 +405,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i824.MonthPickerCubit>(
       () => _i824.MonthPickerCubit(gh<_i1058.TransactionsRepository>()),
     );
-    gh.factory<_i480.CsvExportCubit>(
-      () => _i480.CsvExportCubit(
-        gh<_i1028.ExportTransactionsCsv>(),
-        gh<_i19.CsvFileGateway>(),
-      ),
-    );
     gh.lazySingleton<_i555.PaymentRemindersSync>(
       () => _i555.PaymentRemindersSync(
         gh<_i264.PaymentsRepository>(),
@@ -450,6 +445,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i372.AppLockSettingsRepository>(),
       ),
     );
+    gh.lazySingleton<_i401.PreviewTableImport>(
+      () => _i401.PreviewTableImport(
+        gh<_i1043.AccountsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i62.FindTableDuplicates>(),
+      ),
+    );
     gh.factory<_i21.FreeMoneyCubit>(
       () => _i21.FreeMoneyCubit(
         gh<_i1043.AccountsRepository>(),
@@ -484,12 +486,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1046.CaptureSettingsRepository>(),
       ),
     );
-    gh.factory<_i1009.CsvImportCubit>(
-      () => _i1009.CsvImportCubit(
-        gh<_i19.CsvFileGateway>(),
+    gh.factory<_i722.TableImportCubit>(
+      () => _i722.TableImportCubit(
+        gh<_i186.TableFileGateway>(),
         gh<_i1043.AccountsRepository>(),
-        gh<_i58.PreviewCsvImport>(),
-        gh<_i252.ImportCsvEntries>(),
+        gh<_i401.PreviewTableImport>(),
+        gh<_i827.ImportTableEntries>(),
       ),
     );
     return this;

@@ -71,6 +71,12 @@ dependencies:
   # Фаза E (согласовано): виджеты на рабочем столе (Android; iOS — после
   # App Group, docs/ios-widget.md).
   home_widget: ^0.10.0
+  # Этап 11 (согласовано): Excel (.xlsx) своим кодеком — xlsx это zip
+  # (`archive`) с XML внутри (`xml`). Готовые пакеты не подошли:
+  # excel_plus требует Dart 3.11, excel 4.0.6 медленный и заброшен.
+  # xml держим на 6.x: 7.x требует Dart 3.11.
+  archive: ^4.7.1
+  xml: ^6.6.1
 
 dev_dependencies:
   flutter_test:

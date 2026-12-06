@@ -1,12 +1,12 @@
 import '../../../core/enums.dart';
 import '../../transactions/domain/transaction_list_item.dart';
 import 'csv_codec.dart';
-import 'csv_columns.dart';
+import 'table_columns.dart';
 
 /// Подписи экспорта на языке интерфейса: заголовки колонок, типы
 /// операций, источники; [languageCode] — язык имён категорий.
-class CsvExportLabels {
-  const CsvExportLabels({
+class TableExportLabels {
+  const TableExportLabels({
     required this.languageCode,
     required this.headers,
     required this.types,
@@ -14,22 +14,22 @@ class CsvExportLabels {
   });
 
   final String languageCode;
-  final Map<AqshaCsvColumn, String> headers;
+  final Map<AqshaColumn, String> headers;
   final Map<EntryType, String> types;
   final Map<TransactionSource, String> sources;
 
   List<String> get headerRow => <String>[
-    for (final AqshaCsvColumn c in AqshaCsvColumn.values) headers[c] ?? c.name,
+    for (final AqshaColumn c in AqshaColumn.values) headers[c] ?? c.name,
   ];
 }
 
-/// CSV операций [items] для Excel: колонки [AqshaCsvColumn] по порядку,
+/// CSV операций [items] для Excel: колонки [AqshaColumn] по порядку,
 /// старые сверху, дата `дд.мм.гггг`, время `чч:мм`, сумма с запятой и
 /// двумя знаками (расход — с минусом), валюта кодом (₸ → `KZT`),
 /// разделитель `;`, строки CRLF. BOM добавляет `csvBytesWithBom`.
 String buildTransactionsCsv(
   List<TransactionListItem> items,
-  CsvExportLabels labels,
+  TableExportLabels labels,
 ) {
   final List<TransactionListItem> sorted = <TransactionListItem>[...items]
     ..sort((TransactionListItem a, TransactionListItem b) {
@@ -42,30 +42,28 @@ String buildTransactionsCsv(
   ]);
 }
 
-List<String> _row(TransactionListItem t, CsvExportLabels labels) {
-  final Map<AqshaCsvColumn, String> cells = <AqshaCsvColumn, String>{
-    AqshaCsvColumn.date:
+List<String> _row(TransactionListItem t, TableExportLabels labels) {
+  final Map<AqshaColumn, String> cells = <AqshaColumn, String>{
+    AqshaColumn.date:
         '${_two(t.date.day)}.${_two(t.date.month)}.${t.date.year}',
-    AqshaCsvColumn.time: '${_two(t.date.hour)}:${_two(t.date.minute)}',
-    AqshaCsvColumn.type: labels.types[t.type] ?? t.type.name,
-    AqshaCsvColumn.amount: csvAmount(
+    AqshaColumn.time: '${_two(t.date.hour)}:${_two(t.date.minute)}',
+    AqshaColumn.type: labels.types[t.type] ?? t.type.name,
+    AqshaColumn.amount: csvAmount(
       t.type == EntryType.expense ? -t.amountMinor : t.amountMinor,
     ),
-    AqshaCsvColumn.currency: t.currency,
-    AqshaCsvColumn.account: t.accountName,
-    AqshaCsvColumn.transferAccount: t.isTransfer
+    AqshaColumn.currency: t.currency,
+    AqshaColumn.account: t.accountName,
+    AqshaColumn.transferAccount: t.isTransfer
         ? t.transferAccountName ?? ''
         : '',
-    AqshaCsvColumn.category: t.isTransfer
+    AqshaColumn.category: t.isTransfer
         ? ''
         : t.categoryName(labels.languageCode) ?? '',
-    AqshaCsvColumn.note: t.note ?? '',
-    AqshaCsvColumn.merchant: t.merchant ?? '',
-    AqshaCsvColumn.source: labels.sources[t.source] ?? t.source.name,
+    AqshaColumn.note: t.note ?? '',
+    AqshaColumn.merchant: t.merchant ?? '',
+    AqshaColumn.source: labels.sources[t.source] ?? t.source.name,
   };
-  return <String>[
-    for (final AqshaCsvColumn c in AqshaCsvColumn.values) cells[c]!,
-  ];
+  return <String>[for (final AqshaColumn c in AqshaColumn.values) cells[c]!];
 }
 
 /// Тиыны → «-2500,50»: без разделителей тысяч (Excel узнаёт число),

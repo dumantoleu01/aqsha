@@ -1,26 +1,27 @@
 import 'dart:convert';
 
 import 'package:aqsha/core/enums.dart';
-import 'package:aqsha/features/data_transfer/domain/csv_columns.dart';
+import 'package:aqsha/features/data_transfer/domain/table_columns.dart';
 import 'package:aqsha/features/data_transfer/domain/csv_export.dart';
-import 'package:aqsha/features/data_transfer/domain/csv_import_preview.dart';
-import 'package:aqsha/features/data_transfer/domain/csv_rows.dart';
+import 'package:aqsha/features/data_transfer/domain/table_import_preview.dart';
+import 'package:aqsha/features/data_transfer/domain/table_rows.dart';
 import 'package:aqsha/features/data_transfer/domain/csv_table.dart';
+import 'package:aqsha/features/data_transfer/domain/import_table.dart';
 import 'package:aqsha/features/data_transfer/domain/csv_text_decoder.dart';
 import 'package:aqsha/features/transactions/domain/transaction_list_item.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'csv_test_env.dart';
-import 'csv_test_labels.dart';
+import 'table_test_env.dart';
+import 'table_test_labels.dart';
 
 void main() {
   // Две базы в памяти одновременно (откуда и куда) — это нарочно.
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
-  late CsvTestEnv source;
+  late TableTestEnv source;
 
   setUp(() async {
-    source = await CsvTestEnv.create();
+    source = await TableTestEnv.create();
     final int cafe = await source.category('Кафе и рестораны');
     final int salary = await source.category('Зарплата');
     await source.transactions.createTransaction(
@@ -66,21 +67,21 @@ void main() {
   tearDown(() => source.db.close());
 
   Future<List<int>> exportBytes() async => csvBytesWithBom(
-    buildTransactionsCsv(await source.year2026(), csvLabelsRu),
+    buildTransactionsCsv(await source.year2026(), tableLabelsRu),
   );
 
   /// Импорт [bytes] в [env]: сколько записано и что пропущено.
-  Future<(int, Map<CsvSkipReason, int>)> importInto(
-    CsvTestEnv env,
+  Future<(int, Map<TableSkipReason, int>)> importInto(
+    TableTestEnv env,
     List<int> bytes,
   ) async {
-    final CsvTable table = readCsvTable(bytes)!;
-    final CsvColumnGuess guess = guessCsvColumns(
+    final ImportTable table = readCsvTable(bytes)!;
+    final TableColumnGuess guess = guessTableColumns(
       table.headers,
-      aqshaHeaders: <List<String>>[csvLabelsRu.headerRow],
+      aqshaHeaders: <List<String>>[tableLabelsRu.headerRow],
     );
-    expect(guess.preset, CsvPreset.aqsha);
-    final CsvImportPreview preview = await env.preview(
+    expect(guess.preset, TablePreset.aqsha);
+    final TableImportPreview preview = await env.preview(
       table: table,
       fields: guess.fields,
       defaultAccountId: env.cash,
@@ -104,9 +105,9 @@ void main() {
   ]..sort();
 
   test('экспорт → импорт в чистую базу даёт те же записи', () async {
-    final CsvTestEnv target = await CsvTestEnv.create();
+    final TableTestEnv target = await TableTestEnv.create();
     addTearDown(target.db.close);
-    final (int count, Map<CsvSkipReason, int> skipped) = await importInto(
+    final (int count, Map<TableSkipReason, int> skipped) = await importInto(
       target,
       await exportBytes(),
     );
@@ -140,27 +141,27 @@ void main() {
   });
 
   test('повторный импорт того же файла не создаёт дублей', () async {
-    final CsvTestEnv target = await CsvTestEnv.create();
+    final TableTestEnv target = await TableTestEnv.create();
     addTearDown(target.db.close);
     final List<int> bytes = await exportBytes();
     await importInto(target, bytes);
 
-    final (int count, Map<CsvSkipReason, int> skipped) = await importInto(
+    final (int count, Map<TableSkipReason, int> skipped) = await importInto(
       target,
       bytes,
     );
     expect(count, 0);
-    expect(skipped, <CsvSkipReason, int>{CsvSkipReason.duplicate: 5});
+    expect(skipped, <TableSkipReason, int>{TableSkipReason.duplicate: 5});
     expect(await target.year2026(), hasLength(5));
   });
 
   test('свой файл в ту же базу — все строки уже есть', () async {
-    final (int count, Map<CsvSkipReason, int> skipped) = await importInto(
+    final (int count, Map<TableSkipReason, int> skipped) = await importInto(
       source,
       await exportBytes(),
     );
     expect(count, 0);
-    expect(skipped, <CsvSkipReason, int>{CsvSkipReason.duplicate: 5});
+    expect(skipped, <TableSkipReason, int>{TableSkipReason.duplicate: 5});
   });
 
   test('ненайденная категория создаётся и попадает в предпросмотр', () async {
@@ -169,15 +170,15 @@ void main() {
         '03/12/2026,Наличные,Цветы,-5000,KZT,-5000,KZT,цветы\n'
         '04/12/2026,Наличные,кафе и рестораны,-1500,KZT,-1500,KZT,\n'
         ',Наличные,Цветы,-100,KZT,-100,KZT,без даты\n';
-    final CsvTable table = readCsvTable(utf8.encode(csv))!;
-    final CsvImportPreview preview = await source.preview(
+    final ImportTable table = readCsvTable(utf8.encode(csv))!;
+    final TableImportPreview preview = await source.preview(
       table: table,
-      fields: guessCsvColumns(table.headers).fields,
+      fields: guessTableColumns(table.headers).fields,
       defaultAccountId: source.gold,
     );
     expect(preview.toImport, hasLength(2));
     expect(preview.newCategoryNames, <String>['Цветы']);
-    expect(preview.skipped, <CsvSkipReason, int>{CsvSkipReason.noDate: 1});
+    expect(preview.skipped, <TableSkipReason, int>{TableSkipReason.noDate: 1});
 
     expect(await source.import(preview), 2);
     final List<TransactionListItem> gifts = (await source.year2026())

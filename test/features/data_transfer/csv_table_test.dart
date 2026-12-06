@@ -1,12 +1,13 @@
 import 'dart:convert';
 
 import 'package:aqsha/features/data_transfer/domain/csv_table.dart';
+import 'package:aqsha/features/data_transfer/domain/import_table.dart';
 import 'package:aqsha/features/data_transfer/domain/csv_text_decoder.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('кодировка, разделитель и заголовки после строк-«шапки»', () {
-    final CsvTable table = readCsvTable(
+    final ImportTable table = readCsvTable(
       csvBytesWithBom(
         'Выписка по карте\r\n'
         'Период: декабрь\r\n'
@@ -25,7 +26,7 @@ void main() {
   });
 
   test('пример значения колонки — первое непустое', () {
-    final CsvTable table = readCsvTable(
+    final ImportTable table = readCsvTable(
       utf8.encode('date,note\n03/12/2026,\n04/12/2026,кофе\n'),
     )!;
     expect(table.sample(0), '03/12/2026');

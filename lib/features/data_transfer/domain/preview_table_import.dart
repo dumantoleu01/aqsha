@@ -1,0 +1,48 @@
+import 'package:injectable/injectable.dart';
+
+import '../../accounts/domain/account.dart';
+import '../../accounts/domain/accounts_repository.dart';
+import '../../categories/domain/categories_repository.dart';
+import '../../categories/domain/category.dart';
+import 'table_columns.dart';
+import 'table_import_plan.dart';
+import 'table_import_preview.dart';
+import 'table_rows.dart';
+import 'import_table.dart';
+import 'find_table_duplicates.dart';
+
+/// Предпросмотр импорта CSV: строки по сопоставлению колонок, счета и
+/// категории Aqsha (с архивными), дубли.
+@lazySingleton
+class PreviewTableImport {
+  PreviewTableImport(this._accounts, this._categories, this._duplicates);
+
+  final AccountsRepository _accounts;
+  final CategoriesRepository _categories;
+  final FindTableDuplicates _duplicates;
+
+  Future<TableImportPreview> call({
+    required ImportTable table,
+    required List<TableField> fields,
+    required int defaultAccountId,
+  }) async {
+    final List<Account> accounts = <Account>[
+      ...await _accounts.watchAccounts().first,
+      ...await _accounts.watchArchivedAccounts().first,
+    ];
+    final List<Category> categories = <Category>[
+      ...await _categories.watchCategories().first,
+      ...await _categories.watchArchivedCategories().first,
+    ];
+    final TableImportPlan plan = planTableImport(
+      reading: readTableRows(table.rows, fields),
+      accounts: accounts,
+      categories: categories,
+      defaultAccountId: defaultAccountId,
+    );
+    return TableImportPreview(
+      plan: plan,
+      duplicates: await _duplicates(plan.entries),
+    );
+  }
+}
