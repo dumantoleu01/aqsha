@@ -27,7 +27,6 @@ import 'package:aqsha/core/locale/locale_cubit.dart';
 import 'package:aqsha/core/router/app_router.dart';
 import 'package:aqsha/core/router/app_routes.dart';
 import 'package:aqsha/core/scene/live_effects_cubit.dart';
-import 'package:aqsha/core/scene/scene_layer.dart';
 import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/skin_cubit.dart';
 import 'package:aqsha/core/theme/theme_cubit.dart';
@@ -80,8 +79,8 @@ void main() {
         _phone(tester);
         debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
         // Снег и искры — неподвижным кадром: без тикера кадр «досыпается».
-        SceneLayer.frozenForTests = true;
-        addTearDown(() => SceneLayer.frozenForTests = false);
+        ambientFrozenForTests = true;
+        addTearDown(() => ambientFrozenForTests = false);
         final SharedPreferences prefs = await _setUp(tester, skin, brightness);
         DateTime now = DateTime.now();
         final FakeDeviceAuthenticator auth = FakeDeviceAuthenticator();

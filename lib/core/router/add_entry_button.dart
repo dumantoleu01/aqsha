@@ -4,11 +4,13 @@ import '../../l10n/app_localizations.dart';
 import '../theme/app_skin.dart';
 import '../theme/skin_context.dart';
 import '../theme/skin_tokens.dart';
+import 'ornament_ball.dart';
 
 /// Большая «+» по центру нижней панели: новая операция с любого экрана.
 /// Цвет — акцент стиля, вокруг — кольцо цвета фона (как вырез в панели).
 /// У «Pop» — скруглённый квадрат, у остальных — круг; у «Тәуелсіздік»
-/// кольцо обведено золотом украшения.
+/// кольцо обведено золотом украшения; у «Жаңа жыл» — ёлочный шар, который
+/// покачивается.
 class AddEntryButton extends StatelessWidget {
   const AddEntryButton({super.key, required this.onPressed});
 
@@ -20,6 +22,22 @@ class AddEntryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final SkinTokens skin = context.skin;
+    final Widget button = _button(context, skin);
+    if (skin.skin != AppSkin.janaJyl) return button;
+    // Петелька — на верху шара, поверх выреза.
+    return OrnamentBallSwing(cap: skin.muted, capTop: _ring - 4, child: button);
+  }
+
+  Widget _button(BuildContext context, SkinTokens skin) {
+    final bool ball = skin.skin == AppSkin.janaJyl;
+    final List<BoxShadow> glow = <BoxShadow>[
+      BoxShadow(
+        color: skin.accent.withValues(alpha: 0.45),
+        blurRadius: 22,
+        spreadRadius: -8,
+        offset: const Offset(0, 10),
+      ),
+    ];
     return Semantics(
       button: true,
       label: AppLocalizations.of(context).txNew,
@@ -36,19 +54,12 @@ class AddEntryButton extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(_ring),
           child: DecoratedBox(
-            decoration: ShapeDecoration(
-              shape: _shape(skin, 0),
-              shadows: <BoxShadow>[
-                BoxShadow(
-                  color: skin.accent.withValues(alpha: 0.45),
-                  blurRadius: 22,
-                  spreadRadius: -8,
-                  offset: const Offset(0, 10),
-                ),
-              ],
-            ),
+            decoration: ball
+                ? ornamentBallDecoration(skin.accent, shadows: glow)
+                : ShapeDecoration(shape: _shape(skin, 0), shadows: glow),
             child: Material(
-              color: skin.accent,
+              key: ball ? const ValueKey<String>('add-entry-ball') : null,
+              color: ball ? Colors.transparent : skin.accent,
               shape: _shape(skin, 0),
               clipBehavior: Clip.antiAlias,
               child: InkWell(

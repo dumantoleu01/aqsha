@@ -7,6 +7,7 @@ import '../../domain/month_overview.dart';
 import '../cubit/month_overview_cubit.dart';
 import '../cubit/month_overview_state.dart';
 import 'dala_month_block.dart';
+import 'jana_jyl_block.dart';
 import 'pop_today_block.dart';
 import 'tauelsizdik_block.dart';
 import 'tun_pace_block.dart';
@@ -28,11 +29,9 @@ class DashboardSignature extends StatelessWidget {
               switch (skin) {
                 AppSkin.tun => TunPaceBlock(overview: overview),
                 AppSkin.tauelsizdik => TauelsizdikBlock(overview: overview),
-                // «Қара» и «Жаңа жыл» получают свои блоки в Т5–Т6.
-                AppSkin.qara || AppSkin.janaJyl => TunPaceBlock(
-                  overview: overview,
-                  live: skin.isLive,
-                ),
+                AppSkin.janaJyl => JanaJylBlock(overview: overview),
+                // «Қара» получает свой блок в Т6.
+                AppSkin.qara => TunPaceBlock(overview: overview, live: true),
                 AppSkin.dala => DalaMonthBlock(
                   overview: overview,
                   freeCard: const FreeUntilPaydayCard(),

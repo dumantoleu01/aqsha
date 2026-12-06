@@ -36,10 +36,6 @@ class SceneLayer extends StatefulWidget {
   /// Случайность частиц; в тестах — с зерном.
   final math.Random? random;
 
-  /// «Фотоаппарат»: сцена рисует неподвижный кадр, тикер не идёт.
-  @visibleForTesting
-  static bool frozenForTests = false;
-
   @override
   State<SceneLayer> createState() => _SceneLayerState();
 }
@@ -88,7 +84,7 @@ class _SceneLayerState extends State<SceneLayer>
   @override
   Widget build(BuildContext context) {
     _enabled = liveEffectsOf(context);
-    _still = AppMotion.reduced(context) || SceneLayer.frozenForTests;
+    _still = AppMotion.reduced(context) || ambientFrozenForTests;
     final Color spark = context.skin.ornament;
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
