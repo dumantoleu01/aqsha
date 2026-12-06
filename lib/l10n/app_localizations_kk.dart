@@ -503,6 +503,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get snowShakeHint => 'Қарды қағу үшін басыңыз';
 
   @override
+  String get qaraAddExpense => 'Шығынды жазу';
+
+  @override
   String qaraPacePercent(String percent) {
     return 'қарқынға $percent';
   }

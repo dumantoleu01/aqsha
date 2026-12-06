@@ -504,6 +504,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get snowShakeHint => 'Нажмите, чтобы стряхнуть снег';
 
   @override
+  String get qaraAddExpense => 'Записать трату';
+
+  @override
   String qaraPacePercent(String percent) {
     return '$percent к темпу';
   }

@@ -199,6 +199,7 @@
   "savedTitle": "Записано",
   "savedClose": "Закрыть",
   "snowShakeHint": "Нажмите, чтобы стряхнуть снег",
+  "qaraAddExpense": "Записать трату",
   "qaraPacePercent": "{percent} к темпу",
   "@qaraPacePercent": {"description": "«−12 %» — траты против темпа на сегодня", "placeholders": {"percent": {"type": "String"}}},
   "garlandLabel": "Гирлянда дней месяца: горят прошедшие дни, красные — траты выше темпа дня",

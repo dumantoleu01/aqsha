@@ -53,6 +53,30 @@ void main() {
       expect(pace.paceAtMinor(31), 1000);
     });
 
+    test('разница в процентах от темпа на сегодня, округлённая', () {
+      final MonthPace below = MonthPace.of(
+        daily: _december(<int>[100, 200, 0, 300]),
+        targetMinor: 31000,
+      );
+      // (600 − 4 000) / 4 000 = −85 %.
+      expect(below.deltaPercent, -85);
+      final MonthPace above = MonthPace.of(
+        daily: _december(<int>[3000, 0, 2000, 500]),
+        targetMinor: 31000,
+      );
+      expect(above.deltaPercent, 38); // 1 500 / 4 000 = 37,5 %
+    });
+
+    test('процента нет без цели и в начале месяца, когда темп ещё ноль', () {
+      expect(MonthPace.of(daily: _december(<int>[100])).deltaPercent, isNull);
+      final MonthPace zero = MonthPace.of(
+        daily: DailySpend(byDayMinor: List<int>.filled(31, 0), today: 1),
+        targetMinor: 20,
+      );
+      expect(zero.paceTodayMinor, 0);
+      expect(zero.deltaPercent, isNull);
+    });
+
     test('без цели — ни темпа, ни разницы', () {
       final MonthPace pace = MonthPace.of(daily: _december(<int>[100]));
       expect(pace.targetMinor, isNull);

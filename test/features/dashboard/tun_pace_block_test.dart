@@ -1,5 +1,4 @@
 import 'package:aqsha/core/theme/app_skin.dart';
-import 'package:aqsha/core/ui/live_amount.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/pace_chart.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/tun_pace_block.dart';
 import 'package:flutter/material.dart';
@@ -116,28 +115,5 @@ void main() {
     );
     await tester.pump();
     expect(progress(), 1);
-  });
-
-  testWidgets('новые стили: сумма «живая», у старых — обычный текст', (
-    WidgetTester tester,
-  ) async {
-    final SemanticsHandle semantics = tester.ensureSemantics();
-    await pumpSignature(
-      tester,
-      AppSkin.qara,
-      TunPaceBlock(overview: signatureOverview(), live: true),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byType(LiveAmount), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp(r'^1\s500\s₸$')), findsOneWidget);
-
-    await pumpSignature(
-      tester,
-      tun,
-      TunPaceBlock(overview: signatureOverview()),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byType(LiveAmount), findsNothing);
-    semantics.dispose();
   });
 }

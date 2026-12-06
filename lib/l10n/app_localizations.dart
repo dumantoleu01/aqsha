@@ -1010,6 +1010,12 @@ abstract class AppLocalizations {
   /// **'Нажмите, чтобы стряхнуть снег'**
   String get snowShakeHint;
 
+  /// No description provided for @qaraAddExpense.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записать трату'**
+  String get qaraAddExpense;
+
   /// «−12 %» — траты против темпа на сегодня
   ///
   /// In ru, this message translates to:

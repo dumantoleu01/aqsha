@@ -19,19 +19,21 @@ InputDecorationTheme skinInputs(SkinTokens t) {
   );
 }
 
-/// Сегменты: выбранный — подложка акцента.
+/// Сегменты: выбранный — подложка акцента; у «таблеток» («Қара») —
+/// сплошной акцент, как кнопка «Buy» у OKX.
 SegmentedButtonThemeData skinSegments(SkinTokens t, OutlinedBorder shape) {
+  final Color on = t.pillControls ? t.accent : t.accentContainer;
+  final Color onText = t.pillControls ? t.onAccent : t.onAccentContainer;
   return SegmentedButtonThemeData(
     style: ButtonStyle(
       shape: WidgetStatePropertyAll<OutlinedBorder>(shape),
       side: WidgetStatePropertyAll<BorderSide>(BorderSide(color: t.line)),
       backgroundColor: WidgetStateProperty.resolveWith(
-        (Set<WidgetState> s) =>
-            s.contains(WidgetState.selected) ? t.accentContainer : t.surface,
+        (Set<WidgetState> s) => s.contains(WidgetState.selected) ? on : t.surface,
       ),
       foregroundColor: WidgetStateProperty.resolveWith(
         (Set<WidgetState> s) =>
-            s.contains(WidgetState.selected) ? t.onAccentContainer : t.muted,
+            s.contains(WidgetState.selected) ? onText : t.muted,
       ),
     ),
   );

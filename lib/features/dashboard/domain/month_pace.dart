@@ -63,4 +63,12 @@ abstract class MonthPace with _$MonthPace {
     final int? pace = paceTodayMinor;
     return pace == null ? null : spentMinor - pace;
   }
+
+  /// [deltaMinor] в процентах от темпа на сегодня (−12 — на 12 % медленнее
+  /// темпа); `null` — темпа нет или он ещё ноль.
+  int? get deltaPercent {
+    final int? pace = paceTodayMinor;
+    if (pace == null || pace <= 0) return null;
+    return ((spentMinor - pace) * 100 / pace).round();
+  }
 }
