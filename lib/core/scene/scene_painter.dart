@@ -55,11 +55,7 @@ class ScenePainter extends CustomPainter {
       ..translate(p.position.dx, p.position.dy)
       ..rotate(p.angle)
       ..drawRect(
-        Rect.fromCenter(
-          center: Offset.zero,
-          width: p.size,
-          height: p.size / 2,
-        ),
+        Rect.fromCenter(center: Offset.zero, width: p.size, height: p.size / 2),
         _paint,
       )
       ..restore();
