@@ -1,52 +1,51 @@
 import 'package:flutter/material.dart' show Icons;
 import 'package:injectable/injectable.dart';
 
-import '../../../core/enums.dart';
-import '../../categories/domain/categories_repository.dart';
-import '../../transactions/domain/transactions_repository.dart';
 import 'table_import_plan.dart';
 import 'table_import_preview.dart';
+import 'table_import_store.dart';
 
-/// Записывает предпросмотр: сначала нужные новые категории (значок и цвет
-/// по умолчанию), потом операции с `importHash` строки. Источник — как у
-/// выписки ([TransactionSource.import]). Возвращает число записанных.
+/// Записывает предпросмотр одной транзакцией базы: новые счета и категории
+/// со своего листа, категории только по имени (значок и цвет по
+/// умолчанию), потом операции с `importHash` строки и источником
+/// «Выписка». Возвращает число записанных операций.
 @lazySingleton
 class ImportTableEntries {
-  ImportTableEntries(this._transactions, this._categories);
+  ImportTableEntries(this._store);
 
-  final TransactionsRepository _transactions;
-  final CategoriesRepository _categories;
+  final TableImportStore _store;
 
   /// Цвет новой категории — серый «Другое».
   static const int newCategoryColor = 0xFF607D8B;
 
-  Future<int> call(TableImportPreview preview) async {
-    final Map<int, int> created = <int, int>{};
-    for (final int i in preview.usedNewCategories) {
-      final NewTableCategory c = preview.plan.newCategories[i];
-      created[i] = await _categories.createCategory(
-        nameKk: c.name,
-        nameRu: c.name,
-        type: c.type,
-        iconCodePoint: Icons.category.codePoint,
-        colorValue: newCategoryColor,
-      );
-    }
-    final List<TableImportEntry> entries = preview.toImport;
-    for (final TableImportEntry e in entries) {
-      await _transactions.createTransaction(
-        accountId: e.accountId,
-        categoryId: e.categoryId ?? created[e.newCategory],
-        amountMinor: e.draft.amountMinor,
-        type: e.draft.type,
-        date: e.draft.date,
-        note: e.draft.note,
-        merchant: e.draft.merchant,
-        importHash: e.draft.importHash,
-        source: TransactionSource.import,
-        transferAccountId: e.transferAccountId,
-      );
-    }
-    return entries.length;
+  /// Временные номера категорий «по имени» — далеко от номеров категорий
+  /// со своего листа (`-1, -2…`).
+  static int _nameTempId(int index) => -1000000 - index;
+
+  Future<int> call(TableImportPreview preview) {
+    final List<NewTableCategory> named = preview.plan.newCategories;
+    return _store.save(
+      TableImportBatch(
+        accounts: preview.plannedAccounts,
+        categories: <PlannedCategory>[
+          ...preview.plannedCategories,
+          for (final int i in preview.usedNewCategories)
+            PlannedCategory(
+              tempId: _nameTempId(i),
+              nameKk: named[i].name,
+              nameRu: named[i].name,
+              type: named[i].type,
+              iconCodePoint: Icons.category.codePoint,
+              colorValue: newCategoryColor,
+            ),
+        ],
+        entries: <TableImportEntry>[
+          for (final TableImportEntry e in preview.toImport)
+            e.newCategory == null
+                ? e
+                : e.copyWith(categoryId: _nameTempId(e.newCategory!)),
+        ],
+      ),
+    );
   }
 }

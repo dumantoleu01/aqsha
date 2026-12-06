@@ -1,4 +1,7 @@
+import 'package:aqsha/features/data_transfer/domain/import_table.dart';
+import 'package:aqsha/features/data_transfer/domain/table_columns.dart';
 import 'package:aqsha/features/data_transfer/presentation/table_labels.dart';
+import 'package:aqsha/features/data_transfer/presentation/workbook_label_texts.dart';
 import 'package:aqsha/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,5 +27,22 @@ void main() {
       tableLabelsRu.headerRow,
       tableLabelsKk.headerRow,
     ]);
+  });
+
+  test('чип файла: чужой Excel — «Excel», чужой CSV — «CSV»', () {
+    final AppLocalizations ru = lookupAppLocalizations(const Locale('ru'));
+    expect(tablePresetLabel(ru, TablePreset.generic), 'CSV');
+    expect(
+      tablePresetLabel(ru, TablePreset.generic, format: TableFileFormat.xlsx),
+      'Excel',
+    );
+    expect(
+      tablePresetLabel(ru, TablePreset.aqsha, format: TableFileFormat.xlsx),
+      'Aqsha',
+    );
+  });
+
+  test('имя листа операций — на обоих языках', () {
+    expect(operationSheetNames(), <String>['Операции', 'Операциялар']);
   });
 }

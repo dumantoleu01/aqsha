@@ -5,6 +5,7 @@ import '../../../core/ui/date_labels.dart';
 import '../../../core/ui/enum_labels.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../transactions/presentation/widgets/search_filter_chips.dart';
+import '../domain/import_table.dart';
 import '../domain/table_columns.dart';
 import '../domain/table_export_labels.dart';
 import '../domain/table_export_period.dart';
@@ -62,11 +63,16 @@ String tableFieldLabel(AppLocalizations l, TableField f) => switch (f) {
   TableField.skip => l.csvSkipField,
 };
 
-/// Чип узнанного файла: «Aqsha», «Monefy», «CSV».
-String tablePresetLabel(AppLocalizations l, TablePreset p) => switch (p) {
+/// Чип узнанного файла: «Aqsha», «Monefy», «CSV» или «Excel».
+String tablePresetLabel(
+  AppLocalizations l,
+  TablePreset p, {
+  TableFileFormat format = TableFileFormat.csv,
+}) => switch (p) {
   TablePreset.aqsha => 'Aqsha',
   TablePreset.monefy => 'Monefy',
-  TablePreset.generic => l.csvPresetGeneric,
+  TablePreset.generic =>
+    format == TableFileFormat.xlsx ? 'Excel' : l.csvPresetGeneric,
 };
 
 /// «без даты: 1, уже есть в Aqsha: 3»; пропусков нет — `null`.

@@ -2,6 +2,7 @@ import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart';
 import 'package:aqsha/features/categories/data/categories_repository_impl.dart';
+import 'package:aqsha/features/data_transfer/data/drift_table_import_store.dart';
 import 'package:aqsha/features/data_transfer/domain/find_table_duplicates.dart';
 import 'package:aqsha/features/data_transfer/domain/import_table_entries.dart';
 import 'package:aqsha/features/data_transfer/domain/preview_table_import.dart';
@@ -11,7 +12,7 @@ import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 
 /// БД в памяти со стартовыми категориями и счетами «Kaspi Gold»,
-/// «Наличные», «Депозит» — для экспорта и импорта CSV.
+/// «Наличные», «Депозит» — для экспорта и импорта CSV и Excel.
 class TableTestEnv {
   TableTestEnv._(this.db);
 
@@ -26,8 +27,7 @@ class TableTestEnv {
     FindTableDuplicates(transactions),
   );
   late final ImportTableEntries import = ImportTableEntries(
-    transactions,
-    categories,
+    DriftTableImportStore(db),
   );
   late final int gold;
   late final int cash;

@@ -15,12 +15,15 @@ class FilePickerTableGateway implements TableFileGateway {
   @override
   Future<PickedTableFile?> pick() async {
     // На Android у CSV разные MIME-типы (text/csv, text/comma-separated-
-    // values…) и фильтр по расширению прячет часть файлов — берём любой.
+    // values…) и фильтр по расширению прячет часть файлов — берём любой;
+    // формат узнаётся по первым байтам (`readTableFile`).
     final bool android = defaultTargetPlatform == TargetPlatform.android;
     try {
       final FilePickerResult? picked = await FilePicker.pickFiles(
         type: android ? FileType.any : FileType.custom,
-        allowedExtensions: android ? null : const <String>['csv', 'txt'],
+        allowedExtensions: android
+            ? null
+            : const <String>['xlsx', 'csv', 'txt'],
         withData: true,
       );
       if (picked == null || picked.files.isEmpty) return null;

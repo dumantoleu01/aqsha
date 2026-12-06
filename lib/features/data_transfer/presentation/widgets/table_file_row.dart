@@ -4,15 +4,22 @@ import '../../../../core/theme/skin_context.dart';
 import '../../../../core/theme/skin_tokens.dart';
 import '../../../../core/ui/pill_label.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/import_table.dart';
 import '../../domain/table_columns.dart';
 import '../table_labels.dart';
 
 /// Плашка файла: значок, имя и чип узнанного формата («Monefy»).
 class TableFileRow extends StatelessWidget {
-  const TableFileRow({super.key, required this.fileName, required this.preset});
+  const TableFileRow({
+    super.key,
+    required this.fileName,
+    required this.preset,
+    this.format = TableFileFormat.csv,
+  });
 
   final String fileName;
   final TablePreset preset;
+  final TableFileFormat format;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +47,11 @@ class TableFileRow extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           PillLabel(
-            text: tablePresetLabel(AppLocalizations.of(context), preset),
+            text: tablePresetLabel(
+              AppLocalizations.of(context),
+              preset,
+              format: format,
+            ),
             background: skin.accentContainer,
             foreground: skin.onAccentContainer,
           ),

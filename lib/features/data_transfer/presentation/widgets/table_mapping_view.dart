@@ -30,7 +30,11 @@ class TableMappingView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       children: <Widget>[
-        TableFileRow(fileName: state.fileName, preset: state.preset),
+        TableFileRow(
+          fileName: state.fileName,
+          preset: state.preset,
+          format: state.table.format,
+        ),
         if (state.table.encoding == CsvTextEncoding.windows1251)
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),

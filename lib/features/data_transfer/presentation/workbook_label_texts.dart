@@ -73,6 +73,12 @@ WorkbookLabels workbookLabelsFor(String languageCode) => workbookLabels(
   languageCode == 'kk' ? 'kk' : 'ru',
 );
 
+/// Имя листа «Операции» на ru и kk — его импорт ищет в книге первым.
+List<String> operationSheetNames() => <String>[
+  for (final String code in <String>['ru', 'kk'])
+    workbookLabelsFor(code).sheets[WorkbookSheet.operations]!,
+];
+
 Map<PaymentColumn, String> _paymentHeaders(AppLocalizations l) =>
     <PaymentColumn, String>{
       PaymentColumn.name: l.xlsxName,

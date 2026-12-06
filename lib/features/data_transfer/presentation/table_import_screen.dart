@@ -12,7 +12,7 @@ import 'cubit/table_import_state.dart';
 import 'widgets/table_import_button.dart';
 import 'widgets/table_mapping_view.dart';
 
-/// «Импорт из CSV»: сразу открывает выбор файла, потом сопоставление
+/// «Импорт» Excel или CSV: сразу открывает выбор файла, потом сопоставление
 /// колонок, предпросмотр и «Импортировать N записей».
 class TableImportScreen extends StatelessWidget {
   const TableImportScreen({super.key});
@@ -71,6 +71,9 @@ class _Choose extends StatelessWidget {
     final String? error = switch (problem) {
       TableImportProblem.unreadable => l.csvImpUnreadable,
       TableImportProblem.noAccount => l.csvImpNoAccount,
+      TableImportProblem.legacyXls => l.impXlsLegacy,
+      TableImportProblem.encrypted => l.impXlsxEncrypted,
+      TableImportProblem.tooLarge => l.impXlsxTooLarge,
       null => null,
     };
     return ListView(

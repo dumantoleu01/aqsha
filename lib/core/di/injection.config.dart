@@ -89,6 +89,8 @@ import 'package:aqsha/features/dashboard/presentation/cubit/dashboard_cubit.dart
     as _i593;
 import 'package:aqsha/features/dashboard/presentation/cubit/month_overview_cubit.dart'
     as _i390;
+import 'package:aqsha/features/data_transfer/data/drift_table_import_store.dart'
+    as _i482;
 import 'package:aqsha/features/data_transfer/data/file_picker_table_gateway.dart'
     as _i384;
 import 'package:aqsha/features/data_transfer/domain/export_transactions_csv.dart'
@@ -103,6 +105,8 @@ import 'package:aqsha/features/data_transfer/domain/preview_table_import.dart'
     as _i401;
 import 'package:aqsha/features/data_transfer/domain/table_file_gateway.dart'
     as _i186;
+import 'package:aqsha/features/data_transfer/domain/table_import_store.dart'
+    as _i246;
 import 'package:aqsha/features/data_transfer/presentation/cubit/table_export_cubit.dart'
     as _i526;
 import 'package:aqsha/features/data_transfer/presentation/cubit/table_import_cubit.dart'
@@ -226,12 +230,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1041.CategoriesRepository>(
       () => _i1029.CategoriesRepositoryImpl(gh<_i633.AppDatabase>()),
     );
-    gh.lazySingleton<_i827.ImportTableEntries>(
-      () => _i827.ImportTableEntries(
-        gh<_i1058.TransactionsRepository>(),
-        gh<_i1041.CategoriesRepository>(),
-      ),
-    );
     gh.lazySingleton<_i494.AnalyticsRepository>(
       () => _i808.AnalyticsRepositoryImpl(gh<_i633.AppDatabase>()),
     );
@@ -246,6 +244,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i988.CategoryFormCubit>(
       () => _i988.CategoryFormCubit(gh<_i1041.CategoriesRepository>()),
+    );
+    gh.lazySingleton<_i246.TableImportStore>(
+      () => _i482.DriftTableImportStore(gh<_i633.AppDatabase>()),
     );
     gh.lazySingleton<_i553.CaptureInboxSource>(
       () => _i553.CaptureInboxSource(gh<_i733.CaptureDirectory>()),
@@ -382,6 +383,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i709.PaydaySettingsRepository>(),
         gh<_i1058.TransactionsRepository>(),
       ),
+    );
+    gh.lazySingleton<_i827.ImportTableEntries>(
+      () => _i827.ImportTableEntries(gh<_i246.TableImportStore>()),
     );
     gh.factory<_i165.PaymentFormCubit>(
       () => _i165.PaymentFormCubit(

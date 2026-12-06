@@ -14,6 +14,15 @@ enum TableImportProblem {
 
   /// Некуда записывать: нет ни одного счёта.
   noAccount,
+
+  /// Старый Excel (.xls) — пересохранить как .xlsx.
+  legacyXls,
+
+  /// Книга Excel с паролем.
+  encrypted,
+
+  /// Больше пределов чтения (20 МБ, 100 000 строк).
+  tooLarge,
 }
 
 @freezed

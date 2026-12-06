@@ -3,17 +3,20 @@ import 'package:injectable/injectable.dart';
 
 import '../../../accounts/domain/account.dart';
 import '../../../accounts/domain/accounts_repository.dart';
-import '../../domain/table_columns.dart';
-import '../../domain/table_file_gateway.dart';
-import '../../domain/table_import_preview.dart';
-import '../../domain/csv_table.dart';
+import '../../../../core/xlsx/xlsx_exception.dart';
 import '../../domain/import_table.dart';
 import '../../domain/import_table_entries.dart';
 import '../../domain/preview_table_import.dart';
+import '../../domain/table_columns.dart';
+import '../../domain/table_file_gateway.dart';
+import '../../domain/table_file_reader.dart';
+import '../../domain/table_import_preview.dart';
 import '../table_labels.dart';
+import '../workbook_label_texts.dart';
 import 'table_import_state.dart';
 
-/// Импорт CSV: файл → сопоставление колонок → предпросмотр → запись.
+/// Импорт Excel (.xlsx) или CSV: файл → сопоставление колонок →
+/// предпросмотр → запись.
 /// Предпросмотр пересчитывается при каждой смене поля или счёта;
 /// устаревшие ответы отбрасываются.
 @injectable
@@ -24,7 +27,11 @@ class TableImportCubit extends Cubit<TableImportState> {
     this._preview,
     this._import, {
     @ignoreParam List<List<String>>? aqshaHeaders,
+    @ignoreParam List<String>? operationSheets,
+    @ignoreParam XlsxDecode? decode,
   }) : _aqshaHeaders = aqshaHeaders ?? aqshaHeaderSets(),
+       _operationSheets = operationSheets ?? operationSheetNames(),
+       _decode = decode ?? decodeXlsxInIsolate,
        super(const TableImportState.choose());
 
   final TableFileGateway _files;
@@ -34,6 +41,10 @@ class TableImportCubit extends Cubit<TableImportState> {
 
   /// Заголовки своего экспорта (ru и kk) — пресет «Aqsha».
   final List<List<String>> _aqshaHeaders;
+
+  /// Имена листа «Операции» на ru и kk — его ищем в книге первым.
+  final List<String> _operationSheets;
+  final XlsxDecode _decode;
 
   /// Номер последнего запроса предпросмотра.
   int _generation = 0;
@@ -53,7 +64,21 @@ class TableImportCubit extends Cubit<TableImportState> {
       emit(const TableImportState.choose());
       return;
     }
-    final ImportTable? table = readCsvTable(file.bytes);
+    final TableFileContent? content;
+    try {
+      content = await readTableFile(
+        file.bytes,
+        operationSheets: _operationSheets,
+        decode: _decode,
+      );
+    } on XlsxException catch (e) {
+      if (!isClosed) {
+        emit(TableImportState.choose(problem: _problem(e.problem)));
+      }
+      return;
+    }
+    if (isClosed) return;
+    final ImportTable? table = content?.table;
     if (table == null || table.headers.length < 2) {
       emit(
         const TableImportState.choose(problem: TableImportProblem.unreadable),
@@ -139,4 +164,11 @@ class TableImportCubit extends Cubit<TableImportState> {
     if (current is! TableImportMapping) return;
     emit(current.copyWith(preview: preview));
   }
+
+  static TableImportProblem _problem(XlsxProblem p) => switch (p) {
+    XlsxProblem.notXlsx => TableImportProblem.unreadable,
+    XlsxProblem.legacyXls => TableImportProblem.legacyXls,
+    XlsxProblem.encrypted => TableImportProblem.encrypted,
+    XlsxProblem.tooLarge => TableImportProblem.tooLarge,
+  };
 }
