@@ -11,11 +11,15 @@ ThemeData buildSkinTheme(SkinTokens t) {
   final ThemeData base = ThemeData(
     colorScheme: scheme,
     brightness: t.brightness,
+    fontFamily: t.textFontFamily,
   );
   final TextTheme text = _textTheme(base.textTheme, t);
-  final RoundedRectangleBorder control = RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(t.controlRadius),
-  );
+  // Кнопки, сегменты и чипы; у «Қара» — «таблетки».
+  final OutlinedBorder control = t.pillControls
+      ? const StadiumBorder()
+      : RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(t.controlRadius),
+        );
   return base.copyWith(
     scaffoldBackgroundColor: t.bg,
     textTheme: text,

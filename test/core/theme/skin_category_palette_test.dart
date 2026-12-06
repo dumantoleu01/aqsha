@@ -122,11 +122,23 @@ void main() {
     }
   });
 
+  test('у всегда тёмных стилей светлая палитра — та же тёмная', () {
+    for (final AppSkin skin in <AppSkin>[AppSkin.qara, AppSkin.janaJyl]) {
+      expect(
+        SkinCategoryPalette.of(skin, Brightness.light),
+        SkinCategoryPalette.of(skin, Brightness.dark),
+      );
+    }
+  });
+
   test('в каждом новом стиле все цвета палитры перекрашены и различны', () {
     for (final AppSkin skin in <AppSkin>[
       AppSkin.tun,
       AppSkin.dala,
       AppSkin.pop,
+      AppSkin.qara,
+      AppSkin.janaJyl,
+      AppSkin.tauelsizdik,
     ]) {
       for (final Brightness b in Brightness.values) {
         final List<int> mapped = <int>[

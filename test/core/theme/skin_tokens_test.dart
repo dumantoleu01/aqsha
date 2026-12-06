@@ -114,6 +114,62 @@ void main() {
     });
   });
 
+  group('украшение и новые стили', () {
+    test('у прежних стилей украшение — цвет акцента', () {
+      for (final AppSkin skin in <AppSkin>[
+        AppSkin.tun,
+        AppSkin.dala,
+        AppSkin.pop,
+        AppSkin.classic,
+      ]) {
+        for (final Brightness b in Brightness.values) {
+          final SkinTokens t = SkinTokens.of(skin, b);
+          expect(t.ornament, t.accent, reason: '${skin.name}/${b.name}');
+        }
+      }
+    });
+
+    test('украшения: золото «Тәуелсіздік», красный шар «Жаңа жыл»', () {
+      expect(
+        SkinTokens.of(AppSkin.tauelsizdik, Brightness.light).ornament,
+        const Color(0xFFD9A300),
+      );
+      expect(
+        SkinTokens.of(AppSkin.tauelsizdik, Brightness.dark).ornament,
+        const Color(0xFFFFCB3D),
+      );
+      expect(
+        SkinTokens.of(AppSkin.janaJyl, Brightness.dark).ornament,
+        const Color(0xFFFF5A5F),
+      );
+    });
+
+    test('«Қара»: цифры Inter одинаковой ширины, чёрный текст на лайме', () {
+      final SkinTokens t = SkinTokens.of(AppSkin.qara, Brightness.light);
+      expect(t.brightness, Brightness.dark);
+      expect(t.onAccent, const Color(0xFF000000));
+      final TextStyle s = t.display(base);
+      expect(s.fontFamily, 'Inter');
+      expect(s.fontFeatures, contains(const FontFeature.tabularFigures()));
+      expect(t.textFontFamily, 'Inter');
+      expect(t.pillControls, isTrue);
+    });
+
+    test('«Жаңа жыл»: категории — круглые залитые «шары»', () {
+      final SkinTokens t = SkinTokens.of(AppSkin.janaJyl, Brightness.dark);
+      expect(t.iconRadius, isNull);
+      expect(t.tileRadius, isNull);
+      expect(t.solidTiles, isTrue);
+    });
+
+    test('lerp смешивает украшение', () {
+      final SkinTokens a = SkinTokens.of(AppSkin.tun, Brightness.dark);
+      final SkinTokens b = SkinTokens.of(AppSkin.janaJyl, Brightness.dark);
+      expect(a.lerp(b, 0.5).ornament, Color.lerp(a.ornament, b.ornament, 0.5));
+      expect(a.lerp(b, 0.75).pillControls, b.pillControls);
+    });
+  });
+
   test('lerp: цвета смешиваются, стиль переключается на середине', () {
     final SkinTokens a = SkinTokens.of(AppSkin.tun, Brightness.light);
     final SkinTokens b = SkinTokens.of(AppSkin.dala, Brightness.light);

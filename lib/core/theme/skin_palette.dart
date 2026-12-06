@@ -19,6 +19,7 @@ class SkinPalette {
     required this.income,
     required this.error,
     required this.shadow,
+    this.ornament,
   });
 
   final Color bg;
@@ -34,16 +35,81 @@ class SkinPalette {
   /// Тень карточки (в тёмной теме — прозрачная).
   final Color shadow;
 
+  /// Цвет украшений (орнамент, гирлянда, искры, лучи); `null` — акцент.
+  /// Только для украшений: на белом золото «Тәуелсіздік» даёт 2,3 : 1.
+  final Color? ornament;
+
   /// Палитра стиля [skin] для яркости [brightness]; у «Классики» — `null`.
+  /// У всегда тёмных стилей яркость не важна.
   static SkinPalette? of(AppSkin skin, Brightness brightness) {
-    final bool dark = brightness == Brightness.dark;
+    final bool dark = skin.brightnessFor(brightness) == Brightness.dark;
     return switch (skin) {
       AppSkin.tun => dark ? _tunDark : _tunLight,
       AppSkin.dala => dark ? _dalaDark : _dalaLight,
       AppSkin.pop => dark ? _popDark : _popLight,
+      AppSkin.qara => _qara,
+      AppSkin.janaJyl => _janaJyl,
+      AppSkin.tauelsizdik => dark ? _tauDark : _tauLight,
       AppSkin.classic => null,
     };
   }
+
+  // Этап 9: themes-mockups.html. Контраст по WCAG — в плане этапа.
+
+  static const SkinPalette _qara = SkinPalette(
+    bg: Color(0xFF000000),
+    surface: Color(0xFF141414),
+    surface2: Color(0xFF1F1F1F),
+    ink: Color(0xFFFFFFFF),
+    muted: Color(0xFF9A9A9A),
+    line: Color(0xFF262626),
+    accent: Color(0xFFC6F24E),
+    income: Color(0xFF3DDC84),
+    error: Color(0xFFFF6B7A),
+    shadow: Color(0x00000000),
+  );
+
+  static const SkinPalette _janaJyl = SkinPalette(
+    bg: Color(0xFF0A1424),
+    surface: Color(0xFF12213A),
+    surface2: Color(0xFF1A2E4E),
+    ink: Color(0xFFF3F7FF),
+    muted: Color(0xFF8FA2C0),
+    line: Color(0xFF1E3252),
+    accent: Color(0xFFFFC857),
+    income: Color(0xFF4ADE80),
+    error: Color(0xFFFF6B6B),
+    shadow: Color(0x00000000),
+    ornament: Color(0xFFFF5A5F),
+  );
+
+  static const SkinPalette _tauLight = SkinPalette(
+    bg: Color(0xFFEFF9FC),
+    surface: Color(0xFFFFFFFF),
+    surface2: Color(0xFFDDF1F6),
+    ink: Color(0xFF062A33),
+    muted: Color(0xFF4F6F78),
+    line: Color(0xFFD3E9EF),
+    accent: Color(0xFF00758B),
+    income: Color(0xFF147A4A),
+    error: Color(0xFFC8323F),
+    shadow: Color(0x1400465A),
+    ornament: Color(0xFFD9A300),
+  );
+
+  static const SkinPalette _tauDark = SkinPalette(
+    bg: Color(0xFF04212A),
+    surface: Color(0xFF0A2F3A),
+    surface2: Color(0xFF11404E),
+    ink: Color(0xFFEAF8FB),
+    muted: Color(0xFF8DB3BD),
+    line: Color(0xFF124652),
+    accent: Color(0xFF35C9E3),
+    income: Color(0xFF3DDC84),
+    error: Color(0xFFFF7A85),
+    shadow: Color(0x00000000),
+    ornament: Color(0xFFFFCB3D),
+  );
 
   static const SkinPalette _tunLight = SkinPalette(
     bg: Color(0xFFF4F7FC),

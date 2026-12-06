@@ -4,6 +4,7 @@ import '../ui/category_visuals.dart';
 import 'app_skin.dart';
 import 'skin_category_palette.dart';
 import 'skin_palette.dart';
+import 'skin_shapes.dart';
 import 'skin_tokens.dart';
 
 /// Зелёный seed «Классики» — ассоциация с деньгами.
@@ -14,78 +15,22 @@ const Color _classicIncome = Color(0xFF2E7D32);
 
 const Color _white = Color(0xFFFFFFFF);
 
-/// Формы и шрифты стиля (из макета: `r`, `icr`, `tiler`, `display`).
-typedef _Shape = ({
-  double card,
-  double? icon,
-  double? tile,
-  double control,
-  double elevation,
-  String? font,
-  List<String>? fallback,
-  bool headings,
-  bool solid,
-});
-
-const _Shape _tun = (
-  card: 18,
-  icon: 11,
-  tile: 14,
-  control: 14,
-  elevation: 1,
-  font: null,
-  fallback: null,
-  headings: false,
-  solid: false,
-);
-
-/// Антиква для крупных цифр и заголовков: Georgia есть на iOS, на Android
-/// её заменит системный serif.
-const _Shape _dala = (
-  card: 16,
-  icon: null,
-  tile: null,
-  control: 12,
-  elevation: 1,
-  font: 'Georgia',
-  fallback: <String>['serif'],
-  headings: true,
-  solid: false,
-);
-
-/// Округлые жирные цифры: Arial Rounded MT Bold есть на iOS; где его нет —
-/// системный шрифт.
-const _Shape _pop = (
-  card: 24,
-  icon: 14,
-  tile: 16,
-  control: 18,
-  elevation: 3,
-  font: 'Arial Rounded MT Bold',
-  fallback: <String>['sans-serif'],
-  headings: false,
-  solid: true,
-);
-
 /// Токены стиля [skin] для яркости [brightness] (см. `SkinTokens.of`).
 SkinTokens skinTokensOf(AppSkin skin, Brightness brightness) {
-  final SkinPalette? p = SkinPalette.of(skin, brightness);
+  final Brightness actual = skin.brightnessFor(brightness);
+  final SkinPalette? p = SkinPalette.of(skin, actual);
   if (p == null) {
     return classicSkinTokens(
-      ColorScheme.fromSeed(seedColor: classicSeedColor, brightness: brightness),
+      ColorScheme.fromSeed(seedColor: classicSeedColor, brightness: actual),
     );
   }
-  final bool dark = brightness == Brightness.dark;
-  final _Shape s = switch (skin) {
-    AppSkin.dala => _dala,
-    AppSkin.pop => _pop,
-    AppSkin.tun || AppSkin.classic => _tun,
-  };
+  final bool dark = actual == Brightness.dark;
+  final SkinShape s = skinShapeOf(skin);
   // На светлой — белый текст на акценте, на тёмной — фон экрана.
   final Color onBright = dark ? p.bg : _white;
   return SkinTokens(
     skin: skin,
-    brightness: brightness,
+    brightness: actual,
     bg: p.bg,
     surface: p.surface,
     surface2: p.surface2,
@@ -103,6 +48,7 @@ SkinTokens skinTokensOf(AppSkin skin, Brightness brightness) {
     onError: onBright,
     onCategory: onBright,
     shadow: p.shadow,
+    ornament: p.ornament ?? p.accent,
     cardRadius: s.card,
     iconRadius: s.icon,
     tileRadius: s.tile,
@@ -111,10 +57,12 @@ SkinTokens skinTokensOf(AppSkin skin, Brightness brightness) {
     displayFontFamily: s.font,
     displayFontFallback: s.fallback,
     displayForHeadings: s.headings,
+    textFontFamily: s.text,
     tabularFigures: true,
     solidTiles: s.solid,
+    pillControls: s.pill,
     categoryColors: <Color>[
-      for (final int c in SkinCategoryPalette.of(skin, brightness)) Color(c),
+      for (final int c in SkinCategoryPalette.of(skin, actual)) Color(c),
     ],
   );
 }
@@ -140,6 +88,7 @@ SkinTokens classicSkinTokens(ColorScheme scheme) {
     onError: scheme.onError,
     onCategory: _white,
     shadow: scheme.shadow.withValues(alpha: 0),
+    ornament: scheme.primary,
     cardRadius: 18,
     iconRadius: null,
     tileRadius: null,
@@ -148,8 +97,10 @@ SkinTokens classicSkinTokens(ColorScheme scheme) {
     displayFontFamily: null,
     displayFontFallback: null,
     displayForHeadings: false,
+    textFontFamily: null,
     tabularFigures: false,
     solidTiles: false,
+    pillControls: false,
     categoryColors: <Color>[
       for (final int c in CategoryVisuals.knownColors) Color(c),
     ],

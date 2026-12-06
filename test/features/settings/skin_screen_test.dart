@@ -1,3 +1,4 @@
+import 'package:aqsha/core/scene/live_effects_cubit.dart';
 import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/app_theme.dart';
 import 'package:aqsha/core/theme/skin_cubit.dart';
@@ -13,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   late SkinCubit skins;
   late ThemeCubit themes;
+  late LiveEffectsCubit effects;
 
   Future<void> init({String? themeMode}) async {
     SharedPreferences.setMockInitialValues(<String, Object>{
@@ -21,11 +23,13 @@ void main() {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     skins = SkinCubit(prefs);
     themes = ThemeCubit(prefs);
+    effects = LiveEffectsCubit(prefs);
   }
 
   tearDown(() async {
     await skins.close();
     await themes.close();
+    await effects.close();
   });
 
   /// Экран «Стиль» в приложении: тема — от стиля и от режима темы,
@@ -34,6 +38,7 @@ void main() {
     providers: <BlocProvider<dynamic>>[
       BlocProvider<SkinCubit>.value(value: skins),
       BlocProvider<ThemeCubit>.value(value: themes),
+      BlocProvider<LiveEffectsCubit>.value(value: effects),
     ],
     child: Builder(
       builder: (BuildContext context) {
@@ -54,7 +59,7 @@ void main() {
 
   /// Высокий экран: все карточки стилей видны без прокрутки.
   Future<void> pumpScreen(WidgetTester tester) async {
-    await tester.binding.setSurfaceSize(const Size(420, 1600));
+    await tester.binding.setSurfaceSize(const Size(420, 2200));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
@@ -67,18 +72,27 @@ void main() {
   Finder variant(AppSkin skin, Brightness b) =>
       find.byKey(ValueKey<String>('skin-variant-${skin.name}-${b.name}'));
 
-  testWidgets('у каждого из четырёх стилей — светлый и тёмный вариант', (
+  testWidgets('семь стилей: у пяти — светлый и тёмный, у двух — один', (
     WidgetTester tester,
   ) async {
     await init(themeMode: 'dark');
     await pumpScreen(tester);
 
-    for (final String name in <String>['Түн', 'Дала', 'Pop', 'Классика']) {
+    for (final String name in <String>[
+      'Түн',
+      'Дала',
+      'Pop',
+      'Қара',
+      'Классика',
+      'Жаңа жыл',
+      'Тәуелсіздік',
+    ]) {
       expect(find.text(name), findsOneWidget);
     }
     // Money.format ставит неразрывные пробелы.
-    expect(find.textContaining(RegExp(r'^186\s400\s₸$')), findsNWidgets(8));
-    expect(find.byKey(const ValueKey<String>('skin-dot')), findsNWidgets(32));
+    expect(find.textContaining(RegExp(r'^186\s400\s₸$')), findsNWidgets(12));
+    expect(find.byKey(const ValueKey<String>('skin-dot')), findsNWidgets(48));
+    expect(find.text('Только тёмная'), findsNWidgets(2));
 
     final Set<String> previews = tester
         .widgetList<Theme>(
@@ -92,8 +106,56 @@ void main() {
         .toSet();
     expect(previews, <String>{
       for (final AppSkin s in AppSkin.values)
-        for (final Brightness b in Brightness.values) '${s.name}-${b.name}',
+        for (final Brightness b in Brightness.values)
+          '${s.name}-${s.brightnessFor(b).name}',
     });
+  });
+
+  testWidgets('праздничные стили — отдельным разделом в конце', (
+    WidgetTester tester,
+  ) async {
+    await init();
+    await pumpScreen(tester);
+
+    final double festive = tester.getTopLeft(find.text('Праздничные')).dy;
+    expect(tester.getTopLeft(find.text('Классика')).dy, lessThan(festive));
+    expect(tester.getTopLeft(find.text('Жаңа жыл')).dy, greaterThan(festive));
+    expect(
+      tester.getTopLeft(find.text('Тәуелсіздік')).dy,
+      greaterThan(festive),
+    );
+  });
+
+  testWidgets('единственный вариант «Қара» выбирает стиль, тему не трогает', (
+    WidgetTester tester,
+  ) async {
+    await init(themeMode: 'light');
+    await pumpScreen(tester);
+
+    await tester.tap(variant(AppSkin.qara, Brightness.dark));
+    await tester.pumpAndSettle();
+
+    expect(skins.state, AppSkin.qara);
+    expect(themes.state, ThemeMode.light);
+    // Тема светлая, а «Қара» всё равно тёмный.
+    expect(appTokens(tester).brightness, Brightness.dark);
+    expect(
+      tester.getSemantics(variant(AppSkin.qara, Brightness.dark)),
+      containsSemantics(isSelected: true),
+    );
+  });
+
+  testWidgets('«Живые эффекты» выключаются на экране стиля', (
+    WidgetTester tester,
+  ) async {
+    await init();
+    await pumpScreen(tester);
+    expect(effects.state, isTrue);
+
+    await tester.tap(find.text('Живые эффекты'));
+    await tester.pumpAndSettle();
+
+    expect(effects.state, isFalse);
   });
 
   testWidgets('отмечены выбранный стиль и действующий вариант темы', (

@@ -26,6 +26,8 @@ import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/core/locale/locale_cubit.dart';
 import 'package:aqsha/core/router/app_router.dart';
 import 'package:aqsha/core/router/app_routes.dart';
+import 'package:aqsha/core/scene/live_effects_cubit.dart';
+import 'package:aqsha/core/scene/scene_layer.dart';
 import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/skin_cubit.dart';
 import 'package:aqsha/core/theme/theme_cubit.dart';
@@ -70,10 +72,15 @@ void main() {
 
   for (final AppSkin skin in AppSkin.values) {
     for (final Brightness brightness in Brightness.values) {
+      // «Қара» и «Жаңа жыл» — только тёмные: светлый кадр был бы копией.
+      if (skin.brightnessFor(brightness) != brightness) continue;
       final String dir = '${skin.name}-${brightness.name}';
       testWidgets('рендер $dir', (WidgetTester tester) async {
         _phone(tester);
         debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+        // Снег и искры — неподвижным кадром: без тикера кадр «досыпается».
+        SceneLayer.frozenForTests = true;
+        addTearDown(() => SceneLayer.frozenForTests = false);
         final SharedPreferences prefs = await _setUp(tester, skin, brightness);
         DateTime now = DateTime.now();
         final FakeDeviceAuthenticator auth = FakeDeviceAuthenticator();
@@ -88,6 +95,7 @@ void main() {
             themeCubit: ThemeCubit(prefs),
             skinCubit: SkinCubit(prefs),
             appLockCubit: lock,
+            liveEffectsCubit: LiveEffectsCubit(prefs),
           ),
         );
         debugDisableShadows = false;

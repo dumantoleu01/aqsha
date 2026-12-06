@@ -1,15 +1,16 @@
-import 'dart:ui' show lerpDouble;
-
 import 'package:flutter/material.dart';
 
 import '../ui/category_visuals.dart';
 import 'app_skin.dart';
 import 'skin_tokens_catalog.dart';
+import 'skin_tokens_lerp.dart';
 
-/// Токены стиля ([AppSkin] × яркость): цвета, формы, шрифт цифр и цвета
+export 'skin_tokens_styles.dart';
+
+/// Токены стиля ([AppSkin] × яркость): цвета, формы, шрифты и цвета
 /// категорий. Лежат в теме как `ThemeExtension`, поэтому при смене стиля
 /// или яркости плавно перетекают вместе с ней. Виджеты берут их через
-/// `context.skin`.
+/// `context.skin`; стили текста и формы значков — в `skin_tokens_styles`.
 @immutable
 class SkinTokens extends ThemeExtension<SkinTokens> {
   const SkinTokens({
@@ -31,6 +32,7 @@ class SkinTokens extends ThemeExtension<SkinTokens> {
     required this.onError,
     required this.onCategory,
     required this.shadow,
+    required this.ornament,
     required this.cardRadius,
     required this.iconRadius,
     required this.tileRadius,
@@ -39,16 +41,21 @@ class SkinTokens extends ThemeExtension<SkinTokens> {
     required this.displayFontFamily,
     required this.displayFontFallback,
     required this.displayForHeadings,
+    required this.textFontFamily,
     required this.tabularFigures,
     required this.solidTiles,
+    required this.pillControls,
     required this.categoryColors,
   });
 
-  /// Токены стиля [skin] для яркости [brightness].
+  /// Токены стиля [skin] для яркости [brightness] (у всегда тёмных стилей —
+  /// тёмные при любой).
   factory SkinTokens.of(AppSkin skin, Brightness brightness) =>
       skinTokensOf(skin, brightness);
 
   final AppSkin skin;
+
+  /// Яркость, в которой стиль на самом деле нарисован.
   final Brightness brightness;
 
   /// Фон экрана.
@@ -85,6 +92,9 @@ class SkinTokens extends ThemeExtension<SkinTokens> {
   /// Тень карточки (в тёмной теме — прозрачная).
   final Color shadow;
 
+  /// Украшения: орнамент, гирлянда, искры, лучи. Не для текста.
+  final Color ornament;
+
   final double cardRadius;
 
   /// Радиус значка категории размером 34; `null` — круг.
@@ -103,58 +113,20 @@ class SkinTokens extends ThemeExtension<SkinTokens> {
   final List<String>? displayFontFallback;
   final bool displayForHeadings;
 
+  /// Шрифт всего текста; `null` — системный.
+  final String? textFontFamily;
+
   /// Цифры одинаковой ширины в суммах.
   final bool tabularFigures;
 
   /// Плитки категорий залиты цветом (а не прозрачной подложкой).
   final bool solidTiles;
 
+  /// Кнопки и сегменты — «таблетки» (поля ввода — с радиусом стиля).
+  final bool pillControls;
+
   /// Палитра категорий, индекс в индекс с [CategoryVisuals.knownColors].
   final List<Color> categoryColors;
-
-  static const List<FontFeature> _figures = <FontFeature>[
-    FontFeature.tabularFigures(),
-    FontFeature.liningFigures(),
-  ];
-
-  /// Цвет категории из БД в этом стиле. `null` — [fallback] места вызова;
-  /// цвет вне палитры — как есть.
-  Color categoryColor(int? value, {required Color fallback}) {
-    if (value == null) return fallback;
-    final int index = CategoryVisuals.knownColors.indexOf(value);
-    return index < 0 ? Color(value) : categoryColors[index];
-  }
-
-  /// Сумма в списке: цифры одинаковой ширины.
-  TextStyle amount(TextStyle base) =>
-      tabularFigures ? base.copyWith(fontFeatures: _figures) : base;
-
-  /// Крупные цифры: шрифт стиля и цифры одинаковой ширины.
-  TextStyle display(TextStyle base) {
-    if (displayFontFamily == null) return amount(base);
-    return base.copyWith(
-      fontFamily: displayFontFamily,
-      fontFamilyFallback: displayFontFallback,
-      fontFeatures: _figures,
-    );
-  }
-
-  /// Заголовок: шрифт стиля, если стиль пишет им заголовки.
-  TextStyle heading(TextStyle base) => displayForHeadings
-      ? base.copyWith(
-          fontFamily: displayFontFamily,
-          fontFamilyFallback: displayFontFallback,
-        )
-      : base;
-
-  /// Форма значка категории размера [size]; `null` — круг.
-  BorderRadius? iconBorderRadius(double size) => _scaled(iconRadius, size / 34);
-
-  /// Форма плитки категории размера [size]; `null` — круг.
-  BorderRadius? tileBorderRadius(double size) => _scaled(tileRadius, size / 46);
-
-  static BorderRadius? _scaled(double? radius, double factor) =>
-      radius == null ? null : BorderRadius.circular(radius * factor);
 
   @override
   SkinTokens copyWith({
@@ -182,6 +154,7 @@ class SkinTokens extends ThemeExtension<SkinTokens> {
     onError: onError,
     onCategory: onCategory,
     shadow: shadow,
+    ornament: ornament,
     cardRadius: cardRadius,
     iconRadius: iconRadius,
     tileRadius: tileRadius,
@@ -190,52 +163,16 @@ class SkinTokens extends ThemeExtension<SkinTokens> {
     displayFontFamily: displayFontFamily,
     displayFontFallback: displayFontFallback,
     displayForHeadings: displayForHeadings,
+    textFontFamily: textFontFamily,
     tabularFigures: tabularFigures,
     solidTiles: solidTiles,
+    pillControls: pillControls,
     categoryColors: categoryColors,
   );
 
   /// Цвета и числа смешиваются; стиль, формы-круги и шрифты переключаются
   /// на середине перехода.
   @override
-  SkinTokens lerp(covariant ThemeExtension<SkinTokens>? other, double t) {
-    if (other is! SkinTokens) return this;
-    final SkinTokens to = t < 0.5 ? this : other;
-    Color c(Color a, Color b) => Color.lerp(a, b, t)!;
-    double d(double a, double b) => lerpDouble(a, b, t)!;
-    return SkinTokens(
-      skin: to.skin,
-      brightness: to.brightness,
-      bg: c(bg, other.bg),
-      surface: c(surface, other.surface),
-      surface2: c(surface2, other.surface2),
-      ink: c(ink, other.ink),
-      muted: c(muted, other.muted),
-      line: c(line, other.line),
-      accent: c(accent, other.accent),
-      onAccent: c(onAccent, other.onAccent),
-      accentContainer: c(accentContainer, other.accentContainer),
-      onAccentContainer: c(onAccentContainer, other.onAccentContainer),
-      income: c(income, other.income),
-      expense: c(expense, other.expense),
-      error: c(error, other.error),
-      onError: c(onError, other.onError),
-      onCategory: c(onCategory, other.onCategory),
-      shadow: c(shadow, other.shadow),
-      cardRadius: d(cardRadius, other.cardRadius),
-      iconRadius: to.iconRadius,
-      tileRadius: to.tileRadius,
-      controlRadius: d(controlRadius, other.controlRadius),
-      cardElevation: d(cardElevation, other.cardElevation),
-      displayFontFamily: to.displayFontFamily,
-      displayFontFallback: to.displayFontFallback,
-      displayForHeadings: to.displayForHeadings,
-      tabularFigures: to.tabularFigures,
-      solidTiles: to.solidTiles,
-      categoryColors: <Color>[
-        for (int i = 0; i < categoryColors.length; i++)
-          c(categoryColors[i], other.categoryColors[i]),
-      ],
-    );
-  }
+  SkinTokens lerp(covariant ThemeExtension<SkinTokens>? other, double t) =>
+      other is SkinTokens ? lerpSkinTokens(this, other, t) : this;
 }

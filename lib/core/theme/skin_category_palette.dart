@@ -16,11 +16,14 @@ abstract final class SkinCategoryPalette {
   /// продукты, транспорт, кафе, жильё, здоровье, одежда, развлечения, связь,
   /// образование, дети, подарки, другое, зарплата, подработка, подарок.
   static List<int> of(AppSkin skin, Brightness brightness) {
-    final bool dark = brightness == Brightness.dark;
+    final bool dark = skin.brightnessFor(brightness) == Brightness.dark;
     return switch (skin) {
       AppSkin.tun => dark ? _tunDark : _tunLight,
       AppSkin.dala => dark ? _dalaDark : _dalaLight,
       AppSkin.pop => dark ? _popDark : _popLight,
+      AppSkin.qara => _qara,
+      AppSkin.janaJyl => _janaJyl,
+      AppSkin.tauelsizdik => dark ? _tauDark : _tauLight,
       AppSkin.classic => CategoryVisuals.knownColors,
     };
   }
@@ -66,5 +69,33 @@ abstract final class SkinCategoryPalette {
     0xFF4ADE80, 0xFF60A5FA, 0xFFFFB347, 0xFFC084FC, 0xFFFB7185, //
     0xFFF472B6, 0xFFEF4444, 0xFF22D3EE, 0xFF2DD4BF, 0xFFA3E635, //
     0xFFFACC15, 0xFF94A3B8, 0xFF16A34A, 0xFF818CF8, 0xFFE879F9, //
+  ];
+
+  // Этап 9. ΔE76 ≥ 12 между любыми двумя, контраст с карточкой ≥ 3 : 1.
+
+  /// «Қара»: неон на чёрном, продукты — лаймовые.
+  static const List<int> _qara = <int>[
+    0xFF9BE15D, 0xFF5B9DFF, 0xFFFFB547, 0xFFB18CFF, 0xFFFF6B9A, //
+    0xFFE07CFF, 0xFFFF7A59, 0xFF4FD8F0, 0xFF2FC9A8, 0xFFD8E84E, //
+    0xFFF5C842, 0xFFA3A3A3, 0xFF3DDC84, 0xFF8F9BFF, 0xFFFF9ED8, //
+  ];
+
+  /// «Жаңа жыл»: ёлочные шары — красный, золото, зелёный, лёд.
+  static const List<int> _janaJyl = <int>[
+    0xFF4ADE80, 0xFF7CC4FF, 0xFFFFC857, 0xFFB79CFF, 0xFFFF5A5F, //
+    0xFFFF8FB1, 0xFFFF9F43, 0xFF5EE6F0, 0xFF2DD4BF, 0xFFC6F24E, //
+    0xFFE9A8FF, 0xFF9FB3D1, 0xFF38C172, 0xFF6A8CFF, 0xFFFF7AC6, //
+  ];
+
+  static const List<int> _tauLight = <int>[
+    0xFF1E9E5A, 0xFF2F6FD6, 0xFFC47400, 0xFF7B5CD6, 0xFFD63A6E, //
+    0xFFA14CD6, 0xFFD9483B, 0xFF0A9CC2, 0xFF0E9484, 0xFF5A9216, //
+    0xFFAE8900, 0xFF6E8790, 0xFF147A4A, 0xFF1D4FA8, 0xFF93307F, //
+  ];
+
+  static const List<int> _tauDark = <int>[
+    0xFF3DDC84, 0xFF6EA8FF, 0xFFFFB84D, 0xFFA992FF, 0xFFFF6F9C, //
+    0xFFD084FF, 0xFFFF7A66, 0xFF35C9E3, 0xFF3DD6C2, 0xFFA6E05A, //
+    0xFFFFCB3D, 0xFF8DA9B3, 0xFF20A862, 0xFF4F86E8, 0xFFF07ACB, //
   ];
 }

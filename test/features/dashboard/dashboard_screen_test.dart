@@ -30,6 +30,8 @@ import 'package:aqsha/features/transactions/domain/transactions_repository.dart'
 import 'package:aqsha/features/transactions/presentation/cubit/day_entries_cubit.dart';
 import 'package:aqsha/l10n/app_localizations.dart';
 import 'package:drift/native.dart';
+import 'package:aqsha/core/scene/scene_kind.dart';
+import 'package:aqsha/core/scene/scene_layer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -142,6 +144,20 @@ void main() {
       await unmount(tester);
     });
   }
+
+  testWidgets('сцена главной: снег у «Жаңа жыл», искры у «Тәуелсіздік»', (
+    WidgetTester tester,
+  ) async {
+    for (final (AppSkin skin, SceneKind kind) in <(AppSkin, SceneKind)>[
+      (AppSkin.janaJyl, SceneKind.snow),
+      (AppSkin.tauelsizdik, SceneKind.sparks),
+      (AppSkin.tun, SceneKind.none),
+    ]) {
+      await pumpDashboard(tester, skin);
+      expect(tester.widget<SceneLayer>(find.byType(SceneLayer)).kind, kind);
+      await unmount(tester);
+    }
+  });
 
   testWidgets('классика: без фирменного блока и без «+»', (
     WidgetTester tester,

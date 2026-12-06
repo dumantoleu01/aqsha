@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/skin_context.dart';
+import '../../../../core/theme/skin_tokens.dart';
 
 /// Чип категории в карточке оплаты. Подсказанная — с обводкой primary,
 /// выбранная — заливка secondaryContainer и лёгкое увеличение (150 мс).

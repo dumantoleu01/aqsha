@@ -25,7 +25,11 @@ class DashboardSignature extends StatelessWidget {
             MonthOverviewLoading() => const SizedBox.shrink(),
             MonthOverviewLoaded(:final MonthOverview overview) =>
               switch (skin) {
-                AppSkin.tun => TunPaceBlock(overview: overview),
+                // Новые стили получают свои блоки в фазах Т4–Т6.
+                AppSkin.tun ||
+                AppSkin.qara ||
+                AppSkin.janaJyl ||
+                AppSkin.tauelsizdik => TunPaceBlock(overview: overview),
                 AppSkin.dala => DalaMonthBlock(
                   overview: overview,
                   freeCard: const FreeUntilPaydayCard(),

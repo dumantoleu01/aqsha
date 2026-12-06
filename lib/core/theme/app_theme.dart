@@ -20,14 +20,17 @@ abstract final class AppTheme {
   /// Тёмная «Классика».
   static ThemeData get dark => of(AppSkin.classic, Brightness.dark);
 
-  /// Тема стиля [skin] для яркости [brightness].
-  static ThemeData of(AppSkin skin, Brightness brightness) =>
-      _cache.putIfAbsent(
-        (skin, brightness),
-        () => skin == AppSkin.classic
-            ? _buildClassic(brightness)
-            : buildSkinTheme(SkinTokens.of(skin, brightness)),
-      );
+  /// Тема стиля [skin] для яркости [brightness]. У всегда тёмных стилей —
+  /// одна и та же тёмная тема при любой [brightness].
+  static ThemeData of(AppSkin skin, Brightness brightness) {
+    final Brightness actual = skin.brightnessFor(brightness);
+    return _cache.putIfAbsent(
+      (skin, actual),
+      () => skin == AppSkin.classic
+          ? _buildClassic(actual)
+          : buildSkinTheme(SkinTokens.of(skin, actual)),
+    );
+  }
 
   /// «Классика» — вид до стилей, без изменений: светлая и тёмная с единым
   /// зелёным акцентом.
