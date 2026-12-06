@@ -7,7 +7,9 @@ import 'package:xml/xml_events.dart';
 
 /// Символы, запрещённые в XML 1.0: управляющие (кроме табуляции и
 /// переносов) и U+FFFE, U+FFFF.
-final RegExp _forbidden = RegExp('[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]');
+final RegExp _forbidden = RegExp(
+  '[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]',
+);
 
 /// Текст для содержимого элемента.
 String xmlText(String value) =>

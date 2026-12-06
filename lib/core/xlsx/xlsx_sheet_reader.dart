@@ -151,7 +151,9 @@ class _SheetState {
     final bool date = style < ctx.dateStyles.length && ctx.dateStyles[style];
     // 2 958 465 — 31.12.9999, последняя дата Excel.
     if (!date || n < 0 || n > 2958466) return XlsxNumber(n);
-    if (n < 1) {
+    // Время дня: Excel и LibreOffice пишут долю суток (0,5), Numbers —
+    // с датой 31.12.1899 (1,5). Дат до 1900 года в учёте не бывает.
+    if (n < 2) {
       final int seconds = (n * 86400).round() % 86400;
       return XlsxTime(seconds ~/ 3600, seconds ~/ 60 % 60, seconds % 60);
     }

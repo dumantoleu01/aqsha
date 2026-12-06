@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:aqsha/core/database/app_database.dart';
@@ -243,4 +244,37 @@ void main() {
     expect(same.lastPreviewNewAccounts, 0);
     expect(accountsView(await same.allAccounts()), before);
   });
+
+  for (final (String app, String file, String note)
+      in <(String, String, String)>[
+        ('Numbers', 'numbers_edited.xlsx', 'добавлено в Numbers'),
+        (
+          'Google Таблицы',
+          'google_sheets_edited.xlsx',
+          'добавлено в Google Таблицах',
+        ),
+      ]) {
+    test(
+      '$app: книга с добавленной строкой — записана одна, остальные дубли',
+      () async {
+        final Phone same = Phone(source.db);
+        await same.importFile(
+          File('test/fixtures/xlsx/$file').readAsBytesSync(),
+        );
+        expect(same.lastToImport, 1);
+        expect(same.lastPreviewNewAccounts, 0);
+        final TransactionListItem added = (await same.all()).singleWhere(
+          (TransactionListItem t) => t.note == note,
+        );
+        expect(
+          <int>[added.date.year, added.date.month, added.date.day],
+          <int>[2026, 12, 8],
+        );
+        expect(added.amountMinor, 320000);
+        expect(added.type, EntryType.expense);
+        expect(added.accountName, 'Kaspi Gold');
+        expect(added.categoryNameRu, 'Продукты');
+      },
+    );
+  }
 }

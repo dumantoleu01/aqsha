@@ -66,6 +66,26 @@ void main() {
       ]);
     });
 
+    test('Numbers: лист-сводка первым, время — «31.12.1899 12:00»', () {
+      final XlsxBook book = decodeXlsx(
+        File('test/fixtures/xlsx/numbers_edited.xlsx').readAsBytesSync(),
+      );
+      expect(book.sheets.first.name, isNot('Операции'));
+      final List<List<XlsxCell?>> ops = book.sheet('Операции')!.rows;
+      expect(ops[1].take(4), <XlsxCell?>[
+        XlsxDate(DateTime(2024, 5, 1)),
+        const XlsxTime(12, 0),
+        const XlsxText('Расход'),
+        const XlsxNumber(-200),
+      ]);
+      expect(ops.last[8], const XlsxText('добавлено в Numbers'));
+      expect(
+        book.sheet('_aqsha')!.hidden,
+        isFalse,
+        reason: 'Numbers не прячет',
+      );
+    });
+
     test('пакет excel: формула без посчитанного значения — пусто', () {
       final XlsxBook book = decodeXlsx(
         File('test/fixtures/xlsx/excel_package.xlsx').readAsBytesSync(),
