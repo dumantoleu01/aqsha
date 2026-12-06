@@ -165,7 +165,7 @@
   "snowShakeHint": "Қарды қағу үшін басыңыз",
   "qaraPacePercent": "қарқынға {percent}",
   "garlandLabel": "Ай күндерінің гирляндасы: өткен күндер жанады, қызылы — күндік қарқыннан көп жұмсалған күндер",
-  "badge35": "35 жыл",
+  "independenceYears": "{years} жыл",
   "personOfDay": "Күн тұлғасы",
   "personBanknote": "{amount} · 1993 жылғы банкнот",
   "personPrev": "Алдыңғы тұлға",

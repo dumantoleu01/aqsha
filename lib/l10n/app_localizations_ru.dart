@@ -513,7 +513,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Гирлянда дней месяца: горят прошедшие дни, красные — траты выше темпа дня';
 
   @override
-  String get badge35 => '35 жыл';
+  String independenceYears(int years) {
+    return '$years жыл';
+  }
 
   @override
   String get personOfDay => 'Личность дня';

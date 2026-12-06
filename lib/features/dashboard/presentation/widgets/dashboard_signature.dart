@@ -8,6 +8,7 @@ import '../cubit/month_overview_cubit.dart';
 import '../cubit/month_overview_state.dart';
 import 'dala_month_block.dart';
 import 'pop_today_block.dart';
+import 'tauelsizdik_block.dart';
 import 'tun_pace_block.dart';
 
 /// Верх дашборда — фирменный блок стиля [skin] на сводке месяца. У
@@ -26,10 +27,9 @@ class DashboardSignature extends StatelessWidget {
             MonthOverviewLoaded(:final MonthOverview overview) =>
               switch (skin) {
                 AppSkin.tun => TunPaceBlock(overview: overview),
-                // Новые стили получают свои блоки в фазах Т4–Т6.
-                AppSkin.qara ||
-                AppSkin.janaJyl ||
-                AppSkin.tauelsizdik => TunPaceBlock(
+                AppSkin.tauelsizdik => TauelsizdikBlock(overview: overview),
+                // «Қара» и «Жаңа жыл» получают свои блоки в Т5–Т6.
+                AppSkin.qara || AppSkin.janaJyl => TunPaceBlock(
                   overview: overview,
                   live: skin.isLive,
                 ),

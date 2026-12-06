@@ -16,6 +16,7 @@ import 'package:aqsha/features/dashboard/presentation/cubit/month_overview_cubit
 import 'package:aqsha/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/dala_month_block.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/pop_today_block.dart';
+import 'package:aqsha/features/dashboard/presentation/widgets/tauelsizdik_block.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/spend_calendar.dart';
 import 'package:aqsha/features/dashboard/presentation/widgets/tun_pace_block.dart';
 import 'package:aqsha/features/payments/data/payday_settings_repository_impl.dart';
@@ -127,6 +128,7 @@ void main() {
     AppSkin.tun: TunPaceBlock,
     AppSkin.dala: DalaMonthBlock,
     AppSkin.pop: PopTodayBlock,
+    AppSkin.tauelsizdik: TauelsizdikBlock,
   };
 
   for (final MapEntry<AppSkin, Type> e in blocks.entries) {

@@ -7,7 +7,8 @@ import '../theme/skin_tokens.dart';
 
 /// Большая «+» по центру нижней панели: новая операция с любого экрана.
 /// Цвет — акцент стиля, вокруг — кольцо цвета фона (как вырез в панели).
-/// У «Pop» — скруглённый квадрат, у остальных — круг.
+/// У «Pop» — скруглённый квадрат, у остальных — круг; у «Тәуелсіздік»
+/// кольцо обведено золотом украшения.
 class AddEntryButton extends StatelessWidget {
   const AddEntryButton({super.key, required this.onPressed});
 
@@ -24,7 +25,14 @@ class AddEntryButton extends StatelessWidget {
       label: AppLocalizations.of(context).txNew,
       excludeSemantics: true,
       child: DecoratedBox(
-        decoration: ShapeDecoration(shape: _shape(skin, _ring), color: skin.bg),
+        decoration: ShapeDecoration(
+          shape: _shape(skin, _ring),
+          color: skin.bg,
+          shadows: <BoxShadow>[
+            if (skin.skin == AppSkin.tauelsizdik)
+              BoxShadow(color: skin.ornament, spreadRadius: 1.5),
+          ],
+        ),
         child: Padding(
           padding: const EdgeInsets.all(_ring),
           child: DecoratedBox(

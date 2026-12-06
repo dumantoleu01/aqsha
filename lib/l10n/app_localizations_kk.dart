@@ -512,7 +512,9 @@ class AppLocalizationsKk extends AppLocalizations {
       'Ай күндерінің гирляндасы: өткен күндер жанады, қызылы — күндік қарқыннан көп жұмсалған күндер';
 
   @override
-  String get badge35 => '35 жыл';
+  String independenceYears(int years) {
+    return '$years жыл';
+  }
 
   @override
   String get personOfDay => 'Күн тұлғасы';

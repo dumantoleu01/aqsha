@@ -1022,11 +1022,11 @@ abstract class AppLocalizations {
   /// **'Гирлянда дней месяца: горят прошедшие дни, красные — траты выше темпа дня'**
   String get garlandLabel;
 
-  /// No description provided for @badge35.
+  /// Сколько лет Независимости: «35 жыл»
   ///
   /// In ru, this message translates to:
-  /// **'35 жыл'**
-  String get badge35;
+  /// **'{years} жыл'**
+  String independenceYears(int years);
 
   /// No description provided for @personOfDay.
   ///
