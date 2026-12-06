@@ -25,7 +25,7 @@ String buildTransactionsCsv(
 /// Ячейка → текст CSV.
 String _text(XlsxCell? cell) => switch (cell) {
   null => '',
-  XlsxText(:final String value) => value,
+  XlsxText(:final String value) => csvSafeText(value),
   XlsxDate(:final DateTime value) =>
     '${_two(value.day)}.${_two(value.month)}.${value.year}',
   XlsxTime(:final int hour, :final int minute) =>
@@ -33,6 +33,20 @@ String _text(XlsxCell? cell) => switch (cell) {
   XlsxNumber(:final num value) => csvAmount((value * 100).round()),
   XlsxBool(:final bool value) => value ? '1' : '0',
 };
+
+/// Текст, который Excel принял бы за формулу (`=`, `+`, `-`, `@` в
+/// начале), — с апострофом: так его покажут как текст, а не выполнят.
+/// Импорт апостроф снимает (`unguardCsvText`).
+String csvSafeText(String value) =>
+    _formulaStart.hasMatch(value) ? "'$value" : value;
+
+/// Обратно к [csvSafeText]: `'=1+1` → `=1+1`.
+String unguardCsvText(String value) =>
+    value.startsWith("'") && _formulaStart.hasMatch(value.substring(1))
+    ? value.substring(1)
+    : value;
+
+final RegExp _formulaStart = RegExp(r'^[=+\-@]');
 
 /// Тиыны → «-2500,50»: без разделителей тысяч (Excel узнаёт число),
 /// запятая и два знака.

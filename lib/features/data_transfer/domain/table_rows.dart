@@ -1,5 +1,6 @@
 import '../../../core/enums.dart';
 import 'cell_parsers.dart';
+import 'csv_export.dart';
 import 'table_columns.dart';
 import 'table_entry_draft.dart';
 
@@ -25,7 +26,7 @@ TableRowsReading readTableRows(
   String? cell(List<String> row, TableField field) {
     final int i = fields.indexOf(field);
     if (i < 0 || i >= row.length) return null;
-    final String value = row[i].trim();
+    final String value = unguardCsvText(row[i].trim());
     return value.isEmpty ? null : value;
   }
 

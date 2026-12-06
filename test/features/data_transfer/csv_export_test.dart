@@ -50,6 +50,25 @@ void main() {
       );
     });
 
+    test('текст, похожий на формулу, — с апострофом; сумма — нет', () {
+      final String csv = buildTransactionsCsv(<TransactionListItem>[
+        TransactionListItem(
+          id: 1,
+          amountMinor: 70000,
+          type: EntryType.expense,
+          date: DateTime(2026, 12, 1, 8),
+          accountName: '@Наличные',
+          note: '=1+1',
+          merchant: '+77011234567',
+        ),
+      ], tableLabelsRu);
+      expect(
+        csv.split('\r\n')[1],
+        "01.12.2026;08:00;Расход;-700,00;KZT;'@Наличные;;;'=1+1;'+77011234567;"
+        'Вручную',
+      );
+    });
+
     test('категории — на языке интерфейса', () {
       final String csv = buildTransactionsCsv(<TransactionListItem>[
         TransactionListItem(

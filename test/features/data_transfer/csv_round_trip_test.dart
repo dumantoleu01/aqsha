@@ -62,6 +62,9 @@ void main() {
       amountMinor: 70000,
       type: EntryType.expense,
       date: DateTime(2026, 12, 1, 8),
+      // Похоже на формулу: в CSV уходит с апострофом, обратно — без.
+      note: '=1+1',
+      merchant: '-скидка',
     );
   });
   tearDown(() => source.db.close());
