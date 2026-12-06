@@ -26,8 +26,12 @@ struct RecordPaymentIntent: AppIntent {
       amount: amount, currency: currency, merchant: merchant, card: card,
       app: nil, title: nil, subtitle: nil, body: nil,
       categoryId: nil, remember: true, decidedBy: nil)
+    // Заголовок окошка — «Оплата Apple Pay» (пока не написали заметку),
+    // магазин и карта — строкой ниже.
+    let text = CaptureText(lang: CaptureStore.loadSnapshot()?.lang)
+    let subtitle = [merchant.nonBlank, card.nonBlank].compactMap { $0 }.joined(separator: " · ")
     let payment = CaptureFlow.Payment(
-      record: record, title: merchant ?? card ?? "Apple Pay", subtitle: card ?? "",
+      record: record, title: text.applePay, subtitle: subtitle,
       amount: amount, key: MerchantKey.normalize(merchant), keyIsText: false)
     return try await CaptureFlow.run(self, payment)
   }
@@ -66,75 +70,6 @@ struct RecordNotificationIntent: AppIntent {
       amount: amount, key: MerchantKey.normalize(text), keyIsText: true)
     return try await CaptureFlow.run(self, payment)
   }
-}
-
-/// Нажатие на категорию в окошке.
-@available(iOS 26.0, *)
-struct ChooseCategoryIntent: AppIntent {
-  static let title: LocalizedStringResource = "Выбрать категорию"
-  static let isDiscoverable = false
-  static let supportedModes: IntentModes = .background
-
-  @Parameter(title: "Оплата") var paymentId: String
-  @Parameter(title: "Категория") var categoryId: Int
-
-  init() {}
-
-  init(paymentId: String, categoryId: Int) {
-    self.paymentId = paymentId
-    self.categoryId = categoryId
-  }
-
-  func perform() async throws -> some IntentResult {
-    guard var pending = PendingPayments.load(paymentId),
-          pending.chosenId == nil || pending.editing == true else {
-      return .result()
-    }
-    pending.record.categoryId = categoryId
-    pending.record.decidedBy = "user"
-    // Сменили категорию в знакомом месте — только эта оплата, правило не трогаем.
-    pending.record.remember = pending.ruleMatched != true
-    try CaptureStore.write(pending.record)
-    pending.chosenId = categoryId
-    pending.editing = false
-    PendingPayments.save(pending)
-    CategoryPickerSnippet.reload()
-    return .result()
-  }
-}
-
-/// «Другая категория» в окошке «Записано» — снова показать выбор.
-@available(iOS 26.0, *)
-struct EditCategoryIntent: AppIntent {
-  static let title: LocalizedStringResource = "Другая категория"
-  static let isDiscoverable = false
-  static let supportedModes: IntentModes = .background
-
-  @Parameter(title: "Оплата") var paymentId: String
-
-  init() {}
-
-  init(paymentId: String) {
-    self.paymentId = paymentId
-  }
-
-  func perform() async throws -> some IntentResult {
-    guard var pending = PendingPayments.load(paymentId) else { return .result() }
-    pending.editing = true
-    PendingPayments.save(pending)
-    CategoryPickerSnippet.reload()
-    return .result()
-  }
-}
-
-/// «Ещё…» — открыть Aqsha, там черновик и полный список категорий.
-@available(iOS 26.0, *)
-struct OpenAqshaIntent: AppIntent {
-  static let title: LocalizedStringResource = "Открыть Aqsha"
-  static let isDiscoverable = false
-  static let supportedModes: IntentModes = .foreground
-
-  func perform() async throws -> some IntentResult { .result() }
 }
 
 /// Сумма расхода из текста пуша: «… 3 500 ₸», «1 250,50 тг».

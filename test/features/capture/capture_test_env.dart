@@ -68,6 +68,7 @@ CapturedPayment walletPayment({
   int? categoryId,
   bool remember = false,
   CaptureDecider? decidedBy,
+  String? note,
 }) => CapturedPayment(
   id: id,
   kind: CaptureKind.wallet,
@@ -78,4 +79,5 @@ CapturedPayment walletPayment({
   categoryId: categoryId,
   remember: remember,
   decidedBy: decidedBy,
+  note: note,
 );

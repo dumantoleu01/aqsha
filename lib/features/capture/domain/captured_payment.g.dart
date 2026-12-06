@@ -26,6 +26,7 @@ _CapturedPayment _$CapturedPaymentFromJson(Map<String, dynamic> json) =>
         json['decidedBy'],
         unknownValue: JsonKey.nullForUndefinedEnumValue,
       ),
+      note: json['note'] as String?,
     );
 
 Map<String, dynamic> _$CapturedPaymentToJson(_CapturedPayment instance) =>
@@ -44,6 +45,7 @@ Map<String, dynamic> _$CapturedPaymentToJson(_CapturedPayment instance) =>
       'categoryId': instance.categoryId,
       'remember': instance.remember,
       'decidedBy': _$CaptureDeciderEnumMap[instance.decidedBy],
+      'note': instance.note,
     };
 
 const _$CaptureKindEnumMap = {

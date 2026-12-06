@@ -10,8 +10,10 @@
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		1A77F4D2D4BBD06862E3DFE9 /* CaptureIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE08391C34DFBCDF574D1280 /* CaptureIntents.swift */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
+		33B4E9784E5DF2A0024DD9D4 /* CategoryPickerParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A604EB6F9C039F1778D059C7 /* CategoryPickerParts.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		5321830FBDBDDEDF2709918F /* CategoryPickerSnippet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 548D5AE39500E1AFD317BE2B /* CategoryPickerSnippet.swift */; };
+		63211D132CFB85A0131B607B /* PickerIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29DD045E87375F2A726BC948 /* PickerIntents.swift */; };
 		64CA4154C17E8E7B04151180 /* CaptureFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A80533F001D1C2F1CDE7541 /* CaptureFlow.swift */; };
 		745370D65907EC7303A9C171 /* PendingPayments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C6B8172B8FB7F0BF84BCA89 /* PendingPayments.swift */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
@@ -51,6 +53,7 @@
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
 		1F3504B9CB564983A812A8B5 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
+		29DD045E87375F2A726BC948 /* PickerIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PickerIntents.swift; sourceTree = "<group>"; };
 		30138154CAF9AAC7010AC973 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -72,6 +75,7 @@
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9C6B8172B8FB7F0BF84BCA89 /* PendingPayments.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PendingPayments.swift; sourceTree = "<group>"; };
+		A604EB6F9C039F1778D059C7 /* CategoryPickerParts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CategoryPickerParts.swift; sourceTree = "<group>"; };
 		AE08391C34DFBCDF574D1280 /* CaptureIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaptureIntents.swift; sourceTree = "<group>"; };
 		D0D279D6F75783689AFC7AAC /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		FB36DD4FA45DDC04690E483D /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
@@ -161,6 +165,8 @@
 				81C3209625B92CAC04FFDF3A /* CaptureStore.swift */,
 				548D5AE39500E1AFD317BE2B /* CategoryPickerSnippet.swift */,
 				9C6B8172B8FB7F0BF84BCA89 /* PendingPayments.swift */,
+				29DD045E87375F2A726BC948 /* PickerIntents.swift */,
+				A604EB6F9C039F1778D059C7 /* CategoryPickerParts.swift */,
 			);
 			name = Capture;
 			path = Capture;
@@ -408,6 +414,8 @@
 				7DC4951998C91F2652FC264F /* CaptureStore.swift in Sources */,
 				5321830FBDBDDEDF2709918F /* CategoryPickerSnippet.swift in Sources */,
 				745370D65907EC7303A9C171 /* PendingPayments.swift in Sources */,
+				63211D132CFB85A0131B607B /* PickerIntents.swift in Sources */,
+				33B4E9784E5DF2A0024DD9D4 /* CategoryPickerParts.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

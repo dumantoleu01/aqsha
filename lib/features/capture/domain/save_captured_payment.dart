@@ -25,6 +25,10 @@ enum CaptureOutcome {
   /// Пользователь выбрал в окошке другую категорию для уже записанной оплаты.
   recategorized,
 
+  /// Пользователь подписал в окошке уже записанную оплату — изменилась только
+  /// заметка.
+  noteUpdated,
+
   /// Уже записано (тот же `id` или та же покупка от другого триггера).
   duplicate,
 
@@ -96,7 +100,7 @@ class SaveCapturedPayment {
       merchant: merchant,
       note: noAmount
           ? missingAmountNote
-          : (isWallet ? null : entry.description),
+          : (_filled(payment.note) ?? (isWallet ? null : entry.description)),
       importHash: hashOf(payment),
       status: confirmed ? TransactionStatus.confirmed : TransactionStatus.draft,
       source: isWallet
@@ -110,14 +114,32 @@ class SaveCapturedPayment {
   /// Хэш автозаписи в `importHash`: по нему ловится повтор того же `id`.
   static String hashOf(CapturedPayment payment) => 'cap:${payment.id}';
 
-  /// Повтор `id`: пришла категория для черновика → подтверждаем; для уже
-  /// подтверждённой записи меняем категорию, только если её выбрал пользователь
-  /// («Другая категория» в окошке).
+  /// Повтор `id`: заметка из окошка и/или категория. Категорию черновика
+  /// подтверждаем; у подтверждённой записи меняем, только если её выбрал
+  /// пользователь («Другая категория» в окошке).
   Future<CaptureOutcome> _repeat(
     Transaction existing,
     CapturedPayment p,
   ) async {
     if (existing.amountMinor <= 0) return CaptureOutcome.duplicate;
+    final bool noted = await _applyNote(existing, p);
+    final CaptureOutcome category = await _applyCategory(existing, p);
+    if (category != CaptureOutcome.duplicate || !noted) return category;
+    return CaptureOutcome.noteUpdated;
+  }
+
+  /// Новая заметка из окошка → в операцию. `true`, если что-то изменилось.
+  Future<bool> _applyNote(Transaction existing, CapturedPayment p) async {
+    final String? note = _filled(p.note);
+    if (note == null || note == existing.note) return false;
+    await _transactions.updateTransaction(existing.copyWith(note: note));
+    return true;
+  }
+
+  Future<CaptureOutcome> _applyCategory(
+    Transaction existing,
+    CapturedPayment p,
+  ) async {
     final bool isDraft = existing.status == TransactionStatus.draft;
     if (!isDraft && p.decidedBy != CaptureDecider.user) {
       return CaptureOutcome.duplicate;

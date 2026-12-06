@@ -16,6 +16,8 @@ struct InboxRecord: Codable {
   var categoryId: Int?
   var remember: Bool
   var decidedBy: String?
+  /// Заметка, которую написали в окошке («бензин»).
+  var note: String?
 }
 
 /// Снимок категорий и правил, который пишет Flutter.
@@ -112,6 +114,22 @@ enum CaptureStore {
 
   static func nowISO() -> String {
     ISO8601DateFormatter().string(from: Date())
+  }
+
+  /// Последняя ошибка окошка — для разбора на телефоне (`capture_last_error.txt`).
+  static func logError(_ place: String, _ error: Error) {
+    let line = "\(nowISO()) \(place): \(error)\n"
+    let url = baseURL.appendingPathComponent("capture_last_error.txt")
+    try? line.write(to: url, atomically: true, encoding: .utf8)
+  }
+}
+
+extension Optional where Wrapped == String {
+  /// Строка без пробелов по краям; пустая → nil.
+  var nonBlank: String? {
+    guard let trimmed = self?.trimmingCharacters(in: .whitespacesAndNewlines),
+          !trimmed.isEmpty else { return nil }
+    return trimmed
   }
 }
 

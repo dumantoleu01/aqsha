@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CapturedPayment {
 
- String get id; CaptureKind get kind; DateTime get createdAt; double? get amount; String? get currency; String? get merchant; String? get card; String? get app; String? get title; String? get subtitle; String? get body; int? get categoryId; bool get remember;@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) CaptureDecider? get decidedBy;
+ String get id; CaptureKind get kind; DateTime get createdAt; double? get amount; String? get currency; String? get merchant; String? get card; String? get app; String? get title; String? get subtitle; String? get body; int? get categoryId; bool get remember;@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) CaptureDecider? get decidedBy;/// Заметка, которую пользователь написал в окошке («бензин»).
+ String? get note;
 /// Create a copy of CapturedPayment
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,16 @@ $CapturedPaymentCopyWith<CapturedPayment> get copyWith => _$CapturedPaymentCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CapturedPayment&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.merchant, merchant) || other.merchant == merchant)&&(identical(other.card, card) || other.card == card)&&(identical(other.app, app) || other.app == app)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.body, body) || other.body == body)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.remember, remember) || other.remember == remember)&&(identical(other.decidedBy, decidedBy) || other.decidedBy == decidedBy));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CapturedPayment&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.merchant, merchant) || other.merchant == merchant)&&(identical(other.card, card) || other.card == card)&&(identical(other.app, app) || other.app == app)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.body, body) || other.body == body)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.remember, remember) || other.remember == remember)&&(identical(other.decidedBy, decidedBy) || other.decidedBy == decidedBy)&&(identical(other.note, note) || other.note == note));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,kind,createdAt,amount,currency,merchant,card,app,title,subtitle,body,categoryId,remember,decidedBy);
+int get hashCode => Object.hash(runtimeType,id,kind,createdAt,amount,currency,merchant,card,app,title,subtitle,body,categoryId,remember,decidedBy,note);
 
 @override
 String toString() {
-  return 'CapturedPayment(id: $id, kind: $kind, createdAt: $createdAt, amount: $amount, currency: $currency, merchant: $merchant, card: $card, app: $app, title: $title, subtitle: $subtitle, body: $body, categoryId: $categoryId, remember: $remember, decidedBy: $decidedBy)';
+  return 'CapturedPayment(id: $id, kind: $kind, createdAt: $createdAt, amount: $amount, currency: $currency, merchant: $merchant, card: $card, app: $app, title: $title, subtitle: $subtitle, body: $body, categoryId: $categoryId, remember: $remember, decidedBy: $decidedBy, note: $note)';
 }
 
 
@@ -48,7 +49,7 @@ abstract mixin class $CapturedPaymentCopyWith<$Res>  {
   factory $CapturedPaymentCopyWith(CapturedPayment value, $Res Function(CapturedPayment) _then) = _$CapturedPaymentCopyWithImpl;
 @useResult
 $Res call({
- String id, CaptureKind kind, DateTime createdAt, double? amount, String? currency, String? merchant, String? card, String? app, String? title, String? subtitle, String? body, int? categoryId, bool remember,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) CaptureDecider? decidedBy
+ String id, CaptureKind kind, DateTime createdAt, double? amount, String? currency, String? merchant, String? card, String? app, String? title, String? subtitle, String? body, int? categoryId, bool remember,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) CaptureDecider? decidedBy, String? note
 });
 
 
@@ -65,7 +66,7 @@ class _$CapturedPaymentCopyWithImpl<$Res>
 
 /// Create a copy of CapturedPayment
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? createdAt = null,Object? amount = freezed,Object? currency = freezed,Object? merchant = freezed,Object? card = freezed,Object? app = freezed,Object? title = freezed,Object? subtitle = freezed,Object? body = freezed,Object? categoryId = freezed,Object? remember = null,Object? decidedBy = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? createdAt = null,Object? amount = freezed,Object? currency = freezed,Object? merchant = freezed,Object? card = freezed,Object? app = freezed,Object? title = freezed,Object? subtitle = freezed,Object? body = freezed,Object? categoryId = freezed,Object? remember = null,Object? decidedBy = freezed,Object? note = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -81,7 +82,8 @@ as String?,body: freezed == body ? _self.body : body // ignore: cast_nullable_to
 as String?,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as int?,remember: null == remember ? _self.remember : remember // ignore: cast_nullable_to_non_nullable
 as bool,decidedBy: freezed == decidedBy ? _self.decidedBy : decidedBy // ignore: cast_nullable_to_non_nullable
-as CaptureDecider?,
+as CaptureDecider?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -166,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  CaptureKind kind,  DateTime createdAt,  double? amount,  String? currency,  String? merchant,  String? card,  String? app,  String? title,  String? subtitle,  String? body,  int? categoryId,  bool remember, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  CaptureDecider? decidedBy)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  CaptureKind kind,  DateTime createdAt,  double? amount,  String? currency,  String? merchant,  String? card,  String? app,  String? title,  String? subtitle,  String? body,  int? categoryId,  bool remember, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  CaptureDecider? decidedBy,  String? note)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CapturedPayment() when $default != null:
-return $default(_that.id,_that.kind,_that.createdAt,_that.amount,_that.currency,_that.merchant,_that.card,_that.app,_that.title,_that.subtitle,_that.body,_that.categoryId,_that.remember,_that.decidedBy);case _:
+return $default(_that.id,_that.kind,_that.createdAt,_that.amount,_that.currency,_that.merchant,_that.card,_that.app,_that.title,_that.subtitle,_that.body,_that.categoryId,_that.remember,_that.decidedBy,_that.note);case _:
   return orElse();
 
 }
@@ -187,10 +189,10 @@ return $default(_that.id,_that.kind,_that.createdAt,_that.amount,_that.currency,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  CaptureKind kind,  DateTime createdAt,  double? amount,  String? currency,  String? merchant,  String? card,  String? app,  String? title,  String? subtitle,  String? body,  int? categoryId,  bool remember, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  CaptureDecider? decidedBy)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  CaptureKind kind,  DateTime createdAt,  double? amount,  String? currency,  String? merchant,  String? card,  String? app,  String? title,  String? subtitle,  String? body,  int? categoryId,  bool remember, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  CaptureDecider? decidedBy,  String? note)  $default,) {final _that = this;
 switch (_that) {
 case _CapturedPayment():
-return $default(_that.id,_that.kind,_that.createdAt,_that.amount,_that.currency,_that.merchant,_that.card,_that.app,_that.title,_that.subtitle,_that.body,_that.categoryId,_that.remember,_that.decidedBy);case _:
+return $default(_that.id,_that.kind,_that.createdAt,_that.amount,_that.currency,_that.merchant,_that.card,_that.app,_that.title,_that.subtitle,_that.body,_that.categoryId,_that.remember,_that.decidedBy,_that.note);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +209,10 @@ return $default(_that.id,_that.kind,_that.createdAt,_that.amount,_that.currency,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  CaptureKind kind,  DateTime createdAt,  double? amount,  String? currency,  String? merchant,  String? card,  String? app,  String? title,  String? subtitle,  String? body,  int? categoryId,  bool remember, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  CaptureDecider? decidedBy)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  CaptureKind kind,  DateTime createdAt,  double? amount,  String? currency,  String? merchant,  String? card,  String? app,  String? title,  String? subtitle,  String? body,  int? categoryId,  bool remember, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  CaptureDecider? decidedBy,  String? note)?  $default,) {final _that = this;
 switch (_that) {
 case _CapturedPayment() when $default != null:
-return $default(_that.id,_that.kind,_that.createdAt,_that.amount,_that.currency,_that.merchant,_that.card,_that.app,_that.title,_that.subtitle,_that.body,_that.categoryId,_that.remember,_that.decidedBy);case _:
+return $default(_that.id,_that.kind,_that.createdAt,_that.amount,_that.currency,_that.merchant,_that.card,_that.app,_that.title,_that.subtitle,_that.body,_that.categoryId,_that.remember,_that.decidedBy,_that.note);case _:
   return null;
 
 }
@@ -222,7 +224,7 @@ return $default(_that.id,_that.kind,_that.createdAt,_that.amount,_that.currency,
 @JsonSerializable()
 
 class _CapturedPayment implements CapturedPayment {
-  const _CapturedPayment({required this.id, required this.kind, required this.createdAt, this.amount, this.currency, this.merchant, this.card, this.app, this.title, this.subtitle, this.body, this.categoryId, this.remember = false, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.decidedBy});
+  const _CapturedPayment({required this.id, required this.kind, required this.createdAt, this.amount, this.currency, this.merchant, this.card, this.app, this.title, this.subtitle, this.body, this.categoryId, this.remember = false, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.decidedBy, this.note});
   factory _CapturedPayment.fromJson(Map<String, dynamic> json) => _$CapturedPaymentFromJson(json);
 
 @override final  String id;
@@ -239,6 +241,8 @@ class _CapturedPayment implements CapturedPayment {
 @override final  int? categoryId;
 @override@JsonKey() final  bool remember;
 @override@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) final  CaptureDecider? decidedBy;
+/// Заметка, которую пользователь написал в окошке («бензин»).
+@override final  String? note;
 
 /// Create a copy of CapturedPayment
 /// with the given fields replaced by the non-null parameter values.
@@ -253,16 +257,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CapturedPayment&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.merchant, merchant) || other.merchant == merchant)&&(identical(other.card, card) || other.card == card)&&(identical(other.app, app) || other.app == app)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.body, body) || other.body == body)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.remember, remember) || other.remember == remember)&&(identical(other.decidedBy, decidedBy) || other.decidedBy == decidedBy));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CapturedPayment&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.merchant, merchant) || other.merchant == merchant)&&(identical(other.card, card) || other.card == card)&&(identical(other.app, app) || other.app == app)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.body, body) || other.body == body)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.remember, remember) || other.remember == remember)&&(identical(other.decidedBy, decidedBy) || other.decidedBy == decidedBy)&&(identical(other.note, note) || other.note == note));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,kind,createdAt,amount,currency,merchant,card,app,title,subtitle,body,categoryId,remember,decidedBy);
+int get hashCode => Object.hash(runtimeType,id,kind,createdAt,amount,currency,merchant,card,app,title,subtitle,body,categoryId,remember,decidedBy,note);
 
 @override
 String toString() {
-  return 'CapturedPayment(id: $id, kind: $kind, createdAt: $createdAt, amount: $amount, currency: $currency, merchant: $merchant, card: $card, app: $app, title: $title, subtitle: $subtitle, body: $body, categoryId: $categoryId, remember: $remember, decidedBy: $decidedBy)';
+  return 'CapturedPayment(id: $id, kind: $kind, createdAt: $createdAt, amount: $amount, currency: $currency, merchant: $merchant, card: $card, app: $app, title: $title, subtitle: $subtitle, body: $body, categoryId: $categoryId, remember: $remember, decidedBy: $decidedBy, note: $note)';
 }
 
 
@@ -273,7 +277,7 @@ abstract mixin class _$CapturedPaymentCopyWith<$Res> implements $CapturedPayment
   factory _$CapturedPaymentCopyWith(_CapturedPayment value, $Res Function(_CapturedPayment) _then) = __$CapturedPaymentCopyWithImpl;
 @override @useResult
 $Res call({
- String id, CaptureKind kind, DateTime createdAt, double? amount, String? currency, String? merchant, String? card, String? app, String? title, String? subtitle, String? body, int? categoryId, bool remember,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) CaptureDecider? decidedBy
+ String id, CaptureKind kind, DateTime createdAt, double? amount, String? currency, String? merchant, String? card, String? app, String? title, String? subtitle, String? body, int? categoryId, bool remember,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) CaptureDecider? decidedBy, String? note
 });
 
 
@@ -290,7 +294,7 @@ class __$CapturedPaymentCopyWithImpl<$Res>
 
 /// Create a copy of CapturedPayment
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? createdAt = null,Object? amount = freezed,Object? currency = freezed,Object? merchant = freezed,Object? card = freezed,Object? app = freezed,Object? title = freezed,Object? subtitle = freezed,Object? body = freezed,Object? categoryId = freezed,Object? remember = null,Object? decidedBy = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? createdAt = null,Object? amount = freezed,Object? currency = freezed,Object? merchant = freezed,Object? card = freezed,Object? app = freezed,Object? title = freezed,Object? subtitle = freezed,Object? body = freezed,Object? categoryId = freezed,Object? remember = null,Object? decidedBy = freezed,Object? note = freezed,}) {
   return _then(_CapturedPayment(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -306,7 +310,8 @@ as String?,body: freezed == body ? _self.body : body // ignore: cast_nullable_to
 as String?,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as int?,remember: null == remember ? _self.remember : remember // ignore: cast_nullable_to_non_nullable
 as bool,decidedBy: freezed == decidedBy ? _self.decidedBy : decidedBy // ignore: cast_nullable_to_non_nullable
-as CaptureDecider?,
+as CaptureDecider?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

@@ -28,6 +28,7 @@ void main() {
     int? categoryId,
     bool remember = false,
     DateTime? createdAt,
+    String? note,
   }) => walletPayment(
     id: id,
     amount: amount,
@@ -35,6 +36,7 @@ void main() {
     categoryId: categoryId,
     remember: remember,
     createdAt: createdAt ?? at,
+    note: note,
   );
 
   test(
@@ -129,6 +131,18 @@ void main() {
       }
     },
   );
+
+  test('заметка из окошка → заметка операции, продавец остаётся', () async {
+    await env.save(wallet(categoryId: cafe, note: '  кофе с Асель '));
+    final TransactionRow t = (await env.transactions()).single;
+    expect(t.note, 'кофе с Асель');
+    expect(t.merchant, 'MAGNUM Cash&Carry');
+  });
+
+  test('пустая заметка не записывается', () async {
+    await env.save(wallet(categoryId: cafe, note: '   '));
+    expect((await env.transactions()).single.note, isNull);
+  });
 
   test('чужая или несуществующая категория из файла игнорируется', () async {
     final int salary = await env.categoryId('Зарплата', EntryType.income);

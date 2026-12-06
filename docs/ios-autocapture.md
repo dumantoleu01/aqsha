@@ -25,7 +25,8 @@ Flutter в момент оплаты не запущен. Swift (App Intent «З
   "body": null,
   "categoryId": 12,
   "remember": true,
-  "decidedBy": "user"
+  "decidedBy": "user",
+  "note": "бензин"
 }
 ```
 
@@ -41,6 +42,7 @@ Flutter в момент оплаты не запущен. Swift (App Intent «З
 | `categoryId` | int \| null | выбранная категория; `null` — не выбрана (→ черновик) |
 | `remember` | bool | сохранить правило «место → категория» |
 | `decidedBy` | `user` \| `rule` \| null | кто выбрал категорию: пользователь в окошке или запомненное правило |
+| `note` | string \| null | заметка из поля «Заметка: что купили?» в окошке. Может прийти повтором того же `id` уже после записи — тогда Dart обновляет заметку операции (`CaptureOutcome.noteUpdated`), категорию и правило не трогает |
 
 ## 2. Снимок: `capture_snapshot.json` (пишет Flutter после каждого изменения, читает Swift)
 

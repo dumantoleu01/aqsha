@@ -30,6 +30,9 @@ abstract class CapturedPayment with _$CapturedPayment {
     @Default(false) bool remember,
     @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
     CaptureDecider? decidedBy,
+
+    /// Заметка, которую пользователь написал в окошке («бензин»).
+    String? note,
   }) = _CapturedPayment;
 
   factory CapturedPayment.fromJson(Map<String, dynamic> json) =>

@@ -29,6 +29,7 @@ void main() {
     bool remember = false,
     DateTime? createdAt,
     CaptureDecider? decidedBy,
+    String? note,
   }) => walletPayment(
     id: id,
     merchant: merchant,
@@ -36,6 +37,7 @@ void main() {
     remember: remember,
     createdAt: createdAt ?? at,
     decidedBy: decidedBy,
+    note: note,
   );
 
   group('дубли', () {
@@ -89,6 +91,61 @@ void main() {
         expect(await env.rules.findCategoryId('magnum cash carry'), cafe);
       },
     );
+
+    test(
+      'заметка пришла повтором → заметка обновлена, категория и правило те же',
+      () async {
+        await env.rules.remember(key: 'magnum cash carry', categoryId: cafe);
+        await env.save(wallet(decidedBy: CaptureDecider.rule));
+        final CaptureOutcome r = await env.save(
+          wallet(
+            categoryId: cafe,
+            decidedBy: CaptureDecider.rule,
+            note: 'бензин',
+          ),
+        );
+        final TransactionRow t = (await env.transactions()).single;
+        expect(r, CaptureOutcome.noteUpdated);
+        expect(t.note, 'бензин');
+        expect(t.categoryId, cafe);
+        expect(t.status, TransactionStatus.confirmed);
+        expect(await env.rules.findCategoryId('magnum cash carry'), cafe);
+      },
+    );
+
+    test('заметка у черновика: черновик остаётся черновиком', () async {
+      await env.save(wallet(merchant: 'ИП Ромашка'));
+      final CaptureOutcome r = await env.save(
+        wallet(merchant: 'ИП Ромашка', note: 'цветы маме'),
+      );
+      final TransactionRow t = (await env.transactions()).single;
+      expect(r, CaptureOutcome.noteUpdated);
+      expect(t.note, 'цветы маме');
+      expect(t.status, TransactionStatus.draft);
+    });
+
+    test('заметка и другая категория в одном повторе → обе', () async {
+      await env.save(wallet(categoryId: cafe));
+      final CaptureOutcome r = await env.save(
+        wallet(
+          categoryId: food,
+          decidedBy: CaptureDecider.user,
+          note: 'продукты домой',
+        ),
+      );
+      final TransactionRow t = (await env.transactions()).single;
+      expect(r, CaptureOutcome.recategorized);
+      expect(t.categoryId, food);
+      expect(t.note, 'продукты домой');
+    });
+
+    test('та же заметка повтором → пропуск', () async {
+      await env.save(wallet(categoryId: cafe, note: 'бензин'));
+      expect(
+        await env.save(wallet(categoryId: cafe, note: 'бензин')),
+        CaptureOutcome.duplicate,
+      );
+    });
 
     test('пользователь выбрал ту же категорию → пропуск', () async {
       await env.save(wallet(categoryId: cafe));

@@ -13,6 +13,8 @@ struct PendingPayment: Codable {
   var ruleMatched: Bool?
   /// Пользователь нажал «Другая категория» — показываем выбор снова.
   var editing: Bool?
+  /// Страница категорий в окошке («Ещё» / «Назад»), 0 — первая.
+  var page: Int?
 }
 
 enum PendingPayments {
@@ -42,6 +44,13 @@ struct CaptureText {
   var notRecognized: String { kk ? "Төлем табылмады" : "Оплата не распознана" }
   var otherCategory: String { kk ? "Басқа санат" : "Другая категория" }
   var onlyThisPayment: String { kk ? "Тек осы төлемге" : "Только для этой оплаты" }
+  var back: String { kk ? "Артқа" : "Назад" }
+  var applePay: String { kk ? "Apple Pay төлемі" : "Оплата Apple Pay" }
+  var notePrompt: String {
+    kk ? "Не сатып алдыңыз? Мысалы: бензин, анама сыйлық" : "Что купили? Например: бензин, подарок маме"
+  }
+
+  func page(_ number: Int, of total: Int) -> String { "\(number) / \(total)" }
 
   func usually(_ category: String) -> String {
     kk ? "Әдетте мұнда «\(category)». Басқаға төледіңіз бе?" : "Обычно здесь «\(category)». Платили за другое?"

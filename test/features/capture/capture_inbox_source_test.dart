@@ -37,6 +37,7 @@ void main() {
     'categoryId': 12,
     'remember': true,
     'decidedBy': 'user',
+    'note': 'бензин',
   };
 
   test('CapturedPayment читается ровно по контракту', () {
@@ -50,6 +51,7 @@ void main() {
     expect(p0.categoryId, 12);
     expect(p0.remember, isTrue);
     expect(p0.decidedBy, CaptureDecider.user);
+    expect(p0.note, 'бензин');
   });
 
   test('целая сумма и отсутствующие необязательные поля допустимы', () {
@@ -66,6 +68,7 @@ void main() {
     expect(p0.kind, CaptureKind.notification);
     expect(p0.decidedBy, isNull);
     expect(p0.categoryId, isNull);
+    expect(p0.note, isNull);
   });
 
   test('drain отдаёт файлы по имени и удаляет обработанные', () async {
