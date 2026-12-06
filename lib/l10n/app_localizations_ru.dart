@@ -434,6 +434,193 @@ class AppLocalizationsRu extends AppLocalizations {
   String get skinClassicHint => 'Как было до стилей';
 
   @override
+  String get skinQara => 'Қара';
+
+  @override
+  String get skinQaraHint =>
+      'Чёрный и лайм: крупные цифры, кнопки-«таблетки». Всегда тёмный';
+
+  @override
+  String get skinJanaJyl => 'Жаңа жыл';
+
+  @override
+  String get skinJanaJylHint =>
+      'Ночное небо и золото: снег падает и копится на сумме';
+
+  @override
+  String get skinTauelsizdik => 'Тәуелсіздік';
+
+  @override
+  String get skinTauelsizdikHint =>
+      'Небесно-голубой и золото: шаңырақ и личность дня с первых банкнот тенге';
+
+  @override
+  String get skinFestive => 'Праздничные';
+
+  @override
+  String get skinDarkOnly => 'Только тёмная';
+
+  @override
+  String get liveEffects => 'Живые эффекты';
+
+  @override
+  String get liveEffectsHint =>
+      'Снег, искры и экран «Записано». При «Уменьшить движение» всё замирает само';
+
+  @override
+  String get setCredits => 'Благодарности';
+
+  @override
+  String get setCreditsHint =>
+      'Лицензии: шрифт Inter, картинки Fluent Emoji и пакеты';
+
+  @override
+  String get festiveTauelsizdikTitle => '35 лет Независимости';
+
+  @override
+  String get festiveTauelsizdikBody =>
+      'Включить праздничный стиль «Тәуелсіздік»? После праздника вернётся прежний.';
+
+  @override
+  String get festiveJanaJylTitle => 'Скоро Новый год';
+
+  @override
+  String get festiveJanaJylBody =>
+      'Включить стиль «Жаңа жыл» со снегом? После праздников вернётся прежний.';
+
+  @override
+  String get festiveTurnOn => 'Включить';
+
+  @override
+  String get festiveLater => 'Не сейчас';
+
+  @override
+  String get savedTitle => 'Записано';
+
+  @override
+  String get savedClose => 'Закрыть';
+
+  @override
+  String get snowShakeHint => 'Нажмите, чтобы стряхнуть снег';
+
+  @override
+  String qaraPacePercent(String percent) {
+    return '$percent к темпу';
+  }
+
+  @override
+  String get garlandLabel =>
+      'Гирлянда дней месяца: горят прошедшие дни, красные — траты выше темпа дня';
+
+  @override
+  String get badge35 => '35 жыл';
+
+  @override
+  String get personOfDay => 'Личность дня';
+
+  @override
+  String personBanknote(String amount) {
+    return '$amount · банкнота 1993 года';
+  }
+
+  @override
+  String get personPrev => 'Предыдущая личность';
+
+  @override
+  String get personNext => 'Следующая личность';
+
+  @override
+  String get person1Name => 'Аль-Фараби';
+
+  @override
+  String get person1Years => 'ок. 870–950';
+
+  @override
+  String get person1Role => 'философ, учёный';
+
+  @override
+  String get person1Fact =>
+      'Его называли «Вторым учителем» — после Аристотеля. Родился в Отраре на Сырдарье.';
+
+  @override
+  String get person2Name => 'Суюнбай Аронулы';
+
+  @override
+  String get person2Years => '1815–1898';
+
+  @override
+  String get person2Role => 'акын, импровизатор';
+
+  @override
+  String get person2Fact =>
+      'Мастер айтыса. Джамбул Джабаев называл его своим учителем.';
+
+  @override
+  String get person3Name => 'Курмангазы Сагырбайулы';
+
+  @override
+  String get person3Years => 'XIX век';
+
+  @override
+  String get person3Role => 'композитор, домбрист';
+
+  @override
+  String get person3Fact =>
+      'Автор кюя «Сарыарқа». Его имя носит Казахская национальная консерватория.';
+
+  @override
+  String get person4Name => 'Шокан Валиханов';
+
+  @override
+  String get person4Years => '1835–1865';
+
+  @override
+  String get person4Role => 'учёный, путешественник';
+
+  @override
+  String get person4Fact =>
+      'В 1858–1859 годах под видом купца побывал в Кашгаре и описал его.';
+
+  @override
+  String get person5Name => 'Абай Кунанбаев';
+
+  @override
+  String get person5Years => '1845–1904';
+
+  @override
+  String get person5Role => 'поэт, мыслитель';
+
+  @override
+  String get person5Fact =>
+      'Автор «Слов назидания» — «Қара сөз». Переводил на казахский Пушкина и Лермонтова.';
+
+  @override
+  String get person6Name => 'Абулхаир-хан';
+
+  @override
+  String get person6Years => '1693–1748';
+
+  @override
+  String get person6Role => 'хан Младшего жуза';
+
+  @override
+  String get person6Fact =>
+      'Один из предводителей казахского войска в войнах с джунгарами. В 1731 году принял российское подданство.';
+
+  @override
+  String get person7Name => 'Абылай-хан';
+
+  @override
+  String get person7Years => '1711–1781';
+
+  @override
+  String get person7Role => 'хан трёх жузов';
+
+  @override
+  String get person7Fact =>
+      'В 1771 году в Туркестане провозглашён ханом трёх жузов.';
+
+  @override
   String get npTitle => 'Новые оплаты';
 
   @override

@@ -31,6 +31,17 @@ Future<List<String>> loadRenderFonts() async {
     'Arial Rounded MT Bold': <Uint8List>[
       ?_bytes('$sup/Arial Rounded Bold.ttf'),
     ],
+    // Шрифт «Қара» — из бандла приложения (assets/fonts).
+    'Inter': <Uint8List>[
+      for (final String w in <String>[
+        'Regular',
+        'Medium',
+        'SemiBold',
+        'Bold',
+        'ExtraBold',
+      ])
+        ?_bytes('assets/fonts/Inter-$w.ttf'),
+    ],
     // Имена колонок CSV при импорте. Menlo.ttc: 0 — обычное, 1 — жирное.
     'Menlo': <Uint8List>[
       if (menlo != null) ...<Uint8List>[_ttcFace(menlo, 0), _ttcFace(menlo, 1)],

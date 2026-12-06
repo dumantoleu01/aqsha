@@ -108,10 +108,29 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  # Этап 9 «Живые темы» (согласовано, без новых пакетов — только файлы):
+  # объёмные картинки Fluent Emoji 3D (MIT) и тексты лицензий для
+  # «Настройки → Благодарности».
+  assets:
+    - assets/images/celebration/
+    - assets/licenses/
+
+  # Inter (SIL OFL 1.1) — шрифт стиля «Қара». Обрезан до латиницы,
+  # кириллицы с казахскими буквами, пунктуации и знаков валют (есть «₸»);
+  # табличные цифры (tnum) сохранены.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-ExtraBold.ttf
+          weight: 800
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

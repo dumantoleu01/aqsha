@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/di/injection.dart';
+import 'core/licenses/asset_licenses.dart';
 import 'core/locale/app_language_listener.dart';
 import 'core/locale/locale_cubit.dart';
 import 'core/router/app_router.dart';
@@ -23,6 +24,7 @@ import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerAssetLicenses();
   await configureDependencies();
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   if (!getIt.isRegistered<SharedPreferences>()) {

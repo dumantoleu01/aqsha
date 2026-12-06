@@ -884,6 +884,342 @@ abstract class AppLocalizations {
   /// **'Как было до стилей'**
   String get skinClassicHint;
 
+  /// No description provided for @skinQara.
+  ///
+  /// In ru, this message translates to:
+  /// **'Қара'**
+  String get skinQara;
+
+  /// No description provided for @skinQaraHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Чёрный и лайм: крупные цифры, кнопки-«таблетки». Всегда тёмный'**
+  String get skinQaraHint;
+
+  /// No description provided for @skinJanaJyl.
+  ///
+  /// In ru, this message translates to:
+  /// **'Жаңа жыл'**
+  String get skinJanaJyl;
+
+  /// No description provided for @skinJanaJylHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ночное небо и золото: снег падает и копится на сумме'**
+  String get skinJanaJylHint;
+
+  /// No description provided for @skinTauelsizdik.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тәуелсіздік'**
+  String get skinTauelsizdik;
+
+  /// No description provided for @skinTauelsizdikHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Небесно-голубой и золото: шаңырақ и личность дня с первых банкнот тенге'**
+  String get skinTauelsizdikHint;
+
+  /// No description provided for @skinFestive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Праздничные'**
+  String get skinFestive;
+
+  /// No description provided for @skinDarkOnly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Только тёмная'**
+  String get skinDarkOnly;
+
+  /// No description provided for @liveEffects.
+  ///
+  /// In ru, this message translates to:
+  /// **'Живые эффекты'**
+  String get liveEffects;
+
+  /// No description provided for @liveEffectsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Снег, искры и экран «Записано». При «Уменьшить движение» всё замирает само'**
+  String get liveEffectsHint;
+
+  /// No description provided for @setCredits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Благодарности'**
+  String get setCredits;
+
+  /// No description provided for @setCreditsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лицензии: шрифт Inter, картинки Fluent Emoji и пакеты'**
+  String get setCreditsHint;
+
+  /// No description provided for @festiveTauelsizdikTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'35 лет Независимости'**
+  String get festiveTauelsizdikTitle;
+
+  /// No description provided for @festiveTauelsizdikBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить праздничный стиль «Тәуелсіздік»? После праздника вернётся прежний.'**
+  String get festiveTauelsizdikBody;
+
+  /// No description provided for @festiveJanaJylTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скоро Новый год'**
+  String get festiveJanaJylTitle;
+
+  /// No description provided for @festiveJanaJylBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить стиль «Жаңа жыл» со снегом? После праздников вернётся прежний.'**
+  String get festiveJanaJylBody;
+
+  /// No description provided for @festiveTurnOn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить'**
+  String get festiveTurnOn;
+
+  /// No description provided for @festiveLater.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не сейчас'**
+  String get festiveLater;
+
+  /// No description provided for @savedTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записано'**
+  String get savedTitle;
+
+  /// No description provided for @savedClose.
+  ///
+  /// In ru, this message translates to:
+  /// **'Закрыть'**
+  String get savedClose;
+
+  /// No description provided for @snowShakeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нажмите, чтобы стряхнуть снег'**
+  String get snowShakeHint;
+
+  /// «−12 %» — траты против темпа на сегодня
+  ///
+  /// In ru, this message translates to:
+  /// **'{percent} к темпу'**
+  String qaraPacePercent(String percent);
+
+  /// No description provided for @garlandLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Гирлянда дней месяца: горят прошедшие дни, красные — траты выше темпа дня'**
+  String get garlandLabel;
+
+  /// No description provided for @badge35.
+  ///
+  /// In ru, this message translates to:
+  /// **'35 жыл'**
+  String get badge35;
+
+  /// No description provided for @personOfDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Личность дня'**
+  String get personOfDay;
+
+  /// No description provided for @personBanknote.
+  ///
+  /// In ru, this message translates to:
+  /// **'{amount} · банкнота 1993 года'**
+  String personBanknote(String amount);
+
+  /// No description provided for @personPrev.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предыдущая личность'**
+  String get personPrev;
+
+  /// No description provided for @personNext.
+  ///
+  /// In ru, this message translates to:
+  /// **'Следующая личность'**
+  String get personNext;
+
+  /// No description provided for @person1Name.
+  ///
+  /// In ru, this message translates to:
+  /// **'Аль-Фараби'**
+  String get person1Name;
+
+  /// No description provided for @person1Years.
+  ///
+  /// In ru, this message translates to:
+  /// **'ок. 870–950'**
+  String get person1Years;
+
+  /// No description provided for @person1Role.
+  ///
+  /// In ru, this message translates to:
+  /// **'философ, учёный'**
+  String get person1Role;
+
+  /// No description provided for @person1Fact.
+  ///
+  /// In ru, this message translates to:
+  /// **'Его называли «Вторым учителем» — после Аристотеля. Родился в Отраре на Сырдарье.'**
+  String get person1Fact;
+
+  /// No description provided for @person2Name.
+  ///
+  /// In ru, this message translates to:
+  /// **'Суюнбай Аронулы'**
+  String get person2Name;
+
+  /// No description provided for @person2Years.
+  ///
+  /// In ru, this message translates to:
+  /// **'1815–1898'**
+  String get person2Years;
+
+  /// No description provided for @person2Role.
+  ///
+  /// In ru, this message translates to:
+  /// **'акын, импровизатор'**
+  String get person2Role;
+
+  /// No description provided for @person2Fact.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мастер айтыса. Джамбул Джабаев называл его своим учителем.'**
+  String get person2Fact;
+
+  /// No description provided for @person3Name.
+  ///
+  /// In ru, this message translates to:
+  /// **'Курмангазы Сагырбайулы'**
+  String get person3Name;
+
+  /// No description provided for @person3Years.
+  ///
+  /// In ru, this message translates to:
+  /// **'XIX век'**
+  String get person3Years;
+
+  /// No description provided for @person3Role.
+  ///
+  /// In ru, this message translates to:
+  /// **'композитор, домбрист'**
+  String get person3Role;
+
+  /// No description provided for @person3Fact.
+  ///
+  /// In ru, this message translates to:
+  /// **'Автор кюя «Сарыарқа». Его имя носит Казахская национальная консерватория.'**
+  String get person3Fact;
+
+  /// No description provided for @person4Name.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шокан Валиханов'**
+  String get person4Name;
+
+  /// No description provided for @person4Years.
+  ///
+  /// In ru, this message translates to:
+  /// **'1835–1865'**
+  String get person4Years;
+
+  /// No description provided for @person4Role.
+  ///
+  /// In ru, this message translates to:
+  /// **'учёный, путешественник'**
+  String get person4Role;
+
+  /// No description provided for @person4Fact.
+  ///
+  /// In ru, this message translates to:
+  /// **'В 1858–1859 годах под видом купца побывал в Кашгаре и описал его.'**
+  String get person4Fact;
+
+  /// No description provided for @person5Name.
+  ///
+  /// In ru, this message translates to:
+  /// **'Абай Кунанбаев'**
+  String get person5Name;
+
+  /// No description provided for @person5Years.
+  ///
+  /// In ru, this message translates to:
+  /// **'1845–1904'**
+  String get person5Years;
+
+  /// No description provided for @person5Role.
+  ///
+  /// In ru, this message translates to:
+  /// **'поэт, мыслитель'**
+  String get person5Role;
+
+  /// No description provided for @person5Fact.
+  ///
+  /// In ru, this message translates to:
+  /// **'Автор «Слов назидания» — «Қара сөз». Переводил на казахский Пушкина и Лермонтова.'**
+  String get person5Fact;
+
+  /// No description provided for @person6Name.
+  ///
+  /// In ru, this message translates to:
+  /// **'Абулхаир-хан'**
+  String get person6Name;
+
+  /// No description provided for @person6Years.
+  ///
+  /// In ru, this message translates to:
+  /// **'1693–1748'**
+  String get person6Years;
+
+  /// No description provided for @person6Role.
+  ///
+  /// In ru, this message translates to:
+  /// **'хан Младшего жуза'**
+  String get person6Role;
+
+  /// No description provided for @person6Fact.
+  ///
+  /// In ru, this message translates to:
+  /// **'Один из предводителей казахского войска в войнах с джунгарами. В 1731 году принял российское подданство.'**
+  String get person6Fact;
+
+  /// No description provided for @person7Name.
+  ///
+  /// In ru, this message translates to:
+  /// **'Абылай-хан'**
+  String get person7Name;
+
+  /// No description provided for @person7Years.
+  ///
+  /// In ru, this message translates to:
+  /// **'1711–1781'**
+  String get person7Years;
+
+  /// No description provided for @person7Role.
+  ///
+  /// In ru, this message translates to:
+  /// **'хан трёх жузов'**
+  String get person7Role;
+
+  /// No description provided for @person7Fact.
+  ///
+  /// In ru, this message translates to:
+  /// **'В 1771 году в Туркестане провозглашён ханом трёх жузов.'**
+  String get person7Fact;
+
   /// No description provided for @npTitle.
   ///
   /// In ru, this message translates to:
