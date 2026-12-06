@@ -3,6 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../../core/enums.dart';
 import '../../../accounts/domain/account.dart';
 import '../../../categories/domain/category.dart';
+import '../../domain/saved_entry.dart';
 import '../../domain/transaction.dart';
 import '../../domain/transaction_input.dart';
 
@@ -30,8 +31,10 @@ sealed class TransactionFormState with _$TransactionFormState {
     @Default(false) bool saving,
   }) = TransactionFormReady;
 
-  /// Сохранено или удалено — форму можно закрывать.
-  const factory TransactionFormState.done() = TransactionFormDone;
+  /// Сохранено или удалено — форму можно закрывать. [saved] — новая
+  /// запись (для экрана «Записано»); у правки и удаления — `null`.
+  const factory TransactionFormState.done({SavedEntry? saved}) =
+      TransactionFormDone;
 }
 
 extension TransactionFormReadyView on TransactionFormReady {

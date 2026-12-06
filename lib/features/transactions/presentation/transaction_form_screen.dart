@@ -3,12 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
+import '../../../core/scene/live_effects_cubit.dart';
+import '../../../core/theme/skin_context.dart';
 import '../../../l10n/app_localizations.dart';
 import 'cubit/transaction_form_cubit.dart';
+import '../domain/saved_entry.dart';
 import 'cubit/transaction_form_state.dart';
+import 'widgets/entry_saved/entry_saved_view.dart';
 import 'widgets/transaction_form_body.dart';
 
 /// Новая операция или правка [transactionId]: расход, доход или перевод.
+/// В «живых» стилях после новой записи — экран «Записано».
 class TransactionFormScreen extends StatelessWidget {
   const TransactionFormScreen({super.key, this.transactionId});
 
@@ -51,11 +56,16 @@ class TransactionFormScreen extends StatelessWidget {
     );
   }
 
-  void _close(BuildContext context, TransactionFormState state) {
+  Future<void> _close(BuildContext context, TransactionFormState state) async {
     if (state is TransactionFormNotFound) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(AppLocalizations.of(context).txNotFound)),
       );
+    }
+    final SavedEntry? saved = state is TransactionFormDone ? state.saved : null;
+    if (saved != null && _celebrates(context)) {
+      await showEntrySaved(context, saved);
+      if (!context.mounted) return;
     }
     if (context.canPop()) {
       context.pop();
@@ -63,6 +73,11 @@ class TransactionFormScreen extends StatelessWidget {
       context.go('/transactions');
     }
   }
+
+  /// «Записано» — в «живых» стилях при включённых «Живых эффектах».
+  static bool _celebrates(BuildContext context) =>
+      context.skin.skin.isLive &&
+      (context.read<LiveEffectsCubit?>()?.state ?? false);
 }
 
 class _NoAccounts extends StatelessWidget {

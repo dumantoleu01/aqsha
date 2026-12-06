@@ -13,6 +13,7 @@ import '../../../merchant_rules/domain/merchant_rules_repository.dart';
 import '../../domain/transaction.dart';
 import '../../domain/edit_choices.dart';
 import '../../domain/recent_category_usage.dart';
+import '../../domain/saved_entry.dart';
 import '../../domain/transaction_input.dart';
 import '../../domain/transactions_repository.dart';
 import 'transaction_form_state.dart';
@@ -126,7 +127,10 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
       await _transactions.updateTransaction(input.applyTo(original));
       await _confirmIfDraft(original, input);
     }
-    if (!isClosed) emit(const TransactionFormState.done());
+    final SavedEntry? saved = original == null
+        ? SavedEntry.of(input, current.categories)
+        : null;
+    if (!isClosed) emit(TransactionFormState.done(saved: saved));
   }
 
   /// Черновик с выбранной категорией (или ставший переводом) больше не ждёт

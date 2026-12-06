@@ -144,6 +144,55 @@ void main() {
     await c.close();
   });
 
+  test('новая запись: «готово» несёт тип, сумму, заметку и категорию', () async {
+    final TransactionFormCubit c = cubit();
+    await c.load();
+    c.setCategory(food);
+    final Future<void> done = expectLater(
+      c.stream,
+      emitsThrough(
+        isA<TransactionFormDone>().having(
+          (TransactionFormDone d) => (
+            d.saved?.type,
+            d.saved?.amountMinor,
+            d.saved?.note,
+            d.saved?.category?.id,
+          ),
+          'saved',
+          (EntryType.expense, 250000, 'кофе', food),
+        ),
+      ),
+    );
+    await c.save(amountText: '2500', note: 'кофе');
+    await done;
+    await c.close();
+  });
+
+  test('правка и удаление — «готово» без записи для «Записано»', () async {
+    final int id = await tx.createTransaction(
+      accountId: gold,
+      categoryId: food,
+      amountMinor: 100000,
+      type: EntryType.expense,
+      date: DateTime(2026, 12, 1, 9),
+    );
+    final TransactionFormCubit c = cubit();
+    await c.load(transactionId: id);
+    final Future<void> done = expectLater(
+      c.stream,
+      emitsThrough(
+        isA<TransactionFormDone>().having(
+          (TransactionFormDone d) => d.saved,
+          'saved',
+          isNull,
+        ),
+      ),
+    );
+    await c.save(amountText: '1200', note: '');
+    await done;
+    await c.close();
+  });
+
   test(
     'правка: поля предзаполнены, архивный счёт операции — в выборе',
     () async {

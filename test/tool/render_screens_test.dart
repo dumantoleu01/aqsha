@@ -50,6 +50,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/app_lock/fake_device_authenticator.dart';
 import 'render_fonts.dart';
+import 'render_live.dart';
 import 'render_payments.dart';
 import 'render_reports.dart';
 import 'render_seed.dart';
@@ -101,6 +102,13 @@ void main() {
         debugDisableShadows = false;
         await _settle(tester);
         await _capture(tester, dir, '01-dashboard');
+        // Этап 9: «Записано» в «живых» стилях.
+        if (skin.isLive) {
+          await captureSaved(
+            tester,
+            capture: (String name) => _capture(tester, dir, name),
+          );
+        }
         appRouter.go('/transactions');
         await _settle(tester);
         // Фаза B, B1: месяц в шапке, итоги, дни, нижняя панель с «+».

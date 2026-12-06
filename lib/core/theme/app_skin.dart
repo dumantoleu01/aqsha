@@ -44,6 +44,10 @@ enum AppSkin {
   /// баннером на главной.
   bool get isFestive => this == janaJyl || this == tauelsizdik;
 
+  /// «Живой» стиль этапа 9: сумма прокручивается, после записи — экран
+  /// «Записано». Прежние стили не меняются.
+  bool get isLive => this == qara || isFestive;
+
   /// Яркость, в которой стиль живёт всегда; `null` — светлая и тёмная.
   /// Белый снег на светлом фоне не виден, а «Қара» задуман чёрным.
   Brightness? get fixedBrightness => switch (this) {

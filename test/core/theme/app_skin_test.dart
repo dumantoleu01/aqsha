@@ -16,6 +16,13 @@ void main() {
     );
   });
 
+  test('«живые» — «Қара» и праздничные, прежние стили — нет', () {
+    expect(
+      AppSkin.values.where((AppSkin s) => s.isLive),
+      <AppSkin>[AppSkin.qara, AppSkin.janaJyl, AppSkin.tauelsizdik],
+    );
+  });
+
   test('«Қара» и «Жаңа жыл» всегда тёмные, остальные — в обеих яркостях', () {
     for (final AppSkin skin in AppSkin.values) {
       final bool darkOnly = skin == AppSkin.qara || skin == AppSkin.janaJyl;

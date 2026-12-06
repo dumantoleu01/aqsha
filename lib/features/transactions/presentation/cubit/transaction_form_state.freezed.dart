@@ -125,13 +125,13 @@ return done(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function()?  notFound,TResult Function( TransactionInput input,  List<Account> accounts,  List<Category> categories,  Transaction? original,  TransactionInputError? error,  bool saving)?  ready,TResult Function()?  done,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function()?  notFound,TResult Function( TransactionInput input,  List<Account> accounts,  List<Category> categories,  Transaction? original,  TransactionInputError? error,  bool saving)?  ready,TResult Function( SavedEntry? saved)?  done,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case TransactionFormLoading() when loading != null:
 return loading();case TransactionFormNotFound() when notFound != null:
 return notFound();case TransactionFormReady() when ready != null:
 return ready(_that.input,_that.accounts,_that.categories,_that.original,_that.error,_that.saving);case TransactionFormDone() when done != null:
-return done();case _:
+return done(_that.saved);case _:
   return orElse();
 
 }
@@ -149,13 +149,13 @@ return done();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function()  notFound,required TResult Function( TransactionInput input,  List<Account> accounts,  List<Category> categories,  Transaction? original,  TransactionInputError? error,  bool saving)  ready,required TResult Function()  done,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function()  notFound,required TResult Function( TransactionInput input,  List<Account> accounts,  List<Category> categories,  Transaction? original,  TransactionInputError? error,  bool saving)  ready,required TResult Function( SavedEntry? saved)  done,}) {final _that = this;
 switch (_that) {
 case TransactionFormLoading():
 return loading();case TransactionFormNotFound():
 return notFound();case TransactionFormReady():
 return ready(_that.input,_that.accounts,_that.categories,_that.original,_that.error,_that.saving);case TransactionFormDone():
-return done();}
+return done(_that.saved);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -169,13 +169,13 @@ return done();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function()?  notFound,TResult? Function( TransactionInput input,  List<Account> accounts,  List<Category> categories,  Transaction? original,  TransactionInputError? error,  bool saving)?  ready,TResult? Function()?  done,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function()?  notFound,TResult? Function( TransactionInput input,  List<Account> accounts,  List<Category> categories,  Transaction? original,  TransactionInputError? error,  bool saving)?  ready,TResult? Function( SavedEntry? saved)?  done,}) {final _that = this;
 switch (_that) {
 case TransactionFormLoading() when loading != null:
 return loading();case TransactionFormNotFound() when notFound != null:
 return notFound();case TransactionFormReady() when ready != null:
 return ready(_that.input,_that.accounts,_that.categories,_that.original,_that.error,_that.saving);case TransactionFormDone() when done != null:
-return done();case _:
+return done(_that.saved);case _:
   return null;
 
 }
@@ -365,32 +365,66 @@ $TransactionCopyWith<$Res>? get original {
 
 
 class TransactionFormDone implements TransactionFormState {
-  const TransactionFormDone();
+  const TransactionFormDone({this.saved});
   
 
+ final  SavedEntry? saved;
 
-
+/// Create a copy of TransactionFormState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TransactionFormDoneCopyWith<TransactionFormDone> get copyWith => _$TransactionFormDoneCopyWithImpl<TransactionFormDone>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionFormDone);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionFormDone&&(identical(other.saved, saved) || other.saved == saved));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,saved);
 
 @override
 String toString() {
-  return 'TransactionFormState.done()';
+  return 'TransactionFormState.done(saved: $saved)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class $TransactionFormDoneCopyWith<$Res> implements $TransactionFormStateCopyWith<$Res> {
+  factory $TransactionFormDoneCopyWith(TransactionFormDone value, $Res Function(TransactionFormDone) _then) = _$TransactionFormDoneCopyWithImpl;
+@useResult
+$Res call({
+ SavedEntry? saved
+});
 
 
+
+
+}
+/// @nodoc
+class _$TransactionFormDoneCopyWithImpl<$Res>
+    implements $TransactionFormDoneCopyWith<$Res> {
+  _$TransactionFormDoneCopyWithImpl(this._self, this._then);
+
+  final TransactionFormDone _self;
+  final $Res Function(TransactionFormDone) _then;
+
+/// Create a copy of TransactionFormState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? saved = freezed,}) {
+  return _then(TransactionFormDone(
+saved: freezed == saved ? _self.saved : saved // ignore: cast_nullable_to_non_nullable
+as SavedEntry?,
+  ));
+}
+
+
+}
 
 // dart format on

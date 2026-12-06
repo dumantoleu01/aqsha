@@ -1,6 +1,7 @@
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/di/injection.dart';
 import 'package:aqsha/core/enums.dart';
+import 'package:aqsha/core/scene/live_effects_cubit.dart';
 import 'package:aqsha/core/theme/app_skin.dart';
 import 'package:aqsha/core/theme/app_theme.dart';
 import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart';
@@ -13,8 +14,10 @@ import 'package:aqsha/features/transactions/presentation/transaction_form_screen
 import 'package:aqsha/l10n/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   late AppDatabase db;
@@ -61,7 +64,12 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> open(WidgetTester tester, String location) async {
+  Future<void> open(
+    WidgetTester tester,
+    String location, {
+    AppSkin skin = AppSkin.tun,
+    LiveEffectsCubit? effects,
+  }) async {
     tester.view
       ..physicalSize = const Size(390 * 3, 844 * 3)
       ..devicePixelRatio = 3;
@@ -88,14 +96,17 @@ void main() {
       ],
     );
     addTearDown(router.dispose);
+    final Widget app = MaterialApp.router(
+      theme: AppTheme.of(skin, Brightness.light),
+      locale: const Locale('ru'),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      routerConfig: router,
+    );
     await tester.pumpWidget(
-      MaterialApp.router(
-        theme: AppTheme.of(AppSkin.tun, Brightness.light),
-        locale: const Locale('ru'),
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        routerConfig: router,
-      ),
+      effects == null
+          ? app
+          : BlocProvider<LiveEffectsCubit>.value(value: effects, child: app),
     );
     router.push(location);
     await settle(tester);
@@ -193,6 +204,62 @@ void main() {
       (t.type, t.accountId, t.transferAccountId, t.amountMinor),
       (EntryType.transfer, gold, cash, 50000),
     );
+    await unmount(tester);
+  });
+
+  testWidgets('«Қара»: после новой записи — «Записано», потом лента', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final LiveEffectsCubit effects = LiveEffectsCubit(
+      (await tester.runAsync(SharedPreferences.getInstance))!,
+    );
+    addTearDown(effects.close);
+    await open(
+      tester,
+      '/transactions/new',
+      skin: AppSkin.qara,
+      effects: effects,
+    );
+
+    await tester.tap(find.text('Перевод'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, '500');
+    await tester.tap(find.text('Сохранить'));
+    for (int i = 0; i < 4; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(find.text('Записано'), findsOneWidget);
+    expect(find.textContaining('Перевод'), findsWidgets);
+
+    await tester.pumpAndSettle();
+    expect(find.text('Записано'), findsNothing);
+    expect(find.text('лента'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('«Түн» — без «Записано», сразу лента', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final LiveEffectsCubit effects = LiveEffectsCubit(
+      (await tester.runAsync(SharedPreferences.getInstance))!,
+    );
+    addTearDown(effects.close);
+    await open(tester, '/transactions/new', effects: effects);
+
+    await tester.tap(find.text('Перевод'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, '500');
+    await tester.tap(find.text('Сохранить'));
+    await settle(tester);
+
+    expect(find.text('Записано'), findsNothing);
+    expect(find.text('лента'), findsOneWidget);
     await unmount(tester);
   });
 

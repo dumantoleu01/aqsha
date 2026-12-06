@@ -31,7 +31,7 @@ class DashboardSignature extends StatelessWidget {
                 AppSkin.janaJyl ||
                 AppSkin.tauelsizdik => TunPaceBlock(
                   overview: overview,
-                  live: true,
+                  live: skin.isLive,
                 ),
                 AppSkin.dala => DalaMonthBlock(
                   overview: overview,
