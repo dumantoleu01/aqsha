@@ -2,12 +2,10 @@ import 'package:injectable/injectable.dart';
 
 import 'amount_keyword_push_parser.dart';
 
-/// Парсер пуш-уведомлений Freedom Bank.
+/// Парсер пуш-уведомлений Freedom Bank (Freedom SuperApp, `ffinbank.MyFreedom`).
 ///
-/// TODO(stage-6, Фаза 3): реальных пушей Freedom ещё нет — пока общая логика
-/// «сумма + ключевые слова». Заменить синтетические фикстуры
-/// (`test/fixtures/bank_pushes.json`, раздел `freedom`) на реальные и
-/// донастроить разбор.
+/// Сумма идёт со знаком («-2 600 ₸ Доступно …»), операция — в заголовке.
+/// Реальные примеры — `test/fixtures/bank_pushes.json`, раздел `freedom`.
 @lazySingleton
 class FreedomPushParser extends AmountKeywordPushParser {
   const FreedomPushParser();

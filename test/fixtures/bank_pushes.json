@@ -1,29 +1,103 @@
 {
-  "_note": "СИНТЕТИЧЕСКИЕ примеры (не реальные пуши). Заменить на реальные, когда они появятся (этап 6, Фаза 3). expected = null — пуш не должен распознаваться.",
+  "_note": "Реальные тексты пушей из github.com/zenmoney/sms-formats (имена и номера изменены). title — заголовок пуша, body — текст. expected = null — пуш не должен записываться.",
   "kaspi": [
     {
-      "synthetic": true,
-      "app": "Kaspi.kz",
-      "title": "Kaspi Gold",
-      "body": "Покупка 3 500 ₸ в MAGNUM CASH&CARRY",
-      "expected": { "type": "expense", "amountMinor": 350000 }
-    },
-    {
-      "synthetic": true,
       "app": "kz.kaspi.mobile",
-      "title": "Kaspi.kz",
-      "body": "Оплата по QR 1 250,50 ₸ Coffee Boom",
-      "expected": { "type": "expense", "amountMinor": 125050 }
+      "title": "Kaspi Gold",
+      "body": "Покупка: 19 500 ₸ ASTYKZHAN-KOSTANAY LTD Доступно: 110 995,66 ₸",
+      "expected": { "type": "expense", "amountMinor": 1950000 }
     },
     {
-      "synthetic": true,
       "app": "Kaspi.kz",
       "title": "Kaspi Gold",
-      "body": "Пополнение 50 000 ₸ с карты другого банка",
-      "expected": { "type": "income", "amountMinor": 5000000 }
+      "body": "Банк продавца обрабатывает вашу покупку Покупка: 200 ₸ ONESHOT Доступно: 61 543,45 ₸",
+      "expected": { "type": "expense", "amountMinor": 20000 }
     },
     {
-      "synthetic": true,
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi Gold",
+      "body": "Оплата: 1 995 ₸ За годовое обслуживание Доступно: 8 385 ₸",
+      "expected": { "type": "expense", "amountMinor": 199500 }
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi Gold",
+      "body": "Комиссия: 1 995 ₸ За годовое обслуживание Доступно: 14 265,08 ₸",
+      "expected": { "type": "expense", "amountMinor": 199500 }
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi Gold",
+      "body": "Снятие: 5 000 ₸ В Kaspi Банкомате",
+      "expected": { "type": "expense", "amountMinor": 500000 }
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi Gold",
+      "body": "Пополнение: 40 000 ₸ Гүлнұр А.",
+      "expected": { "type": "income", "amountMinor": 4000000 }
+    },
+    {
+      "app": "Kaspi.kz",
+      "title": "Kaspi Gold",
+      "body": "Толықтыру: 200 000 ₸ Толғанай М.: Остальное на днях",
+      "expected": { "type": "income", "amountMinor": 20000000 }
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi Gold",
+      "body": "Возврат суммы: 353 ₸ Магазин на Kaspi.kz Доступно: 11 632,77 ₸",
+      "expected": { "type": "income", "amountMinor": 35300 }
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi Gold",
+      "body": "Отмена покупка: 19 500 ₸ ASTYKZHAN-KOSTANAY LTD Доступно: 110 995,66 ₸",
+      "expected": { "type": "income", "amountMinor": 1950000 }
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi Депозит",
+      "body": "Kaspi Депозит D-003 Проценты за январь: +262,70 ₸ На Депозите: 74 301,13 ₸",
+      "expected": { "type": "income", "amountMinor": 26270 }
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "",
+      "body": "Снятие: 200 000т Банкомате ATM US Kunaeva 58 Комиссия: 1102т Доступно: 3736,56т",
+      "expected": { "type": "expense", "amountMinor": 20000000 }
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi Red",
+      "body": "Напоминаем об оплате счета Сумма счета: 7765 ₸ Срок оплаты: 12 ноября",
+      "expected": null
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "",
+      "body": "Выставлен счет к оплате Оплатите 9 221 ₸ до 17 февраля",
+      "expected": null
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi Gold",
+      "body": "Превышен лимит на покупки и переводы в интернете. Попытка оплаты: 174,17 USD TRELLO.COM Лимит: 25 000 ₸",
+      "expected": null
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "",
+      "body": "Код:1234 Вы переводите 20 000KZT. НИКОМУ НЕ ГОВОРИТЕ КОД!",
+      "expected": null
+    },
+    {
+      "app": "kz.kaspi.mobile",
+      "title": "Kaspi Gold",
+      "body": "Перевод поступил",
+      "expected": null
+    },
+    {
       "app": "Kaspi.kz",
       "title": "Kaspi Red",
       "body": "Скидки до 30% в Magnum до конца недели!",
@@ -32,31 +106,81 @@
   ],
   "freedom": [
     {
-      "synthetic": true,
-      "app": "Freedom Bank",
-      "title": "Freedom Bank",
-      "body": "Покупка 7 990 ₸ SMALL",
-      "expected": { "type": "expense", "amountMinor": 799000 }
+      "app": "ffinbank.MyFreedom",
+      "title": "Покупка Minutka cooking",
+      "body": "-2 600 ₸ Доступно 10 758,47 ₸ Списано с Freedom **5275",
+      "expected": { "type": "expense", "amountMinor": 260000 }
     },
     {
-      "synthetic": true,
-      "app": "kz.freedombank.mobile",
+      "app": "Freedom",
+      "title": "Перевод Еламан Б.",
+      "body": "-15 000 ₸✉️ Бай бол! Доступно 76 552,45 ₸ Списано с Freedom **5275",
+      "expected": { "type": "expense", "amountMinor": 1500000 }
+    },
+    {
+      "app": "ffinbank.MyFreedom",
+      "title": "Оплата Alma TV",
+      "body": "-100 ₸ Доступно 250 145,08 ₸ Списано с Freedom **0557",
+      "expected": { "type": "expense", "amountMinor": 10000 }
+    },
+    {
+      "app": "ffinbank.MyFreedom",
+      "title": "Снятие в банкомате",
+      "body": "-10 000 ₸ Доступно 1 273 976,37 ₸ Deposit Card **3646",
+      "expected": { "type": "expense", "amountMinor": 1000000 }
+    },
+    {
+      "app": "ffinbank.MyFreedom",
+      "title": "Успешная оплата через Freedom QR ТОО \"КВАРД LTD\"",
+      "body": "-6 432 ₸ Доступно 2 249 395,75 ₸ Списано с Deposit Card **3646",
+      "expected": { "type": "expense", "amountMinor": 643200 }
+    },
+    {
+      "app": "Freedom SuperApp",
+      "title": "Пополнение с карты другого банка",
+      "body": "+15 000 ₸ Доступно 24 554,01 ₸ Пополнено Freedom **5275",
+      "expected": { "type": "income", "amountMinor": 1500000 }
+    },
+    {
+      "app": "ffinbank.MyFreedom",
+      "title": "Возврат WILDBERRIES,ALMATYKZ",
+      "body": "+11 ₸ WILDBERRIES,ALMATYKZ Доступно 16 597,93 ₸ Пополнено Freedom **4208",
+      "expected": { "type": "income", "amountMinor": 1100 }
+    },
+    {
+      "app": "ffinbank.MyFreedom",
+      "title": "Кешбэк за покупку",
+      "body": "+55,84 ₸ FRPAY*ARBUZ.KZ",
+      "expected": { "type": "income", "amountMinor": 5584 }
+    },
+    {
+      "app": "ffinbank.MyFreedom",
+      "title": "Отмена кешбэка",
+      "body": "YANDEX.EDA —63,29 ₸",
+      "expected": { "type": "expense", "amountMinor": 6329 }
+    },
+    {
+      "app": "ffinbank.MyFreedom",
+      "title": "Возврат BOLT,DubaiAE",
+      "body": "+21 Dh BOLT,DubaiAE Доступно 17 766,64 ₸ Пополнено SuperCard **2524",
+      "expected": null
+    },
+    {
+      "app": "ffinbank.MyFreedom",
+      "title": "Selha Warenhandel Gmbh",
+      "body": "8.97 EUR Grocers, Supermarkets",
+      "expected": null
+    },
+    {
+      "app": "Freedom",
       "title": "Freedom",
-      "body": "Списание 2 000 тг: Yandex Go",
-      "expected": { "type": "expense", "amountMinor": 200000 }
+      "body": "Код 828144. НИКОМУ НЕ СООБЩАЙТЕ КОД! Оплата в FFPAY*4SLOVO.KZ на сумму 68580.75 KZT.",
+      "expected": null
     },
     {
-      "synthetic": true,
-      "app": "Freedom Bank",
-      "title": "Freedom Bank",
-      "body": "Зачисление 120 000,00 ₸ Зарплата",
-      "expected": { "type": "income", "amountMinor": 12000000 }
-    },
-    {
-      "synthetic": true,
-      "app": "Freedom Bank",
-      "title": "Freedom Bank",
-      "body": "Ваш баланс 15 000 ₸",
+      "app": "ffinbank.MyFreedom",
+      "title": "Выписка готова",
+      "body": "Перейдите по кнопке ниже, чтобы скачать выписку по карте Super Card **7628",
       "expected": null
     }
   ]
