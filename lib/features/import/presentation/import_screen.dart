@@ -18,6 +18,7 @@ import '../../categories/domain/category.dart';
 import '../../transactions/domain/transactions_repository.dart';
 import '../domain/category_matcher.dart';
 import '../domain/find_import_duplicates.dart';
+import '../domain/own_transfer_hint.dart';
 import '../data/statement_text_extractor.dart';
 import '../domain/parsed_entry.dart';
 import '../domain/statement_parser.dart';
@@ -115,7 +116,8 @@ class _ImportScreenState extends State<ImportScreen> {
               categoryId:
                   suggestCategoryId(entries[i].description, _categories),
               isDuplicate: duplicates.contains(i),
-              include: !duplicates.contains(i),
+              // Дубли и переводы между своими счетами — без галочки.
+              include: !duplicates.contains(i) && !isOwnTransfer(entries[i]),
             ),
         ];
       });

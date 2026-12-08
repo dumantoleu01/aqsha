@@ -1,5 +1,3 @@
-import 'package:injectable/injectable.dart';
-
 import '../../../core/enums.dart';
 import '../domain/parsed_entry.dart';
 import '../domain/statement_parser.dart';
@@ -15,8 +13,7 @@ import '../domain/statement_parser.dart';
 /// ```
 /// Строки баланса вида `29.05.26ж. қолжетімді:` НЕ являются операциями —
 /// поэтому дата матчится строго целиком (`^дата$`), а сумма берётся
-/// со следующей строки.
-@LazySingleton(as: StatementParser)
+/// со следующей строки. Выбирает его `BankStatementParser`.
 class KaspiStatementParser implements StatementParser {
   /// Строка, целиком являющаяся датой dd.mm.yy(yy).
   static final RegExp _dateLine = RegExp(r'^(\d{2})\.(\d{2})\.(\d{2,4})$');

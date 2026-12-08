@@ -116,8 +116,7 @@ import 'package:aqsha/features/home_widget/data/plugin_home_widget_gateway.dart'
     as _i486;
 import 'package:aqsha/features/home_widget/domain/home_widget_gateway.dart'
     as _i430;
-import 'package:aqsha/features/import/data/kaspi_statement_parser.dart'
-    as _i505;
+import 'package:aqsha/features/import/data/bank_statement_parser.dart' as _i382;
 import 'package:aqsha/features/import/data/statement_text_extractor.dart'
     as _i333;
 import 'package:aqsha/features/import/domain/find_import_duplicates.dart'
@@ -208,7 +207,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i463.DeviceAuthenticator>(
       () => _i571.LocalDeviceAuthenticator(),
     );
-    gh.lazySingleton<_i896.StatementParser>(() => _i505.KaspiStatementParser());
+    gh.lazySingleton<_i896.StatementParser>(() => _i382.BankStatementParser());
     gh.lazySingleton<_i186.TableFileGateway>(
       () => _i384.FilePickerTableGateway(),
     );
