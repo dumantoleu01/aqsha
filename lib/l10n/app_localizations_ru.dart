@@ -299,7 +299,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get impHint =>
-      'Выгрузите PDF-выписку Kaspi или Halyk и выберите её здесь';
+      'Выгрузите PDF-выписку Kaspi, Halyk или Freedom и выберите её здесь';
 
   @override
   String get impPickFile => 'Выбрать PDF';

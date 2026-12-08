@@ -1,6 +1,7 @@
 import '../../../core/enums.dart';
 import '../domain/parsed_entry.dart';
 import '../domain/statement_parser.dart';
+import 'statement_head.dart';
 
 /// Парсер текста PDF-выписки Halyk (приложение Halyk → карта → период → PDF).
 ///
@@ -29,13 +30,17 @@ class HalykStatementParser implements StatementParser {
   static final RegExp _row = RegExp(
     '^(.+?) $_num (?:([A-Z]{3}) )?$_num $_num $_num(?: |\$)',
   );
-  static final RegExp _accountCurrency = RegExp(r'Валюта\s+счета:\s*([A-Z]{3})');
+  static final RegExp _accountCurrency = RegExp(
+    r'Валюта\s+счета:\s*([A-Z]{3})',
+  );
   static final RegExp _merchantPrefix = RegExp(
     r'^Операция\s+оплаты\s+у\s+коммерсанта\s+',
   );
 
-  /// Это выписка Halyk: БИК или название банка в тексте.
-  static bool recognizes(String text) => _marker.hasMatch(text);
+  /// Где в шапке назван Halyk; `null` — это не выписка Halyk.
+  static int? markerAt(String text) => bankMarkerAt(text, _marker);
+
+  static bool recognizes(String text) => markerAt(text) != null;
 
   @override
   List<ParsedEntry> parse(String raw) {
@@ -87,7 +92,9 @@ class HalykStatementParser implements StatementParser {
     final int allFees = hiddenFee + fee;
     if (allFees > 0) {
       final bool onlyFee = income == 0 && expense == 0;
-      out.add(entry(EntryType.expense, allFees, onlyFee ? desc : 'Комиссия: $desc'));
+      out.add(
+        entry(EntryType.expense, allFees, onlyFee ? desc : 'Комиссия: $desc'),
+      );
     }
     return out;
   }

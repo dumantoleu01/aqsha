@@ -641,7 +641,7 @@ abstract class AppLocalizations {
   /// No description provided for @impHint.
   ///
   /// In ru, this message translates to:
-  /// **'Выгрузите PDF-выписку Kaspi или Halyk и выберите её здесь'**
+  /// **'Выгрузите PDF-выписку Kaspi, Halyk или Freedom и выберите её здесь'**
   String get impHint;
 
   /// No description provided for @impPickFile.

@@ -297,7 +297,8 @@ class AppLocalizationsKk extends AppLocalizations {
   String get impTitle => 'Үзінді импорты';
 
   @override
-  String get impHint => 'Kaspi не Halyk PDF үзіндісін жүктеп, осында таңдаңыз';
+  String get impHint =>
+      'Kaspi, Halyk не Freedom PDF үзіндісін жүктеп, осында таңдаңыз';
 
   @override
   String get impPickFile => 'PDF таңдау';

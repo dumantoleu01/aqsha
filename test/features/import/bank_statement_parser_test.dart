@@ -35,7 +35,9 @@ void main() {
     final String text = StatementTextExtractor().extractFromPdf(pdf);
     final List<String> rows = parser
         .parse(text)
-        .map((ParsedEntry e) => '${e.type.name} ${e.amountMinor} ${e.description}')
+        .map(
+          (ParsedEntry e) => '${e.type.name} ${e.amountMinor} ${e.description}',
+        )
         .toList();
     expect(rows, <String>[
       'expense 512900 DIONA SHOP',
