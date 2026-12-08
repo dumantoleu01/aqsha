@@ -1,6 +1,7 @@
 import '../../../core/enums.dart';
 import '../domain/parsed_entry.dart';
 import '../domain/statement_parser.dart';
+import 'freedom_details.dart';
 import 'statement_head.dart';
 
 /// Парсер текста PDF-выписки Freedom («Выписка по карте Deposit Card»).
@@ -77,7 +78,9 @@ class FreedomStatementParser implements StatementParser {
 
   /// Детали без названия операции; нет деталей — сама операция.
   static String _describe(String tail) {
-    final String s = tail.replaceAll(_tableHeader, ' ').trim();
+    final String s = FreedomDetails.withoutNoise(
+      tail.replaceAll(_tableHeader, ' '),
+    );
     for (final String op in _operations) {
       if (!s.startsWith(op)) continue;
       final String details = _clean(s.substring(op.length));
@@ -86,9 +89,9 @@ class FreedomStatementParser implements StatementParser {
     return _clean(s);
   }
 
-  static String _clean(String s) => s
-      .replaceFirst(RegExp(r'^[\s.:]+'), '')
-      .replaceFirst(RegExp(r'\.$'), '')
+  static String _clean(String s) => FreedomDetails.shorten(s)
+      // Точка в конце — убрать, но не у инициала: «Аслан Ж.».
+      .replaceFirst(RegExp(r'(?<!\s\p{Lu})\.$', unicode: true), '')
       .trim();
 
   static int _minor(String whole, String? fraction) =>

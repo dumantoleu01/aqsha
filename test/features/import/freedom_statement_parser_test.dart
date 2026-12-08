@@ -43,6 +43,25 @@ void main() {
     expect(parser.parse(cells), hasLength(6));
   });
 
+  test(
+    'настоящая раскладка (ячейка на строке): без подвала и служебных хвостов',
+    () {
+      final String text = File(
+        'test/fixtures/statements/freedom_real_layout.txt',
+      ).readAsStringSync();
+      expect(BankStatementParser().parse(text).map(row), <String>[
+        '2026-12-08 expense 500000 COFFEE HUB ASTANA KZ',
+        '2026-12-08 income 500000 Между своими счетами',
+        '2026-12-07 expense 409000 IP DINARA TARAZ KZ',
+        '2026-11-17 expense 300000 Аслан Ж.',
+        '2026-11-15 expense 200000 Перевод с карты на карту',
+        '2026-11-14 income 1000000 Мұхаммед Р.',
+        '2026-11-13 expense 150000 Әлия Ә.',
+        '2026-11-10 expense 79900 APPLE.COM BILL ITUNES.COM IE',
+      ]);
+    },
+  );
+
   test('BankStatementParser отдаёт выписку Freedom её парсеру', () {
     expect(BankStatementParser().parse(zenmoneyText), hasLength(6));
   });
