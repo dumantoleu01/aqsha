@@ -2,10 +2,11 @@ import 'package:injectable/injectable.dart';
 
 import 'amount_keyword_push_parser.dart';
 
-/// Парсер пуш-уведомлений Kaspi (и Halyk — та же схема текста).
+/// Парсер пуш-уведомлений Kaspi.
 ///
 /// ⚠️ Реальный текст пушей может отличаться — ключевые слова/regex
 /// настраиваются по живым уведомлениям (фикстуры `test/fixtures/bank_pushes.json`).
+/// Halyk — отдельный [HalykPushParser]: у него другое приложение и описание.
 @lazySingleton
 class KaspiPushParser extends AmountKeywordPushParser {
   const KaspiPushParser();
@@ -14,8 +15,6 @@ class KaspiPushParser extends AmountKeywordPushParser {
   String get bankName => 'Kaspi';
 
   @override
-  bool supports(String appOrPackage) {
-    final String app = appOrPackage.toLowerCase();
-    return app.contains('kaspi') || app.contains('halyk');
-  }
+  bool supports(String appOrPackage) =>
+      appOrPackage.toLowerCase().contains('kaspi');
 }

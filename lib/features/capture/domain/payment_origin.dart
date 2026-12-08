@@ -5,6 +5,7 @@ enum PaymentOrigin {
   applePay,
   kaspiPush,
   freedomPush,
+  halykPush,
 
   /// Пуш банка, который не удалось определить.
   push,
@@ -32,6 +33,7 @@ enum PaymentOrigin {
       <PaymentOrigin, List<String>>{
         kaspiPush: <String>['kaspi', 'каспи'],
         freedomPush: <String>['freedom', 'фридом'],
+        halykPush: <String>['halyk', 'халык', 'халық', 'homebank'],
       };
 
   static PaymentOrigin? _bankIn(List<String?> texts) {

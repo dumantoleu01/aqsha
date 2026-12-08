@@ -23,6 +23,8 @@ class CaptureAccountResolver {
     'kaspi': <String>['kaspi', 'каспи'],
     'freedom': <String>['freedom', 'фридом'],
     'halyk': <String>['halyk', 'халык', 'халық'],
+    // Пакет Halyk на Android — `kz.kkb.homebank`, слова «halyk» в нём нет.
+    'homebank': <String>['halyk', 'халык', 'халық'],
   };
 
   /// `null` — у пользователя нет ни одного активного счёта.

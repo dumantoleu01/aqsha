@@ -48,6 +48,10 @@ void main() {
     expect(CaptureBankSource.freedom.sourceKeys, <String>[
       MerchantKey.normalize('Freedom'),
     ]);
+    expect(CaptureBankSource.halyk.sourceKeys, <String>[
+      MerchantKey.normalize('Halyk'),
+      MerchantKey.normalize('kz.kkb.homebank'),
+    ]);
   });
 
   test('загружает счета и текущие привязки', () async {
@@ -59,6 +63,7 @@ void main() {
         loaded(<CaptureBankSource, int?>{
           CaptureBankSource.kaspi: kaspi,
           CaptureBankSource.freedom: null,
+          CaptureBankSource.halyk: null,
         }),
       ]),
     );
@@ -74,6 +79,7 @@ void main() {
         loaded(<CaptureBankSource, int?>{
           CaptureBankSource.kaspi: freedom,
           CaptureBankSource.freedom: null,
+          CaptureBankSource.halyk: null,
         }),
       ]),
     );

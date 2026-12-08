@@ -42,7 +42,7 @@ struct RecordPaymentIntent: AppIntent {
 struct RecordNotificationIntent: AppIntent {
   static let title: LocalizedStringResource = "Записать пуш банка в Aqsha"
   static let description = IntentDescription(
-    "Разбирает уведомление Kaspi или Freedom и записывает трату. Подключите к автоматизации «Уведомление».")
+    "Разбирает уведомление Kaspi, Freedom или Halyk и записывает трату. Подключите к автоматизации «Уведомление».")
   static let supportedModes: IntentModes = .background
 
   @Parameter(title: "Приложение") var app: String?

@@ -5,7 +5,10 @@
 /// счёт по `card ?? app`, поэтому один выбор в мастере привязывает оба.
 enum CaptureBankSource {
   kaspi(label: 'Kaspi Gold', sourceKeys: <String>['kaspi gold', 'kaspi kz']),
-  freedom(label: 'Freedom', sourceKeys: <String>['freedom']);
+  freedom(label: 'Freedom', sourceKeys: <String>['freedom']),
+
+  /// iPhone: приложение «Halyk»; Android: пакет `kz.kkb.homebank`.
+  halyk(label: 'Halyk', sourceKeys: <String>['halyk', 'kz kkb homebank']);
 
   const CaptureBankSource({required this.label, required this.sourceKeys});
 

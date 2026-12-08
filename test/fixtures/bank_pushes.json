@@ -5,67 +5,100 @@
       "app": "kz.kaspi.mobile",
       "title": "Kaspi Gold",
       "body": "Покупка: 19 500 ₸ ASTYKZHAN-KOSTANAY LTD Доступно: 110 995,66 ₸",
-      "expected": { "type": "expense", "amountMinor": 1950000 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 1950000
+      }
     },
     {
       "app": "Kaspi.kz",
       "title": "Kaspi Gold",
       "body": "Банк продавца обрабатывает вашу покупку Покупка: 200 ₸ ONESHOT Доступно: 61 543,45 ₸",
-      "expected": { "type": "expense", "amountMinor": 20000 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 20000
+      }
     },
     {
       "app": "kz.kaspi.mobile",
       "title": "Kaspi Gold",
       "body": "Оплата: 1 995 ₸ За годовое обслуживание Доступно: 8 385 ₸",
-      "expected": { "type": "expense", "amountMinor": 199500 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 199500
+      }
     },
     {
       "app": "kz.kaspi.mobile",
       "title": "Kaspi Gold",
       "body": "Комиссия: 1 995 ₸ За годовое обслуживание Доступно: 14 265,08 ₸",
-      "expected": { "type": "expense", "amountMinor": 199500 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 199500
+      }
     },
     {
       "app": "kz.kaspi.mobile",
       "title": "Kaspi Gold",
       "body": "Снятие: 5 000 ₸ В Kaspi Банкомате",
-      "expected": { "type": "expense", "amountMinor": 500000 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 500000
+      }
     },
     {
       "app": "kz.kaspi.mobile",
       "title": "Kaspi Gold",
       "body": "Пополнение: 40 000 ₸ Гүлнұр А.",
-      "expected": { "type": "income", "amountMinor": 4000000 }
+      "expected": {
+        "type": "income",
+        "amountMinor": 4000000
+      }
     },
     {
       "app": "Kaspi.kz",
       "title": "Kaspi Gold",
       "body": "Толықтыру: 200 000 ₸ Толғанай М.: Остальное на днях",
-      "expected": { "type": "income", "amountMinor": 20000000 }
+      "expected": {
+        "type": "income",
+        "amountMinor": 20000000
+      }
     },
     {
       "app": "kz.kaspi.mobile",
       "title": "Kaspi Gold",
       "body": "Возврат суммы: 353 ₸ Магазин на Kaspi.kz Доступно: 11 632,77 ₸",
-      "expected": { "type": "income", "amountMinor": 35300 }
+      "expected": {
+        "type": "income",
+        "amountMinor": 35300
+      }
     },
     {
       "app": "kz.kaspi.mobile",
       "title": "Kaspi Gold",
       "body": "Отмена покупка: 19 500 ₸ ASTYKZHAN-KOSTANAY LTD Доступно: 110 995,66 ₸",
-      "expected": { "type": "income", "amountMinor": 1950000 }
+      "expected": {
+        "type": "income",
+        "amountMinor": 1950000
+      }
     },
     {
       "app": "kz.kaspi.mobile",
       "title": "Kaspi Депозит",
       "body": "Kaspi Депозит D-003 Проценты за январь: +262,70 ₸ На Депозите: 74 301,13 ₸",
-      "expected": { "type": "income", "amountMinor": 26270 }
+      "expected": {
+        "type": "income",
+        "amountMinor": 26270
+      }
     },
     {
       "app": "kz.kaspi.mobile",
       "title": "",
       "body": "Снятие: 200 000т Банкомате ATM US Kunaeva 58 Комиссия: 1102т Доступно: 3736,56т",
-      "expected": { "type": "expense", "amountMinor": 20000000 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 20000000
+      }
     },
     {
       "app": "kz.kaspi.mobile",
@@ -109,55 +142,82 @@
       "app": "ffinbank.MyFreedom",
       "title": "Покупка Minutka cooking",
       "body": "-2 600 ₸ Доступно 10 758,47 ₸ Списано с Freedom **5275",
-      "expected": { "type": "expense", "amountMinor": 260000 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 260000
+      }
     },
     {
       "app": "Freedom",
       "title": "Перевод Еламан Б.",
       "body": "-15 000 ₸✉️ Бай бол! Доступно 76 552,45 ₸ Списано с Freedom **5275",
-      "expected": { "type": "expense", "amountMinor": 1500000 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 1500000
+      }
     },
     {
       "app": "ffinbank.MyFreedom",
       "title": "Оплата Alma TV",
       "body": "-100 ₸ Доступно 250 145,08 ₸ Списано с Freedom **0557",
-      "expected": { "type": "expense", "amountMinor": 10000 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 10000
+      }
     },
     {
       "app": "ffinbank.MyFreedom",
       "title": "Снятие в банкомате",
       "body": "-10 000 ₸ Доступно 1 273 976,37 ₸ Deposit Card **3646",
-      "expected": { "type": "expense", "amountMinor": 1000000 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 1000000
+      }
     },
     {
       "app": "ffinbank.MyFreedom",
       "title": "Успешная оплата через Freedom QR ТОО \"КВАРД LTD\"",
       "body": "-6 432 ₸ Доступно 2 249 395,75 ₸ Списано с Deposit Card **3646",
-      "expected": { "type": "expense", "amountMinor": 643200 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 643200
+      }
     },
     {
       "app": "Freedom SuperApp",
       "title": "Пополнение с карты другого банка",
       "body": "+15 000 ₸ Доступно 24 554,01 ₸ Пополнено Freedom **5275",
-      "expected": { "type": "income", "amountMinor": 1500000 }
+      "expected": {
+        "type": "income",
+        "amountMinor": 1500000
+      }
     },
     {
       "app": "ffinbank.MyFreedom",
       "title": "Возврат WILDBERRIES,ALMATYKZ",
       "body": "+11 ₸ WILDBERRIES,ALMATYKZ Доступно 16 597,93 ₸ Пополнено Freedom **4208",
-      "expected": { "type": "income", "amountMinor": 1100 }
+      "expected": {
+        "type": "income",
+        "amountMinor": 1100
+      }
     },
     {
       "app": "ffinbank.MyFreedom",
       "title": "Кешбэк за покупку",
       "body": "+55,84 ₸ FRPAY*ARBUZ.KZ",
-      "expected": { "type": "income", "amountMinor": 5584 }
+      "expected": {
+        "type": "income",
+        "amountMinor": 5584
+      }
     },
     {
       "app": "ffinbank.MyFreedom",
       "title": "Отмена кешбэка",
       "body": "YANDEX.EDA —63,29 ₸",
-      "expected": { "type": "expense", "amountMinor": 6329 }
+      "expected": {
+        "type": "expense",
+        "amountMinor": 6329
+      }
     },
     {
       "app": "ffinbank.MyFreedom",
@@ -181,6 +241,197 @@
       "app": "ffinbank.MyFreedom",
       "title": "Выписка готова",
       "body": "Перейдите по кнопке ниже, чтобы скачать выписку по карте Super Card **7628",
+      "expected": null
+    }
+  ],
+  "halyk": [
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "09:39 Оплата *3235 12 934 ₸ MAINSHOP-09. Пользуйтесь Halyk+ и получайте повышенные бонусы. Проверьте свою категорию Halyk+",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 1293400
+      }
+    },
+    {
+      "app": "Halyk",
+      "title": "",
+      "body": "Оплата *0550 1490.00 KZT Доступно 21608.77 KZT",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 149000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "13:38 Оплата *3027 2173.00KZT KASSA 4 (AF43) MAGNUM. Доступно 10288968.81KZT.",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 217300
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "11:15 Оплата *1739 3606.20KZT Оплата услуг связи Altel. Совершайте покупки картами Halyk и в экосистеме — и получите повышенный бонус в следующем месяце.",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 360620
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "19:17 Oplata *4661 12629.00KZT MAGNUM CASH&CARRY AF13. Dostupno 2326998.29KZT. Dostupno 179.6 bonus (+126.29 bonus)",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 1262900
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "15:10 Payment *8042 for the amount: 19 158,62 ₸ Платеж QR KOFEYNYA SIX COFFEE  WINE. Available:170 398,11 ₸.",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 1915862
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "Вы перевели: 450000.00 KZT Даниял К..: Аренда кв209, январь",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 45000000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "10:50 Перевод 350 000 ₸ с карты *6477",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 35000000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "Вы получили перевод: 29 000.00 ₸ Елена А.:",
+      "expected": {
+        "type": "income",
+        "amountMinor": 2900000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "Вы получили перевод: 10000.00 тенге. Андрей Ф..: 😉",
+      "expected": {
+        "type": "income",
+        "amountMinor": 1000000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "Пополнение в терминале 120000.00KZT, карта *8042.",
+      "expected": {
+        "type": "income",
+        "amountMinor": 12000000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "00:02 Пополнение карты *8156 +300000.00 KZT. Остаток 572578.41 KZT",
+      "expected": {
+        "type": "income",
+        "amountMinor": 30000000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "Перевод на карту *3235 8000.00 ₸",
+      "expected": {
+        "type": "income",
+        "amountMinor": 800000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "22:05 Снятие с карты *7600 -74000.00KZT. Остаток 296417.95 KZT",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 7400000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "11:08 Снятие по коду 50000.00 KZT по карте *0625.",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 5000000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "04:36 Погашение задолженности по кредиту 16666.67 KZT. *7765 доступная сумма: 686593.33 KZT",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 1666667
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "Ежемесячный платеж 83 333.33 тг погашен. Доступная сумма 0.67 тг.",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 8333333
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "Вы отправили чаевые: 1000.00 ₸",
+      "expected": {
+        "type": "expense",
+        "amountMinor": 100000
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "По депозиту KZ*8529 начислены проценты 7125.87₸",
+      "expected": {
+        "type": "income",
+        "amountMinor": 712587
+      }
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "Вы получили 41.70 бонусов Halyk+ за транзакцию на сумму 2 085.00 тг. Доступно 1 629.40 бонусов.",
+      "expected": null
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "От партнера Halyk Club 500 бонусов. Доступно 1 200 бонусов",
+      "expected": null
+    },
+    {
+      "app": "kz.kkb.homebank",
+      "title": "",
+      "body": "Withdrawal from the account KZ*0110 in amount of -11,06 $. For more details, please refer to My bank section",
       "expected": null
     }
   ]

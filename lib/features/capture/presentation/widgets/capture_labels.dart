@@ -10,6 +10,7 @@ String? paymentOriginLabel(AppLocalizations l, PaymentOrigin origin) =>
       PaymentOrigin.applePay => l.npOriginApplePay,
       PaymentOrigin.kaspiPush => l.npOriginKaspiPush,
       PaymentOrigin.freedomPush => l.npOriginFreedomPush,
+      PaymentOrigin.halykPush => l.npOriginHalykPush,
       PaymentOrigin.push => l.npOriginPush,
       PaymentOrigin.none => null,
     };

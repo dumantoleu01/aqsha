@@ -678,6 +678,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get npOriginFreedomPush => 'пуш Freedom';
 
   @override
+  String get npOriginHalykPush => 'пуш Halyk';
+
+  @override
   String get npOriginPush => 'пуш';
 
   @override
@@ -773,7 +776,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wzNeedIos => 'iPhone с iOS 26 или новее';
 
   @override
-  String get wzNeedCard => 'Карта Kaspi Gold или Freedom в Wallet';
+  String get wzNeedCard => 'Карта Kaspi Gold, Freedom или Halyk в Wallet';
 
   @override
   String get wzNeedTime => 'Пара минут на настройку «Быстрых команд»';
@@ -787,7 +790,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get wzWalletBody =>
-      '«Быстрые команды» → «Автоматизация» → «+». Затем отметьте карты Kaspi Gold и Freedom.';
+      '«Быстрые команды» → «Автоматизация» → «+». Затем отметьте карты Kaspi Gold, Freedom и Halyk.';
 
   @override
   String get wzPathAutomation =>
@@ -797,7 +800,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wzPathWallet => 'Выберите «Кошелёк»';
 
   @override
-  String get wzPathCards => 'Отметьте карты Kaspi Gold и Freedom';
+  String get wzPathCards => 'Отметьте карты Kaspi Gold, Freedom и Halyk';
 
   @override
   String get wzPathRunNow => 'Включите «Выполнять сразу» и нажмите «Далее»';
@@ -834,11 +837,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wzFieldCard => 'Карта';
 
   @override
-  String get wzIos27Title => 'iOS 27: пуши Kaspi и Freedom';
+  String get wzIos27Title => 'iOS 27: пуши Kaspi, Freedom и Halyk';
 
   @override
   String get wzIos27Body =>
-      'Ещё одна автоматизация: «Уведомление» → приложения Kaspi.kz и Freedom → действие «Записать пуш банка в Aqsha». Так запишутся QR и переводы.';
+      'Ещё одна автоматизация: «Уведомление» → приложения Kaspi.kz, Freedom и Halyk → действие «Записать пуш банка в Aqsha». Так запишутся QR и переводы.';
 
   @override
   String get wzFieldApp => 'Приложение';

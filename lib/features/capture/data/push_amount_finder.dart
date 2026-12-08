@@ -9,6 +9,7 @@ final class PushAmount {
     required this.minor,
     required this.sign,
     required this.start,
+    required this.end,
   });
 
   /// В тиынах.
@@ -19,6 +20,9 @@ final class PushAmount {
 
   /// С какого символа текста начинается сумма (вместе со знаком).
   final int start;
+
+  /// Символ сразу после валюты.
+  final int end;
 }
 
 /// Ищет сумму операции в тексте пуша банка.
@@ -51,7 +55,12 @@ abstract final class PushAmountFinder {
       if (_balanceBefore.hasMatch(before)) continue;
       final int minor = _minor(m.group(2)!, m.group(3));
       if (minor <= 0) continue;
-      return PushAmount(minor: minor, sign: _sign(m.group(1)), start: m.start);
+      return PushAmount(
+        minor: minor,
+        sign: _sign(m.group(1)),
+        start: m.start,
+        end: m.end,
+      );
     }
     return null;
   }

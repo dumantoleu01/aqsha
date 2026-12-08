@@ -40,6 +40,15 @@ void main() {
     expect(await env.sources.findAccountId('kz freedombank mobile'), freedom);
   });
 
+  test('пакет Halyk на Android — kz.kkb.homebank, без слова halyk', () async {
+    await env.account('Карта', AccountType.card);
+    final int halyk = await env.account('Халық', AccountType.card);
+    expect(
+      await env.accountResolver.resolve(from(app: 'kz.kkb.homebank')),
+      halyk,
+    );
+  });
+
   test('банк не найден → первый счёт-карта, затем первый счёт', () async {
     final int cash = await env.account('Наличные', AccountType.cash);
     expect(await env.accountResolver.resolve(from(card: 'Visa')), cash);

@@ -33,6 +33,17 @@ void main() {
     );
   });
 
+  test('пуш Halyk — по слову в тексте или по имени счёта', () {
+    expect(
+      of(TransactionSource.autoPush, note: 'Halyk: Оплата 1 490 ₸'),
+      PaymentOrigin.halykPush,
+    );
+    expect(
+      of(TransactionSource.autoPush, merchant: 'MAINSHOP', accountName: 'Халық'),
+      PaymentOrigin.halykPush,
+    );
+  });
+
   test('банк в тексте не найден → по имени счёта', () {
     expect(
       of(

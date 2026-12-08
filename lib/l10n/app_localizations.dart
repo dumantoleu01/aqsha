@@ -1304,6 +1304,12 @@ abstract class AppLocalizations {
   /// **'пуш Freedom'**
   String get npOriginFreedomPush;
 
+  /// No description provided for @npOriginHalykPush.
+  ///
+  /// In ru, this message translates to:
+  /// **'пуш Halyk'**
+  String get npOriginHalykPush;
+
   /// No description provided for @npOriginPush.
   ///
   /// In ru, this message translates to:
@@ -1481,7 +1487,7 @@ abstract class AppLocalizations {
   /// No description provided for @wzNeedCard.
   ///
   /// In ru, this message translates to:
-  /// **'Карта Kaspi Gold или Freedom в Wallet'**
+  /// **'Карта Kaspi Gold, Freedom или Halyk в Wallet'**
   String get wzNeedCard;
 
   /// No description provided for @wzNeedTime.
@@ -1505,7 +1511,7 @@ abstract class AppLocalizations {
   /// No description provided for @wzWalletBody.
   ///
   /// In ru, this message translates to:
-  /// **'«Быстрые команды» → «Автоматизация» → «+». Затем отметьте карты Kaspi Gold и Freedom.'**
+  /// **'«Быстрые команды» → «Автоматизация» → «+». Затем отметьте карты Kaspi Gold, Freedom и Halyk.'**
   String get wzWalletBody;
 
   /// No description provided for @wzPathAutomation.
@@ -1523,7 +1529,7 @@ abstract class AppLocalizations {
   /// No description provided for @wzPathCards.
   ///
   /// In ru, this message translates to:
-  /// **'Отметьте карты Kaspi Gold и Freedom'**
+  /// **'Отметьте карты Kaspi Gold, Freedom и Halyk'**
   String get wzPathCards;
 
   /// No description provided for @wzPathRunNow.
@@ -1595,13 +1601,13 @@ abstract class AppLocalizations {
   /// No description provided for @wzIos27Title.
   ///
   /// In ru, this message translates to:
-  /// **'iOS 27: пуши Kaspi и Freedom'**
+  /// **'iOS 27: пуши Kaspi, Freedom и Halyk'**
   String get wzIos27Title;
 
   /// No description provided for @wzIos27Body.
   ///
   /// In ru, this message translates to:
-  /// **'Ещё одна автоматизация: «Уведомление» → приложения Kaspi.kz и Freedom → действие «Записать пуш банка в Aqsha». Так запишутся QR и переводы.'**
+  /// **'Ещё одна автоматизация: «Уведомление» → приложения Kaspi.kz, Freedom и Halyk → действие «Записать пуш банка в Aqsha». Так запишутся QR и переводы.'**
   String get wzIos27Body;
 
   /// No description provided for @wzFieldApp.

@@ -677,6 +677,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get npOriginFreedomPush => 'Freedom хабарламасы';
 
   @override
+  String get npOriginHalykPush => 'Halyk хабарламасы';
+
+  @override
   String get npOriginPush => 'хабарлама';
 
   @override
@@ -772,7 +775,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get wzNeedIos => 'iOS 26 не одан жаңа нұсқасы бар iPhone';
 
   @override
-  String get wzNeedCard => 'Wallet-те Kaspi Gold не Freedom картасы';
+  String get wzNeedCard => 'Wallet-те Kaspi Gold, Freedom не Halyk картасы';
 
   @override
   String get wzNeedTime =>
@@ -787,7 +790,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get wzWalletBody =>
-      '«Быстрые команды» → «Автоматизация» → «+». Содан кейін Kaspi Gold пен Freedom карталарын белгілеңіз.';
+      '«Быстрые команды» → «Автоматизация» → «+». Содан кейін Kaspi Gold, Freedom және Halyk карталарын белгілеңіз.';
 
   @override
   String get wzPathAutomation =>
@@ -797,7 +800,8 @@ class AppLocalizationsKk extends AppLocalizations {
   String get wzPathWallet => '«Кошелёк» тармағын таңдаңыз';
 
   @override
-  String get wzPathCards => 'Kaspi Gold пен Freedom карталарын белгілеңіз';
+  String get wzPathCards =>
+      'Kaspi Gold, Freedom және Halyk карталарын белгілеңіз';
 
   @override
   String get wzPathRunNow => '«Выполнять сразу» қосып, «Далее» басыңыз';
@@ -834,11 +838,11 @@ class AppLocalizationsKk extends AppLocalizations {
   String get wzFieldCard => 'Карта';
 
   @override
-  String get wzIos27Title => 'iOS 27: Kaspi мен Freedom хабарламалары';
+  String get wzIos27Title => 'iOS 27: Kaspi, Freedom және Halyk хабарламалары';
 
   @override
   String get wzIos27Body =>
-      'Тағы бір автоматтандыру: «Уведомление» → Kaspi.kz және Freedom қолданбалары → «Записать пуш банка в Aqsha» әрекеті. Осылай QR мен аударымдар да жазылады.';
+      'Тағы бір автоматтандыру: «Уведомление» → Kaspi.kz, Freedom және Halyk қолданбалары → «Записать пуш банка в Aqsha» әрекеті. Осылай QR мен аударымдар да жазылады.';
 
   @override
   String get wzFieldApp => 'Приложение';
