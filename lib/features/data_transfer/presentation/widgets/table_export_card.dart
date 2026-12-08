@@ -6,14 +6,14 @@ import '../../../../core/theme/skin_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/export_format.dart';
 import '../table_labels.dart';
-import '../workbook_label_texts.dart';
 import '../cubit/table_export_cubit.dart';
 import '../cubit/table_export_state.dart';
 import 'table_period_sheet.dart';
 import 'data_card.dart';
+import 'table_export_actions.dart';
 
 /// «Экспорт»: формат (Excel — все данные, CSV — только операции), чип
-/// периода и «Сохранить».
+/// периода, «Поделиться» и «Сохранить».
 class TableExportCard extends StatelessWidget {
   const TableExportCard({super.key});
 
@@ -35,27 +35,15 @@ class TableExportCard extends StatelessWidget {
           children: <Widget>[
             _FormatSwitch(format: state.format),
             const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Flexible(child: _PeriodChip(state: state)),
-                const SizedBox(width: 8),
-                FilledButton(
-                  onPressed: state.busy ? null : () => _export(context),
-                  child: Text(l.dataExportSave),
-                ),
-              ],
+            Align(
+              alignment: Alignment.centerLeft,
+              child: _PeriodChip(state: state),
             ),
+            const SizedBox(height: 10),
+            TableExportActions(busy: state.busy),
           ],
         ),
       ),
-    );
-  }
-
-  void _export(BuildContext context) {
-    final String lang = Localizations.localeOf(context).languageCode;
-    context.read<TableExportCubit>().export(
-      workbookLabels(AppLocalizations.of(context), lang),
     );
   }
 
@@ -65,7 +53,7 @@ class TableExportCard extends StatelessWidget {
       TableExportOutcome.saved => l.dataExported(state.exported),
       TableExportOutcome.empty => l.dataExportEmpty,
       TableExportOutcome.failed => l.dataExportFailed,
-      TableExportOutcome.cancelled || null => null,
+      TableExportOutcome.shared || TableExportOutcome.cancelled || null => null,
     };
     if (text != null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));

@@ -1695,13 +1695,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dataExportTitle => 'Экспорт';
 
   @override
-  String get dataExportHint => 'Операции, счета, категории, бюджеты и платежи';
+  String get dataExportHint =>
+      'Расходы, доходы и переводы — отдельными листами; счета, категории, бюджеты, платежи';
 
   @override
   String get dataExportHintCsv => 'Только операции · UTF-8, разделитель «;»';
 
   @override
   String get dataExportSave => 'Сохранить';
+
+  @override
+  String get dataExportShare => 'Поделиться';
 
   @override
   String get dataPeriodTitle => 'Период выгрузки';
@@ -1892,6 +1896,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get xlsxSheetOperations => 'Операции';
+
+  @override
+  String get xlsxSheetExpenses => 'Расходы';
+
+  @override
+  String get xlsxSheetIncomes => 'Доходы';
+
+  @override
+  String get xlsxSheetTransfers => 'Переводы';
 
   @override
   String get xlsxSheetAccounts => 'Счета';

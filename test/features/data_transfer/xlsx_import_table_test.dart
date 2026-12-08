@@ -60,7 +60,10 @@ void main() {
             ],
           ),
         ]),
-        operationSheets: <String>['Операции', 'Операциялар'],
+        operationSheets: const <OperationSheet>[
+          OperationSheet('Операции'),
+          OperationSheet('Операциялар'),
+        ],
       )!;
       expect(table.headers, <String>['Дата', 'Сумма']);
       expect(table.rows, <List<String>>[
@@ -69,6 +72,55 @@ void main() {
       expect(table.encoding, isNull);
       expect(table.format, TableFileFormat.xlsx);
     });
+
+    test(
+      '«Расходы», «Доходы», «Переводы» — подряд; пустой «Тип» — по листу',
+      () {
+        XlsxSheet sheet(String name, List<List<XlsxCell?>> rows) => XlsxSheet(
+          name: name,
+          rows: <List<XlsxCell?>>[
+            const <XlsxCell?>[
+              XlsxText('Дата'),
+              XlsxText('Тип'),
+              XlsxText('Сумма'),
+            ],
+            ...rows,
+          ],
+        );
+        final ImportTable table = importTableFromXlsx(
+          XlsxBook(<XlsxSheet>[
+            sheet('Расходы', <List<XlsxCell?>>[
+              const <XlsxCell?>[
+                XlsxText('05.03.2026'),
+                XlsxText('Расход'),
+                XlsxNumber(100),
+              ],
+              const <XlsxCell?>[XlsxText('06.03.2026'), null, XlsxNumber(200)],
+            ]),
+            sheet('Доходы', <List<XlsxCell?>>[
+              const <XlsxCell?>[XlsxText('07.03.2026'), null, XlsxNumber(300)],
+            ]),
+            const XlsxSheet(
+              name: 'Переводы',
+              rows: <List<XlsxCell?>>[
+                <XlsxCell?>[XlsxText('Другая'), XlsxText('шапка')],
+                <XlsxCell?>[XlsxText('x'), XlsxText('y')],
+              ],
+            ),
+          ]),
+          operationSheets: const <OperationSheet>[
+            OperationSheet('Расходы', typeLabel: 'Расход', typeHeader: 'Тип'),
+            OperationSheet('Доходы', typeLabel: 'Доход', typeHeader: 'Тип'),
+            OperationSheet('Переводы', typeLabel: 'Перевод', typeHeader: 'Тип'),
+          ],
+        )!;
+        expect(table.rows, <List<String>>[
+          <String>['05.03.2026', 'Расход', '100'],
+          <String>['06.03.2026', 'Расход', '200'],
+          <String>['07.03.2026', 'Доход', '300'],
+        ]);
+      },
+    );
 
     test('чужая книга: шапка ниже заголовка выписки, скрытые листы мимо', () {
       final ImportTable table = importTableFromXlsx(

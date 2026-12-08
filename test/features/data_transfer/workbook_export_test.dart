@@ -81,28 +81,34 @@ void main() {
     return (file, decodeXlsx(Uint8List.fromList(file.bytes)));
   }
 
-  test('пять листов и скрытый служебный, имя файла и число операций', () async {
-    final (TableExportFile file, XlsxBook book) = await export(
-      TableExportPeriod.thisYear,
-    );
-    expect(file.fileName, 'aqsha_2026.xlsx');
-    expect(file.count, 2);
-    expect(book.sheets.map((XlsxSheet s) => s.name), <String>[
-      'Операции',
-      'Счета',
-      'Категории',
-      'Бюджеты',
-      'Платежи',
-      '_aqsha',
-    ]);
-    expect(book.sheets.map((XlsxSheet s) => s.hidden), <bool>[
-      false, false, false, false, false, true, //
-    ]);
-  });
+  test(
+    'расходы, доходы, переводы и ещё четыре листа + скрытый служебный',
+    () async {
+      final (TableExportFile file, XlsxBook book) = await export(
+        TableExportPeriod.thisYear,
+      );
+      expect(file.fileName, 'aqsha_2026.xlsx');
+      expect(file.count, 2);
+      expect(book.sheets.map((XlsxSheet s) => s.name), <String>[
+        'Расходы',
+        'Доходы',
+        'Переводы',
+        'Счета',
+        'Категории',
+        'Бюджеты',
+        'Платежи',
+        '_aqsha',
+      ]);
+      expect(book.sheets.map((XlsxSheet s) => s.hidden), <bool>[
+        false, false, false, false, false, false, false, true, //
+      ]);
+    },
+  );
 
-  test('операции: шапка как у CSV, дата и сумма — числами', () async {
+  test('операции по листам: шапка как у CSV, суммы без минуса', () async {
     final (_, XlsxBook book) = await export(TableExportPeriod.thisYear);
-    final List<List<XlsxCell?>> rows = book.sheet('Операции')!.rows;
+    final List<List<XlsxCell?>> rows = book.sheet('Расходы')!.rows;
+    expect(rows, hasLength(2));
     expect(rows.first, <XlsxCell?>[
       for (final String h in tableLabelsRu.headerRow) XlsxText(h),
     ]);
@@ -110,7 +116,7 @@ void main() {
       XlsxDate(DateTime(2026, 3, 5)),
       const XlsxTime(14, 7),
       const XlsxText('Расход'),
-      const XlsxNumber(-2500.5),
+      const XlsxNumber(2500.5),
       const XlsxText('KZT'),
       const XlsxText('Kaspi Gold'),
       null,
@@ -119,10 +125,12 @@ void main() {
       const XlsxText('Magnum'),
       const XlsxText('Вручную'),
     ]);
-    expect(rows[2][2], const XlsxText('Перевод'));
-    expect(rows[2][3], const XlsxNumber(10000));
-    expect(rows[2][6], const XlsxText('Депозит'));
-    expect(rows[2][7], isNull);
+    expect(book.sheet('Доходы')!.rows, hasLength(1), reason: 'только шапка');
+    final List<XlsxCell?> transfer = book.sheet('Переводы')!.rows[1];
+    expect(transfer[2], const XlsxText('Перевод'));
+    expect(transfer[3], const XlsxNumber(10000));
+    expect(transfer[6], const XlsxText('Депозит'));
+    expect(transfer[7], isNull);
   });
 
   test(

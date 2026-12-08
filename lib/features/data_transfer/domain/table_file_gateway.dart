@@ -8,8 +8,12 @@ class PickedTableFile {
   final Uint8List bytes;
 }
 
-/// Выбор и сохранение файлов CSV (в приложении — системные окна
-/// `file_picker`, в тестах — фейк).
+/// Где на экране кнопка «Поделиться» — на iPad окно «Поделиться» всплывает
+/// от неё (логические пиксели).
+typedef ShareAnchor = ({double left, double top, double width, double height});
+
+/// Выбор, сохранение и отправка файлов Excel и CSV (в приложении —
+/// системные окна `file_picker` и `share_plus`, в тестах — фейк).
 abstract interface class TableFileGateway {
   /// Выбрать файл; отменили — `null`.
   Future<PickedTableFile?> pick();
@@ -17,6 +21,15 @@ abstract interface class TableFileGateway {
   /// Сохранить [bytes] под именем [fileName]; `false` — отменили. Не
   /// получилось — [TableFileException].
   Future<bool> save({required String fileName, required Uint8List bytes});
+
+  /// Отдать файл в системное окно «Поделиться» (мессенджер, почта,
+  /// «Файлы»); `false` — окно закрыли. Не получилось —
+  /// [TableFileException].
+  Future<bool> share({
+    required String fileName,
+    required Uint8List bytes,
+    ShareAnchor? anchor,
+  });
 }
 
 /// Системное окно файлов не сработало.

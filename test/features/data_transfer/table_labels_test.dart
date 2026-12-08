@@ -1,5 +1,6 @@
 import 'package:aqsha/features/data_transfer/domain/import_table.dart';
 import 'package:aqsha/features/data_transfer/domain/table_columns.dart';
+import 'package:aqsha/features/data_transfer/domain/xlsx_import_table.dart';
 import 'package:aqsha/features/data_transfer/presentation/table_labels.dart';
 import 'package:aqsha/features/data_transfer/presentation/workbook_label_texts.dart';
 import 'package:aqsha/l10n/app_localizations.dart';
@@ -42,7 +43,20 @@ void main() {
     );
   });
 
-  test('имя листа операций — на обоих языках', () {
-    expect(operationSheetNames(), <String>['Операции', 'Операциялар']);
+  test('листы операций — на обоих языках, с типом и старым «Операции»', () {
+    final List<OperationSheet> sheets = operationSheetsOf();
+    expect(sheets.map((OperationSheet s) => s.name), <String>[
+      'Расходы',
+      'Доходы',
+      'Переводы',
+      'Операции',
+      'Шығыстар',
+      'Кірістер',
+      'Аударымдар',
+      'Операциялар',
+    ]);
+    expect(sheets.first.typeLabel, 'Расход');
+    expect(sheets.first.typeHeader, 'Тип');
+    expect(sheets[3].typeLabel, isNull);
   });
 }

@@ -1,27 +1,78 @@
 import '../../../core/xlsx/xlsx_book.dart';
 import 'import_table.dart';
 
-/// Книга Excel → таблица для импорта: лист с операциями, ячейки — текстом,
-/// который понимает разбор CSV (`CellDateReader`, `parseCellAmountMinor`).
+/// Лист операций, который импорт ищет по имени: «Расходы», «Доходы»,
+/// «Переводы» своей книги или «Операции» книги версии 1. У листа одного
+/// типа пустой «Тип» (колонка [typeHeader]) заполняется [typeLabel] —
+/// строку, дописанную в «Расходы» без типа, не примем за доход.
+class OperationSheet {
+  const OperationSheet(this.name, {this.typeLabel, this.typeHeader});
+
+  final String name;
+  final String? typeLabel;
+  final String? typeHeader;
+}
+
+/// Книга Excel → таблица для импорта, ячейки — текстом, который понимает
+/// разбор CSV (`CellDateReader`, `parseCellAmountMinor`).
 ///
-/// Лист — первый из [operationSheets] (имена листа «Операции» на ru и kk),
-/// иначе первый видимый, где есть шапка. Шапка — первая из первых 50 строк
-/// с наибольшим числом заполненных ячеек (строки-«шапки» выписок вроде
-/// «Период: март» короче). Нет листа с двумя колонками — `null`.
+/// Есть листы из [operationSheets] — их строки идут подряд (листы с другой
+/// шапкой, чем у первого, пропускаются). Нет — первый видимый лист, где
+/// есть шапка. Шапка — первая из первых 50 строк с наибольшим числом
+/// заполненных ячеек (строки-«шапки» выписок вроде «Период: март» короче).
+/// Нет листа с двумя колонками — `null`.
 ImportTable? importTableFromXlsx(
   XlsxBook book, {
-  List<String> operationSheets = const <String>[],
+  List<OperationSheet> operationSheets = const <OperationSheet>[],
 }) {
-  final List<XlsxSheet> candidates = <XlsxSheet>[
-    for (final String name in operationSheets) ?book.sheet(name),
-    ...book.sheets.where((XlsxSheet s) => !s.hidden),
-  ];
-  for (final XlsxSheet sheet in candidates) {
+  ImportTable? combined;
+  final Set<XlsxSheet> seen = <XlsxSheet>{};
+  for (final OperationSheet want in operationSheets) {
+    final XlsxSheet? sheet = book.sheet(want.name);
+    if (sheet == null || !seen.add(sheet)) continue;
+    final ImportTable? table = _table(sheet);
+    if (table == null) continue;
+    final List<List<String>> rows = _typed(table, want);
+    if (combined == null) {
+      combined = ImportTable(
+        headers: table.headers,
+        rows: rows,
+        format: TableFileFormat.xlsx,
+      );
+    } else if (_sameHeaders(combined.headers, table.headers)) {
+      combined.rows.addAll(rows);
+    }
+  }
+  if (combined != null) return combined;
+  for (final XlsxSheet sheet in book.sheets.where((XlsxSheet s) => !s.hidden)) {
     final ImportTable? table = _table(sheet);
     if (table != null) return table;
   }
   return null;
 }
+
+/// Строки листа [want] с заполненным «Типом», если он пуст.
+List<List<String>> _typed(ImportTable table, OperationSheet want) {
+  final int column = want.typeHeader == null
+      ? -1
+      : table.headers.indexOf(want.typeHeader!);
+  final String? label = want.typeLabel;
+  if (column < 0 || label == null) return <List<String>>[...table.rows];
+  return <List<String>>[
+    for (final List<String> row in table.rows)
+      if (column < row.length && row[column].trim().isNotEmpty)
+        row
+      else
+        <String>[
+          for (int i = 0; i < row.length || i <= column; i++)
+            i == column ? label : (i < row.length ? row[i] : ''),
+        ],
+  ];
+}
+
+bool _sameHeaders(List<String> a, List<String> b) =>
+    a.length == b.length &&
+    <int>[for (int i = 0; i < a.length; i++) i].every((int i) => a[i] == b[i]);
 
 ImportTable? _table(XlsxSheet sheet) {
   final List<List<String>> rows = <List<String>>[

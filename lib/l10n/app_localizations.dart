@@ -3053,7 +3053,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataExportHint.
   ///
   /// In ru, this message translates to:
-  /// **'Операции, счета, категории, бюджеты и платежи'**
+  /// **'Расходы, доходы и переводы — отдельными листами; счета, категории, бюджеты, платежи'**
   String get dataExportHint;
 
   /// No description provided for @dataExportHintCsv.
@@ -3067,6 +3067,12 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Сохранить'**
   String get dataExportSave;
+
+  /// No description provided for @dataExportShare.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поделиться'**
+  String get dataExportShare;
 
   /// No description provided for @dataPeriodTitle.
   ///
@@ -3373,6 +3379,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Операции'**
   String get xlsxSheetOperations;
+
+  /// No description provided for @xlsxSheetExpenses.
+  ///
+  /// In ru, this message translates to:
+  /// **'Расходы'**
+  String get xlsxSheetExpenses;
+
+  /// No description provided for @xlsxSheetIncomes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доходы'**
+  String get xlsxSheetIncomes;
+
+  /// No description provided for @xlsxSheetTransfers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переводы'**
+  String get xlsxSheetTransfers;
 
   /// No description provided for @xlsxSheetAccounts.
   ///

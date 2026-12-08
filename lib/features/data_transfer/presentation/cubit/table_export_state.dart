@@ -5,8 +5,9 @@ import '../../domain/table_export_period.dart';
 
 part 'table_export_state.freezed.dart';
 
-/// Чем кончилась выгрузка — для сообщения внизу экрана.
-enum TableExportOutcome { saved, cancelled, empty, failed }
+/// Чем кончилась выгрузка — для сообщения внизу экрана. `shared` — файл
+/// отдан в «Поделиться» (сообщения нет: систему видно и так).
+enum TableExportOutcome { saved, shared, cancelled, empty, failed }
 
 @freezed
 abstract class TableExportState with _$TableExportState {

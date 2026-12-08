@@ -3,27 +3,26 @@ import '../../../core/xlsx/xlsx_book.dart';
 import '../../accounts/domain/account.dart';
 import '../../categories/domain/category.dart';
 import '../../transactions/domain/transaction_list_item.dart';
-import 'table_columns.dart';
 import 'transaction_export_row.dart';
 import 'workbook_labels.dart';
 
-/// Лист «Операции»: шапка как у CSV, строки по [transactionExportCells],
-/// у «Типа» — выпадающий список.
-XlsxSheet operationsSheet(List<TransactionListItem> items, WorkbookLabels l) =>
-    XlsxSheet(
-      name: l.sheets[WorkbookSheet.operations]!,
-      header: true,
-      rows: <List<XlsxCell?>>[
-        <XlsxCell?>[for (final String h in l.operations.headerRow) XlsxText(h)],
-        for (final TransactionListItem t in exportOrder(items))
-          transactionExportCells(t, l.operations),
-      ],
-      lists: <XlsxList>[
-        XlsxList(AqshaColumn.type.index, <String>[
-          for (final EntryType t in EntryType.values) l.operations.types[t]!,
-        ]),
-      ],
-    );
+/// Лист операций одного типа [type] («Расходы», «Доходы», «Переводы»):
+/// шапка как у CSV (так свой файл узнаётся при импорте), строки по
+/// [transactionExportCells], суммы без минуса.
+XlsxSheet entrySheet(
+  EntryType type,
+  List<TransactionListItem> items,
+  WorkbookLabels l,
+) => XlsxSheet(
+  name: l.sheets[entrySheets[type]!]!,
+  header: true,
+  rows: <List<XlsxCell?>>[
+    <XlsxCell?>[for (final String h in l.operations.headerRow) XlsxText(h)],
+    for (final TransactionListItem t in exportOrder(items))
+      if (t.type == type)
+        transactionExportCells(t, l.operations, signed: false),
+  ],
+);
 
 /// Лист «Счета»: активные, потом архивные, в порядке приложения.
 XlsxSheet accountsSheet(List<Account> accounts, WorkbookLabels l) {

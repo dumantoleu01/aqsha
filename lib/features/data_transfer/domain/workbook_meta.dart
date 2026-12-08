@@ -7,7 +7,9 @@ import 'table_export_period.dart';
 const String workbookMetaSheetName = '_aqsha';
 
 /// Версия формата книги. Меняется, когда колонки читаются по-другому.
-const int workbookFormatVersion = 1;
+/// 1 — операции одним листом «Операции»; 2 — листы «Расходы», «Доходы»,
+/// «Переводы» (суммы без минуса).
+const int workbookFormatVersion = 2;
 
 /// Что записано на служебном листе.
 class WorkbookMeta {

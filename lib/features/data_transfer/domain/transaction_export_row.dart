@@ -13,18 +13,21 @@ List<TransactionListItem> exportOrder(List<TransactionListItem> items) =>
       });
 
 /// Ячейки строки операции [t] в порядке [AqshaColumn] — одни и те же для
-/// Excel и CSV: дата и время отдельно, сумма в тенге (расход — с
-/// минусом), у перевода — счёт получателя без категории.
+/// Excel и CSV: дата и время отдельно, сумма в тенге (расход — с минусом;
+/// [signed] `false` — без знака: на листе «Расходы» минус лишний), у
+/// перевода — счёт получателя без категории.
 List<XlsxCell?> transactionExportCells(
   TransactionListItem t,
-  TableExportLabels labels,
-) {
+  TableExportLabels labels, {
+  bool signed = true,
+}) {
   final Map<AqshaColumn, XlsxCell?> cells = <AqshaColumn, XlsxCell?>{
     AqshaColumn.date: XlsxDate(DateTime(t.date.year, t.date.month, t.date.day)),
     AqshaColumn.time: XlsxTime(t.date.hour, t.date.minute),
     AqshaColumn.type: XlsxText(labels.types[t.type] ?? t.type.name),
     AqshaColumn.amount: XlsxNumber(
-      (t.type == EntryType.expense ? -t.amountMinor : t.amountMinor) / 100,
+      (signed && t.type == EntryType.expense ? -t.amountMinor : t.amountMinor) /
+          100,
       money: true,
     ),
     AqshaColumn.currency: XlsxText(t.currency),

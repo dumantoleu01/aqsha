@@ -47,7 +47,14 @@ class TableExportCubit extends Cubit<TableExportState> {
 
   /// Выгрузить период с подписями [labels] (язык интерфейса). Нет
   /// операций за период — файл не сохраняется и в Excel.
-  Future<void> export(WorkbookLabels labels) async {
+  ///
+  /// [share] — не сохранить, а отдать в «Поделиться»; [anchor] — где
+  /// кнопка (для iPad).
+  Future<void> export(
+    WorkbookLabels labels, {
+    bool share = false,
+    ShareAnchor? anchor,
+  }) async {
     if (state.busy) return;
     emit(state.copyWith(busy: true, outcome: null, exported: 0));
     final TableExportRange range = tableExportRange(
@@ -64,7 +71,9 @@ class TableExportCubit extends Cubit<TableExportState> {
       emit(state.copyWith(busy: false, outcome: TableExportOutcome.empty));
       return;
     }
-    final TableExportOutcome outcome = await _save(file);
+    final TableExportOutcome outcome = share
+        ? await _share(file, anchor)
+        : await _save(file);
     if (isClosed) return;
     emit(
       state.copyWith(
@@ -84,6 +93,23 @@ class TableExportCubit extends Cubit<TableExportState> {
       return saved ? TableExportOutcome.saved : TableExportOutcome.cancelled;
     } on TableFileException catch (e) {
       debugPrint('Файл выгрузки не сохранён: $e');
+      return TableExportOutcome.failed;
+    }
+  }
+
+  Future<TableExportOutcome> _share(
+    TableExportFile file,
+    ShareAnchor? anchor,
+  ) async {
+    try {
+      final bool shared = await _files.share(
+        fileName: file.fileName,
+        bytes: file.bytes,
+        anchor: anchor,
+      );
+      return shared ? TableExportOutcome.shared : TableExportOutcome.cancelled;
+    } on TableFileException catch (e) {
+      debugPrint('Файл выгрузки не отправлен: $e');
       return TableExportOutcome.failed;
     }
   }

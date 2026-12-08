@@ -54,7 +54,7 @@ void main() {
 
   final WorkbookLabels ru = workbookLabelsFor('ru');
 
-  test('по умолчанию Excel: aqsha_2026.xlsx с листом «Операции»', () async {
+  test('по умолчанию Excel: aqsha_2026.xlsx, расходы — своим листом', () async {
     final TableExportCubit c = cubit();
     expect(c.state.format, ExportFormat.xlsx);
     expect(c.state.period, TableExportPeriod.thisYear);
@@ -69,7 +69,7 @@ void main() {
     await states;
 
     final XlsxBook book = decodeXlsx(files.saved['aqsha_2026.xlsx']!);
-    expect(book.sheet('Операции')!.rows, hasLength(4));
+    expect(book.sheet('Расходы')!.rows, hasLength(4));
     await c.close();
   });
 
@@ -122,6 +122,24 @@ void main() {
     await c.export(ru);
     expect(c.state.exported, 2);
     expect(files.saved.keys, <String>['aqsha_2026-12-02_2026-12-03.csv']);
+    await c.close();
+  });
+
+  test('«Поделиться»: файл уходит в окно отправки, а не сохраняется', () async {
+    final TableExportCubit c = cubit();
+    await c.export(ru, share: true);
+    expect(c.state.outcome, TableExportOutcome.shared);
+    expect(files.shared.keys, <String>['aqsha_2026.xlsx']);
+    expect(files.saved, isEmpty);
+    expect(decodeXlsx(files.shared['aqsha_2026.xlsx']!).sheets, isNotEmpty);
+    await c.close();
+  });
+
+  test('окно «Поделиться» закрыли — без сообщения', () async {
+    files.shareResult = false;
+    final TableExportCubit c = cubit()..setFormat(ExportFormat.csv);
+    await c.export(ru, share: true);
+    expect(c.state.outcome, TableExportOutcome.cancelled);
     await c.close();
   });
 

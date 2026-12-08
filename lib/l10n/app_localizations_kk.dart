@@ -1675,13 +1675,16 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get dataExportHint =>
-      'Операциялар, шоттар, санаттар, бюджеттер мен төлемдер';
+      'Шығыстар, кірістер, аударымдар — бөлек парақтарда; шоттар, санаттар, бюджеттер, төлемдер';
 
   @override
   String get dataExportHintCsv => 'Тек операциялар · UTF-8, бөлгіш «;»';
 
   @override
   String get dataExportSave => 'Сақтау';
+
+  @override
+  String get dataExportShare => 'Бөлісу';
 
   @override
   String get dataPeriodTitle => 'Экспорт кезеңі';
@@ -1864,6 +1867,15 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get xlsxSheetOperations => 'Операциялар';
+
+  @override
+  String get xlsxSheetExpenses => 'Шығыстар';
+
+  @override
+  String get xlsxSheetIncomes => 'Кірістер';
+
+  @override
+  String get xlsxSheetTransfers => 'Аударымдар';
 
   @override
   String get xlsxSheetAccounts => 'Шоттар';

@@ -4,7 +4,9 @@ import '../../../core/enums.dart';
 import '../../../core/ui/enum_labels.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../payments/presentation/payment_labels.dart';
+import '../domain/table_columns.dart';
 import '../domain/workbook_labels.dart';
+import '../domain/xlsx_import_table.dart';
 import 'table_labels.dart';
 
 /// Подписи книги Excel на языке [languageCode] — из ARB.
@@ -14,7 +16,9 @@ WorkbookLabels workbookLabels(
 ) => WorkbookLabels(
   operations: tableExportLabels(l, languageCode),
   sheets: <WorkbookSheet, String>{
-    WorkbookSheet.operations: l.xlsxSheetOperations,
+    WorkbookSheet.expenses: l.xlsxSheetExpenses,
+    WorkbookSheet.incomes: l.xlsxSheetIncomes,
+    WorkbookSheet.transfers: l.xlsxSheetTransfers,
     WorkbookSheet.accounts: l.xlsxSheetAccounts,
     WorkbookSheet.categories: l.xlsxSheetCategories,
     WorkbookSheet.budgets: l.xlsxSheetBudgets,
@@ -73,10 +77,21 @@ WorkbookLabels workbookLabelsFor(String languageCode) => workbookLabels(
   languageCode == 'kk' ? 'kk' : 'ru',
 );
 
-/// Имя листа «Операции» на ru и kk — его импорт ищет в книге первым.
-List<String> operationSheetNames() => <String>[
-  for (final String code in <String>['ru', 'kk'])
-    workbookLabelsFor(code).sheets[WorkbookSheet.operations]!,
+/// Листы операций своей книги на ru и kk — их импорт ищет первыми:
+/// «Расходы», «Доходы», «Переводы» (с типом для строк без «Типа») и
+/// «Операции» из книг версии 1.
+List<OperationSheet> operationSheetsOf() => <OperationSheet>[
+  for (final String code in <String>['ru', 'kk']) ...<OperationSheet>[
+    for (final MapEntry<EntryType, WorkbookSheet> e in entrySheets.entries)
+      OperationSheet(
+        workbookLabelsFor(code).sheets[e.value]!,
+        typeLabel: workbookLabelsFor(code).entryTypes[e.key],
+        typeHeader: workbookLabelsFor(
+          code,
+        ).operations.headers[AqshaColumn.type],
+      ),
+    OperationSheet(lookupAppLocalizations(Locale(code)).xlsxSheetOperations),
+  ],
 ];
 
 Map<PaymentColumn, String> _paymentHeaders(AppLocalizations l) =>

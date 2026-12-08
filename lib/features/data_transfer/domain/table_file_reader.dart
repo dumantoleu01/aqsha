@@ -26,7 +26,7 @@ class TableFileContent {
 /// `XlsxException`.
 Future<TableFileContent?> readTableFile(
   List<int> bytes, {
-  List<String> operationSheets = const <String>[],
+  List<OperationSheet> operationSheets = const <OperationSheet>[],
   XlsxDecode decode = decodeXlsxInIsolate,
 }) async {
   if (!looksLikeExcel(bytes)) {

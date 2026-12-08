@@ -16,6 +16,7 @@ import '../../domain/table_import_preview.dart';
 import '../../domain/workbook_extras.dart';
 import '../../domain/workbook_extras_reader.dart';
 import '../../domain/workbook_labels.dart';
+import '../../domain/xlsx_import_table.dart';
 import '../table_labels.dart';
 import '../workbook_label_texts.dart';
 import 'table_import_state.dart';
@@ -32,11 +33,11 @@ class TableImportCubit extends Cubit<TableImportState> {
     this._preview,
     this._import, {
     @ignoreParam List<List<String>>? aqshaHeaders,
-    @ignoreParam List<String>? operationSheets,
+    @ignoreParam List<OperationSheet>? operationSheets,
     @ignoreParam XlsxDecode? decode,
     @ignoreParam WorkbookLabels Function(String languageCode)? labelsFor,
   }) : _aqshaHeaders = aqshaHeaders ?? aqshaHeaderSets(),
-       _operationSheets = operationSheets ?? operationSheetNames(),
+       _operationSheets = operationSheets ?? operationSheetsOf(),
        _decode = decode ?? decodeXlsxInIsolate,
        _labelsFor = labelsFor ?? workbookLabelsFor,
        super(const TableImportState.choose());
@@ -50,7 +51,7 @@ class TableImportCubit extends Cubit<TableImportState> {
   final List<List<String>> _aqshaHeaders;
 
   /// Имена листа «Операции» на ru и kk — его ищем в книге первым.
-  final List<String> _operationSheets;
+  final List<OperationSheet> _operationSheets;
   final XlsxDecode _decode;
   final WorkbookLabels Function(String languageCode) _labelsFor;
 

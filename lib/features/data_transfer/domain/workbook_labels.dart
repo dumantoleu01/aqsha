@@ -1,8 +1,23 @@
 import '../../../core/enums.dart';
 import 'table_export_labels.dart';
 
-/// Листы книги Excel по порядку.
-enum WorkbookSheet { operations, accounts, categories, budgets, payments }
+/// Листы книги Excel по порядку: операции — по типу на трёх листах.
+enum WorkbookSheet {
+  expenses,
+  incomes,
+  transfers,
+  accounts,
+  categories,
+  budgets,
+  payments,
+}
+
+/// Лист операций одного типа: расходы, доходы или переводы.
+const Map<EntryType, WorkbookSheet> entrySheets = <EntryType, WorkbookSheet>{
+  EntryType.expense: WorkbookSheet.expenses,
+  EntryType.income: WorkbookSheet.incomes,
+  EntryType.transfer: WorkbookSheet.transfers,
+};
 
 /// Колонки листа «Счета». Баланс — для сверки, обратно не читается.
 enum AccountColumn { name, type, currency, initialBalance, balance, archived }

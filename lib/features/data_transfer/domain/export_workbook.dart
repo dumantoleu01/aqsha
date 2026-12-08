@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:injectable/injectable.dart';
 
+import '../../../core/enums.dart';
 import '../../../core/xlsx/xlsx_book.dart';
 import '../../../core/xlsx/xlsx_writer.dart';
 import '../../accounts/domain/account.dart';
@@ -28,8 +29,9 @@ typedef XlsxEncode = Future<Uint8List> Function(XlsxBook book);
 Future<Uint8List> encodeXlsxInIsolate(XlsxBook book) =>
     Isolate.run(() => encodeXlsx(book));
 
-/// Книга Excel: операции периода и все счета, категории, бюджеты и платежи
-/// (с архивными) + скрытый служебный лист.
+/// Книга Excel: операции периода (расходы, доходы и переводы — отдельными
+/// листами) и все счета, категории, бюджеты и платежи (с архивными) +
+/// скрытый служебный лист.
 @lazySingleton
 class ExportWorkbook {
   ExportWorkbook(
@@ -72,7 +74,8 @@ class ExportWorkbook {
       ...await _payments.watchArchivedPayments().first,
     ];
     final XlsxBook book = XlsxBook(<XlsxSheet>[
-      operationsSheet(items, labels),
+      for (final EntryType type in entrySheets.keys)
+        entrySheet(type, items, labels),
       accountsSheet(accounts, labels),
       categoriesSheet(categories, labels),
       budgetsSheet(budgets, labels),
