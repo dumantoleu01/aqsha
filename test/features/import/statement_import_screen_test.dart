@@ -89,8 +89,8 @@ void main() {
     expect(find.text('Выбрать PDF'), findsOneWidget);
   });
 
-  testWidgets('три карты: заголовок с остатком банка, «Создать», итог '
-      '«создано счетов: 3»', (WidgetTester tester) async {
+  testWidgets('три карты: заголовок с остатком банка, «Создать», переводы, '
+      'итог «создано счетов: 3»', (WidgetTester tester) async {
     env.reader.text = threeCards;
     tester.view.physicalSize = const Size(1080, 4000);
     addTearDown(tester.view.reset);
@@ -100,10 +100,16 @@ void main() {
     expect(find.text('Super Card ••1111'), findsOneWidget);
     expect(find.textContaining('в банке 929,46'), findsOneWidget);
     expect(find.text('+ Создать «Freedom ••1111»'), findsOneWidget);
+    expect(find.text('с ••2222'), findsWidgets);
 
-    await tester.tap(find.textContaining('Импортировать ('));
+    await tester.tap(find.text('Импорт: операций 33, переводов 12'));
     await settle(tester);
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.textContaining('создано счетов: 3'), findsOneWidget);
+    expect(
+      find.text(
+        'Импортировано операций: 33, переводов: 12, создано счетов: 3',
+      ),
+      findsOneWidget,
+    );
   });
 }

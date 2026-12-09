@@ -2,8 +2,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../accounts/domain/account.dart';
 import '../../../categories/domain/category.dart';
+import '../../domain/build_statement_batch.dart';
 import '../../domain/parsed_statement.dart';
 import '../../domain/statement_group.dart';
+import '../../domain/statement_import_store.dart';
 
 part 'statement_import_state.freezed.dart';
 
@@ -41,15 +43,20 @@ sealed class StatementImportState with _$StatementImportState {
     @Default(false) bool importing,
   }) = StatementImportPreview;
 
-  /// Записано [count] операций, создано [accounts] счетов.
+  /// Записано [count] операций и [transfers] переводов, создано
+  /// [accounts] счетов.
   const factory StatementImportState.done(
     int count, {
+    @Default(0) int transfers,
     @Default(0) int accounts,
   }) = StatementImportDone;
 }
 
 extension StatementImportPreviewCount on StatementImportPreview {
-  /// Сколько строк запишется: с галочкой и не у «Не импортировать».
-  int get includedCount =>
-      groups.fold(0, (int sum, StatementGroup g) => sum + g.included.length);
+  /// Что запишется сейчас: операции и переводы.
+  StatementImportBatch get batch => buildStatementBatch(groups, accounts);
+
+  /// Сколько записей появится: операции и переводы (перевод — одна запись
+  /// на две строки).
+  int get includedCount => batch.entries.length;
 }

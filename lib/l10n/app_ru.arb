@@ -149,9 +149,25 @@
   "@impImported": {
     "placeholders": { "count": { "type": "int" } }
   },
-  "impImportedAccounts": "Импортировано операций: {count}, создано счетов: {accounts}",
-  "@impImportedAccounts": {
-    "placeholders": { "count": { "type": "int" }, "accounts": { "type": "int" } }
+  "impImportSplit": "Импорт: операций {count}, переводов {transfers}",
+  "@impImportSplit": {
+    "placeholders": { "count": { "type": "int" }, "transfers": { "type": "int" } }
+  },
+  "impImportedTransfers": "переводов: {count}",
+  "@impImportedTransfers": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "impCreatedAccounts": "создано счетов: {count}",
+  "@impCreatedAccounts": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "impTransferTo": "на {card}",
+  "@impTransferTo": {
+    "placeholders": { "card": { "type": "String" } }
+  },
+  "impTransferFrom": "с {card}",
+  "@impTransferFrom": {
+    "placeholders": { "card": { "type": "String" } }
   },
   "impCreateAccount": "+ Создать «{name}»",
   "@impCreateAccount": {

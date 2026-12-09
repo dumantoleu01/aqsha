@@ -1,29 +1,30 @@
 import '../../accounts/domain/account.dart';
 import 'card_target.dart';
 import 'opening_balance.dart';
+import 'pair_statement_transfers.dart';
+import '../../../core/enums.dart';
 import 'statement_group.dart';
 import 'statement_import_store.dart';
+import 'statement_pairs.dart';
 import 'statement_row.dart';
 
-/// Предпросмотр → что записать. Новый счёт карты получает начальный
-/// остаток, при котором текущий совпадёт с банком (при любых снятых
-/// галочках). Свой счёт без цифр получает цифры карты, если они не заняты
-/// другим активным счётом.
+/// Предпросмотр → что записать. Действующая пара с обеими галочками — один
+/// перевод со строки списания. Новый счёт карты получает начальный остаток,
+/// при котором текущий совпадёт с банком (при любых снятых галочках). Свой
+/// счёт без цифр получает цифры карты, если они не заняты другим активным
+/// счётом.
 StatementImportBatch buildStatementBatch(
   List<StatementGroup> groups,
   List<Account> active,
 ) {
   final List<NewStatementAccount> created = <NewStatementAccount>[];
   final Map<int, String> digits = <int, String>{};
+  final List<int?> ids = _accountIds(groups);
   final List<StatementImportEntry> entries = <StatementImportEntry>[];
-  for (final StatementGroup g in groups) {
-    final List<StatementRow> rows = g.included.toList();
-    final int? accountId = switch (g.target) {
-      ExistingCardAccount(:final int accountId) => accountId,
-      CreateCardAccount() => -(created.length + 1),
-      SkipCard() => null,
-    };
+  for (final (int card, StatementGroup g) in groups.indexed) {
+    final int? accountId = ids[card];
     if (accountId == null) continue;
+    final List<StatementRow> rows = g.included.toList();
     if (g.target case CreateCardAccount(
       :final PlannedStatementAccount account,
     )) {
@@ -42,14 +43,20 @@ StatementImportBatch buildStatementBatch(
     } else if (_digitsFor(g, accountId, active) case final String d) {
       digits[accountId] = d;
     }
-    for (final StatementRow r in rows) {
-      entries.add(
-        StatementImportEntry(
-          accountId: accountId,
-          categoryId: r.categoryId,
-          entry: r.entry,
-        ),
-      );
+    for (final (int row, StatementRow r) in g.rows.indexed) {
+      if (!r.include || g.skipped) continue;
+      final StatementRowRef? to = _transferTo(groups, (card: card, row: row));
+      if (to == null) {
+        entries.add(_entry(accountId, r));
+      } else if (r.entry.type == EntryType.expense) {
+        entries.add(
+          StatementImportEntry(
+            accountId: accountId,
+            transferAccountId: ids[to.card],
+            entry: r.entry,
+          ),
+        );
+      }
     }
   }
   return StatementImportBatch(
@@ -58,6 +65,34 @@ StatementImportBatch buildStatementBatch(
     entries: entries,
   );
 }
+
+/// Счёт каждой карты: свой, временный отрицательный для нового, `null` —
+/// «Не импортировать».
+List<int?> _accountIds(List<StatementGroup> groups) {
+  int next = 0;
+  return <int?>[
+    for (final StatementGroup g in groups)
+      switch (g.target) {
+        ExistingCardAccount(:final int accountId) => accountId,
+        CreateCardAccount() => -(++next),
+        SkipCard() => null,
+      },
+  ];
+}
+
+/// Вторая сторона перевода, если пара действует и у неё тоже галочка.
+StatementRowRef? _transferTo(List<StatementGroup> groups, StatementRowRef ref) {
+  final StatementRowRef? partner = activePartner(groups, ref);
+  if (partner == null) return null;
+  return groups[partner.card].rows[partner.row].include ? partner : null;
+}
+
+StatementImportEntry _entry(int accountId, StatementRow r) =>
+    StatementImportEntry(
+      accountId: accountId,
+      categoryId: r.categoryId,
+      entry: r.entry,
+    );
 
 /// Цифры карты для своего счёта [accountId] без цифр; заняты — `null`.
 String? _digitsFor(StatementGroup g, int accountId, List<Account> active) {

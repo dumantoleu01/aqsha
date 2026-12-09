@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/statement_import_store.dart';
 import 'cubit/statement_import_cubit.dart';
 import 'cubit/statement_import_state.dart';
 import 'widgets/statement_pick_view.dart';
@@ -63,9 +64,11 @@ class StatementImportScreen extends StatelessWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          state.accounts == 0
-              ? l.impImported(state.count)
-              : l.impImportedAccounts(state.count, state.accounts),
+          <String>[
+            l.impImported(state.count),
+            if (state.transfers > 0) l.impImportedTransfers(state.transfers),
+            if (state.accounts > 0) l.impCreatedAccounts(state.accounts),
+          ].join(', '),
         ),
       ),
     );
@@ -77,7 +80,8 @@ class StatementImportScreen extends StatelessWidget {
   }
 }
 
-/// «Импортировать (N)» — N строк с галочкой.
+/// «Импортировать (N)»; с переводами — «Импортировать: операций N,
+/// переводов M».
 class _ImportButton extends StatelessWidget {
   const _ImportButton({required this.state});
 
@@ -85,7 +89,9 @@ class _ImportButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final int count = state.includedCount;
+    final StatementImportBatch batch = state.batch;
+    final int count = batch.entries.length;
+    final AppLocalizations l = AppLocalizations.of(context);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -94,7 +100,11 @@ class _ImportButton extends StatelessWidget {
               ? null
               : context.read<StatementImportCubit>().importAll,
           icon: const Icon(Icons.download_done),
-          label: Text(AppLocalizations.of(context).impImport(count)),
+          label: Text(
+            batch.transferCount == 0
+                ? l.impImport(count)
+                : l.impImportSplit(batch.operationCount, batch.transferCount),
+          ),
         ),
       ),
     );

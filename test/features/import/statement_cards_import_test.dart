@@ -5,6 +5,8 @@ import 'package:aqsha/features/import/domain/card_target.dart';
 import 'package:aqsha/features/import/domain/match_statement_cards.dart';
 import 'package:aqsha/features/import/domain/parsed_statement.dart';
 import 'package:aqsha/features/import/domain/statement_group.dart';
+import 'package:aqsha/features/import/domain/statement_import_store.dart';
+import 'package:aqsha/features/import/domain/statement_row.dart';
 import 'package:aqsha/features/import/presentation/cubit/statement_import_cubit.dart';
 import 'package:aqsha/features/import/presentation/cubit/statement_import_state.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -145,11 +147,17 @@ void main() {
     test('три новых счёта с цифрами, остатки как у банка', () async {
       final StatementImportCubit c = env.cubit();
       final StatementImportPreview s = await preview(c);
+      final StatementImportBatch batch = s.batch;
+      expect(batch.transferCount, 12);
       final Future<void> states = expectLater(
         c.stream,
         emitsInOrder(<Object>[
           isA<StatementImportPreview>(),
-          StatementImportState.done(s.includedCount, accounts: 3),
+          StatementImportState.done(
+            batch.operationCount,
+            transfers: 12,
+            accounts: 3,
+          ),
         ]),
       );
       await c.importAll();
@@ -185,7 +193,7 @@ void main() {
       final int gold = await env.account('Freedom Gold');
       final StatementImportCubit c = env.cubit();
       await preview(c);
-      c.setCardTarget(0, CardTarget.existing(gold));
+      await c.setCardTarget(0, CardTarget.existing(gold));
       await c.importAll();
       await c.close();
 
@@ -196,11 +204,13 @@ void main() {
 
     test('«Не импортировать» — ни счёта, ни строк этой карты', () async {
       final StatementImportCubit c = env.cubit();
-      final StatementImportPreview s = await preview(c);
-      final int second = s.groups[1].included.length;
-      c.setCardTarget(0, const CardTarget.skip());
-      c.setCardTarget(2, const CardTarget.skip());
+      await preview(c);
+      await c.setCardTarget(0, const CardTarget.skip());
+      await c.setCardTarget(2, const CardTarget.skip());
       final StatementImportPreview skipped = c.state as StatementImportPreview;
+      // Пары с ••1111 и ••3333 распались: «между своими» на ••2222 — без
+      // галочки, остались два «с карты на карту» и пополнение.
+      const int second = 3;
       expect(skipped.includedCount, second);
       await c.importAll();
       await c.close();
@@ -214,6 +224,85 @@ void main() {
       expect(saved, hasLength(second));
       final int created = (await accountWith('2222')).id;
       expect(saved.every((TransactionRow t) => t.accountId == created), isTrue);
+    });
+  });
+
+  group('переводы между картами', () {
+    test(
+      '12 переводов на 739 000 ₸: без категории, не доход и не расход',
+      () async {
+        final StatementImportCubit c = env.cubit();
+        await preview(c);
+        await c.importAll();
+        await c.close();
+
+        final List<TransactionRow> saved = await env.rows();
+        final List<TransactionRow> transfers = saved
+            .where((TransactionRow t) => t.type == EntryType.transfer)
+            .toList();
+        expect(transfers, hasLength(12));
+        expect(
+          transfers.fold(0, (int sum, TransactionRow t) => sum + t.amountMinor),
+          73900000,
+        );
+        expect(
+          transfers.every((TransactionRow t) => t.categoryId == null),
+          isTrue,
+        );
+        expect(
+          transfers.every((TransactionRow t) => t.transferAccountId != null),
+          isTrue,
+        );
+        expect(
+          saved.where(
+            (TransactionRow t) =>
+                t.type != EntryType.transfer &&
+                t.note == 'Между своими счетами',
+          ),
+          isEmpty,
+        );
+        expect((await accountWith('2222')).initialBalanceMinor, 452512);
+        for (final MapEntry<String, int> b in bankBalances.entries) {
+          expect((await accountWith(b.key)).balanceMinor, b.value);
+        }
+      },
+    );
+
+    test('галочка общая у обеих строк перевода', () async {
+      final StatementImportCubit c = env.cubit();
+      final StatementImportPreview s = await preview(c);
+      final StatementRow own = s.groups[0].rows[1];
+      expect(own.pair, (card: 1, row: 0));
+      expect(own.include, isTrue);
+      c.setIncluded(0, 1, false);
+      final StatementImportPreview after = c.state as StatementImportPreview;
+      expect(after.groups[0].rows[1].include, isFalse);
+      expect(after.groups[1].rows[0].include, isFalse);
+      expect(after.batch.transferCount, 11);
+      await c.close();
+    });
+
+    test('повторный импорт: списание — дубль по хэшу, пополнение — '
+        '«уже записан переводом»', () async {
+      final StatementImportCubit c = env.cubit();
+      await preview(c);
+      await c.importAll();
+      await c.close();
+
+      final StatementImportCubit again = env.cubit();
+      final StatementImportPreview s = await preview(again);
+      expect(
+        s.groups.every((StatementGroup g) => g.target is ExistingCardAccount),
+        isTrue,
+      );
+      expect(
+        s.groups
+            .expand((StatementGroup g) => g.rows)
+            .every((StatementRow r) => r.isDuplicate),
+        isTrue,
+      );
+      expect(s.includedCount, 0);
+      await again.close();
     });
   });
 }

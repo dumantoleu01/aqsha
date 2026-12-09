@@ -728,11 +728,35 @@ abstract class AppLocalizations {
   /// **'Импортировано операций: {count}'**
   String impImported(int count);
 
-  /// No description provided for @impImportedAccounts.
+  /// No description provided for @impImportSplit.
   ///
   /// In ru, this message translates to:
-  /// **'Импортировано операций: {count}, создано счетов: {accounts}'**
-  String impImportedAccounts(int count, int accounts);
+  /// **'Импорт: операций {count}, переводов {transfers}'**
+  String impImportSplit(int count, int transfers);
+
+  /// No description provided for @impImportedTransfers.
+  ///
+  /// In ru, this message translates to:
+  /// **'переводов: {count}'**
+  String impImportedTransfers(int count);
+
+  /// No description provided for @impCreatedAccounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'создано счетов: {count}'**
+  String impCreatedAccounts(int count);
+
+  /// No description provided for @impTransferTo.
+  ///
+  /// In ru, this message translates to:
+  /// **'на {card}'**
+  String impTransferTo(String card);
+
+  /// No description provided for @impTransferFrom.
+  ///
+  /// In ru, this message translates to:
+  /// **'с {card}'**
+  String impTransferFrom(String card);
 
   /// No description provided for @impCreateAccount.
   ///

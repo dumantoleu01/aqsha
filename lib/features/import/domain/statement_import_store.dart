@@ -2,17 +2,23 @@ import 'card_target.dart';
 import 'parsed_entry.dart';
 
 /// Строка выписки, которую записываем: в какой счёт и с какой категорией.
-/// Отрицательный [accountId] — новый счёт [NewStatementAccount.tempId].
+/// Отрицательный номер счёта — новый счёт [NewStatementAccount.tempId].
+/// С [transferAccountId] — перевод между своими счетами (строка списания,
+/// без категории).
 class StatementImportEntry {
   const StatementImportEntry({
     required this.accountId,
     required this.entry,
     this.categoryId,
+    this.transferAccountId,
   });
 
   final int accountId;
   final int? categoryId;
   final ParsedEntry entry;
+  final int? transferAccountId;
+
+  bool get isTransfer => transferAccountId != null;
 }
 
 /// Счёт, который создаётся вместе с операциями выписки.
@@ -45,6 +51,11 @@ class StatementImportBatch {
   /// Номер счёта → последние цифры карты.
   final Map<int, String> digits;
   final List<StatementImportEntry> entries;
+
+  int get transferCount =>
+      entries.where((StatementImportEntry e) => e.isTransfer).length;
+
+  int get operationCount => entries.length - transferCount;
 }
 
 /// Запись выписки одной транзакцией базы: или всё, или ничего.

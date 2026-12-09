@@ -7,7 +7,9 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../categories/domain/category.dart';
 import '../../domain/statement_row.dart';
 
-/// Строка выписки: галочка, описание, «уже есть», категория и сумма.
+/// Строка выписки: галочка, описание, «уже есть», категория и сумма. Сторона
+/// перевода между своими картами ([transferLabel] — «на ••1707») — серым,
+/// без категории.
 class StatementRowTile extends StatelessWidget {
   const StatementRowTile({
     super.key,
@@ -15,15 +17,20 @@ class StatementRowTile extends StatelessWidget {
     required this.categories,
     required this.onIncluded,
     required this.onCategory,
+    this.transferLabel,
   });
 
   final StatementRow row;
   final List<Category> categories;
   final ValueChanged<bool> onIncluded;
   final ValueChanged<int?> onCategory;
+  final String? transferLabel;
 
   @override
   Widget build(BuildContext context) {
+    if (transferLabel case final String label) {
+      return _transfer(context, label);
+    }
     final AppLocalizations l = AppLocalizations.of(context);
     final SkinTokens skin = context.skin;
     final bool expense = row.entry.isExpense;
@@ -60,6 +67,39 @@ class StatementRowTile extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  /// «⇄ на ••1707» с описанием банка под ним; сумма серым.
+  Widget _transfer(BuildContext context, String label) {
+    final Color muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    final bool expense = row.entry.isExpense;
+    return Opacity(
+      opacity: row.include ? 1 : 0.5,
+      child: ListTile(
+        leading: Checkbox(
+          value: row.include,
+          onChanged: (bool? v) => onIncluded(v ?? false),
+        ),
+        title: Row(
+          children: <Widget>[
+            Icon(Icons.swap_horiz, size: 18, color: muted),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(label, style: TextStyle(color: muted)),
+            ),
+          ],
+        ),
+        subtitle: Text(
+          row.entry.description,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        trailing: Text(
+          '${expense ? '− ' : '+ '}${row.entry.amount.format()}',
+          style: context.skin.amount(TextStyle(color: muted)),
         ),
       ),
     );

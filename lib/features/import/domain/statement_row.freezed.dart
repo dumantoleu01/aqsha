@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$StatementRow {
 
- ParsedEntry get entry; int? get categoryId; bool get isDuplicate; bool get include;
+ ParsedEntry get entry; int? get categoryId; bool get isDuplicate; bool get include; StatementRowRef? get pair;
 /// Create a copy of StatementRow
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $StatementRowCopyWith<StatementRow> get copyWith => _$StatementRowCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatementRow&&(identical(other.entry, entry) || other.entry == entry)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.isDuplicate, isDuplicate) || other.isDuplicate == isDuplicate)&&(identical(other.include, include) || other.include == include));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatementRow&&(identical(other.entry, entry) || other.entry == entry)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.isDuplicate, isDuplicate) || other.isDuplicate == isDuplicate)&&(identical(other.include, include) || other.include == include)&&(identical(other.pair, pair) || other.pair == pair));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,entry,categoryId,isDuplicate,include);
+int get hashCode => Object.hash(runtimeType,entry,categoryId,isDuplicate,include,pair);
 
 @override
 String toString() {
-  return 'StatementRow(entry: $entry, categoryId: $categoryId, isDuplicate: $isDuplicate, include: $include)';
+  return 'StatementRow(entry: $entry, categoryId: $categoryId, isDuplicate: $isDuplicate, include: $include, pair: $pair)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $StatementRowCopyWith<$Res>  {
   factory $StatementRowCopyWith(StatementRow value, $Res Function(StatementRow) _then) = _$StatementRowCopyWithImpl;
 @useResult
 $Res call({
- ParsedEntry entry, int? categoryId, bool isDuplicate, bool include
+ ParsedEntry entry, int? categoryId, bool isDuplicate, bool include, StatementRowRef? pair
 });
 
 
@@ -62,13 +62,14 @@ class _$StatementRowCopyWithImpl<$Res>
 
 /// Create a copy of StatementRow
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? entry = null,Object? categoryId = freezed,Object? isDuplicate = null,Object? include = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? entry = null,Object? categoryId = freezed,Object? isDuplicate = null,Object? include = null,Object? pair = freezed,}) {
   return _then(_self.copyWith(
 entry: null == entry ? _self.entry : entry // ignore: cast_nullable_to_non_nullable
 as ParsedEntry,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as int?,isDuplicate: null == isDuplicate ? _self.isDuplicate : isDuplicate // ignore: cast_nullable_to_non_nullable
 as bool,include: null == include ? _self.include : include // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,pair: freezed == pair ? _self.pair : pair // ignore: cast_nullable_to_non_nullable
+as StatementRowRef?,
   ));
 }
 /// Create a copy of StatementRow
@@ -162,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ParsedEntry entry,  int? categoryId,  bool isDuplicate,  bool include)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ParsedEntry entry,  int? categoryId,  bool isDuplicate,  bool include,  StatementRowRef? pair)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StatementRow() when $default != null:
-return $default(_that.entry,_that.categoryId,_that.isDuplicate,_that.include);case _:
+return $default(_that.entry,_that.categoryId,_that.isDuplicate,_that.include,_that.pair);case _:
   return orElse();
 
 }
@@ -183,10 +184,10 @@ return $default(_that.entry,_that.categoryId,_that.isDuplicate,_that.include);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ParsedEntry entry,  int? categoryId,  bool isDuplicate,  bool include)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ParsedEntry entry,  int? categoryId,  bool isDuplicate,  bool include,  StatementRowRef? pair)  $default,) {final _that = this;
 switch (_that) {
 case _StatementRow():
-return $default(_that.entry,_that.categoryId,_that.isDuplicate,_that.include);case _:
+return $default(_that.entry,_that.categoryId,_that.isDuplicate,_that.include,_that.pair);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +204,10 @@ return $default(_that.entry,_that.categoryId,_that.isDuplicate,_that.include);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ParsedEntry entry,  int? categoryId,  bool isDuplicate,  bool include)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ParsedEntry entry,  int? categoryId,  bool isDuplicate,  bool include,  StatementRowRef? pair)?  $default,) {final _that = this;
 switch (_that) {
 case _StatementRow() when $default != null:
-return $default(_that.entry,_that.categoryId,_that.isDuplicate,_that.include);case _:
+return $default(_that.entry,_that.categoryId,_that.isDuplicate,_that.include,_that.pair);case _:
   return null;
 
 }
@@ -218,13 +219,14 @@ return $default(_that.entry,_that.categoryId,_that.isDuplicate,_that.include);ca
 
 
 class _StatementRow implements StatementRow {
-  const _StatementRow({required this.entry, this.categoryId, this.isDuplicate = false, this.include = true});
+  const _StatementRow({required this.entry, this.categoryId, this.isDuplicate = false, this.include = true, this.pair});
   
 
 @override final  ParsedEntry entry;
 @override final  int? categoryId;
 @override@JsonKey() final  bool isDuplicate;
 @override@JsonKey() final  bool include;
+@override final  StatementRowRef? pair;
 
 /// Create a copy of StatementRow
 /// with the given fields replaced by the non-null parameter values.
@@ -236,16 +238,16 @@ _$StatementRowCopyWith<_StatementRow> get copyWith => __$StatementRowCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatementRow&&(identical(other.entry, entry) || other.entry == entry)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.isDuplicate, isDuplicate) || other.isDuplicate == isDuplicate)&&(identical(other.include, include) || other.include == include));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatementRow&&(identical(other.entry, entry) || other.entry == entry)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.isDuplicate, isDuplicate) || other.isDuplicate == isDuplicate)&&(identical(other.include, include) || other.include == include)&&(identical(other.pair, pair) || other.pair == pair));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,entry,categoryId,isDuplicate,include);
+int get hashCode => Object.hash(runtimeType,entry,categoryId,isDuplicate,include,pair);
 
 @override
 String toString() {
-  return 'StatementRow(entry: $entry, categoryId: $categoryId, isDuplicate: $isDuplicate, include: $include)';
+  return 'StatementRow(entry: $entry, categoryId: $categoryId, isDuplicate: $isDuplicate, include: $include, pair: $pair)';
 }
 
 
@@ -256,7 +258,7 @@ abstract mixin class _$StatementRowCopyWith<$Res> implements $StatementRowCopyWi
   factory _$StatementRowCopyWith(_StatementRow value, $Res Function(_StatementRow) _then) = __$StatementRowCopyWithImpl;
 @override @useResult
 $Res call({
- ParsedEntry entry, int? categoryId, bool isDuplicate, bool include
+ ParsedEntry entry, int? categoryId, bool isDuplicate, bool include, StatementRowRef? pair
 });
 
 
@@ -273,13 +275,14 @@ class __$StatementRowCopyWithImpl<$Res>
 
 /// Create a copy of StatementRow
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? entry = null,Object? categoryId = freezed,Object? isDuplicate = null,Object? include = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? entry = null,Object? categoryId = freezed,Object? isDuplicate = null,Object? include = null,Object? pair = freezed,}) {
   return _then(_StatementRow(
 entry: null == entry ? _self.entry : entry // ignore: cast_nullable_to_non_nullable
 as ParsedEntry,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as int?,isDuplicate: null == isDuplicate ? _self.isDuplicate : isDuplicate // ignore: cast_nullable_to_non_nullable
 as bool,include: null == include ? _self.include : include // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,pair: freezed == pair ? _self.pair : pair // ignore: cast_nullable_to_non_nullable
+as StatementRowRef?,
   ));
 }
 

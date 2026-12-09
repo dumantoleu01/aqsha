@@ -5,7 +5,7 @@ import 'dart:ui';
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/features/import/data/bank_statement_parser.dart';
 import 'package:aqsha/features/import/data/statement_text_extractor.dart';
-import 'package:aqsha/features/import/domain/own_transfer_hint.dart';
+import 'package:aqsha/features/import/domain/transfer_words.dart';
 import 'package:aqsha/features/import/domain/parsed_entry.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
@@ -63,6 +63,30 @@ void main() {
     test('покупки и переводы людям — нет', () {
       expect(isOwnTransfer(entry('DIONA SHOP')), isFalse);
       expect(isOwnTransfer(entry('Перевод на другую карту')), isFalse);
+    });
+
+    test('«похоже на перевод»: свои и переводы с карты на карту', () {
+      for (final String d in <String>[
+        'Между своими счетами',
+        'Перевод с карты на карту',
+        'С карты другого банка',
+        'Пополнение с карты',
+        'Картадан картаға аударым',
+        'Card to card transfer',
+      ]) {
+        expect(looksLikeTransfer(entry(d)), isTrue, reason: d);
+      }
+    });
+
+    test('«похоже на перевод»: покупки, люди, проценты — нет', () {
+      for (final String d in <String>[
+        'DIONA SHOP',
+        'Айгерім Б.',
+        'Пополнение',
+        'Зачислить',
+      ]) {
+        expect(looksLikeTransfer(entry(d)), isFalse, reason: d);
+      }
     });
   });
 }

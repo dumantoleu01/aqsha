@@ -158,7 +158,7 @@ void main() {
     c.setIncluded(0, 0, false);
     c.setIncluded(0, 1, true);
     c.setCategory(0, 2, shops);
-    c.setCardTarget(0, CardTarget.existing(env.cash));
+    await c.setCardTarget(0, CardTarget.existing(env.cash));
 
     final StatementImportPreview s = c.state as StatementImportPreview;
     expect(s.rows[0].include, isFalse);

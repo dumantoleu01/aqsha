@@ -7,13 +7,14 @@ import '../../../accounts/domain/account.dart';
 import '../../../accounts/domain/accounts_repository.dart';
 import '../../../categories/domain/categories_repository.dart';
 import '../../../categories/domain/category.dart';
-import '../../domain/build_statement_batch.dart';
 import '../../domain/card_target.dart';
+import '../../domain/pair_statement_transfers.dart';
 import '../../domain/pdf_signature.dart';
 import '../../domain/preview_statement_import.dart';
 import '../../domain/statement_file_gateway.dart';
 import '../../domain/statement_group.dart';
 import '../../domain/statement_import_store.dart';
+import '../../domain/statement_pairs.dart';
 import '../../domain/statement_row.dart';
 import '../../domain/statement_text_reader.dart';
 import 'statement_import_state.dart';
@@ -90,12 +91,39 @@ class StatementImportCubit extends Cubit<StatementImportState> {
     );
   }
 
-  /// Куда записать карту [card]: свой счёт, новый или никуда.
-  void setCardTarget(int card, CardTarget target) =>
-      _updateGroup(card, (StatementGroup g) => g.copyWith(target: target));
+  /// Куда записать карту [card]: свой счёт, новый или никуда. Дубли и
+  /// галочки пар пересчитываются.
+  Future<void> setCardTarget(int card, CardTarget target) async {
+    final StatementImportState s = state;
+    if (s is! StatementImportPreview || s.importing) return;
+    final List<StatementGroup> groups = <StatementGroup>[
+      for (final (int i, StatementGroup g) in s.groups.indexed)
+        i == card ? g.copyWith(target: target) : g,
+    ];
+    final List<StatementGroup> settled = await _preview.refresh(
+      groups,
+      before: s.groups,
+    );
+    if (state != s) return;
+    _emit(s.copyWith(groups: settled));
+  }
 
-  void setIncluded(int card, int row, bool include) =>
-      _updateRow(card, row, (StatementRow r) => r.copyWith(include: include));
+  /// Галочка строки; у перевода между своими картами — и у второй стороны.
+  void setIncluded(int card, int row, bool include) {
+    final StatementImportState s = state;
+    if (s is! StatementImportPreview || s.importing) return;
+    final StatementRowRef? partner = activePartner(s.groups, (
+      card: card,
+      row: row,
+    ));
+    _updateRow(card, row, (StatementRow r) => r.copyWith(include: include));
+    if (partner == null) return;
+    _updateRow(
+      partner.card,
+      partner.row,
+      (StatementRow r) => r.copyWith(include: include),
+    );
+  }
 
   void setCategory(int card, int row, int? categoryId) => _updateRow(
     card,
@@ -108,12 +136,15 @@ class StatementImportCubit extends Cubit<StatementImportState> {
     if (s is! StatementImportPreview || s.importing) return;
     if (s.includedCount == 0) return;
     emit(s.copyWith(importing: true));
-    final StatementImportBatch batch = buildStatementBatch(
-      s.groups,
-      s.accounts,
+    final StatementImportBatch batch = s.batch;
+    await _store.save(batch);
+    _emit(
+      StatementImportState.done(
+        batch.operationCount,
+        transfers: batch.transferCount,
+        accounts: batch.accounts.length,
+      ),
     );
-    final int count = await _store.save(batch);
-    _emit(StatementImportState.done(count, accounts: batch.accounts.length));
   }
 
   void _updateRow(

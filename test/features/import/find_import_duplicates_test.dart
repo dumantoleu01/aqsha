@@ -127,20 +127,89 @@ void main() {
     },
   );
 
-  test('перевод не закрывает доход выписки; ручной перевод — ничего', () async {
-    await auto(DateTime(2026, 12, 3, 14), type: EntryType.transfer);
-    await auto(
-      DateTime(2026, 12, 3, 15),
-      amount: 1000,
-      type: EntryType.transfer,
-      source: TransactionSource.manual,
-    );
-    expect(
-      await find(<ParsedEntry>[
-        row(DateTime(2026, 12, 3), type: EntryType.income),
-        row(DateTime(2026, 12, 3), amount: 1000),
-      ]),
-      isEmpty,
-    );
+  test(
+    'без счёта строки: перевод не закрывает доход, ручной — ничего',
+    () async {
+      await auto(DateTime(2026, 12, 3, 14), type: EntryType.transfer);
+      await auto(
+        DateTime(2026, 12, 3, 15),
+        amount: 1000,
+        type: EntryType.transfer,
+        source: TransactionSource.manual,
+      );
+      expect(
+        await find(<ParsedEntry>[
+          row(DateTime(2026, 12, 3), type: EntryType.income),
+          row(DateTime(2026, 12, 3), amount: 1000),
+        ]),
+        isEmpty,
+      );
+    },
+  );
+
+  group('перевод своего счёта закрывает строку', () {
+    late int other;
+
+    setUp(() async {
+      other = await db
+          .into(db.accounts)
+          .insert(
+            AccountsCompanion.insert(name: 'Freedom', type: AccountType.card),
+          );
+    });
+
+    Future<void> transfer(int from, int to, {int day = 3}) =>
+        repo.createTransaction(
+          accountId: from,
+          transferAccountId: to,
+          amountMinor: 350000,
+          type: EntryType.transfer,
+          date: DateTime(2026, 12, day, 12),
+          source: TransactionSource.manual,
+        );
+
+    test('списание — перевод с этого счёта, пополнение — на него', () async {
+      await transfer(accountId, other);
+      await transfer(other, accountId, day: 4);
+      expect(
+        await find(
+          <ParsedEntry>[
+            row(DateTime(2026, 12, 3)),
+            row(DateTime(2026, 12, 5), type: EntryType.income),
+          ],
+          accounts: <int?>[accountId, accountId],
+        ),
+        <int>{0, 1},
+      );
+    });
+
+    test('чужой счёт, другое направление, дальше дня — нет', () async {
+      await transfer(other, accountId);
+      expect(
+        await find(
+          <ParsedEntry>[
+            row(DateTime(2026, 12, 3)),
+            row(DateTime(2026, 12, 3), type: EntryType.income),
+            row(DateTime(2026, 12, 5), type: EntryType.income),
+          ],
+          accounts: <int?>[accountId, other, accountId],
+        ),
+        isEmpty,
+      );
+    });
+
+    test('один перевод — одна строка', () async {
+      await transfer(other, accountId);
+      expect(
+        await find(
+          <ParsedEntry>[
+            row(DateTime(2026, 12, 3), type: EntryType.income),
+            row(DateTime(2026, 12, 3), type: EntryType.income),
+          ],
+          accounts: <int?>[accountId, accountId],
+        ),
+        <int>{0},
+      );
+    });
   });
 }

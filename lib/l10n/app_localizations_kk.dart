@@ -352,8 +352,28 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String impImportedAccounts(int count, int accounts) {
-    return 'Импортталған операциялар: $count, ашылған шоттар: $accounts';
+  String impImportSplit(int count, int transfers) {
+    return 'Импорт: операциялар $count, аударымдар $transfers';
+  }
+
+  @override
+  String impImportedTransfers(int count) {
+    return 'аударымдар: $count';
+  }
+
+  @override
+  String impCreatedAccounts(int count) {
+    return 'ашылған шоттар: $count';
+  }
+
+  @override
+  String impTransferTo(String card) {
+    return '$card картасына';
+  }
+
+  @override
+  String impTransferFrom(String card) {
+    return '$card картасынан';
   }
 
   @override

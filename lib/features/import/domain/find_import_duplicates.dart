@@ -7,10 +7,11 @@ import 'parsed_entry.dart';
 
 /// Сверка выписки с тем, что уже есть в базе.
 ///
-/// Строка выписки — дубль, если её уже импортировали (тот же `importHash`)
-/// или её уже записала автозапись: та же сумма и тип, дата ±1 день.
+/// Строка выписки — дубль, если её уже импортировали (тот же `importHash`),
+/// если это перевод её счёта (у списания — с него, у пополнения — на него)
+/// или её уже записала автозапись: та же сумма и тип. Дата везде ±1 день.
 /// Автозапись, которую поправили на перевод, для выписки — списание: она
-/// закрывает строку расхода. Одна автозапись закрывает только одну строку.
+/// закрывает строку расхода. Одна запись закрывает только одну строку.
 @lazySingleton
 class FindImportDuplicates {
   FindImportDuplicates(this._transactions);
@@ -23,12 +24,16 @@ class FindImportDuplicates {
   };
 
   /// Индексы строк [entries], которые импортировать не нужно.
-  Future<Set<int>> call(List<ParsedEntry> entries) async {
+  /// [accounts] — счёт каждой строки; `null` или нет — счёт ещё не создан.
+  Future<Set<int>> call(
+    List<ParsedEntry> entries, {
+    List<int?> accounts = const <int?>[],
+  }) async {
     if (entries.isEmpty) return <int>{};
     final Set<String> imported = await _transactions.findExistingHashes(
       entries.map((ParsedEntry e) => e.importHash).toList(),
     );
-    final List<Transaction> autos = await _autoRecordsAround(entries);
+    final List<Transaction> around = await _recordsAround(entries);
 
     final Set<int> duplicates = <int>{};
     for (int i = 0; i < entries.length; i++) {
@@ -37,17 +42,19 @@ class FindImportDuplicates {
         duplicates.add(i);
         continue;
       }
-      final int match = autos.indexWhere((Transaction t) => _sameSpend(t, e));
+      final int? account = i < accounts.length ? accounts[i] : null;
+      int match = account == null
+          ? -1
+          : around.indexWhere((Transaction t) => _ownTransfer(t, e, account));
+      if (match < 0) match = around.indexWhere((Transaction t) => _auto(t, e));
       if (match < 0) continue;
-      autos.removeAt(match);
+      around.removeAt(match);
       duplicates.add(i);
     }
     return duplicates;
   }
 
-  Future<List<Transaction>> _autoRecordsAround(
-    List<ParsedEntry> entries,
-  ) async {
+  Future<List<Transaction>> _recordsAround(List<ParsedEntry> entries) async {
     final List<DateTime> days =
         entries.map((ParsedEntry e) => _day(e.date)).toList()..sort();
     final List<Transaction> found = await _transactions.findInRange(
@@ -55,15 +62,26 @@ class FindImportDuplicates {
       to: days.last.add(const Duration(days: 2)),
     );
     return found
-        .where((Transaction t) => _autoSources.contains(t.source))
-        .toList()
       ..sort((Transaction a, Transaction b) => a.date.compareTo(b.date));
   }
 
-  static bool _sameSpend(Transaction t, ParsedEntry e) =>
-      t.amountMinor == e.amountMinor &&
+  /// Перевод счёта [account] в ту же сторону, что и строка.
+  static bool _ownTransfer(Transaction t, ParsedEntry e, int account) =>
+      t.type == EntryType.transfer &&
+      _near(t, e) &&
+      switch (e.type) {
+        EntryType.expense => t.accountId == account,
+        EntryType.income => t.transferAccountId == account,
+        EntryType.transfer => false,
+      };
+
+  static bool _auto(Transaction t, ParsedEntry e) =>
+      _autoSources.contains(t.source) &&
       _statementType(t) == e.type &&
-      _daysBetween(t.date, e.date) <= 1;
+      _near(t, e);
+
+  static bool _near(Transaction t, ParsedEntry e) =>
+      t.amountMinor == e.amountMinor && _daysBetween(t.date, e.date) <= 1;
 
   /// Как запись выглядит в выписке её счёта: перевод — списание.
   static EntryType _statementType(Transaction t) =>
