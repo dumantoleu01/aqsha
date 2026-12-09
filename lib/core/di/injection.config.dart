@@ -117,11 +117,25 @@ import 'package:aqsha/features/home_widget/data/plugin_home_widget_gateway.dart'
 import 'package:aqsha/features/home_widget/domain/home_widget_gateway.dart'
     as _i430;
 import 'package:aqsha/features/import/data/bank_statement_parser.dart' as _i382;
+import 'package:aqsha/features/import/data/drift_statement_import_store.dart'
+    as _i670;
+import 'package:aqsha/features/import/data/file_picker_statement_gateway.dart'
+    as _i755;
 import 'package:aqsha/features/import/data/statement_text_extractor.dart'
     as _i333;
 import 'package:aqsha/features/import/domain/find_import_duplicates.dart'
     as _i425;
+import 'package:aqsha/features/import/domain/preview_statement_import.dart'
+    as _i178;
+import 'package:aqsha/features/import/domain/statement_file_gateway.dart'
+    as _i898;
+import 'package:aqsha/features/import/domain/statement_import_store.dart'
+    as _i152;
 import 'package:aqsha/features/import/domain/statement_parser.dart' as _i896;
+import 'package:aqsha/features/import/domain/statement_text_reader.dart'
+    as _i1069;
+import 'package:aqsha/features/import/presentation/cubit/statement_import_cubit.dart'
+    as _i841;
 import 'package:aqsha/features/merchant_rules/data/merchant_rules_repository_impl.dart'
     as _i600;
 import 'package:aqsha/features/merchant_rules/domain/merchant_rules_repository.dart'
@@ -200,12 +214,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => const _i626.KaspiPushParser(),
     );
     gh.lazySingleton<_i488.ShortcutsLauncher>(() => _i488.ShortcutsLauncher());
-    gh.lazySingleton<_i333.StatementTextExtractor>(
-      () => _i333.StatementTextExtractor(),
-    );
     gh.lazySingleton<_i561.SyncService>(() => _i13.InMemorySyncService());
     gh.lazySingleton<_i463.DeviceAuthenticator>(
       () => _i571.LocalDeviceAuthenticator(),
+    );
+    gh.lazySingleton<_i1069.StatementTextReader>(
+      () => _i333.StatementTextExtractor(),
     );
     gh.lazySingleton<_i896.StatementParser>(() => _i382.BankStatementParser());
     gh.lazySingleton<_i186.TableFileGateway>(
@@ -213,6 +227,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i430.HomeWidgetGateway>(
       () => _i486.PluginHomeWidgetGateway(),
+    );
+    gh.lazySingleton<_i898.StatementFileGateway>(
+      () => _i755.FilePickerStatementGateway(),
     );
     gh.lazySingleton<_i1058.TransactionsRepository>(
       () => _i537.TransactionsRepositoryImpl(gh<_i633.AppDatabase>()),
@@ -225,6 +242,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i264.PaymentsRepository>(
       () => _i473.PaymentsRepositoryImpl(gh<_i633.AppDatabase>()),
+    );
+    gh.lazySingleton<_i152.StatementImportStore>(
+      () => _i670.DriftStatementImportStore(gh<_i633.AppDatabase>()),
     );
     gh.lazySingleton<_i1041.CategoriesRepository>(
       () => _i1029.CategoriesRepositoryImpl(gh<_i633.AppDatabase>()),
@@ -339,6 +359,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i626.CaptureAccountResolver(
         gh<_i1043.AccountsRepository>(),
         gh<_i508.SourceAccountsRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i178.PreviewStatementImport>(
+      () => _i178.PreviewStatementImport(
+        gh<_i896.StatementParser>(),
+        gh<_i425.FindImportDuplicates>(),
       ),
     );
     gh.factory<_i473.MerchantRulesCubit>(
@@ -481,6 +507,16 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i980.AccountsCubit>(
       () => _i980.AccountsCubit(gh<_i1043.AccountsRepository>()),
+    );
+    gh.factory<_i841.StatementImportCubit>(
+      () => _i841.StatementImportCubit(
+        gh<_i898.StatementFileGateway>(),
+        gh<_i1069.StatementTextReader>(),
+        gh<_i178.PreviewStatementImport>(),
+        gh<_i1043.AccountsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i152.StatementImportStore>(),
+      ),
     );
     gh.factory<_i715.TransactionsCubit>(
       () => _i715.TransactionsCubit(

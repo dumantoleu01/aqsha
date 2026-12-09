@@ -674,6 +674,18 @@ abstract class AppLocalizations {
   /// **'Текст скопирован'**
   String get impCopied;
 
+  /// No description provided for @impNoText.
+  ///
+  /// In ru, this message translates to:
+  /// **'PDF не содержит читаемого текста — возможно, это скан или картинка'**
+  String get impNoText;
+
+  /// No description provided for @impFileError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не получилось открыть файл. Попробуйте выбрать его ещё раз'**
+  String get impFileError;
+
   /// No description provided for @impDuplicate.
   ///
   /// In ru, this message translates to:

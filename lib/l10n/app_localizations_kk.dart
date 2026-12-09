@@ -317,6 +317,14 @@ class AppLocalizationsKk extends AppLocalizations {
   String get impCopied => 'Мәтін көшірілді';
 
   @override
+  String get impNoText =>
+      'PDF-те оқылатын мәтін жоқ — бұл скан немесе сурет болуы мүмкін';
+
+  @override
+  String get impFileError =>
+      'Файлды ашу мүмкін болмады. Оны қайта таңдап көріңіз';
+
+  @override
   String get impDuplicate => 'бар';
 
   @override

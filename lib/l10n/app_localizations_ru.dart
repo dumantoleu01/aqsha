@@ -318,6 +318,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get impCopied => 'Текст скопирован';
 
   @override
+  String get impNoText =>
+      'PDF не содержит читаемого текста — возможно, это скан или картинка';
+
+  @override
+  String get impFileError =>
+      'Не получилось открыть файл. Попробуйте выбрать его ещё раз';
+
+  @override
   String get impDuplicate => 'уже есть';
 
   @override
