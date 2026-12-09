@@ -152,6 +152,7 @@ void main() {
         const XlsxNumber(-12500.5),
         const XlsxText('нет'),
       ]);
+      expect(accounts.first.last, const XlsxText('Последние 4 цифры'));
       expect(accounts[3].last, const XlsxText('да'));
 
       final List<List<XlsxCell?>> categories = book.sheet('Категории')!.rows;

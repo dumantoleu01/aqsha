@@ -96,13 +96,18 @@ void main() {
     await (source.db.update(
       source.db.accounts,
     )..where(($AccountsTable a) => a.id.equals(source.gold))).write(
-      const AccountsCompanion(initialBalanceMinor: Value<int>(5000000)),
+      const AccountsCompanion(
+        initialBalanceMinor: Value<int>(5000000),
+        // Ноль впереди: Excel не должен превратить «0707» в 707.
+        lastDigits: Value<String?>('0707'),
+      ),
     );
     final int old = await source.accounts.createAccount(
       name: 'Старая карта',
       type: AccountType.card,
       currency: 'KZT',
       initialBalanceMinor: 120000,
+      lastDigits: '3799',
     );
     flowers = await source.categories.createCategory(
       nameKk: 'Гүлдер',
@@ -163,7 +168,7 @@ void main() {
   List<String> accountsView(List<Account> list) => <String>[
     for (final Account a in list)
       '${a.name}|${a.type}|${a.currency}|${a.initialBalanceMinor}|'
-          '${a.balanceMinor}|${a.isArchived}',
+          '${a.balanceMinor}|${a.isArchived}|${a.lastDigits}',
   ]..sort();
 
   List<String> operationsView(List<TransactionListItem> list) => <String>[

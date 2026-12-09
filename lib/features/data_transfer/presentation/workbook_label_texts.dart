@@ -31,6 +31,7 @@ WorkbookLabels workbookLabels(
     AccountColumn.initialBalance: l.xlsxInitialBalance,
     AccountColumn.balance: l.xlsxBalance,
     AccountColumn.archived: l.xlsxArchived,
+    AccountColumn.lastDigits: l.accDigits,
   },
   categoryHeaders: <CategoryColumn, String>{
     CategoryColumn.nameKk: l.xlsxNameKk,

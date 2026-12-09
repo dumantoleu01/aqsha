@@ -116,6 +116,17 @@ class $AccountsTable extends Accounts
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _lastDigitsMeta = const VerificationMeta(
+    'lastDigits',
+  );
+  @override
+  late final GeneratedColumn<String> lastDigits = GeneratedColumn<String>(
+    'last_digits',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -127,6 +138,7 @@ class $AccountsTable extends Accounts
     colorValue,
     isArchived,
     sortOrder,
+    lastDigits,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -193,6 +205,12 @@ class $AccountsTable extends Accounts
         sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
       );
     }
+    if (data.containsKey('last_digits')) {
+      context.handle(
+        _lastDigitsMeta,
+        lastDigits.isAcceptableOrUnknown(data['last_digits']!, _lastDigitsMeta),
+      );
+    }
     return context;
   }
 
@@ -240,6 +258,10 @@ class $AccountsTable extends Accounts
         DriftSqlType.int,
         data['${effectivePrefix}sort_order'],
       )!,
+      lastDigits: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_digits'],
+      ),
     );
   }
 
@@ -264,6 +286,10 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
   final int? colorValue;
   final bool isArchived;
   final int sortOrder;
+
+  /// Последние 4 цифры карты или счёта («1707») — по ним выписка и пуши
+  /// банка находят свой счёт. Текстом: «0707» не теряет ноль.
+  final String? lastDigits;
   const AccountRow({
     required this.id,
     required this.name,
@@ -274,6 +300,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     this.colorValue,
     required this.isArchived,
     required this.sortOrder,
+    this.lastDigits,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -293,6 +320,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     }
     map['is_archived'] = Variable<bool>(isArchived);
     map['sort_order'] = Variable<int>(sortOrder);
+    if (!nullToAbsent || lastDigits != null) {
+      map['last_digits'] = Variable<String>(lastDigits);
+    }
     return map;
   }
 
@@ -311,6 +341,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           : Value(colorValue),
       isArchived: Value(isArchived),
       sortOrder: Value(sortOrder),
+      lastDigits: lastDigits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastDigits),
     );
   }
 
@@ -333,6 +366,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       colorValue: serializer.fromJson<int?>(json['colorValue']),
       isArchived: serializer.fromJson<bool>(json['isArchived']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      lastDigits: serializer.fromJson<String?>(json['lastDigits']),
     );
   }
   @override
@@ -350,6 +384,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       'colorValue': serializer.toJson<int?>(colorValue),
       'isArchived': serializer.toJson<bool>(isArchived),
       'sortOrder': serializer.toJson<int>(sortOrder),
+      'lastDigits': serializer.toJson<String?>(lastDigits),
     };
   }
 
@@ -363,6 +398,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     Value<int?> colorValue = const Value.absent(),
     bool? isArchived,
     int? sortOrder,
+    Value<String?> lastDigits = const Value.absent(),
   }) => AccountRow(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -375,6 +411,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     colorValue: colorValue.present ? colorValue.value : this.colorValue,
     isArchived: isArchived ?? this.isArchived,
     sortOrder: sortOrder ?? this.sortOrder,
+    lastDigits: lastDigits.present ? lastDigits.value : this.lastDigits,
   );
   AccountRow copyWithCompanion(AccountsCompanion data) {
     return AccountRow(
@@ -395,6 +432,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           ? data.isArchived.value
           : this.isArchived,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      lastDigits: data.lastDigits.present
+          ? data.lastDigits.value
+          : this.lastDigits,
     );
   }
 
@@ -409,7 +449,8 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           ..write('iconCodePoint: $iconCodePoint, ')
           ..write('colorValue: $colorValue, ')
           ..write('isArchived: $isArchived, ')
-          ..write('sortOrder: $sortOrder')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('lastDigits: $lastDigits')
           ..write(')'))
         .toString();
   }
@@ -425,6 +466,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     colorValue,
     isArchived,
     sortOrder,
+    lastDigits,
   );
   @override
   bool operator ==(Object other) =>
@@ -438,7 +480,8 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           other.iconCodePoint == this.iconCodePoint &&
           other.colorValue == this.colorValue &&
           other.isArchived == this.isArchived &&
-          other.sortOrder == this.sortOrder);
+          other.sortOrder == this.sortOrder &&
+          other.lastDigits == this.lastDigits);
 }
 
 class AccountsCompanion extends UpdateCompanion<AccountRow> {
@@ -451,6 +494,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
   final Value<int?> colorValue;
   final Value<bool> isArchived;
   final Value<int> sortOrder;
+  final Value<String?> lastDigits;
   const AccountsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -461,6 +505,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     this.colorValue = const Value.absent(),
     this.isArchived = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.lastDigits = const Value.absent(),
   });
   AccountsCompanion.insert({
     this.id = const Value.absent(),
@@ -472,6 +517,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     this.colorValue = const Value.absent(),
     this.isArchived = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.lastDigits = const Value.absent(),
   }) : name = Value(name),
        type = Value(type);
   static Insertable<AccountRow> custom({
@@ -484,6 +530,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     Expression<int>? colorValue,
     Expression<bool>? isArchived,
     Expression<int>? sortOrder,
+    Expression<String>? lastDigits,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -496,6 +543,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
       if (colorValue != null) 'color_value': colorValue,
       if (isArchived != null) 'is_archived': isArchived,
       if (sortOrder != null) 'sort_order': sortOrder,
+      if (lastDigits != null) 'last_digits': lastDigits,
     });
   }
 
@@ -509,6 +557,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     Value<int?>? colorValue,
     Value<bool>? isArchived,
     Value<int>? sortOrder,
+    Value<String?>? lastDigits,
   }) {
     return AccountsCompanion(
       id: id ?? this.id,
@@ -520,6 +569,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
       colorValue: colorValue ?? this.colorValue,
       isArchived: isArchived ?? this.isArchived,
       sortOrder: sortOrder ?? this.sortOrder,
+      lastDigits: lastDigits ?? this.lastDigits,
     );
   }
 
@@ -555,6 +605,9 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     if (sortOrder.present) {
       map['sort_order'] = Variable<int>(sortOrder.value);
     }
+    if (lastDigits.present) {
+      map['last_digits'] = Variable<String>(lastDigits.value);
+    }
     return map;
   }
 
@@ -569,7 +622,8 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
           ..write('iconCodePoint: $iconCodePoint, ')
           ..write('colorValue: $colorValue, ')
           ..write('isArchived: $isArchived, ')
-          ..write('sortOrder: $sortOrder')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('lastDigits: $lastDigits')
           ..write(')'))
         .toString();
   }
@@ -4219,6 +4273,7 @@ typedef $$AccountsTableCreateCompanionBuilder =
       Value<int?> colorValue,
       Value<bool> isArchived,
       Value<int> sortOrder,
+      Value<String?> lastDigits,
     });
 typedef $$AccountsTableUpdateCompanionBuilder =
     AccountsCompanion Function({
@@ -4231,6 +4286,7 @@ typedef $$AccountsTableUpdateCompanionBuilder =
       Value<int?> colorValue,
       Value<bool> isArchived,
       Value<int> sortOrder,
+      Value<String?> lastDigits,
     });
 
 final class $$AccountsTableReferences
@@ -4338,6 +4394,11 @@ class $$AccountsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get lastDigits => $composableBuilder(
+    column: $table.lastDigits,
+    builder: (column) => ColumnFilters(column),
+  );
+
   Expression<bool> sourceAccountsRefs(
     Expression<bool> Function($$SourceAccountsTableFilterComposer f) f,
   ) {
@@ -4442,6 +4503,11 @@ class $$AccountsTableOrderingComposer
     column: $table.sortOrder,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get lastDigits => $composableBuilder(
+    column: $table.lastDigits,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AccountsTableAnnotationComposer
@@ -4487,6 +4553,11 @@ class $$AccountsTableAnnotationComposer
 
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<String> get lastDigits => $composableBuilder(
+    column: $table.lastDigits,
+    builder: (column) => column,
+  );
 
   Expression<T> sourceAccountsRefs<T extends Object>(
     Expression<T> Function($$SourceAccountsTableAnnotationComposer a) f,
@@ -4580,6 +4651,7 @@ class $$AccountsTableTableManager
                 Value<int?> colorValue = const Value.absent(),
                 Value<bool> isArchived = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String?> lastDigits = const Value.absent(),
               }) => AccountsCompanion(
                 id: id,
                 name: name,
@@ -4590,6 +4662,7 @@ class $$AccountsTableTableManager
                 colorValue: colorValue,
                 isArchived: isArchived,
                 sortOrder: sortOrder,
+                lastDigits: lastDigits,
               ),
           createCompanionCallback:
               ({
@@ -4602,6 +4675,7 @@ class $$AccountsTableTableManager
                 Value<int?> colorValue = const Value.absent(),
                 Value<bool> isArchived = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String?> lastDigits = const Value.absent(),
               }) => AccountsCompanion.insert(
                 id: id,
                 name: name,
@@ -4612,6 +4686,7 @@ class $$AccountsTableTableManager
                 colorValue: colorValue,
                 isArchived: isArchived,
                 sortOrder: sortOrder,
+                lastDigits: lastDigits,
               ),
           withReferenceMapper: (p0) => p0
               .map(

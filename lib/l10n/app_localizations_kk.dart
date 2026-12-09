@@ -180,6 +180,20 @@ class AppLocalizationsKk extends AppLocalizations {
   String get accInitialBalance => 'Бастапқы қалдық, ₸';
 
   @override
+  String get accDigits => 'Соңғы 4 сан';
+
+  @override
+  String get accDigitsHint => 'карта не шот';
+
+  @override
+  String get accDigitsShort => '4 сан керек — немесе бос қалдырыңыз';
+
+  @override
+  String accDigitsTaken(String name) {
+    return 'Бұл сандар «$name» шотында бар';
+  }
+
+  @override
   String get accEnterName => 'Шот атауын енгізіңіз';
 
   @override

@@ -11,6 +11,7 @@ class PlannedAccount {
     this.currency = 'KZT',
     this.initialBalanceMinor = 0,
     this.archived = false,
+    this.lastDigits,
   });
 
   final int tempId;
@@ -19,6 +20,9 @@ class PlannedAccount {
   final String currency;
   final int initialBalanceMinor;
   final bool archived;
+
+  /// Последние 4 цифры карты или счёта.
+  final String? lastDigits;
 }
 
 /// Категория, которой нет в Aqsha: из листа «Категории» своего файла (со

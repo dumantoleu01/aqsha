@@ -104,7 +104,12 @@ class _AccountTile extends StatelessWidget {
         account.name,
         style: archived ? TextStyle(color: context.skin.muted) : null,
       ),
-      subtitle: Text(accountTypeLabel(l, account.type)),
+      subtitle: Text(
+        <String>[
+          accountTypeLabel(l, account.type),
+          ?account.digitsLabel,
+        ].join(' · '),
+      ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[

@@ -1,5 +1,6 @@
 import '../../../core/enums.dart';
 import '../../../core/xlsx/xlsx_book.dart';
+import '../../accounts/domain/account.dart';
 import 'cell_parsers.dart';
 import 'table_entry_draft.dart';
 import 'table_import_store.dart';
@@ -63,6 +64,7 @@ WorkbookExtras readWorkbookExtras(
           initialBalanceMinor:
               parseCellAmountMinor(text(AccountColumn.initialBalance)) ?? 0,
           archived: _yes(text(AccountColumn.archived), l),
+          lastDigits: _lastDigits(row, at[AccountColumn.lastDigits]!),
         ),
       );
     }
@@ -140,6 +142,20 @@ Map<E, int> _columns<E extends Enum>(
 
 String _text(List<XlsxCell?> row, int column) =>
     column >= 0 && column < row.length ? xlsxCellText(row[column]).trim() : '';
+
+/// «0707» текстом или 707 числом (Excel съел ноль) → «0707»; не 4 цифры
+/// — `null`.
+String? _lastDigits(List<XlsxCell?> row, int column) {
+  final XlsxCell? cell = column >= 0 && column < row.length
+      ? row[column]
+      : null;
+  final String text = switch (cell) {
+    XlsxNumber(:final num value) when value >= 0 && value < 10000 =>
+      value.toInt().toString().padLeft(4, '0'),
+    _ => xlsxCellText(cell).trim(),
+  };
+  return isLastDigits(text) ? text : null;
+}
 
 E? _byLabel<E>(String text, Map<E, String> labels) {
   final String key = normalizeImportName(text);

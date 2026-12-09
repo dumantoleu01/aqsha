@@ -50,6 +50,8 @@ XlsxSheet accountsSheet(List<Account> accounts, WorkbookLabels l) {
           XlsxNumber(a.initialBalanceMinor / 100, money: true),
           XlsxNumber(a.balanceMinor / 100, money: true),
           XlsxText(a.isArchived ? l.yes : l.no),
+          // Текстом: числом Excel потеряет ноль в «0707».
+          if (a.lastDigits case final String digits) XlsxText(digits) else null,
         ],
     ],
     lists: <XlsxList>[

@@ -167,4 +167,25 @@ void main() {
     expect(edited.isArchived, isTrue);
     expect(await repo.findAccount(999), isNull);
   });
+
+  test('последние 4 цифры: создать, поправить, найти среди активных', () async {
+    final int freedom = await repo.createAccount(
+      name: 'Freedom',
+      type: AccountType.card,
+      currency: 'KZT',
+      initialBalanceMinor: 0,
+      lastDigits: '1707',
+    );
+    expect((await repo.findAccount(freedom))!.lastDigits, '1707');
+    expect((await repo.findByLastDigits('1707'))?.id, freedom);
+    expect(await repo.findByLastDigits('2968'), isNull);
+
+    final Account a = (await repo.findAccount(freedom))!;
+    await repo.updateAccount(a.copyWith(lastDigits: '2968'));
+    expect((await repo.findByLastDigits('2968'))?.id, freedom);
+    expect(await repo.findByLastDigits('1707'), isNull);
+
+    await repo.archiveAccount(freedom);
+    expect(await repo.findByLastDigits('2968'), isNull);
+  });
 }

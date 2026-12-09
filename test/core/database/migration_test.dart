@@ -11,7 +11,7 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('миграция 2 → 6: схема совпадает с эталоном, данные на месте', () async {
+  test('миграция 2 → 7: схема совпадает с эталоном, данные на месте', () async {
     final InitializedSchema schema = await verifier.schemaAt(2);
     schema.rawDatabase.execute(
       "INSERT INTO accounts (name, type) VALUES ('Kaspi Gold', 1)",
@@ -22,7 +22,7 @@ void main() {
     );
 
     final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
 
     expect(await db.select(db.accounts).get(), hasLength(1));
     expect(await db.select(db.merchantRules).get(), isEmpty);
@@ -30,7 +30,7 @@ void main() {
     await db.close();
   });
 
-  test('миграция 3 → 6: колонка перевода, старые операции на месте', () async {
+  test('миграция 3 → 7: колонка перевода, старые операции на месте', () async {
     final InitializedSchema schema = await verifier.schemaAt(3);
     schema.rawDatabase
       ..execute("INSERT INTO accounts (name, type) VALUES ('Kaspi Gold', 1)")
@@ -40,7 +40,7 @@ void main() {
       );
 
     final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
 
     final TransactionRow old = await db.select(db.transactions).getSingle();
     expect(old.amountMinor, 350000);
@@ -51,7 +51,7 @@ void main() {
     await db.close();
   });
 
-  test('миграция 4 → 6: бюджет может быть без категории (общий)', () async {
+  test('миграция 4 → 7: бюджет может быть без категории (общий)', () async {
     final InitializedSchema schema = await verifier.schemaAt(4);
     schema.rawDatabase
       ..execute(
@@ -64,7 +64,7 @@ void main() {
       );
 
     final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
 
     final BudgetRow old = await db.select(db.budgets).getSingle();
     expect(old.categoryId, 1);
@@ -81,7 +81,7 @@ void main() {
   });
 
   test(
-    'миграция 5 → 6: обязательные платежи и отметки, данные на месте',
+    'миграция 5 → 7: обязательные платежи и отметки, данные на месте',
     () async {
       final InitializedSchema schema = await verifier.schemaAt(5);
       schema.rawDatabase
@@ -92,7 +92,7 @@ void main() {
         );
 
       final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
-      await verifier.migrateAndValidate(db, 6);
+      await verifier.migrateAndValidate(db, 7);
 
       expect(await db.select(db.transactions).get(), hasLength(1));
       final int paymentId = await db
@@ -127,4 +127,27 @@ void main() {
       await db.close();
     },
   );
+
+  test('миграция 6 → 7: «последние 4 цифры» у счёта, данные на месте', () async {
+    final InitializedSchema schema = await verifier.schemaAt(6);
+    schema.rawDatabase
+      ..execute("INSERT INTO accounts (name, type) VALUES ('Freedom', 1)")
+      ..execute(
+        'INSERT INTO transactions (account_id, amount_minor, type, date) '
+        'VALUES (1, 500000, 1, 1765152000)',
+      );
+
+    final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
+    await verifier.migrateAndValidate(db, 7);
+
+    final AccountRow old = await db.select(db.accounts).getSingle();
+    expect(old.name, 'Freedom');
+    expect(old.lastDigits, isNull);
+    expect(await db.select(db.transactions).get(), hasLength(1));
+    await (db.update(db.accounts)..where((t) => t.id.equals(old.id))).write(
+      const AccountsCompanion(lastDigits: Value<String?>('0707')),
+    );
+    expect((await db.select(db.accounts).getSingle()).lastDigits, '0707');
+    await db.close();
+  });
 }

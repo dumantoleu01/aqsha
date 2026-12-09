@@ -20,7 +20,16 @@ const Map<EntryType, WorkbookSheet> entrySheets = <EntryType, WorkbookSheet>{
 };
 
 /// Колонки листа «Счета». Баланс — для сверки, обратно не читается.
-enum AccountColumn { name, type, currency, initialBalance, balance, archived }
+/// Колонки листа «Счета». Новые — в конец: старые книги читаются по шапке.
+enum AccountColumn {
+  name,
+  type,
+  currency,
+  initialBalance,
+  balance,
+  archived,
+  lastDigits,
+}
 
 /// Колонки листа «Категории». Значок — код из набора приложения.
 enum CategoryColumn { nameKk, nameRu, type, icon, color, archived }

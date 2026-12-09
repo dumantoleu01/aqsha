@@ -14,7 +14,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Account {
 
- int get id; String get name; AccountType get type; String get currency; int get initialBalanceMinor; int get balanceMinor; int? get iconCodePoint; int? get colorValue; bool get isArchived; int get sortOrder;
+ int get id; String get name; AccountType get type; String get currency; int get initialBalanceMinor; int get balanceMinor; int? get iconCodePoint; int? get colorValue; bool get isArchived; int get sortOrder;/// Последние 4 цифры карты или счёта («1707»); `null` — не указаны.
+ String? get lastDigits;
 /// Create a copy of Account
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +26,16 @@ $AccountCopyWith<Account> get copyWith => _$AccountCopyWithImpl<Account>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Account&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.initialBalanceMinor, initialBalanceMinor) || other.initialBalanceMinor == initialBalanceMinor)&&(identical(other.balanceMinor, balanceMinor) || other.balanceMinor == balanceMinor)&&(identical(other.iconCodePoint, iconCodePoint) || other.iconCodePoint == iconCodePoint)&&(identical(other.colorValue, colorValue) || other.colorValue == colorValue)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Account&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.initialBalanceMinor, initialBalanceMinor) || other.initialBalanceMinor == initialBalanceMinor)&&(identical(other.balanceMinor, balanceMinor) || other.balanceMinor == balanceMinor)&&(identical(other.iconCodePoint, iconCodePoint) || other.iconCodePoint == iconCodePoint)&&(identical(other.colorValue, colorValue) || other.colorValue == colorValue)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.lastDigits, lastDigits) || other.lastDigits == lastDigits));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,type,currency,initialBalanceMinor,balanceMinor,iconCodePoint,colorValue,isArchived,sortOrder);
+int get hashCode => Object.hash(runtimeType,id,name,type,currency,initialBalanceMinor,balanceMinor,iconCodePoint,colorValue,isArchived,sortOrder,lastDigits);
 
 @override
 String toString() {
-  return 'Account(id: $id, name: $name, type: $type, currency: $currency, initialBalanceMinor: $initialBalanceMinor, balanceMinor: $balanceMinor, iconCodePoint: $iconCodePoint, colorValue: $colorValue, isArchived: $isArchived, sortOrder: $sortOrder)';
+  return 'Account(id: $id, name: $name, type: $type, currency: $currency, initialBalanceMinor: $initialBalanceMinor, balanceMinor: $balanceMinor, iconCodePoint: $iconCodePoint, colorValue: $colorValue, isArchived: $isArchived, sortOrder: $sortOrder, lastDigits: $lastDigits)';
 }
 
 
@@ -45,7 +46,7 @@ abstract mixin class $AccountCopyWith<$Res>  {
   factory $AccountCopyWith(Account value, $Res Function(Account) _then) = _$AccountCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, AccountType type, String currency, int initialBalanceMinor, int balanceMinor, int? iconCodePoint, int? colorValue, bool isArchived, int sortOrder
+ int id, String name, AccountType type, String currency, int initialBalanceMinor, int balanceMinor, int? iconCodePoint, int? colorValue, bool isArchived, int sortOrder, String? lastDigits
 });
 
 
@@ -62,7 +63,7 @@ class _$AccountCopyWithImpl<$Res>
 
 /// Create a copy of Account
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? type = null,Object? currency = null,Object? initialBalanceMinor = null,Object? balanceMinor = null,Object? iconCodePoint = freezed,Object? colorValue = freezed,Object? isArchived = null,Object? sortOrder = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? type = null,Object? currency = null,Object? initialBalanceMinor = null,Object? balanceMinor = null,Object? iconCodePoint = freezed,Object? colorValue = freezed,Object? isArchived = null,Object? sortOrder = null,Object? lastDigits = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -74,7 +75,8 @@ as int,iconCodePoint: freezed == iconCodePoint ? _self.iconCodePoint : iconCodeP
 as int?,colorValue: freezed == colorValue ? _self.colorValue : colorValue // ignore: cast_nullable_to_non_nullable
 as int?,isArchived: null == isArchived ? _self.isArchived : isArchived // ignore: cast_nullable_to_non_nullable
 as bool,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
-as int,
+as int,lastDigits: freezed == lastDigits ? _self.lastDigits : lastDigits // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -159,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  AccountType type,  String currency,  int initialBalanceMinor,  int balanceMinor,  int? iconCodePoint,  int? colorValue,  bool isArchived,  int sortOrder)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  AccountType type,  String currency,  int initialBalanceMinor,  int balanceMinor,  int? iconCodePoint,  int? colorValue,  bool isArchived,  int sortOrder,  String? lastDigits)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Account() when $default != null:
-return $default(_that.id,_that.name,_that.type,_that.currency,_that.initialBalanceMinor,_that.balanceMinor,_that.iconCodePoint,_that.colorValue,_that.isArchived,_that.sortOrder);case _:
+return $default(_that.id,_that.name,_that.type,_that.currency,_that.initialBalanceMinor,_that.balanceMinor,_that.iconCodePoint,_that.colorValue,_that.isArchived,_that.sortOrder,_that.lastDigits);case _:
   return orElse();
 
 }
@@ -180,10 +182,10 @@ return $default(_that.id,_that.name,_that.type,_that.currency,_that.initialBalan
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  AccountType type,  String currency,  int initialBalanceMinor,  int balanceMinor,  int? iconCodePoint,  int? colorValue,  bool isArchived,  int sortOrder)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  AccountType type,  String currency,  int initialBalanceMinor,  int balanceMinor,  int? iconCodePoint,  int? colorValue,  bool isArchived,  int sortOrder,  String? lastDigits)  $default,) {final _that = this;
 switch (_that) {
 case _Account():
-return $default(_that.id,_that.name,_that.type,_that.currency,_that.initialBalanceMinor,_that.balanceMinor,_that.iconCodePoint,_that.colorValue,_that.isArchived,_that.sortOrder);case _:
+return $default(_that.id,_that.name,_that.type,_that.currency,_that.initialBalanceMinor,_that.balanceMinor,_that.iconCodePoint,_that.colorValue,_that.isArchived,_that.sortOrder,_that.lastDigits);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +202,10 @@ return $default(_that.id,_that.name,_that.type,_that.currency,_that.initialBalan
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  AccountType type,  String currency,  int initialBalanceMinor,  int balanceMinor,  int? iconCodePoint,  int? colorValue,  bool isArchived,  int sortOrder)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  AccountType type,  String currency,  int initialBalanceMinor,  int balanceMinor,  int? iconCodePoint,  int? colorValue,  bool isArchived,  int sortOrder,  String? lastDigits)?  $default,) {final _that = this;
 switch (_that) {
 case _Account() when $default != null:
-return $default(_that.id,_that.name,_that.type,_that.currency,_that.initialBalanceMinor,_that.balanceMinor,_that.iconCodePoint,_that.colorValue,_that.isArchived,_that.sortOrder);case _:
+return $default(_that.id,_that.name,_that.type,_that.currency,_that.initialBalanceMinor,_that.balanceMinor,_that.iconCodePoint,_that.colorValue,_that.isArchived,_that.sortOrder,_that.lastDigits);case _:
   return null;
 
 }
@@ -215,7 +217,7 @@ return $default(_that.id,_that.name,_that.type,_that.currency,_that.initialBalan
 
 
 class _Account extends Account {
-  const _Account({required this.id, required this.name, required this.type, this.currency = 'KZT', this.initialBalanceMinor = 0, this.balanceMinor = 0, this.iconCodePoint, this.colorValue, this.isArchived = false, this.sortOrder = 0}): super._();
+  const _Account({required this.id, required this.name, required this.type, this.currency = 'KZT', this.initialBalanceMinor = 0, this.balanceMinor = 0, this.iconCodePoint, this.colorValue, this.isArchived = false, this.sortOrder = 0, this.lastDigits}): super._();
   
 
 @override final  int id;
@@ -228,6 +230,8 @@ class _Account extends Account {
 @override final  int? colorValue;
 @override@JsonKey() final  bool isArchived;
 @override@JsonKey() final  int sortOrder;
+/// Последние 4 цифры карты или счёта («1707»); `null` — не указаны.
+@override final  String? lastDigits;
 
 /// Create a copy of Account
 /// with the given fields replaced by the non-null parameter values.
@@ -239,16 +243,16 @@ _$AccountCopyWith<_Account> get copyWith => __$AccountCopyWithImpl<_Account>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Account&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.initialBalanceMinor, initialBalanceMinor) || other.initialBalanceMinor == initialBalanceMinor)&&(identical(other.balanceMinor, balanceMinor) || other.balanceMinor == balanceMinor)&&(identical(other.iconCodePoint, iconCodePoint) || other.iconCodePoint == iconCodePoint)&&(identical(other.colorValue, colorValue) || other.colorValue == colorValue)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Account&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.initialBalanceMinor, initialBalanceMinor) || other.initialBalanceMinor == initialBalanceMinor)&&(identical(other.balanceMinor, balanceMinor) || other.balanceMinor == balanceMinor)&&(identical(other.iconCodePoint, iconCodePoint) || other.iconCodePoint == iconCodePoint)&&(identical(other.colorValue, colorValue) || other.colorValue == colorValue)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.lastDigits, lastDigits) || other.lastDigits == lastDigits));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,type,currency,initialBalanceMinor,balanceMinor,iconCodePoint,colorValue,isArchived,sortOrder);
+int get hashCode => Object.hash(runtimeType,id,name,type,currency,initialBalanceMinor,balanceMinor,iconCodePoint,colorValue,isArchived,sortOrder,lastDigits);
 
 @override
 String toString() {
-  return 'Account(id: $id, name: $name, type: $type, currency: $currency, initialBalanceMinor: $initialBalanceMinor, balanceMinor: $balanceMinor, iconCodePoint: $iconCodePoint, colorValue: $colorValue, isArchived: $isArchived, sortOrder: $sortOrder)';
+  return 'Account(id: $id, name: $name, type: $type, currency: $currency, initialBalanceMinor: $initialBalanceMinor, balanceMinor: $balanceMinor, iconCodePoint: $iconCodePoint, colorValue: $colorValue, isArchived: $isArchived, sortOrder: $sortOrder, lastDigits: $lastDigits)';
 }
 
 
@@ -259,7 +263,7 @@ abstract mixin class _$AccountCopyWith<$Res> implements $AccountCopyWith<$Res> {
   factory _$AccountCopyWith(_Account value, $Res Function(_Account) _then) = __$AccountCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, AccountType type, String currency, int initialBalanceMinor, int balanceMinor, int? iconCodePoint, int? colorValue, bool isArchived, int sortOrder
+ int id, String name, AccountType type, String currency, int initialBalanceMinor, int balanceMinor, int? iconCodePoint, int? colorValue, bool isArchived, int sortOrder, String? lastDigits
 });
 
 
@@ -276,7 +280,7 @@ class __$AccountCopyWithImpl<$Res>
 
 /// Create a copy of Account
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? type = null,Object? currency = null,Object? initialBalanceMinor = null,Object? balanceMinor = null,Object? iconCodePoint = freezed,Object? colorValue = freezed,Object? isArchived = null,Object? sortOrder = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? type = null,Object? currency = null,Object? initialBalanceMinor = null,Object? balanceMinor = null,Object? iconCodePoint = freezed,Object? colorValue = freezed,Object? isArchived = null,Object? sortOrder = null,Object? lastDigits = freezed,}) {
   return _then(_Account(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -288,7 +292,8 @@ as int,iconCodePoint: freezed == iconCodePoint ? _self.iconCodePoint : iconCodeP
 as int?,colorValue: freezed == colorValue ? _self.colorValue : colorValue // ignore: cast_nullable_to_non_nullable
 as int?,isArchived: null == isArchived ? _self.isArchived : isArchived // ignore: cast_nullable_to_non_nullable
 as bool,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
-as int,
+as int,lastDigits: freezed == lastDigits ? _self.lastDigits : lastDigits // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

@@ -34,11 +34,15 @@ class _AccountFormBodyState extends State<AccountFormBody> {
       final int minor => Money(minor).inputText,
     },
   );
+  late final TextEditingController _digits = TextEditingController(
+    text: widget.initial.original?.lastDigits ?? '',
+  );
 
   @override
   void dispose() {
     _name.dispose();
     _balance.dispose();
+    _digits.dispose();
     super.dispose();
   }
 
@@ -77,6 +81,14 @@ class _AccountFormBodyState extends State<AccountFormBody> {
               child: InlineTextField(controller: _name, hint: l.accNameHint),
             ),
             FormRow(
+              label: l.accDigits,
+              child: InlineTextField(
+                controller: _digits,
+                hint: l.accDigitsHint,
+                digits: 4,
+              ),
+            ),
+            FormRow(
               label: l.accInitialBalance,
               child: InlineTextField(
                 controller: _balance,
@@ -86,19 +98,23 @@ class _AccountFormBodyState extends State<AccountFormBody> {
             ),
           ],
         ),
-        if (state.nameMissing)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(
-              l.accEnterName,
-              style: TextStyle(color: context.skin.error),
+        if (state.nameMissing) _FormError(l.accEnterName),
+        if (state.digitsProblem case final AccountDigitsProblem p)
+          _FormError(switch (p) {
+            AccountDigitsProblem.short => l.accDigitsShort,
+            AccountDigitsProblem.taken => l.accDigitsTaken(
+              state.digitsOwner ?? '',
             ),
-          ),
+          }),
         const SizedBox(height: 16),
         FilledButton.icon(
           onPressed: state.saving
               ? null
-              : () => cubit.save(name: _name.text, balanceText: _balance.text),
+              : () => cubit.save(
+                  name: _name.text,
+                  balanceText: _balance.text,
+                  digitsText: _digits.text,
+                ),
           icon: const Icon(Icons.check),
           label: Text(l.save),
         ),
@@ -115,6 +131,19 @@ class _AccountFormBodyState extends State<AccountFormBody> {
       ],
     );
   }
+}
+
+/// Ошибка под полями формы.
+class _FormError extends StatelessWidget {
+  const _FormError(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 4),
+    child: Text(text, style: TextStyle(color: context.skin.error)),
+  );
 }
 
 /// «Баланс сейчас» крупно, шрифтом цифр стиля.

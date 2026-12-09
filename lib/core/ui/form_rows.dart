@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/skin_context.dart';
 import '../theme/skin_tokens.dart';
@@ -130,11 +131,15 @@ class InlineTextField extends StatelessWidget {
     required this.controller,
     required this.hint,
     this.number = false,
+    this.digits,
   });
 
   final TextEditingController controller;
   final String hint;
   final bool number;
+
+  /// Только цифры, не больше [digits] штук (цифровая клавиатура).
+  final int? digits;
 
   @override
   Widget build(BuildContext context) {
@@ -142,9 +147,17 @@ class InlineTextField extends StatelessWidget {
       controller: controller,
       textAlign: TextAlign.end,
       textCapitalization: TextCapitalization.sentences,
-      keyboardType: number
+      keyboardType: digits != null
+          ? TextInputType.number
+          : number
           ? const TextInputType.numberWithOptions(decimal: true)
           : TextInputType.text,
+      inputFormatters: digits == null
+          ? null
+          : <TextInputFormatter>[
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(digits),
+            ],
       style: const TextStyle(fontWeight: FontWeight.w600),
       decoration: inlineFieldDecoration(hint),
     );

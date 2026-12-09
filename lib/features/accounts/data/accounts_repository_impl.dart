@@ -27,6 +27,15 @@ class AccountsRepositoryImpl implements AccountsRepository {
     return row == null ? null : _mapRow(row);
   }
 
+  @override
+  Future<Account?> findByLastDigits(String digits) async {
+    final QueryRow? row = await _select(
+      'a.last_digits = ?4 AND a.is_archived = 0',
+      Variable.withString(digits),
+    ).getSingleOrNull();
+    return row == null ? null : _mapRow(row);
+  }
+
   Stream<List<Account>> _watch({required bool archived}) => _select(
     'a.is_archived = ?4',
     Variable.withBool(archived),
@@ -73,6 +82,7 @@ class AccountsRepositoryImpl implements AccountsRepository {
     colorValue: r.readNullable<int>('color_value'),
     isArchived: r.read<bool>('is_archived'),
     sortOrder: r.read<int>('sort_order'),
+    lastDigits: r.readNullable<String>('last_digits'),
   );
 
   @override
@@ -83,6 +93,7 @@ class AccountsRepositoryImpl implements AccountsRepository {
     required int initialBalanceMinor,
     int? iconCodePoint,
     int? colorValue,
+    String? lastDigits,
   }) {
     return _db
         .into(_db.accounts)
@@ -94,6 +105,7 @@ class AccountsRepositoryImpl implements AccountsRepository {
             initialBalanceMinor: Value<int>(initialBalanceMinor),
             iconCodePoint: Value<int?>(iconCodePoint),
             colorValue: Value<int?>(colorValue),
+            lastDigits: Value<String?>(lastDigits),
           ),
         );
   }
@@ -111,6 +123,7 @@ class AccountsRepositoryImpl implements AccountsRepository {
         iconCodePoint: Value<int?>(account.iconCodePoint),
         colorValue: Value<int?>(account.colorValue),
         sortOrder: Value<int>(account.sortOrder),
+        lastDigits: Value<String?>(account.lastDigits),
       ),
     );
   }

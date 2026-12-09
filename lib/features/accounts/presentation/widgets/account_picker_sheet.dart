@@ -58,6 +58,10 @@ class _AccountPicker extends StatelessWidget {
                     ListTile(
                       leading: Icon(accountTypeIcon(a.type)),
                       title: Text(a.name),
+                      subtitle: switch (a.digitsLabel) {
+                        final String digits => Text(digits),
+                        null => null,
+                      },
                       selected: a.id == selectedId,
                       trailing: Text(
                         a.balance.format(),

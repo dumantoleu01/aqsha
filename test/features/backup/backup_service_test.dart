@@ -164,4 +164,32 @@ void main() {
     );
     await dst.close();
   });
+
+  test('последние 4 цифры переживают копию; старая копия без поля — без '
+      'цифр', () async {
+    final AppDatabase src = AppDatabase.forTesting(NativeDatabase.memory());
+    await src
+        .into(src.accounts)
+        .insert(
+          AccountsCompanion.insert(
+            name: 'Freedom',
+            type: AccountType.card,
+            lastDigits: const Value<String?>('0707'),
+          ),
+        );
+    final String json = await BackupService(src).exportJson();
+    await src.close();
+
+    final AppDatabase dst = AppDatabase.forTesting(NativeDatabase.memory());
+    await BackupService(dst).restoreJson(json);
+    expect((await dst.select(dst.accounts).getSingle()).lastDigits, '0707');
+
+    await BackupService(dst).restoreJson(
+      json.replaceAll(RegExp(r',\s*"lastDigits":\s*"0707"'), ''),
+    );
+    final AccountRow old = await dst.select(dst.accounts).getSingle();
+    expect(old.name, 'Freedom');
+    expect(old.lastDigits, isNull);
+    await dst.close();
+  });
 }

@@ -17,4 +17,8 @@ class Accounts extends Table {
   IntColumn get colorValue => integer().nullable()();
   BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  /// Последние 4 цифры карты или счёта («1707») — по ним выписка и пуши
+  /// банка находят свой счёт. Текстом: «0707» не теряет ноль.
+  TextColumn get lastDigits => text().nullable()();
 }

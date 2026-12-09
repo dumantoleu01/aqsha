@@ -50,6 +50,33 @@ void main() {
     expect(halyk.currency, 'KZT');
   });
 
+  test('последние 4 цифры: текстом, числом без нуля, старая книга без '
+      'колонки', () {
+    WorkbookExtras read(List<List<XlsxCell?>> rows) => readWorkbookExtras(
+      XlsxBook(<XlsxSheet>[XlsxSheet(name: 'Шоттар', rows: rows)]),
+      meta,
+      workbookLabelsFor('kk'),
+      knownIcons: const <int>{},
+    );
+    final WorkbookExtras book = read(<List<XlsxCell?>>[
+      <XlsxCell?>[XlsxText('Атауы'), XlsxText('Соңғы 4 сан')],
+      <XlsxCell?>[XlsxText('Freedom'), XlsxText('0707')],
+      // Excel превратил «0707» в число.
+      <XlsxCell?>[XlsxText('Freedom 2'), XlsxNumber(707)],
+      <XlsxCell?>[XlsxText('Halyk'), XlsxText('12345')],
+      <XlsxCell?>[XlsxText('Наличные'), null],
+    ]);
+    expect(
+      book.accounts.map((PlannedAccount a) => a.lastDigits),
+      <String?>['0707', '0707', null, null],
+    );
+    final WorkbookExtras old = read(<List<XlsxCell?>>[
+      <XlsxCell?>[XlsxText('Атауы'), XlsxText('Түрі')],
+      <XlsxCell?>[XlsxText('Kaspi'), XlsxText('Карта')],
+    ]);
+    expect(old.accounts.single.lastDigits, isNull);
+  });
+
   test('категории: чужой значок и цвет-не-цвет — по умолчанию', () {
     final WorkbookExtras extras = readWorkbookExtras(
       const XlsxBook(<XlsxSheet>[

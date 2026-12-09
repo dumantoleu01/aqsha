@@ -71,6 +71,13 @@
   "accNameHint": "Например, Kaspi Gold",
   "accType": "Тип счёта",
   "accInitialBalance": "Начальный остаток, ₸",
+  "accDigits": "Последние 4 цифры",
+  "accDigitsHint": "карты или счёта",
+  "accDigitsShort": "Нужно 4 цифры — или оставьте поле пустым",
+  "accDigitsTaken": "Эти цифры уже у счёта «{name}»",
+  "@accDigitsTaken": {
+    "placeholders": { "name": { "type": "String" } }
+  },
   "accEnterName": "Введите название счёта",
   "accTypeCash": "Наличные",
   "accTypeCard": "Карта",

@@ -93,4 +93,65 @@ void main() {
     await c.close();
     await again.close();
   });
+
+  group('последние 4 цифры', () {
+    test('сохраняются у нового и у правки; пусто — без цифр', () async {
+      final AccountFormCubit c = AccountFormCubit(repo);
+      await c.load();
+      await c.save(name: 'Freedom', balanceText: '', digitsText: '0707');
+      final Account a = (await repo.watchAccounts().first).single;
+      expect(a.lastDigits, '0707');
+      expect(a.digitsLabel, '••0707');
+
+      final AccountFormCubit edit = AccountFormCubit(repo);
+      await edit.load(accountId: a.id);
+      await edit.save(name: 'Freedom', balanceText: '', digitsText: ' ');
+      final Account cleared = (await repo.findAccount(a.id))!;
+      expect(cleared.lastDigits, isNull);
+      expect(cleared.digitsLabel, isNull);
+      await c.close();
+      await edit.close();
+    });
+
+    test('1–3 цифры — ошибка «нужно 4 цифры», ничего не записано', () async {
+      final AccountFormCubit c = AccountFormCubit(repo);
+      await c.load();
+      await c.save(name: 'Freedom', balanceText: '', digitsText: '170');
+      final AccountFormReady s = c.state as AccountFormReady;
+      expect(s.digitsProblem, AccountDigitsProblem.short);
+      expect(s.saving, isFalse);
+      expect(await repo.watchAccounts().first, isEmpty);
+      await c.close();
+    });
+
+    test('цифры другого активного счёта — ошибка с его именем', () async {
+      final int other = await repo.createAccount(
+        name: 'Freedom Super Card',
+        type: AccountType.card,
+        currency: 'KZT',
+        initialBalanceMinor: 0,
+        lastDigits: '1707',
+      );
+      final AccountFormCubit c = AccountFormCubit(repo);
+      await c.load();
+      await c.save(name: 'Ещё карта', balanceText: '', digitsText: '1707');
+      final AccountFormReady s = c.state as AccountFormReady;
+      expect(s.digitsProblem, AccountDigitsProblem.taken);
+      expect(s.digitsOwner, 'Freedom Super Card');
+      expect(await repo.watchAccounts().first, hasLength(1));
+
+      // Свой же счёт со своими цифрами сохраняется.
+      final AccountFormCubit edit = AccountFormCubit(repo);
+      await edit.load(accountId: other);
+      await edit.save(name: 'Freedom', balanceText: '', digitsText: '1707');
+      expect(edit.state, isA<AccountFormDone>());
+
+      // Цифры архивного счёта свободны.
+      await repo.archiveAccount(other);
+      await c.save(name: 'Ещё карта', balanceText: '', digitsText: '1707');
+      expect(c.state, isA<AccountFormDone>());
+      await c.close();
+      await edit.close();
+    });
+  });
 }

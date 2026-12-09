@@ -135,6 +135,26 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('последние 4 цифры: только цифры, в списке «Карта · ••0707»', (
+    WidgetTester tester,
+  ) async {
+    await open(tester, '/settings/accounts');
+    expect(find.text('Карта'), findsWidgets);
+
+    await tester.tap(find.text('Kaspi Gold'));
+    await settle(tester);
+    expect(find.text('Последние 4 цифры'), findsOneWidget);
+    final Finder digits = find.widgetWithText(TextField, 'карты или счёта');
+    await tester.enterText(digits, '07a07-9');
+    await tester.pump();
+    expect(find.widgetWithText(TextField, '0707'), findsOneWidget);
+
+    await tester.tap(find.text('Сохранить'));
+    await settle(tester);
+    expect(find.text('Карта · ••0707'), findsOneWidget);
+    await unmount(tester);
+  });
+
   testWidgets('«В архив» из правки', (WidgetTester tester) async {
     await open(tester, '/settings/accounts/$gold');
 

@@ -416,6 +416,30 @@ abstract class AppLocalizations {
   /// **'Начальный остаток, ₸'**
   String get accInitialBalance;
 
+  /// No description provided for @accDigits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Последние 4 цифры'**
+  String get accDigits;
+
+  /// No description provided for @accDigitsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'карты или счёта'**
+  String get accDigitsHint;
+
+  /// No description provided for @accDigitsShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нужно 4 цифры — или оставьте поле пустым'**
+  String get accDigitsShort;
+
+  /// No description provided for @accDigitsTaken.
+  ///
+  /// In ru, this message translates to:
+  /// **'Эти цифры уже у счёта «{name}»'**
+  String accDigitsTaken(String name);
+
   /// No description provided for @accEnterName.
   ///
   /// In ru, this message translates to:

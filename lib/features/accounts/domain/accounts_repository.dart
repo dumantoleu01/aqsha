@@ -12,6 +12,9 @@ abstract interface class AccountsRepository {
   /// Счёт по id, в том числе архивный; `null` — нет такого.
   Future<Account?> findAccount(int id);
 
+  /// Активный счёт с последними цифрами [digits]; `null` — нет такого.
+  Future<Account?> findByLastDigits(String digits);
+
   Future<int> createAccount({
     required String name,
     required AccountType type,
@@ -19,9 +22,10 @@ abstract interface class AccountsRepository {
     required int initialBalanceMinor,
     int? iconCodePoint,
     int? colorValue,
+    String? lastDigits,
   });
 
-  /// Сохраняет имя, тип, валюту, стартовый остаток, вид и порядок
+  /// Сохраняет имя, тип, валюту, стартовый остаток, цифры, вид и порядок
   /// (архивность меняется только [archiveAccount] / [restoreAccount]).
   Future<void> updateAccount(Account account);
 

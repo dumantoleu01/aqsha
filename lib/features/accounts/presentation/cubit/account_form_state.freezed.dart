@@ -125,12 +125,12 @@ return done(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function()?  notFound,TResult Function( Account? original,  AccountType type,  bool nameMissing,  bool saving)?  ready,TResult Function()?  done,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function()?  notFound,TResult Function( Account? original,  AccountType type,  bool nameMissing,  AccountDigitsProblem? digitsProblem,  String? digitsOwner,  bool saving)?  ready,TResult Function()?  done,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case AccountFormLoading() when loading != null:
 return loading();case AccountFormNotFound() when notFound != null:
 return notFound();case AccountFormReady() when ready != null:
-return ready(_that.original,_that.type,_that.nameMissing,_that.saving);case AccountFormDone() when done != null:
+return ready(_that.original,_that.type,_that.nameMissing,_that.digitsProblem,_that.digitsOwner,_that.saving);case AccountFormDone() when done != null:
 return done();case _:
   return orElse();
 
@@ -149,12 +149,12 @@ return done();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function()  notFound,required TResult Function( Account? original,  AccountType type,  bool nameMissing,  bool saving)  ready,required TResult Function()  done,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function()  notFound,required TResult Function( Account? original,  AccountType type,  bool nameMissing,  AccountDigitsProblem? digitsProblem,  String? digitsOwner,  bool saving)  ready,required TResult Function()  done,}) {final _that = this;
 switch (_that) {
 case AccountFormLoading():
 return loading();case AccountFormNotFound():
 return notFound();case AccountFormReady():
-return ready(_that.original,_that.type,_that.nameMissing,_that.saving);case AccountFormDone():
+return ready(_that.original,_that.type,_that.nameMissing,_that.digitsProblem,_that.digitsOwner,_that.saving);case AccountFormDone():
 return done();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -169,12 +169,12 @@ return done();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function()?  notFound,TResult? Function( Account? original,  AccountType type,  bool nameMissing,  bool saving)?  ready,TResult? Function()?  done,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function()?  notFound,TResult? Function( Account? original,  AccountType type,  bool nameMissing,  AccountDigitsProblem? digitsProblem,  String? digitsOwner,  bool saving)?  ready,TResult? Function()?  done,}) {final _that = this;
 switch (_that) {
 case AccountFormLoading() when loading != null:
 return loading();case AccountFormNotFound() when notFound != null:
 return notFound();case AccountFormReady() when ready != null:
-return ready(_that.original,_that.type,_that.nameMissing,_that.saving);case AccountFormDone() when done != null:
+return ready(_that.original,_that.type,_that.nameMissing,_that.digitsProblem,_that.digitsOwner,_that.saving);case AccountFormDone() when done != null:
 return done();case _:
   return null;
 
@@ -251,13 +251,16 @@ String toString() {
 
 
 class AccountFormReady implements AccountFormState {
-  const AccountFormReady({this.original, required this.type, this.nameMissing = false, this.saving = false});
+  const AccountFormReady({this.original, required this.type, this.nameMissing = false, this.digitsProblem, this.digitsOwner, this.saving = false});
   
 
 /// Счёт на правке; `null` — новый.
  final  Account? original;
  final  AccountType type;
 @JsonKey() final  bool nameMissing;
+ final  AccountDigitsProblem? digitsProblem;
+/// Счёт, у которого уже есть эти цифры.
+ final  String? digitsOwner;
 @JsonKey() final  bool saving;
 
 /// Create a copy of AccountFormState
@@ -270,16 +273,16 @@ $AccountFormReadyCopyWith<AccountFormReady> get copyWith => _$AccountFormReadyCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AccountFormReady&&(identical(other.original, original) || other.original == original)&&(identical(other.type, type) || other.type == type)&&(identical(other.nameMissing, nameMissing) || other.nameMissing == nameMissing)&&(identical(other.saving, saving) || other.saving == saving));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AccountFormReady&&(identical(other.original, original) || other.original == original)&&(identical(other.type, type) || other.type == type)&&(identical(other.nameMissing, nameMissing) || other.nameMissing == nameMissing)&&(identical(other.digitsProblem, digitsProblem) || other.digitsProblem == digitsProblem)&&(identical(other.digitsOwner, digitsOwner) || other.digitsOwner == digitsOwner)&&(identical(other.saving, saving) || other.saving == saving));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,original,type,nameMissing,saving);
+int get hashCode => Object.hash(runtimeType,original,type,nameMissing,digitsProblem,digitsOwner,saving);
 
 @override
 String toString() {
-  return 'AccountFormState.ready(original: $original, type: $type, nameMissing: $nameMissing, saving: $saving)';
+  return 'AccountFormState.ready(original: $original, type: $type, nameMissing: $nameMissing, digitsProblem: $digitsProblem, digitsOwner: $digitsOwner, saving: $saving)';
 }
 
 
@@ -290,7 +293,7 @@ abstract mixin class $AccountFormReadyCopyWith<$Res> implements $AccountFormStat
   factory $AccountFormReadyCopyWith(AccountFormReady value, $Res Function(AccountFormReady) _then) = _$AccountFormReadyCopyWithImpl;
 @useResult
 $Res call({
- Account? original, AccountType type, bool nameMissing, bool saving
+ Account? original, AccountType type, bool nameMissing, AccountDigitsProblem? digitsProblem, String? digitsOwner, bool saving
 });
 
 
@@ -307,12 +310,14 @@ class _$AccountFormReadyCopyWithImpl<$Res>
 
 /// Create a copy of AccountFormState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? original = freezed,Object? type = null,Object? nameMissing = null,Object? saving = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? original = freezed,Object? type = null,Object? nameMissing = null,Object? digitsProblem = freezed,Object? digitsOwner = freezed,Object? saving = null,}) {
   return _then(AccountFormReady(
 original: freezed == original ? _self.original : original // ignore: cast_nullable_to_non_nullable
 as Account?,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as AccountType,nameMissing: null == nameMissing ? _self.nameMissing : nameMissing // ignore: cast_nullable_to_non_nullable
-as bool,saving: null == saving ? _self.saving : saving // ignore: cast_nullable_to_non_nullable
+as bool,digitsProblem: freezed == digitsProblem ? _self.digitsProblem : digitsProblem // ignore: cast_nullable_to_non_nullable
+as AccountDigitsProblem?,digitsOwner: freezed == digitsOwner ? _self.digitsOwner : digitsOwner // ignore: cast_nullable_to_non_nullable
+as String?,saving: null == saving ? _self.saving : saving // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

@@ -28,6 +28,7 @@ class DriftTableImportStore implements TableImportStore {
               currency: Value<String>(a.currency),
               initialBalanceMinor: Value<int>(a.initialBalanceMinor),
               isArchived: Value<bool>(a.archived),
+              lastDigits: Value<String?>(a.lastDigits),
             ),
           );
     }

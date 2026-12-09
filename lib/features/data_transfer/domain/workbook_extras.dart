@@ -56,6 +56,7 @@ Account plannedAccountRow(PlannedAccount a) => Account(
   currency: a.currency,
   initialBalanceMinor: a.initialBalanceMinor,
   isArchived: a.archived,
+  lastDigits: a.lastDigits,
 );
 
 /// Новая категория как запись Aqsha с временным номером.

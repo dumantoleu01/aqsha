@@ -32,32 +32,72 @@ class AccountFormCubit extends Cubit<AccountFormState> {
     if (s is AccountFormReady) emit(s.copyWith(type: type));
   }
 
-  /// Пустой остаток — ноль.
-  Future<void> save({required String name, required String balanceText}) async {
+  /// Пустой остаток — ноль; пустые цифры — без цифр.
+  Future<void> save({
+    required String name,
+    required String balanceText,
+    String digitsText = '',
+  }) async {
     final AccountFormState s = state;
     if (s is! AccountFormReady || s.saving) return;
     final String trimmed = name.trim();
-    if (trimmed.isEmpty) return emit(s.copyWith(nameMissing: true));
-    emit(s.copyWith(nameMissing: false, saving: true));
-    final int balance = Money.tryParse(balanceText)?.minorUnits ?? 0;
-    final Account? original = s.original;
-    if (original == null) {
-      await _repo.createAccount(
-        name: trimmed,
-        type: s.type,
-        currency: 'KZT',
-        initialBalanceMinor: balance,
-      );
-    } else {
-      await _repo.updateAccount(
-        original.copyWith(
-          name: trimmed,
-          type: s.type,
-          initialBalanceMinor: balance,
+    final String digits = digitsText.trim();
+    final AccountFormReady checked = s.copyWith(
+      nameMissing: trimmed.isEmpty,
+      digitsProblem: digits.isEmpty || isLastDigits(digits)
+          ? null
+          : AccountDigitsProblem.short,
+      digitsOwner: null,
+    );
+    if (checked.nameMissing || checked.digitsProblem != null) {
+      return emit(checked);
+    }
+    final Account? owner = digits.isEmpty
+        ? null
+        : await _repo.findByLastDigits(digits);
+    if (owner != null && owner.id != s.original?.id) {
+      return _emit(
+        checked.copyWith(
+          digitsProblem: AccountDigitsProblem.taken,
+          digitsOwner: owner.name,
         ),
       );
     }
+    emit(checked.copyWith(saving: true));
+    await _write(
+      s,
+      name: trimmed,
+      balance: Money.tryParse(balanceText)?.minorUnits ?? 0,
+      digits: digits.isEmpty ? null : digits,
+    );
     _emit(const AccountFormState.done());
+  }
+
+  Future<void> _write(
+    AccountFormReady s, {
+    required String name,
+    required int balance,
+    required String? digits,
+  }) async {
+    final Account? original = s.original;
+    if (original == null) {
+      await _repo.createAccount(
+        name: name,
+        type: s.type,
+        currency: 'KZT',
+        initialBalanceMinor: balance,
+        lastDigits: digits,
+      );
+      return;
+    }
+    await _repo.updateAccount(
+      original.copyWith(
+        name: name,
+        type: s.type,
+        initialBalanceMinor: balance,
+        lastDigits: digits,
+      ),
+    );
   }
 
   Future<void> archive() => _apply(_repo.archiveAccount);

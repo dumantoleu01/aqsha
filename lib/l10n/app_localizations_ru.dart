@@ -180,6 +180,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get accInitialBalance => 'Начальный остаток, ₸';
 
   @override
+  String get accDigits => 'Последние 4 цифры';
+
+  @override
+  String get accDigitsHint => 'карты или счёта';
+
+  @override
+  String get accDigitsShort => 'Нужно 4 цифры — или оставьте поле пустым';
+
+  @override
+  String accDigitsTaken(String name) {
+    return 'Эти цифры уже у счёта «$name»';
+  }
+
+  @override
   String get accEnterName => 'Введите название счёта';
 
   @override
