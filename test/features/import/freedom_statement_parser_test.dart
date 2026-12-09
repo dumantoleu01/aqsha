@@ -49,7 +49,7 @@ void main() {
       final String text = File(
         'test/fixtures/statements/freedom_real_layout.txt',
       ).readAsStringSync();
-      expect(BankStatementParser().parse(text).map(row), <String>[
+      expect(BankStatementParser().parse(text).entries.map(row), <String>[
         '2026-12-08 expense 500000 COFFEE HUB ASTANA KZ',
         '2026-12-08 income 500000 Между своими счетами',
         '2026-12-07 expense 409000 IP DINARA TARAZ KZ',
@@ -63,7 +63,7 @@ void main() {
   );
 
   test('BankStatementParser отдаёт выписку Freedom её парсеру', () {
-    expect(BankStatementParser().parse(zenmoneyText), hasLength(6));
+    expect(BankStatementParser().parse(zenmoneyText).entries, hasLength(6));
   });
 
   test('банк в деталях перевода не путает выбор', () {
@@ -71,6 +71,6 @@ void main() {
       'Перевод с карты на карту',
       'Перевод в АО "Народный Банк Казахстана"',
     );
-    expect(BankStatementParser().parse(withHalyk), hasLength(6));
+    expect(BankStatementParser().parse(withHalyk).entries, hasLength(6));
   });
 }

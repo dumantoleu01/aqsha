@@ -1,6 +1,5 @@
 import '../../../core/enums.dart';
 import '../domain/parsed_entry.dart';
-import '../domain/statement_parser.dart';
 
 /// Парсер текста выписки Kaspi (Kaspi Gold и депозит; ru, kk, en).
 ///
@@ -16,7 +15,7 @@ import '../domain/statement_parser.dart';
 /// ```
 /// Строки баланса вида `29.05.26ж. қолжетімді:` — не операции: после даты
 /// должна идти сумма или конец строки. Выбирает его `BankStatementParser`.
-class KaspiStatementParser implements StatementParser {
+class KaspiStatementParser {
   /// Дата в начале строки, дальше — сумма или ничего.
   static final RegExp _dateStart = RegExp(
     r'^(\d{2})\.(\d{2})\.(\d{2,4})(?=\s*[+\-−]|\s*$)',
@@ -56,7 +55,6 @@ class KaspiStatementParser implements StatementParser {
     'Others',
   ];
 
-  @override
   List<ParsedEntry> parse(String text) {
     final List<String> lines = text
         .split('\n')

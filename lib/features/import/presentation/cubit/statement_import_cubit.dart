@@ -7,16 +7,19 @@ import '../../../accounts/domain/account.dart';
 import '../../../accounts/domain/accounts_repository.dart';
 import '../../../categories/domain/categories_repository.dart';
 import '../../../categories/domain/category.dart';
+import '../../domain/build_statement_batch.dart';
+import '../../domain/card_target.dart';
 import '../../domain/pdf_signature.dart';
 import '../../domain/preview_statement_import.dart';
 import '../../domain/statement_file_gateway.dart';
+import '../../domain/statement_group.dart';
 import '../../domain/statement_import_store.dart';
 import '../../domain/statement_row.dart';
 import '../../domain/statement_text_reader.dart';
 import 'statement_import_state.dart';
 
-/// Импорт PDF-выписки банка: файл → строки с галочками и категориями →
-/// запись одной транзакцией.
+/// Импорт PDF-выписки банка: файл → карты со счётом и строками → запись
+/// одной транзакцией (новые счета — вместе с операциями).
 @injectable
 class StatementImportCubit extends Cubit<StatementImportState> {
   StatementImportCubit(
@@ -68,58 +71,73 @@ class StatementImportCubit extends Cubit<StatementImportState> {
       return _fail(StatementImportProblem.unreadable);
     }
     final List<Category> categories = await _categories.watchCategories().first;
-    final List<StatementRow> rows = await _preview(text, categories);
-    if (rows.isEmpty) {
+    final StatementPreviewData data = await _preview(
+      text,
+      categories: categories,
+      accounts: accounts,
+    );
+    if (data.groups.isEmpty) {
       _emit(StatementImportState.unrecognized(rawText: text));
       return;
     }
     _emit(
       StatementImportState.preview(
         accounts: accounts,
-        accountId: accounts.first.id,
         categories: categories,
-        rows: rows,
+        bank: data.bank,
+        groups: data.groups,
       ),
     );
   }
 
-  void setAccount(int accountId) {
-    final StatementImportState s = state;
-    if (s is! StatementImportPreview || s.importing) return;
-    emit(s.copyWith(accountId: accountId));
-  }
+  /// Куда записать карту [card]: свой счёт, новый или никуда.
+  void setCardTarget(int card, CardTarget target) =>
+      _updateGroup(card, (StatementGroup g) => g.copyWith(target: target));
 
-  void setIncluded(int index, bool include) =>
-      _updateRow(index, (StatementRow r) => r.copyWith(include: include));
+  void setIncluded(int card, int row, bool include) =>
+      _updateRow(card, row, (StatementRow r) => r.copyWith(include: include));
 
-  void setCategory(int index, int? categoryId) =>
-      _updateRow(index, (StatementRow r) => r.copyWith(categoryId: categoryId));
+  void setCategory(int card, int row, int? categoryId) => _updateRow(
+    card,
+    row,
+    (StatementRow r) => r.copyWith(categoryId: categoryId),
+  );
 
   Future<void> importAll() async {
     final StatementImportState s = state;
     if (s is! StatementImportPreview || s.importing) return;
     if (s.includedCount == 0) return;
     emit(s.copyWith(importing: true));
-    final int count = await _store.save(<StatementImportEntry>[
-      for (final StatementRow r in s.rows)
-        if (r.include)
-          StatementImportEntry(
-            accountId: s.accountId,
-            categoryId: r.categoryId,
-            entry: r.entry,
-          ),
-    ]);
-    _emit(StatementImportState.done(count));
+    final StatementImportBatch batch = buildStatementBatch(
+      s.groups,
+      s.accounts,
+    );
+    final int count = await _store.save(batch);
+    _emit(StatementImportState.done(count, accounts: batch.accounts.length));
   }
 
-  void _updateRow(int index, StatementRow Function(StatementRow) change) {
+  void _updateRow(
+    int card,
+    int row,
+    StatementRow Function(StatementRow) change,
+  ) => _updateGroup(
+    card,
+    (StatementGroup g) => g.copyWith(
+      rows: <StatementRow>[
+        for (final (int i, StatementRow r) in g.rows.indexed)
+          i == row ? change(r) : r,
+      ],
+    ),
+  );
+
+  void _updateGroup(int card, StatementGroup Function(StatementGroup) change) {
     final StatementImportState s = state;
     if (s is! StatementImportPreview || s.importing) return;
     emit(
       s.copyWith(
-        rows: <StatementRow>[
-          for (final (int i, StatementRow r) in s.rows.indexed)
-            i == index ? change(r) : r,
+        groups: <StatementGroup>[
+          for (final (int i, StatementGroup g) in s.groups.indexed)
+            i == card ? change(g) : g,
         ],
       ),
     );

@@ -17,14 +17,14 @@ void main() {
     final String text = File(
       'test/fixtures/statements/halyk_zenmoney.txt',
     ).readAsStringSync();
-    final List<ParsedEntry> entries = parser.parse(text);
+    final List<ParsedEntry> entries = parser.parse(text).entries;
     expect(entries, hasLength(10));
     expect(entries.first.description, 'DIONA SHOP');
   });
 
   test('остальное — разбор Kaspi, как раньше', () {
     const String kaspi = '29.06.26\n- 4 000,00 ₸\nАударым\n    Омиргуль М.\n';
-    final List<ParsedEntry> entries = parser.parse(kaspi);
+    final List<ParsedEntry> entries = parser.parse(kaspi).entries;
     expect(entries, hasLength(1));
     expect(entries.single.amountMinor, 400000);
     expect(entries.single.description, 'Омиргуль М.');
@@ -35,6 +35,7 @@ void main() {
     final String text = StatementTextExtractor().extractFromPdf(pdf);
     final List<String> rows = parser
         .parse(text)
+        .entries
         .map(
           (ParsedEntry e) => '${e.type.name} ${e.amountMinor} ${e.description}',
         )

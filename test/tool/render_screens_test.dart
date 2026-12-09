@@ -1,5 +1,6 @@
 // «Фотоаппарат» для сверки с макетами без симулятора: дашборд,
-// «Операции», записи, «Отчёты», платежи, «Данные» и блокировка в каждом
+// «Операции», записи, «Отчёты», платежи, выписка по картам, «Данные» и
+// блокировка в каждом
 // стиле × светлая и тёмная тема,
 // на экране 390×844 (iPhone 14/15) с вырезами 47 / 34, на одних и тех же
 // данных (render_seed.dart, даты — от сегодняшнего дня). Платформа — iOS.
@@ -54,6 +55,7 @@ import 'render_payments.dart';
 import 'render_reports.dart';
 import 'render_seed.dart';
 import 'render_seed_payments.dart';
+import 'render_statement.dart';
 import 'render_trust.dart';
 
 final bool _enabled = Platform.environment['RENDER'] == '1';
@@ -125,6 +127,11 @@ void main() {
         await capturePayments(
           tester,
           installmentId: _installmentId,
+          settle: () => _settle(tester),
+          capture: (String name) => _capture(tester, dir, name),
+        );
+        await captureStatementCards(
+          tester,
           settle: () => _settle(tester),
           capture: (String name) => _capture(tester, dir, name),
         );

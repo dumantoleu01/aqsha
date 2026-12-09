@@ -728,6 +728,30 @@ abstract class AppLocalizations {
   /// **'Импортировано операций: {count}'**
   String impImported(int count);
 
+  /// No description provided for @impImportedAccounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импортировано операций: {count}, создано счетов: {accounts}'**
+  String impImportedAccounts(int count, int accounts);
+
+  /// No description provided for @impCreateAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'+ Создать «{name}»'**
+  String impCreateAccount(String name);
+
+  /// No description provided for @impSkipCard.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не импортировать'**
+  String get impSkipCard;
+
+  /// No description provided for @impCardBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'в банке {amount}'**
+  String impCardBalance(String amount);
+
   /// No description provided for @bkTitle.
   ///
   /// In ru, this message translates to:

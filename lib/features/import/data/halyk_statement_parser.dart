@@ -1,6 +1,5 @@
 import '../../../core/enums.dart';
 import '../domain/parsed_entry.dart';
-import '../domain/statement_parser.dart';
 import 'statement_head.dart';
 
 /// Парсер текста PDF-выписки Halyk (приложение Halyk → карта → период → PDF).
@@ -14,7 +13,7 @@ import 'statement_head.dart';
 /// приход · расход в валюте счёта · комиссия · карта или счёт.
 /// Переносы строк и порядок строк в ячейке не важны: текст склеивается в
 /// одну строку, операции режутся по паре дат.
-class HalykStatementParser implements StatementParser {
+class HalykStatementParser {
   const HalykStatementParser();
 
   static final RegExp _marker = RegExp(
@@ -42,7 +41,6 @@ class HalykStatementParser implements StatementParser {
 
   static bool recognizes(String text) => markerAt(text) != null;
 
-  @override
   List<ParsedEntry> parse(String raw) {
     final String text = raw.replaceAll(RegExp(r'\s+'), ' ');
     final String? currency = _accountCurrency.firstMatch(text)?.group(1);

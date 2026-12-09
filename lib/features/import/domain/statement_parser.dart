@@ -1,6 +1,6 @@
-import 'parsed_entry.dart';
+import 'parsed_statement.dart';
 
-/// Распознаёт операции из извлечённого текста выписки.
+/// Распознаёт выписку по извлечённому тексту: банк, карты, строки.
 abstract interface class StatementParser {
-  List<ParsedEntry> parse(String text);
+  ParsedStatement parse(String text);
 }

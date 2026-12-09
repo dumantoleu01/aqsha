@@ -113,6 +113,10 @@
   "impDuplicate": "бар",
   "impImport": "Импорттау ({count})",
   "impImported": "Импортталған операциялар: {count}",
+  "impImportedAccounts": "Импортталған операциялар: {count}, ашылған шоттар: {accounts}",
+  "impCreateAccount": "+ «{name}» шотын ашу",
+  "impSkipCard": "Импорттамау",
+  "impCardBalance": "банкте {amount}",
 
   "bkTitle": "Сақтық көшірме",
   "bkExport": "Деректерді экспорттау",

@@ -353,6 +353,24 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String impImportedAccounts(int count, int accounts) {
+    return 'Импортировано операций: $count, создано счетов: $accounts';
+  }
+
+  @override
+  String impCreateAccount(String name) {
+    return '+ Создать «$name»';
+  }
+
+  @override
+  String get impSkipCard => 'Не импортировать';
+
+  @override
+  String impCardBalance(String amount) {
+    return 'в банке $amount';
+  }
+
+  @override
   String get bkTitle => 'Резервная копия';
 
   @override

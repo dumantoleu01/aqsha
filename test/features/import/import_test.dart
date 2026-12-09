@@ -92,27 +92,31 @@ void main() {
     });
 
     test('текст без дат/сумм игнорируется', () {
-      final List<ParsedEntry> entries =
-          parser.parse('Просто текст\nОстаток: 1000 ₸');
+      final List<ParsedEntry> entries = parser.parse(
+        'Просто текст\nОстаток: 1000 ₸',
+      );
       expect(entries, isEmpty);
     });
 
     test('importHash стабилен и различает операции', () {
       final ParsedEntry a = ParsedEntry(
-          date: DateTime(2026, 6, 26),
-          amountMinor: 350000,
-          type: EntryType.expense,
-          description: 'Magnum');
+        date: DateTime(2026, 6, 26),
+        amountMinor: 350000,
+        type: EntryType.expense,
+        description: 'Magnum',
+      );
       final ParsedEntry b = ParsedEntry(
-          date: DateTime(2026, 6, 26),
-          amountMinor: 350000,
-          type: EntryType.expense,
-          description: 'Magnum');
+        date: DateTime(2026, 6, 26),
+        amountMinor: 350000,
+        type: EntryType.expense,
+        description: 'Magnum',
+      );
       final ParsedEntry c = ParsedEntry(
-          date: DateTime(2026, 6, 26),
-          amountMinor: 350001,
-          type: EntryType.expense,
-          description: 'Magnum');
+        date: DateTime(2026, 6, 26),
+        amountMinor: 350001,
+        type: EntryType.expense,
+        description: 'Magnum',
+      );
       expect(a.importHash, b.importHash);
       expect(a.importHash, isNot(c.importHash));
     });
@@ -121,9 +125,9 @@ void main() {
   test('findExistingHashes находит уже импортированные', () async {
     final AppDatabase db = AppDatabase.forTesting(NativeDatabase.memory());
     final TransactionsRepositoryImpl repo = TransactionsRepositoryImpl(db);
-    final int accId = await db.into(db.accounts).insert(
-          AccountsCompanion.insert(name: 'X', type: AccountType.cash),
-        );
+    final int accId = await db
+        .into(db.accounts)
+        .insert(AccountsCompanion.insert(name: 'X', type: AccountType.cash));
     await repo.createTransaction(
       accountId: accId,
       amountMinor: 1000,
@@ -132,8 +136,7 @@ void main() {
       importHash: 'h1',
     );
 
-    final Set<String> res =
-        await repo.findExistingHashes(<String>['h1', 'h2']);
+    final Set<String> res = await repo.findExistingHashes(<String>['h1', 'h2']);
     expect(res, <String>{'h1'});
     await db.close();
   });

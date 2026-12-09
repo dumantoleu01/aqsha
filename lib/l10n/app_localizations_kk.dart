@@ -352,6 +352,24 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
+  String impImportedAccounts(int count, int accounts) {
+    return 'Импортталған операциялар: $count, ашылған шоттар: $accounts';
+  }
+
+  @override
+  String impCreateAccount(String name) {
+    return '+ «$name» шотын ашу';
+  }
+
+  @override
+  String get impSkipCard => 'Импорттамау';
+
+  @override
+  String impCardBalance(String amount) {
+    return 'банкте $amount';
+  }
+
+  @override
   String get bkTitle => 'Сақтық көшірме';
 
   @override

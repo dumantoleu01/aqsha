@@ -2,7 +2,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../accounts/domain/account.dart';
 import '../../../categories/domain/category.dart';
-import '../../domain/statement_row.dart';
+import '../../domain/parsed_statement.dart';
+import '../../domain/statement_group.dart';
 
 part 'statement_import_state.freezed.dart';
 
@@ -30,21 +31,25 @@ sealed class StatementImportState with _$StatementImportState {
   const factory StatementImportState.unrecognized({required String rawText}) =
       StatementImportUnrecognized;
 
-  /// Строки выписки с галочками и категориями.
+  /// Карты выписки: счёт каждой, строки с галочками и категориями.
   const factory StatementImportState.preview({
-    /// Активные счета — куда записать выписку.
+    /// Активные счета — куда записать карту.
     required List<Account> accounts,
-    required int accountId,
     required List<Category> categories,
-    required List<StatementRow> rows,
+    required StatementBank bank,
+    required List<StatementGroup> groups,
     @Default(false) bool importing,
   }) = StatementImportPreview;
 
-  /// Записано [count] операций.
-  const factory StatementImportState.done(int count) = StatementImportDone;
+  /// Записано [count] операций, создано [accounts] счетов.
+  const factory StatementImportState.done(
+    int count, {
+    @Default(0) int accounts,
+  }) = StatementImportDone;
 }
 
 extension StatementImportPreviewCount on StatementImportPreview {
-  /// Сколько строк с галочкой.
-  int get includedCount => rows.where((StatementRow r) => r.include).length;
+  /// Сколько строк запишется: с галочкой и не у «Не импортировать».
+  int get includedCount =>
+      groups.fold(0, (int sum, StatementGroup g) => sum + g.included.length);
 }

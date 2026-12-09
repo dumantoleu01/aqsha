@@ -59,9 +59,14 @@ class StatementImportScreen extends StatelessWidget {
 
   void _done(BuildContext context, StatementImportState state) {
     if (state is! StatementImportDone) return;
+    final AppLocalizations l = AppLocalizations.of(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(AppLocalizations.of(context).impImported(state.count)),
+        content: Text(
+          state.accounts == 0
+              ? l.impImported(state.count)
+              : l.impImportedAccounts(state.count, state.accounts),
+        ),
       ),
     );
     if (context.canPop()) {

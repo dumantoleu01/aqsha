@@ -21,17 +21,21 @@ void main() {
 
   test('пачка пишется вся: счёт, категория, хэш, источник «Выписка»', () async {
     final int cafe = await env.category('Кафе и рестораны');
-    final int count = await env.store.save(<StatementImportEntry>[
-      StatementImportEntry(
-        accountId: env.freedom,
-        categoryId: cafe,
-        entry: entry('COFFEE HUB', 500000),
+    final int count = await env.store.save(
+      StatementImportBatch(
+        entries: <StatementImportEntry>[
+          StatementImportEntry(
+            accountId: env.freedom,
+            categoryId: cafe,
+            entry: entry('COFFEE HUB', 500000),
+          ),
+          StatementImportEntry(
+            accountId: env.freedom,
+            entry: entry('IP DINARA', 409000),
+          ),
+        ],
       ),
-      StatementImportEntry(
-        accountId: env.freedom,
-        entry: entry('IP DINARA', 409000),
-      ),
-    ]);
+    );
     expect(count, 2);
 
     final List<TransactionRow> saved = await env.rows();
@@ -47,14 +51,21 @@ void main() {
 
   test('ошибка посередине — не записано ничего', () async {
     await expectLater(
-      env.store.save(<StatementImportEntry>[
-        StatementImportEntry(
-          accountId: env.freedom,
-          entry: entry('COFFEE HUB', 500000),
+      env.store.save(
+        StatementImportBatch(
+          entries: <StatementImportEntry>[
+            StatementImportEntry(
+              accountId: env.freedom,
+              entry: entry('COFFEE HUB', 500000),
+            ),
+            // Такого счёта нет — внешний ключ не пустит.
+            StatementImportEntry(
+              accountId: 999,
+              entry: entry('IP DINARA', 409000),
+            ),
+          ],
         ),
-        // Такого счёта нет — внешний ключ не пустит.
-        StatementImportEntry(accountId: 999, entry: entry('IP DINARA', 409000)),
-      ]),
+      ),
       throwsA(anything),
     );
     expect(await env.rows(), isEmpty);

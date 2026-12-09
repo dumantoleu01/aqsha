@@ -149,6 +149,19 @@
   "@impImported": {
     "placeholders": { "count": { "type": "int" } }
   },
+  "impImportedAccounts": "Импортировано операций: {count}, создано счетов: {accounts}",
+  "@impImportedAccounts": {
+    "placeholders": { "count": { "type": "int" }, "accounts": { "type": "int" } }
+  },
+  "impCreateAccount": "+ Создать «{name}»",
+  "@impCreateAccount": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "impSkipCard": "Не импортировать",
+  "impCardBalance": "в банке {amount}",
+  "@impCardBalance": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
 
   "bkTitle": "Резервная копия",
   "bkExport": "Экспорт данных",

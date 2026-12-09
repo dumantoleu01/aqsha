@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:aqsha/core/enums.dart';
+import 'package:aqsha/features/import/domain/card_target.dart';
 import 'package:aqsha/features/import/domain/statement_file_gateway.dart';
 import 'package:aqsha/features/import/domain/statement_row.dart';
 import 'package:aqsha/features/import/presentation/cubit/statement_import_cubit.dart';
@@ -29,8 +30,9 @@ void main() {
     await c.pick();
     await states;
     final StatementImportPreview s = c.state as StatementImportPreview;
+    expect(s.groups, hasLength(1));
     expect(s.rows, hasLength(8));
-    expect(s.accountId, env.freedom);
+    expect(s.groups.single.target, CardTarget.existing(env.freedom));
     expect(s.accounts.map((a) => a.name), <String>['Freedom', 'Наличные']);
 
     final StatementRow coffee = s.rows.first;
@@ -153,16 +155,16 @@ void main() {
     await c.pick();
     final int shops = await env.category('Продукты');
 
-    c.setIncluded(0, false);
-    c.setIncluded(1, true);
-    c.setCategory(2, shops);
-    c.setAccount(env.cash);
+    c.setIncluded(0, 0, false);
+    c.setIncluded(0, 1, true);
+    c.setCategory(0, 2, shops);
+    c.setCardTarget(0, CardTarget.existing(env.cash));
 
     final StatementImportPreview s = c.state as StatementImportPreview;
     expect(s.rows[0].include, isFalse);
     expect(s.rows[1].include, isTrue);
     expect(s.rows[2].categoryId, shops);
-    expect(s.accountId, env.cash);
+    expect(s.groups.single.target, CardTarget.existing(env.cash));
     await c.close();
   });
 
@@ -221,11 +223,16 @@ void main() {
     await c.pick();
     final StatementImportPreview s = c.state as StatementImportPreview;
     for (int i = 0; i < s.rows.length; i++) {
-      c.setIncluded(i, false);
+      c.setIncluded(0, i, false);
     }
     await c.importAll();
     expect(c.state, isA<StatementImportPreview>());
     expect(await env.rows(), isEmpty);
     await c.close();
   });
+}
+
+extension on StatementImportPreview {
+  /// Строки единственной карты старой фикстуры.
+  List<StatementRow> get rows => groups.single.rows;
 }

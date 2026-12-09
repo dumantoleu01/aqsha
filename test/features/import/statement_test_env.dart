@@ -49,7 +49,8 @@ class FakeStatementTextReader implements StatementTextReader {
   String extractFromPdf(Uint8List bytes) => text;
 }
 
-/// БД в памяти со стартовыми категориями и счетами «Freedom» и «Наличные».
+/// БД в памяти со стартовыми категориями и счетами «Freedom» (карта
+/// ••0000, как в [freedomText]) и «Наличные».
 class StatementTestEnv {
   StatementTestEnv._(this.db);
 
@@ -75,18 +76,25 @@ class StatementTestEnv {
       AppDatabase.forTesting(NativeDatabase.memory()),
     );
     if (!withAccounts) return env;
-    env.freedom = await env.account('Freedom');
+    env.freedom = await env.account('Freedom', lastDigits: '0000');
     env.cash = await env.account('Наличные', type: AccountType.cash);
     return env;
   }
 
-  Future<int> account(String name, {AccountType type = AccountType.card}) => db
+  Future<int> account(
+    String name, {
+    AccountType type = AccountType.card,
+    String? lastDigits,
+    bool archived = false,
+  }) => db
       .into(db.accounts)
       .insert(
         AccountsCompanion.insert(
           name: name,
           type: type,
           initialBalanceMinor: const Value<int>(0),
+          lastDigits: Value<String?>(lastDigits),
+          isArchived: Value<bool>(archived),
         ),
       );
 

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'freedom_cards_test.dart' show threeCards;
 import 'statement_test_env.dart';
 
 void main() {
@@ -86,5 +87,23 @@ void main() {
     await settle(tester);
     expect(find.text('Не удалось распознать операции в файле'), findsOneWidget);
     expect(find.text('Выбрать PDF'), findsOneWidget);
+  });
+
+  testWidgets('три карты: заголовок с остатком банка, «Создать», итог '
+      '«создано счетов: 3»', (WidgetTester tester) async {
+    env.reader.text = threeCards;
+    tester.view.physicalSize = const Size(1080, 4000);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app());
+    await tester.tap(find.text('Выбрать PDF'));
+    await settle(tester);
+    expect(find.text('Super Card ••1111'), findsOneWidget);
+    expect(find.textContaining('в банке 929,46'), findsOneWidget);
+    expect(find.text('+ Создать «Freedom ••1111»'), findsOneWidget);
+
+    await tester.tap(find.textContaining('Импортировать ('));
+    await settle(tester);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.textContaining('создано счетов: 3'), findsOneWidget);
   });
 }
