@@ -24,4 +24,8 @@ bool isOwnTransfer(ParsedEntry entry) => _own.hasMatch(entry.description);
 /// Строка похожа на перевод (свой или «с карты на карту») — может быть
 /// стороной перевода между своими картами или банками.
 bool looksLikeTransfer(ParsedEntry entry) =>
-    isOwnTransfer(entry) || _like.hasMatch(entry.description);
+    looksLikeTransferText(entry.description);
+
+/// Текст (описание строки, заметка или место записи) похож на перевод.
+bool looksLikeTransferText(String text) =>
+    _own.hasMatch(text) || _like.hasMatch(text);

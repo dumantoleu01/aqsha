@@ -6,7 +6,8 @@ import '../../../core/enums.dart';
 import '../domain/statement_import_store.dart';
 
 /// Выписка в SQLite одной транзакцией: счета по одному (нужны их номера),
-/// цифры карт, операции и переводы пачкой. Ошибка на любой строке — не записывается
+/// цифры карт, операции и переводы пачкой, записи других счетов — в
+/// переводы. Ошибка на любой строке — не записывается
 /// ничего.
 @LazySingleton(as: StatementImportStore)
 class DriftStatementImportStore implements StatementImportStore {
@@ -54,6 +55,19 @@ class DriftStatementImportStore implements StatementImportStore {
           ),
       ]),
     );
+    for (final StatementTransferLink l in batch.links) {
+      await (_db.update(
+        _db.transactions,
+      )..where(($TransactionsTable t) => t.id.equals(l.transactionId))).write(
+        TransactionsCompanion(
+          accountId: Value<int>(account(l.fromAccountId)),
+          transferAccountId: Value<int?>(account(l.toAccountId)),
+          type: const Value<EntryType>(EntryType.transfer),
+          categoryId: const Value<int?>(null),
+          status: const Value<TransactionStatus>(TransactionStatus.confirmed),
+        ),
+      );
+    }
     return batch.entries.length;
   });
 }

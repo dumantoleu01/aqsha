@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'find_transfer_counterparts.dart';
 import 'pair_statement_transfers.dart';
 import 'parsed_entry.dart';
 
@@ -7,7 +8,8 @@ part 'statement_row.freezed.dart';
 
 /// Строка предпросмотра выписки: операция, подсказанная категория, дубль ли
 /// она, стоит ли галочка «импортировать» и вторая сторона перевода между
-/// своими картами ([pair]).
+/// своими картами ([pair]) или запись другого своего счёта, с которой строка
+/// станет переводом ([counterpart], пока [linked]).
 @freezed
 abstract class StatementRow with _$StatementRow {
   const factory StatementRow({
@@ -16,5 +18,7 @@ abstract class StatementRow with _$StatementRow {
     @Default(false) bool isDuplicate,
     @Default(true) bool include,
     StatementRowRef? pair,
+    StatementCounterpart? counterpart,
+    @Default(true) bool linked,
   }) = _StatementRow;
 }

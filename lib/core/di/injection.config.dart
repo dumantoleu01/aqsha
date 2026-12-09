@@ -125,6 +125,8 @@ import 'package:aqsha/features/import/data/statement_text_extractor.dart'
     as _i333;
 import 'package:aqsha/features/import/domain/find_import_duplicates.dart'
     as _i425;
+import 'package:aqsha/features/import/domain/find_transfer_counterparts.dart'
+    as _i9131;
 import 'package:aqsha/features/import/domain/preview_statement_import.dart'
     as _i178;
 import 'package:aqsha/features/import/domain/statement_file_gateway.dart'
@@ -291,6 +293,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i425.FindImportDuplicates>(
       () => _i425.FindImportDuplicates(gh<_i1058.TransactionsRepository>()),
     );
+    gh.lazySingleton<_i9131.FindTransferCounterparts>(
+      () =>
+          _i9131.FindTransferCounterparts(gh<_i1058.TransactionsRepository>()),
+    );
     gh.lazySingleton<_i930.BulkEditTransactions>(
       () => _i930.BulkEditTransactions(gh<_i1058.TransactionsRepository>()),
     );
@@ -365,6 +371,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i178.PreviewStatementImport(
         gh<_i896.StatementParser>(),
         gh<_i425.FindImportDuplicates>(),
+        gh<_i9131.FindTransferCounterparts>(),
       ),
     );
     gh.factory<_i473.MerchantRulesCubit>(

@@ -1,5 +1,6 @@
 import '../../accounts/domain/account.dart';
 import 'card_target.dart';
+import 'find_transfer_counterparts.dart';
 import 'opening_balance.dart';
 import 'pair_statement_transfers.dart';
 import '../../../core/enums.dart';
@@ -9,7 +10,8 @@ import 'statement_pairs.dart';
 import 'statement_row.dart';
 
 /// Предпросмотр → что записать. Действующая пара с обеими галочками — один
-/// перевод со строки списания. Новый счёт карты получает начальный остаток,
+/// перевод со строки списания; строка со связанной записью другого счёта
+/// не пишется — запись становится переводом. Новый счёт карты получает начальный остаток,
 /// при котором текущий совпадёт с банком (при любых снятых галочках). Свой
 /// счёт без цифр получает цифры карты, если они не заняты другим активным
 /// счётом.
@@ -21,6 +23,7 @@ StatementImportBatch buildStatementBatch(
   final Map<int, String> digits = <int, String>{};
   final List<int?> ids = _accountIds(groups);
   final List<StatementImportEntry> entries = <StatementImportEntry>[];
+  final List<StatementTransferLink> links = <StatementTransferLink>[];
   for (final (int card, StatementGroup g) in groups.indexed) {
     final int? accountId = ids[card];
     if (accountId == null) continue;
@@ -45,6 +48,10 @@ StatementImportBatch buildStatementBatch(
     }
     for (final (int row, StatementRow r) in g.rows.indexed) {
       if (!r.include || g.skipped) continue;
+      if (_link(accountId, r) case final StatementTransferLink link) {
+        links.add(link);
+        continue;
+      }
       final StatementRowRef? to = _transferTo(groups, (card: card, row: row));
       if (to == null) {
         entries.add(_entry(accountId, r));
@@ -63,6 +70,19 @@ StatementImportBatch buildStatementBatch(
     accounts: created,
     digits: digits,
     entries: entries,
+    links: links,
+  );
+}
+
+/// Строка со связанной записью другого счёта: запись становится переводом.
+StatementTransferLink? _link(int accountId, StatementRow r) {
+  final StatementCounterpart? other = r.counterpart;
+  if (other == null || !r.linked) return null;
+  final bool out = r.entry.type == EntryType.expense;
+  return StatementTransferLink(
+    transactionId: other.transactionId,
+    fromAccountId: out ? accountId : other.accountId,
+    toAccountId: out ? other.accountId : accountId,
   );
 }
 

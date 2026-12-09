@@ -8,6 +8,7 @@ import 'package:aqsha/features/categories/data/categories_repository_impl.dart';
 import 'package:aqsha/features/import/data/bank_statement_parser.dart';
 import 'package:aqsha/features/import/data/drift_statement_import_store.dart';
 import 'package:aqsha/features/import/domain/find_import_duplicates.dart';
+import 'package:aqsha/features/import/domain/find_transfer_counterparts.dart';
 import 'package:aqsha/features/import/domain/preview_statement_import.dart';
 import 'package:aqsha/features/import/domain/statement_file_gateway.dart';
 import 'package:aqsha/features/import/domain/statement_text_reader.dart';
@@ -63,6 +64,7 @@ class StatementTestEnv {
   late final PreviewStatementImport preview = PreviewStatementImport(
     BankStatementParser(),
     FindImportDuplicates(transactions),
+    FindTransferCounterparts(transactions),
   );
   final FakeStatementFileGateway files = FakeStatementFileGateway(
     picked: fakePdf,

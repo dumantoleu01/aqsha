@@ -125,6 +125,14 @@ class StatementImportCubit extends Cubit<StatementImportState> {
     );
   }
 
+  /// Строка со связанной записью другого счёта: [linked] — записать
+  /// переводом, иначе — обычной операцией.
+  void setLinked(int card, int row, bool linked) => _updateRow(
+    card,
+    row,
+    (StatementRow r) => r.copyWith(linked: linked, include: true),
+  );
+
   void setCategory(int card, int row, int? categoryId) => _updateRow(
     card,
     row,
@@ -134,7 +142,7 @@ class StatementImportCubit extends Cubit<StatementImportState> {
   Future<void> importAll() async {
     final StatementImportState s = state;
     if (s is! StatementImportPreview || s.importing) return;
-    if (s.includedCount == 0) return;
+    if (s.batch.isEmpty) return;
     emit(s.copyWith(importing: true));
     final StatementImportBatch batch = s.batch;
     await _store.save(batch);

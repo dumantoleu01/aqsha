@@ -1,5 +1,6 @@
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/di/injection.dart';
+import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/core/theme/app_theme.dart';
 import 'package:aqsha/features/import/presentation/cubit/statement_import_cubit.dart';
 import 'package:aqsha/features/import/presentation/statement_import_screen.dart';
@@ -8,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'bank_transfers_test.dart' show kaspiText;
 import 'freedom_cards_test.dart' show threeCards;
 import 'statement_test_env.dart';
 
@@ -106,10 +108,53 @@ void main() {
     await settle(tester);
     await tester.pump(const Duration(milliseconds: 500));
     expect(
-      find.text(
-        'Импортировано операций: 33, переводов: 12, создано счетов: 3',
-      ),
+      find.text('Импортировано операций: 33, переводов: 12, создано счетов: 3'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('Kaspi после записей Freedom: «с Freedom ••2222 · записан '
+      '08.12 расходом», галочка отвязывает', (WidgetTester tester) async {
+    await tester.runAsync(() async {
+      final int second = await env.account('Freedom ••2222');
+      for (final (int day, int amount) in <(int, int)>[
+        (8, 1500000),
+        (7, 3000000),
+      ]) {
+        await env.transactions.createTransaction(
+          accountId: second,
+          amountMinor: amount,
+          type: EntryType.expense,
+          date: DateTime(2026, 12, day),
+          note: 'Перевод с карты на карту',
+          source: TransactionSource.import,
+        );
+      }
+    });
+    env.reader.text = kaspiText;
+    tester.view.physicalSize = const Size(1080, 4000);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app());
+    await tester.tap(find.text('Выбрать PDF'));
+    await settle(tester);
+    expect(find.text('с Freedom ••2222'), findsNWidgets(2));
+    expect(find.text('записан 08.12 расходом'), findsOneWidget);
+    expect(find.text('Импорт: операций 10, переводов 2'), findsOneWidget);
+
+    await tester.tap(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('записан 08.12 расходом'),
+          matching: find.byType(ListTile),
+        ),
+        matching: find.byType(Checkbox),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Импорт: операций 11, переводов 1'), findsOneWidget);
+    expect(find.byTooltip('Записать переводом'), findsOneWidget);
+    // drift закрывает потоки таймером нулевой длины.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 1));
   });
 }

@@ -37,13 +37,29 @@ class NewStatementAccount {
   final int initialBalanceMinor;
 }
 
+/// Уже записанная операция [transactionId] становится переводом с
+/// [fromAccountId] на [toAccountId] (номера счетов — как у
+/// [StatementImportEntry]).
+class StatementTransferLink {
+  const StatementTransferLink({
+    required this.transactionId,
+    required this.fromAccountId,
+    required this.toAccountId,
+  });
+
+  final int transactionId;
+  final int fromAccountId;
+  final int toAccountId;
+}
+
 /// Что записать одной транзакцией: новые счета, цифры карт у выбранных
-/// счетов без цифр, операции.
+/// счетов без цифр, операции, записи других счетов, ставшие переводами.
 class StatementImportBatch {
   const StatementImportBatch({
     this.accounts = const <NewStatementAccount>[],
     this.digits = const <int, String>{},
     required this.entries,
+    this.links = const <StatementTransferLink>[],
   });
 
   final List<NewStatementAccount> accounts;
@@ -51,11 +67,17 @@ class StatementImportBatch {
   /// Номер счёта → последние цифры карты.
   final Map<int, String> digits;
   final List<StatementImportEntry> entries;
+  final List<StatementTransferLink> links;
 
+  /// Переводы: новые и из уже записанных операций.
   int get transferCount =>
-      entries.where((StatementImportEntry e) => e.isTransfer).length;
+      entries.where((StatementImportEntry e) => e.isTransfer).length +
+      links.length;
 
-  int get operationCount => entries.length - transferCount;
+  int get operationCount =>
+      entries.where((StatementImportEntry e) => !e.isTransfer).length;
+
+  bool get isEmpty => entries.isEmpty && links.isEmpty;
 }
 
 /// Запись выписки одной транзакцией базы: или всё, или ничего.

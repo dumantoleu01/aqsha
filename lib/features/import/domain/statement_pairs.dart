@@ -20,9 +20,10 @@ StatementRowRef? activePartner(
 }
 
 /// Галочки после разбора, смены дублей или счёта карты. Строке, у которой
-/// поменялись дубль или действие пары (или всем, если [before] нет), —
-/// галочка по умолчанию: дубль — нет; действующая пара — да, если и вторая
-/// сторона не дубль; свой перевод без пары — нет; остальное — да.
+/// поменялись дубль, запись на другом счёте или действие пары (или всем, если [before] нет), —
+/// галочка по умолчанию: дубль — нет; есть запись на другом счёте — да;
+/// действующая пара — да, если и вторая сторона не дубль; свой перевод без
+/// пары — нет; остальное — да.
 List<StatementGroup> settleIncludes(
   List<StatementGroup> groups, {
   List<StatementGroup>? before,
@@ -45,7 +46,9 @@ bool _changed(
 ) {
   if (before == null) return true;
   final StatementRow was = before[ref.card].rows[ref.row];
-  return was.isDuplicate != groups[ref.card].rows[ref.row].isDuplicate ||
+  final StatementRow now = groups[ref.card].rows[ref.row];
+  return was.isDuplicate != now.isDuplicate ||
+      was.counterpart != now.counterpart ||
       (activePartner(before, ref) == null) !=
           (activePartner(groups, ref) == null);
 }
@@ -53,6 +56,7 @@ bool _changed(
 bool _default(List<StatementGroup> groups, StatementRowRef ref) {
   final StatementRow r = groups[ref.card].rows[ref.row];
   if (r.isDuplicate) return false;
+  if (r.counterpart != null) return true;
   final StatementRowRef? partner = activePartner(groups, ref);
   if (partner != null) {
     return !groups[partner.card].rows[partner.row].isDuplicate;

@@ -8,8 +8,10 @@ import '../../../categories/domain/category.dart';
 import '../../domain/statement_row.dart';
 
 /// Строка выписки: галочка, описание, «уже есть», категория и сумма. Сторона
-/// перевода между своими картами ([transferLabel] — «на ••1707») — серым,
-/// без категории.
+/// перевода ([transferLabel] — «на ••1707», «на Kaspi Gold») — серым, без
+/// категории; [transferNote] — под ним вместо описания, галочка — через
+/// [onLinked], если задан. [onRelink] — кнопка «Записать переводом» у
+/// строки, отвязанной от записи другого счёта.
 class StatementRowTile extends StatelessWidget {
   const StatementRowTile({
     super.key,
@@ -18,6 +20,9 @@ class StatementRowTile extends StatelessWidget {
     required this.onIncluded,
     required this.onCategory,
     this.transferLabel,
+    this.transferNote,
+    this.onLinked,
+    this.onRelink,
   });
 
   final StatementRow row;
@@ -25,6 +30,9 @@ class StatementRowTile extends StatelessWidget {
   final ValueChanged<bool> onIncluded;
   final ValueChanged<int?> onCategory;
   final String? transferLabel;
+  final String? transferNote;
+  final ValueChanged<bool>? onLinked;
+  final VoidCallback? onRelink;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +65,13 @@ class StatementRowTile extends StatelessWidget {
                 ),
               ),
             Flexible(child: _categoryPicker(context, l)),
+            if (onRelink case final VoidCallback relink)
+              IconButton(
+                icon: const Icon(Icons.swap_horiz, size: 20),
+                tooltip: l.impLinkTransfer,
+                visualDensity: VisualDensity.compact,
+                onPressed: relink,
+              ),
           ],
         ),
         trailing: Text(
@@ -81,7 +96,7 @@ class StatementRowTile extends StatelessWidget {
       child: ListTile(
         leading: Checkbox(
           value: row.include,
-          onChanged: (bool? v) => onIncluded(v ?? false),
+          onChanged: (bool? v) => (onLinked ?? onIncluded)(v ?? false),
         ),
         title: Row(
           children: <Widget>[
@@ -93,7 +108,7 @@ class StatementRowTile extends StatelessWidget {
           ],
         ),
         subtitle: Text(
-          row.entry.description,
+          transferNote ?? row.entry.description,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),

@@ -377,6 +377,19 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
+  String impLinkedIncome(String date) {
+    return '$date кіріс ретінде жазылған';
+  }
+
+  @override
+  String impLinkedExpense(String date) {
+    return '$date шығыс ретінде жазылған';
+  }
+
+  @override
+  String get impLinkTransfer => 'Аударым ретінде жазу';
+
+  @override
   String impCreateAccount(String name) {
     return '+ «$name» шотын ашу';
   }

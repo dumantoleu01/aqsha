@@ -56,7 +56,10 @@ extension StatementImportPreviewCount on StatementImportPreview {
   /// Что запишется сейчас: операции и переводы.
   StatementImportBatch get batch => buildStatementBatch(groups, accounts);
 
-  /// Сколько записей появится: операции и переводы (перевод — одна запись
-  /// на две строки).
-  int get includedCount => batch.entries.length;
+  /// Сколько записей появится или станет переводом: операции и переводы
+  /// (перевод — одна запись на две строки).
+  int get includedCount {
+    final StatementImportBatch b = batch;
+    return b.entries.length + b.links.length;
+  }
 }

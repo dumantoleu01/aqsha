@@ -758,6 +758,24 @@ abstract class AppLocalizations {
   /// **'с {card}'**
   String impTransferFrom(String card);
 
+  /// No description provided for @impLinkedIncome.
+  ///
+  /// In ru, this message translates to:
+  /// **'записан {date} доходом'**
+  String impLinkedIncome(String date);
+
+  /// No description provided for @impLinkedExpense.
+  ///
+  /// In ru, this message translates to:
+  /// **'записан {date} расходом'**
+  String impLinkedExpense(String date);
+
+  /// No description provided for @impLinkTransfer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записать переводом'**
+  String get impLinkTransfer;
+
   /// No description provided for @impCreateAccount.
   ///
   /// In ru, this message translates to:

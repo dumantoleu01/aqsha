@@ -378,6 +378,19 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String impLinkedIncome(String date) {
+    return 'записан $date доходом';
+  }
+
+  @override
+  String impLinkedExpense(String date) {
+    return 'записан $date расходом';
+  }
+
+  @override
+  String get impLinkTransfer => 'Записать переводом';
+
+  @override
   String impCreateAccount(String name) {
     return '+ Создать «$name»';
   }

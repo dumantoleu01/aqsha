@@ -169,6 +169,15 @@
   "@impTransferFrom": {
     "placeholders": { "card": { "type": "String" } }
   },
+  "impLinkedIncome": "записан {date} доходом",
+  "@impLinkedIncome": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "impLinkedExpense": "записан {date} расходом",
+  "@impLinkedExpense": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "impLinkTransfer": "Записать переводом",
   "impCreateAccount": "+ Создать «{name}»",
   "@impCreateAccount": {
     "placeholders": { "name": { "type": "String" } }

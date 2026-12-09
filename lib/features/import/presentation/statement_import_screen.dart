@@ -90,7 +90,7 @@ class _ImportButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final StatementImportBatch batch = state.batch;
-    final int count = batch.entries.length;
+    final int count = batch.entries.length + batch.links.length;
     final AppLocalizations l = AppLocalizations.of(context);
     return SafeArea(
       child: Padding(

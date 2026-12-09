@@ -5,6 +5,7 @@ import '../../categories/domain/category.dart';
 import 'card_target.dart';
 import 'category_matcher.dart';
 import 'find_import_duplicates.dart';
+import 'find_transfer_counterparts.dart';
 import 'match_statement_cards.dart';
 import 'pair_statement_transfers.dart';
 import 'parsed_entry.dart';
@@ -21,14 +22,15 @@ typedef StatementPreviewData = ({
 });
 
 /// Текст выписки → карты со строками: счёт карты по последним цифрам,
-/// категория по словам из описания, переводы между своими картами, дубли
-/// того, что уже в базе. Дубли и свои переводы без пары — без галочки.
+/// категория по словам из описания, переводы между своими картами и с
+/// другими своими счетами, дубли того, что уже в базе. Дубли и свои переводы без пары — без галочки.
 @lazySingleton
 class PreviewStatementImport {
-  PreviewStatementImport(this._parser, this._duplicates);
+  PreviewStatementImport(this._parser, this._duplicates, this._counterparts);
 
   final StatementParser _parser;
   final FindImportDuplicates _duplicates;
+  final FindTransferCounterparts _counterparts;
 
   Future<StatementPreviewData> call(
     String text, {
@@ -100,10 +102,36 @@ class PreviewStatementImport {
         g.copyWith(
           rows: <StatementRow>[
             for (final StatementRow r in g.rows)
-              r.copyWith(isDuplicate: duplicates.contains(index++)),
+              r.copyWith(
+                isDuplicate: duplicates.contains(index++),
+                counterpart: null,
+              ),
           ],
         ),
     ];
-    return settleIncludes(marked, before: before);
+    final Map<StatementRowRef, StatementCounterpart> found =
+        await _counterparts(marked);
+    final List<StatementGroup> linked = <StatementGroup>[
+      for (final (int card, StatementGroup g) in marked.indexed)
+        g.copyWith(
+          rows: <StatementRow>[
+            for (final (int row, StatementRow r) in g.rows.indexed)
+              _link(r, found[(card: card, row: row)], groups[card].rows[row]),
+          ],
+        ),
+    ];
+    return settleIncludes(linked, before: before);
+  }
+
+  /// Запись на другом счёте; снятая раньше связь с той же записью остаётся
+  /// снятой.
+  static StatementRow _link(
+    StatementRow r,
+    StatementCounterpart? found,
+    StatementRow was,
+  ) {
+    if (found == null) return r.copyWith(linked: true);
+    final bool keep = was.counterpart == found && !was.linked;
+    return r.copyWith(counterpart: found, linked: !keep);
   }
 }
