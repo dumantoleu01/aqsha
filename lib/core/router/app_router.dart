@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -188,7 +190,11 @@ final GoRouter appRouter = GoRouter(
                 GoRoute(
                   path: 'import',
                   builder: (BuildContext context, GoRouterState state) =>
-                      const ImportScreen(),
+                      ImportScreen(
+                        initialPdf: state.extra is Uint8List
+                            ? state.extra! as Uint8List
+                            : null,
+                      ),
                 ),
                 GoRoute(
                   path: 'capture',

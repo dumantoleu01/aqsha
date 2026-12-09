@@ -1721,7 +1721,8 @@ class AppLocalizationsKk extends AppLocalizations {
   String get dataImportTitle => 'Импорттау';
 
   @override
-  String get dataImportHint => 'Excel, CSV және басқа қолданбалардан';
+  String get dataImportHint =>
+      'Excel, CSV, банктің PDF үзіндісі және басқа қолданбалардан';
 
   @override
   String get dataImportPick => 'Файл таңдау';
@@ -1767,7 +1768,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get csvImpHint =>
-      'Aqsha, Monefy және басқа қолданбалардың Excel (.xlsx) немесе CSV файлы жарайды — кемінде күні мен сомасы керек.';
+      'Aqsha, Monefy және басқа қолданбалардың Excel (.xlsx) немесе CSV файлы жарайды — кемінде күні мен сомасы керек. Kaspi, Halyk не Freedom PDF үзіндісін де таңдауға болады — оны үзінді импорты ашады.';
 
   @override
   String get csvImpUnreadable =>

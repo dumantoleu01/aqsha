@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../accounts/domain/account.dart';
@@ -51,6 +53,12 @@ sealed class TableImportState with _$TableImportState {
 
   /// Записано [count] операций.
   const factory TableImportState.done(int count) = TableImportDone;
+
+  /// Выбрали PDF-выписку банка — её разбирает импорт выписки.
+  const factory TableImportState.statement({
+    required String fileName,
+    required Uint8List bytes,
+  }) = TableImportStatement;
 }
 
 extension TableImportMappingReady on TableImportMapping {

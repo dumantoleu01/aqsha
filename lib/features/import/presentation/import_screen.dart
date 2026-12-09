@@ -22,6 +22,7 @@ import '../domain/own_transfer_hint.dart';
 import '../data/statement_text_extractor.dart';
 import '../domain/parsed_entry.dart';
 import '../domain/statement_parser.dart';
+import '../domain/pdf_signature.dart';
 
 class _Row {
   _Row({
@@ -38,7 +39,10 @@ class _Row {
 }
 
 class ImportScreen extends StatefulWidget {
-  const ImportScreen({super.key});
+  const ImportScreen({super.key, this.initialPdf});
+
+  /// PDF, уже выбранный в «Данные → Импорт», — разбирается сразу.
+  final Uint8List? initialPdf;
 
   @override
   State<ImportScreen> createState() => _ImportScreenState();
@@ -56,7 +60,10 @@ class _ImportScreenState extends State<ImportScreen> {
   @override
   void initState() {
     super.initState();
-    _load();
+    _load().then((_) {
+      final Uint8List? pdf = widget.initialPdf;
+      if (pdf != null && mounted) _parse(pdf);
+    });
   }
 
   Future<void> _load() async {
@@ -78,9 +85,12 @@ class _ImportScreenState extends State<ImportScreen> {
       _error = null;
     });
     try {
+      // На Android фильтр по расширению прячет часть файлов (из Telegram,
+      // «Загрузок») — берём любой, PDF узнаётся по первым байтам.
+      final bool android = Platform.isAndroid;
       final FilePickerResult? picked = await FilePicker.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: <String>['pdf'],
+        type: android ? FileType.any : FileType.custom,
+        allowedExtensions: android ? null : <String>['pdf'],
         withData: true,
       );
       if (picked == null || picked.files.isEmpty) {
@@ -93,15 +103,30 @@ class _ImportScreenState extends State<ImportScreen> {
       if (bytes == null && file.path != null) {
         bytes = await File(file.path!).readAsBytes();
       }
-      if (bytes == null) {
+      if (bytes == null || !looksLikePdf(bytes)) {
         setState(() {
           _busy = false;
           _error = l.impEmpty;
         });
         return;
       }
-      final String text = getIt<StatementTextExtractor>()
-          .extractFromPdf(Uint8List.fromList(bytes));
+      await _parse(Uint8List.fromList(bytes));
+    } catch (e) {
+      setState(() {
+        _busy = false;
+        _error = e.toString();
+      });
+    }
+  }
+
+  /// Текст PDF → строки предпросмотра с дублями и подсказками категорий.
+  Future<void> _parse(Uint8List bytes) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final String text = getIt<StatementTextExtractor>().extractFromPdf(bytes);
       final List<ParsedEntry> entries = getIt<StatementParser>().parse(text);
       // Дубли: уже импортированные строки и уже записанные автозаписью.
       final Set<int> duplicates = await getIt<FindImportDuplicates>()(entries);

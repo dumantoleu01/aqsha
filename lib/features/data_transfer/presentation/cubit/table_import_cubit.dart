@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 
 import '../../../accounts/domain/account.dart';
 import '../../../accounts/domain/accounts_repository.dart';
+import '../../../import/domain/pdf_signature.dart';
 import '../../../../core/ui/category_visuals.dart';
 import '../../../../core/xlsx/xlsx_exception.dart';
 import '../../domain/import_table.dart';
@@ -74,6 +75,10 @@ class TableImportCubit extends Cubit<TableImportState> {
     }
     if (file == null) {
       emit(const TableImportState.choose());
+      return;
+    }
+    if (looksLikePdf(file.bytes)) {
+      emit(TableImportState.statement(fileName: file.name, bytes: file.bytes));
       return;
     }
     final TableFileContent? content;

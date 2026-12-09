@@ -21,6 +21,9 @@ abstract final class AppRoutes {
 
   /// «Настройки → Данные»: экспорт и импорт CSV, резервная копия.
   static const String data = '/settings/data';
+
+  /// Импорт PDF-выписки банка; `extra` — уже выбранный PDF (`Uint8List`).
+  static const String statementImport = '/settings/import';
   static const String tableImport = '/settings/data/import';
   static const String backup = '/settings/data/backup';
 

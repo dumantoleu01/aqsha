@@ -1742,7 +1742,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dataImportTitle => 'Импорт';
 
   @override
-  String get dataImportHint => 'из Excel, CSV и других приложений';
+  String get dataImportHint =>
+      'из Excel, CSV, PDF-выписки банка и других приложений';
 
   @override
   String get dataImportPick => 'Выбрать файл';
@@ -1788,7 +1789,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get csvImpHint =>
-      'Подойдёт файл Excel (.xlsx) или CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма.';
+      'Подойдёт файл Excel (.xlsx) или CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма. PDF-выписку Kaspi, Halyk или Freedom тоже можно выбрать — её откроет импорт выписки.';
 
   @override
   String get csvImpUnreadable =>

@@ -3137,7 +3137,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataImportHint.
   ///
   /// In ru, this message translates to:
-  /// **'из Excel, CSV и других приложений'**
+  /// **'из Excel, CSV, PDF-выписки банка и других приложений'**
   String get dataImportHint;
 
   /// No description provided for @dataImportPick.
@@ -3227,7 +3227,7 @@ abstract class AppLocalizations {
   /// No description provided for @csvImpHint.
   ///
   /// In ru, this message translates to:
-  /// **'Подойдёт файл Excel (.xlsx) или CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма.'**
+  /// **'Подойдёт файл Excel (.xlsx) или CSV из Aqsha, Monefy и других приложений — нужны хотя бы дата и сумма. PDF-выписку Kaspi, Halyk или Freedom тоже можно выбрать — её откроет импорт выписки.'**
   String get csvImpHint;
 
   /// No description provided for @csvImpUnreadable.

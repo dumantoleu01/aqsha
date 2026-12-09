@@ -55,14 +55,15 @@ extension TableImportStatePatterns on TableImportState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( TableImportChoose value)?  choose,TResult Function( TableImportReading value)?  reading,TResult Function( TableImportMapping value)?  mapping,TResult Function( TableImportDone value)?  done,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( TableImportChoose value)?  choose,TResult Function( TableImportReading value)?  reading,TResult Function( TableImportMapping value)?  mapping,TResult Function( TableImportDone value)?  done,TResult Function( TableImportStatement value)?  statement,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case TableImportChoose() when choose != null:
 return choose(_that);case TableImportReading() when reading != null:
 return reading(_that);case TableImportMapping() when mapping != null:
 return mapping(_that);case TableImportDone() when done != null:
-return done(_that);case _:
+return done(_that);case TableImportStatement() when statement != null:
+return statement(_that);case _:
   return orElse();
 
 }
@@ -80,14 +81,15 @@ return done(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( TableImportChoose value)  choose,required TResult Function( TableImportReading value)  reading,required TResult Function( TableImportMapping value)  mapping,required TResult Function( TableImportDone value)  done,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( TableImportChoose value)  choose,required TResult Function( TableImportReading value)  reading,required TResult Function( TableImportMapping value)  mapping,required TResult Function( TableImportDone value)  done,required TResult Function( TableImportStatement value)  statement,}){
 final _that = this;
 switch (_that) {
 case TableImportChoose():
 return choose(_that);case TableImportReading():
 return reading(_that);case TableImportMapping():
 return mapping(_that);case TableImportDone():
-return done(_that);}
+return done(_that);case TableImportStatement():
+return statement(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -101,14 +103,15 @@ return done(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( TableImportChoose value)?  choose,TResult? Function( TableImportReading value)?  reading,TResult? Function( TableImportMapping value)?  mapping,TResult? Function( TableImportDone value)?  done,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( TableImportChoose value)?  choose,TResult? Function( TableImportReading value)?  reading,TResult? Function( TableImportMapping value)?  mapping,TResult? Function( TableImportDone value)?  done,TResult? Function( TableImportStatement value)?  statement,}){
 final _that = this;
 switch (_that) {
 case TableImportChoose() when choose != null:
 return choose(_that);case TableImportReading() when reading != null:
 return reading(_that);case TableImportMapping() when mapping != null:
 return mapping(_that);case TableImportDone() when done != null:
-return done(_that);case _:
+return done(_that);case TableImportStatement() when statement != null:
+return statement(_that);case _:
   return null;
 
 }
@@ -125,13 +128,14 @@ return done(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( TableImportProblem? problem)?  choose,TResult Function()?  reading,TResult Function( String fileName,  ImportTable table,  TablePreset preset,  List<TableField> fields,  List<Account> accounts,  int accountId,  TableImportPreview? preview,  bool importing)?  mapping,TResult Function( int count)?  done,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( TableImportProblem? problem)?  choose,TResult Function()?  reading,TResult Function( String fileName,  ImportTable table,  TablePreset preset,  List<TableField> fields,  List<Account> accounts,  int accountId,  TableImportPreview? preview,  bool importing)?  mapping,TResult Function( int count)?  done,TResult Function( String fileName,  Uint8List bytes)?  statement,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case TableImportChoose() when choose != null:
 return choose(_that.problem);case TableImportReading() when reading != null:
 return reading();case TableImportMapping() when mapping != null:
 return mapping(_that.fileName,_that.table,_that.preset,_that.fields,_that.accounts,_that.accountId,_that.preview,_that.importing);case TableImportDone() when done != null:
-return done(_that.count);case _:
+return done(_that.count);case TableImportStatement() when statement != null:
+return statement(_that.fileName,_that.bytes);case _:
   return orElse();
 
 }
@@ -149,13 +153,14 @@ return done(_that.count);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( TableImportProblem? problem)  choose,required TResult Function()  reading,required TResult Function( String fileName,  ImportTable table,  TablePreset preset,  List<TableField> fields,  List<Account> accounts,  int accountId,  TableImportPreview? preview,  bool importing)  mapping,required TResult Function( int count)  done,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( TableImportProblem? problem)  choose,required TResult Function()  reading,required TResult Function( String fileName,  ImportTable table,  TablePreset preset,  List<TableField> fields,  List<Account> accounts,  int accountId,  TableImportPreview? preview,  bool importing)  mapping,required TResult Function( int count)  done,required TResult Function( String fileName,  Uint8List bytes)  statement,}) {final _that = this;
 switch (_that) {
 case TableImportChoose():
 return choose(_that.problem);case TableImportReading():
 return reading();case TableImportMapping():
 return mapping(_that.fileName,_that.table,_that.preset,_that.fields,_that.accounts,_that.accountId,_that.preview,_that.importing);case TableImportDone():
-return done(_that.count);}
+return done(_that.count);case TableImportStatement():
+return statement(_that.fileName,_that.bytes);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -169,13 +174,14 @@ return done(_that.count);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( TableImportProblem? problem)?  choose,TResult? Function()?  reading,TResult? Function( String fileName,  ImportTable table,  TablePreset preset,  List<TableField> fields,  List<Account> accounts,  int accountId,  TableImportPreview? preview,  bool importing)?  mapping,TResult? Function( int count)?  done,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( TableImportProblem? problem)?  choose,TResult? Function()?  reading,TResult? Function( String fileName,  ImportTable table,  TablePreset preset,  List<TableField> fields,  List<Account> accounts,  int accountId,  TableImportPreview? preview,  bool importing)?  mapping,TResult? Function( int count)?  done,TResult? Function( String fileName,  Uint8List bytes)?  statement,}) {final _that = this;
 switch (_that) {
 case TableImportChoose() when choose != null:
 return choose(_that.problem);case TableImportReading() when reading != null:
 return reading();case TableImportMapping() when mapping != null:
 return mapping(_that.fileName,_that.table,_that.preset,_that.fields,_that.accounts,_that.accountId,_that.preview,_that.importing);case TableImportDone() when done != null:
-return done(_that.count);case _:
+return done(_that.count);case TableImportStatement() when statement != null:
+return statement(_that.fileName,_that.bytes);case _:
   return null;
 
 }
@@ -436,6 +442,74 @@ class _$TableImportDoneCopyWithImpl<$Res>
   return _then(TableImportDone(
 null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class TableImportStatement implements TableImportState {
+  const TableImportStatement({required this.fileName, required this.bytes});
+  
+
+ final  String fileName;
+ final  Uint8List bytes;
+
+/// Create a copy of TableImportState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TableImportStatementCopyWith<TableImportStatement> get copyWith => _$TableImportStatementCopyWithImpl<TableImportStatement>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TableImportStatement&&(identical(other.fileName, fileName) || other.fileName == fileName)&&const DeepCollectionEquality().equals(other.bytes, bytes));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,fileName,const DeepCollectionEquality().hash(bytes));
+
+@override
+String toString() {
+  return 'TableImportState.statement(fileName: $fileName, bytes: $bytes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TableImportStatementCopyWith<$Res> implements $TableImportStateCopyWith<$Res> {
+  factory $TableImportStatementCopyWith(TableImportStatement value, $Res Function(TableImportStatement) _then) = _$TableImportStatementCopyWithImpl;
+@useResult
+$Res call({
+ String fileName, Uint8List bytes
+});
+
+
+
+
+}
+/// @nodoc
+class _$TableImportStatementCopyWithImpl<$Res>
+    implements $TableImportStatementCopyWith<$Res> {
+  _$TableImportStatementCopyWithImpl(this._self, this._then);
+
+  final TableImportStatement _self;
+  final $Res Function(TableImportStatement) _then;
+
+/// Create a copy of TableImportState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? fileName = null,Object? bytes = null,}) {
+  return _then(TableImportStatement(
+fileName: null == fileName ? _self.fileName : fileName // ignore: cast_nullable_to_non_nullable
+as String,bytes: null == bytes ? _self.bytes : bytes // ignore: cast_nullable_to_non_nullable
+as Uint8List,
   ));
 }
 

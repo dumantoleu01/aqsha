@@ -24,13 +24,15 @@ class TableImportScreen extends StatelessWidget {
       create: (_) => getIt<TableImportCubit>()..pick(),
       child: BlocConsumer<TableImportCubit, TableImportState>(
         listenWhen: (TableImportState a, TableImportState b) =>
-            b is TableImportDone,
+            b is TableImportDone || b is TableImportStatement,
         listener: _done,
         builder: (BuildContext context, TableImportState state) => Scaffold(
           appBar: AppBar(title: Text(l.dataImportTitle)),
           body: switch (state) {
             final TableImportChoose s => _Choose(problem: s.problem),
-            TableImportReading() || TableImportDone() => const Center(
+            TableImportReading() ||
+            TableImportDone() ||
+            TableImportStatement() => const Center(
               child: CircularProgressIndicator(),
             ),
             final TableImportMapping s => TableMappingView(state: s),
@@ -45,6 +47,11 @@ class TableImportScreen extends StatelessWidget {
   }
 
   void _done(BuildContext context, TableImportState state) {
+    if (state is TableImportStatement) {
+      // PDF — выписка банка: её разбирает импорт выписки.
+      context.pushReplacement(AppRoutes.statementImport, extra: state.bytes);
+      return;
+    }
     if (state is! TableImportDone) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

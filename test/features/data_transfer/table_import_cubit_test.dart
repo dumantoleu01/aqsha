@@ -49,6 +49,35 @@ void main() {
           )
           as TableImportMapping;
 
+  test(
+    'PDF-выписка банка уходит в импорт выписки',
+    () async {
+      final Uint8List pdf = Uint8List.fromList(utf8.encode('%PDF-1.5\n…'));
+      files.picked = PickedTableFile(
+        name: 'kaspi_gold_statement.pdf',
+        bytes: pdf,
+      );
+      final TableImportCubit c = cubit();
+      final Future<void> states = expectLater(
+        c.stream,
+        emitsInOrder(<Matcher>[
+          isA<TableImportReading>(),
+          isA<TableImportStatement>()
+              .having(
+                (TableImportStatement s) => s.fileName,
+                'fileName',
+                'kaspi_gold_statement.pdf',
+              )
+              .having((TableImportStatement s) => s.bytes, 'bytes', pdf),
+        ]),
+      );
+      await c.pick();
+      await states;
+      await c.close();
+    },
+    timeout: const Timeout(Duration(seconds: 5)),
+  );
+
   test('файл Monefy: пресет, поля, счёт по умолчанию, предпросмотр', () async {
     final TableImportCubit c = cubit();
     c.pick();
