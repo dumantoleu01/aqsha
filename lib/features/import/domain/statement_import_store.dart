@@ -1,4 +1,5 @@
 import 'card_target.dart';
+import 'opening_fix.dart';
 import 'parsed_entry.dart';
 
 /// Строка выписки, которую записываем: в какой счёт и с какой категорией.
@@ -53,13 +54,15 @@ class StatementTransferLink {
 }
 
 /// Что записать одной транзакцией: новые счета, цифры карт у выбранных
-/// счетов без цифр, операции, записи других счетов, ставшие переводами.
+/// счетов без цифр, операции, записи других счетов, ставшие переводами, и
+/// поправки начального остатка своих счетов.
 class StatementImportBatch {
   const StatementImportBatch({
     this.accounts = const <NewStatementAccount>[],
     this.digits = const <int, String>{},
     required this.entries,
     this.links = const <StatementTransferLink>[],
+    this.openings = const <OpeningFix>[],
   });
 
   final List<NewStatementAccount> accounts;
@@ -69,6 +72,10 @@ class StatementImportBatch {
   final List<StatementImportEntry> entries;
   final List<StatementTransferLink> links;
 
+  /// Начальный остаток считается заново при записи — после операций и
+  /// переводов, чтобы остаток на начало выписки совпал с банком.
+  final List<OpeningFix> openings;
+
   /// Переводы: новые и из уже записанных операций.
   int get transferCount =>
       entries.where((StatementImportEntry e) => e.isTransfer).length +
@@ -77,7 +84,7 @@ class StatementImportBatch {
   int get operationCount =>
       entries.where((StatementImportEntry e) => !e.isTransfer).length;
 
-  bool get isEmpty => entries.isEmpty && links.isEmpty;
+  bool get isEmpty => entries.isEmpty && links.isEmpty && openings.isEmpty;
 }
 
 /// Запись выписки одной транзакцией базы: или всё, или ничего.

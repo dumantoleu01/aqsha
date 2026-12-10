@@ -7,7 +7,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../categories/domain/category.dart';
 import '../../domain/statement_row.dart';
 
-/// Строка выписки: галочка, описание, «уже есть», категория и сумма. Сторона
+/// Строка выписки: галочка, описание, категория и сумма, под ней — «уже
+/// есть» у дубля. Сторона
 /// перевода ([transferLabel] — «на ••1707», «на Kaspi Gold») — серым, без
 /// категории; [transferNote] — под ним вместо описания, галочка — через
 /// [onLinked], если задан. [onRelink] — кнопка «Записать переводом» у
@@ -56,14 +57,6 @@ class StatementRowTile extends StatelessWidget {
         ),
         subtitle: Row(
           children: <Widget>[
-            if (row.isDuplicate)
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: Text(
-                  '• ${l.impDuplicate}',
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-              ),
             Flexible(child: _categoryPicker(context, l)),
             if (onRelink case final VoidCallback relink)
               IconButton(
@@ -74,14 +67,27 @@ class StatementRowTile extends StatelessWidget {
               ),
           ],
         ),
-        trailing: Text(
-          '${expense ? '− ' : '+ '}${row.entry.amount.format()}',
-          style: skin.amount(
-            TextStyle(
-              color: expense ? skin.expense : skin.income,
-              fontWeight: FontWeight.w600,
+        trailing: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: <Widget>[
+            Text(
+              '${expense ? '− ' : '+ '}${row.entry.amount.format()}',
+              style: skin.amount(
+                TextStyle(
+                  color: expense ? skin.expense : skin.income,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
-          ),
+            if (row.isDuplicate)
+              Text(
+                l.impDuplicate,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: Theme.of(context).colorScheme.error,
+                ),
+              ),
+          ],
         ),
       ),
     );
@@ -120,30 +126,43 @@ class StatementRowTile extends StatelessWidget {
     );
   }
 
+  /// Категория строки. Выбранная — одной строкой с многоточием: у дубля
+  /// с крупной суммой на узком экране места мало.
   Widget _categoryPicker(BuildContext context, AppLocalizations l) {
     final String lang = Localizations.localeOf(context).languageCode;
+    final List<Category> options = <Category>[
+      for (final Category c in categories)
+        if (c.type == row.entry.type) c,
+    ];
+    Widget line(String text) => Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis),
+    );
     return DropdownButton<int?>(
       value: row.categoryId,
       isDense: true,
       isExpanded: true,
-      hint: Text(l.fieldCategory),
+      hint: line(l.fieldCategory),
+      selectedItemBuilder: (_) => <Widget>[
+        line('— ${l.fieldCategory}'),
+        for (final Category c in options) line(c.localizedName(lang)),
+      ],
       items: <DropdownMenuItem<int?>>[
         DropdownMenuItem<int?>(child: Text('— ${l.fieldCategory}')),
-        for (final Category c in categories)
-          if (c.type == row.entry.type)
-            DropdownMenuItem<int?>(
-              value: c.id,
-              child: Row(
-                children: <Widget>[
-                  Icon(
-                    CategoryVisuals.iconFromCodePoint(c.iconCodePoint),
-                    size: 16,
-                  ),
-                  const SizedBox(width: 6),
-                  Flexible(child: Text(c.localizedName(lang))),
-                ],
-              ),
+        for (final Category c in options)
+          DropdownMenuItem<int?>(
+            value: c.id,
+            child: Row(
+              children: <Widget>[
+                Icon(
+                  CategoryVisuals.iconFromCodePoint(c.iconCodePoint),
+                  size: 16,
+                ),
+                const SizedBox(width: 6),
+                Flexible(child: Text(c.localizedName(lang))),
+              ],
             ),
+          ),
       ],
       onChanged: onCategory,
     );

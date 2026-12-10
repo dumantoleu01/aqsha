@@ -15,6 +15,10 @@ abstract interface class AccountsRepository {
   /// Активный счёт с последними цифрами [digits]; `null` — нет такого.
   Future<Account?> findByLastDigits(String digits);
 
+  /// Остаток счёта [accountId] до даты [date] — без операций этого дня и
+  /// позже (стартовый + подтверждённые раньше [date]).
+  Future<int> balanceBefore(int accountId, DateTime date);
+
   Future<int> createAccount({
     required String name,
     required AccountType type,

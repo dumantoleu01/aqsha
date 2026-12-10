@@ -124,6 +124,11 @@
   "impCreateAccount": "+ «{name}» шотын ашу",
   "impSkipCard": "Импорттамау",
   "impCardBalance": "банкте {amount}",
+  "impOpeningFix": "Бастапқы қалдық: {from} → {to}",
+  "impOpeningFixHint": "{date} күні банктегідей болсын: {amount}",
+  "impApplyOpening": "Қалдықты түзету",
+  "impOpeningsFixed": "бастапқы қалдық түзетілді",
+  "impOpeningFixed": "Бастапқы қалдық түзетілді",
 
   "bkTitle": "Сақтық көшірме",
   "bkExport": "Деректерді экспорттау",

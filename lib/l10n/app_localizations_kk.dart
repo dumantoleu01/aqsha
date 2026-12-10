@@ -403,6 +403,25 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
+  String impOpeningFix(String from, String to) {
+    return 'Бастапқы қалдық: $from → $to';
+  }
+
+  @override
+  String impOpeningFixHint(String date, String amount) {
+    return '$date күні банктегідей болсын: $amount';
+  }
+
+  @override
+  String get impApplyOpening => 'Қалдықты түзету';
+
+  @override
+  String get impOpeningsFixed => 'бастапқы қалдық түзетілді';
+
+  @override
+  String get impOpeningFixed => 'Бастапқы қалдық түзетілді';
+
+  @override
   String get bkTitle => 'Сақтық көшірме';
 
   @override

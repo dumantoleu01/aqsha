@@ -404,6 +404,25 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String impOpeningFix(String from, String to) {
+    return 'Начальный остаток: $from → $to';
+  }
+
+  @override
+  String impOpeningFixHint(String date, String amount) {
+    return 'чтобы на $date было как в банке: $amount';
+  }
+
+  @override
+  String get impApplyOpening => 'Поправить остаток';
+
+  @override
+  String get impOpeningsFixed => 'поправлен начальный остаток';
+
+  @override
+  String get impOpeningFixed => 'Начальный остаток поправлен';
+
+  @override
   String get bkTitle => 'Резервная копия';
 
   @override

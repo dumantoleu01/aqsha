@@ -38,6 +38,7 @@ class StatementPreviewList extends StatelessWidget {
                   bank: state.bank,
                   accounts: state.accounts,
                   onTarget: (t) => cubit.setCardTarget(card, t),
+                  onOpeningFix: (bool v) => cubit.setOpeningFix(card, v),
                 ),
               ),
               SliverOpacity(

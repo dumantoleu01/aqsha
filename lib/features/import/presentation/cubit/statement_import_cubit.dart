@@ -133,6 +133,13 @@ class StatementImportCubit extends Cubit<StatementImportState> {
     (StatementRow r) => r.copyWith(linked: linked, include: true),
   );
 
+  /// Галочка «Начальный остаток: 0 → 1 547,99 ₸» у карты [card].
+  void setOpeningFix(int card, bool apply) => _updateGroup(
+    card,
+    (StatementGroup g) =>
+        g.copyWith(openingFix: g.openingFix?.copyWith(apply: apply)),
+  );
+
   void setCategory(int card, int row, int? categoryId) => _updateRow(
     card,
     row,
@@ -151,6 +158,7 @@ class StatementImportCubit extends Cubit<StatementImportState> {
         batch.operationCount,
         transfers: batch.transferCount,
         accounts: batch.accounts.length,
+        openings: batch.openings.length,
       ),
     );
   }

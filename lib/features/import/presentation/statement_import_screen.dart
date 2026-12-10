@@ -61,27 +61,33 @@ class StatementImportScreen extends StatelessWidget {
   void _done(BuildContext context, StatementImportState state) {
     if (state is! StatementImportDone) return;
     final AppLocalizations l = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          <String>[
-            l.impImported(state.count),
-            if (state.transfers > 0) l.impImportedTransfers(state.transfers),
-            if (state.accounts > 0) l.impCreatedAccounts(state.accounts),
-          ].join(', '),
-        ),
-      ),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(_doneText(l, state))));
     if (context.canPop()) {
       context.pop();
     } else {
       context.go('/dashboard');
     }
   }
+
+  /// «Импортировано операций: 33, переводов: 12, создано счетов: 3»; одна
+  /// поправка остатка — «Начальный остаток поправлен».
+  static String _doneText(AppLocalizations l, StatementImportDone state) {
+    final bool fixOnly =
+        state.count == 0 && state.transfers == 0 && state.openings > 0;
+    if (fixOnly) return l.impOpeningFixed;
+    return <String>[
+      l.impImported(state.count),
+      if (state.transfers > 0) l.impImportedTransfers(state.transfers),
+      if (state.accounts > 0) l.impCreatedAccounts(state.accounts),
+      if (state.openings > 0) l.impOpeningsFixed,
+    ].join(', ');
+  }
 }
 
-/// «Импортировать (N)»; с переводами — «Импортировать: операций N,
-/// переводов M».
+/// «Импортировать (N)»; с переводами — «Импорт: операций N, переводов M»;
+/// строк нет, а поправка остатка есть — «Поправить остаток».
 class _ImportButton extends StatelessWidget {
   const _ImportButton({required this.state});
 
@@ -96,15 +102,15 @@ class _ImportButton extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: FilledButton.icon(
-          onPressed: state.importing || count == 0
+          onPressed: state.importing || batch.isEmpty
               ? null
               : context.read<StatementImportCubit>().importAll,
           icon: const Icon(Icons.download_done),
-          label: Text(
-            batch.transferCount == 0
-                ? l.impImport(count)
-                : l.impImportSplit(batch.operationCount, batch.transferCount),
-          ),
+          label: Text(switch (batch) {
+            _ when count == 0 && batch.openings.isNotEmpty => l.impApplyOpening,
+            _ when batch.transferCount == 0 => l.impImport(count),
+            _ => l.impImportSplit(batch.operationCount, batch.transferCount),
+          }),
         ),
       ),
     );

@@ -128,14 +128,14 @@ return done(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( StatementImportProblem? problem)?  choose,TResult Function()?  reading,TResult Function( String rawText)?  unrecognized,TResult Function( List<Account> accounts,  List<Category> categories,  StatementBank bank,  List<StatementGroup> groups,  bool importing)?  preview,TResult Function( int count,  int transfers,  int accounts)?  done,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( StatementImportProblem? problem)?  choose,TResult Function()?  reading,TResult Function( String rawText)?  unrecognized,TResult Function( List<Account> accounts,  List<Category> categories,  StatementBank bank,  List<StatementGroup> groups,  bool importing)?  preview,TResult Function( int count,  int transfers,  int accounts,  int openings)?  done,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case StatementImportChoose() when choose != null:
 return choose(_that.problem);case StatementImportReading() when reading != null:
 return reading();case StatementImportUnrecognized() when unrecognized != null:
 return unrecognized(_that.rawText);case StatementImportPreview() when preview != null:
 return preview(_that.accounts,_that.categories,_that.bank,_that.groups,_that.importing);case StatementImportDone() when done != null:
-return done(_that.count,_that.transfers,_that.accounts);case _:
+return done(_that.count,_that.transfers,_that.accounts,_that.openings);case _:
   return orElse();
 
 }
@@ -153,14 +153,14 @@ return done(_that.count,_that.transfers,_that.accounts);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( StatementImportProblem? problem)  choose,required TResult Function()  reading,required TResult Function( String rawText)  unrecognized,required TResult Function( List<Account> accounts,  List<Category> categories,  StatementBank bank,  List<StatementGroup> groups,  bool importing)  preview,required TResult Function( int count,  int transfers,  int accounts)  done,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( StatementImportProblem? problem)  choose,required TResult Function()  reading,required TResult Function( String rawText)  unrecognized,required TResult Function( List<Account> accounts,  List<Category> categories,  StatementBank bank,  List<StatementGroup> groups,  bool importing)  preview,required TResult Function( int count,  int transfers,  int accounts,  int openings)  done,}) {final _that = this;
 switch (_that) {
 case StatementImportChoose():
 return choose(_that.problem);case StatementImportReading():
 return reading();case StatementImportUnrecognized():
 return unrecognized(_that.rawText);case StatementImportPreview():
 return preview(_that.accounts,_that.categories,_that.bank,_that.groups,_that.importing);case StatementImportDone():
-return done(_that.count,_that.transfers,_that.accounts);}
+return done(_that.count,_that.transfers,_that.accounts,_that.openings);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -174,14 +174,14 @@ return done(_that.count,_that.transfers,_that.accounts);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( StatementImportProblem? problem)?  choose,TResult? Function()?  reading,TResult? Function( String rawText)?  unrecognized,TResult? Function( List<Account> accounts,  List<Category> categories,  StatementBank bank,  List<StatementGroup> groups,  bool importing)?  preview,TResult? Function( int count,  int transfers,  int accounts)?  done,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( StatementImportProblem? problem)?  choose,TResult? Function()?  reading,TResult? Function( String rawText)?  unrecognized,TResult? Function( List<Account> accounts,  List<Category> categories,  StatementBank bank,  List<StatementGroup> groups,  bool importing)?  preview,TResult? Function( int count,  int transfers,  int accounts,  int openings)?  done,}) {final _that = this;
 switch (_that) {
 case StatementImportChoose() when choose != null:
 return choose(_that.problem);case StatementImportReading() when reading != null:
 return reading();case StatementImportUnrecognized() when unrecognized != null:
 return unrecognized(_that.rawText);case StatementImportPreview() when preview != null:
 return preview(_that.accounts,_that.categories,_that.bank,_that.groups,_that.importing);case StatementImportDone() when done != null:
-return done(_that.count,_that.transfers,_that.accounts);case _:
+return done(_that.count,_that.transfers,_that.accounts,_that.openings);case _:
   return null;
 
 }
@@ -451,12 +451,13 @@ as bool,
 
 
 class StatementImportDone implements StatementImportState {
-  const StatementImportDone(this.count, {this.transfers = 0, this.accounts = 0});
+  const StatementImportDone(this.count, {this.transfers = 0, this.accounts = 0, this.openings = 0});
   
 
  final  int count;
 @JsonKey() final  int transfers;
 @JsonKey() final  int accounts;
+@JsonKey() final  int openings;
 
 /// Create a copy of StatementImportState
 /// with the given fields replaced by the non-null parameter values.
@@ -468,16 +469,16 @@ $StatementImportDoneCopyWith<StatementImportDone> get copyWith => _$StatementImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatementImportDone&&(identical(other.count, count) || other.count == count)&&(identical(other.transfers, transfers) || other.transfers == transfers)&&(identical(other.accounts, accounts) || other.accounts == accounts));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatementImportDone&&(identical(other.count, count) || other.count == count)&&(identical(other.transfers, transfers) || other.transfers == transfers)&&(identical(other.accounts, accounts) || other.accounts == accounts)&&(identical(other.openings, openings) || other.openings == openings));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,count,transfers,accounts);
+int get hashCode => Object.hash(runtimeType,count,transfers,accounts,openings);
 
 @override
 String toString() {
-  return 'StatementImportState.done(count: $count, transfers: $transfers, accounts: $accounts)';
+  return 'StatementImportState.done(count: $count, transfers: $transfers, accounts: $accounts, openings: $openings)';
 }
 
 
@@ -488,7 +489,7 @@ abstract mixin class $StatementImportDoneCopyWith<$Res> implements $StatementImp
   factory $StatementImportDoneCopyWith(StatementImportDone value, $Res Function(StatementImportDone) _then) = _$StatementImportDoneCopyWithImpl;
 @useResult
 $Res call({
- int count, int transfers, int accounts
+ int count, int transfers, int accounts, int openings
 });
 
 
@@ -505,11 +506,12 @@ class _$StatementImportDoneCopyWithImpl<$Res>
 
 /// Create a copy of StatementImportState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? count = null,Object? transfers = null,Object? accounts = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? count = null,Object? transfers = null,Object? accounts = null,Object? openings = null,}) {
   return _then(StatementImportDone(
 null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,transfers: null == transfers ? _self.transfers : transfers // ignore: cast_nullable_to_non_nullable
 as int,accounts: null == accounts ? _self.accounts : accounts // ignore: cast_nullable_to_non_nullable
+as int,openings: null == openings ? _self.openings : openings // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

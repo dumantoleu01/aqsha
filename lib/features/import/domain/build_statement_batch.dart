@@ -2,6 +2,7 @@ import '../../accounts/domain/account.dart';
 import 'card_target.dart';
 import 'find_transfer_counterparts.dart';
 import 'opening_balance.dart';
+import 'opening_fix.dart';
 import 'pair_statement_transfers.dart';
 import '../../../core/enums.dart';
 import 'statement_group.dart';
@@ -9,7 +10,8 @@ import 'statement_import_store.dart';
 import 'statement_pairs.dart';
 import 'statement_row.dart';
 
-/// Предпросмотр → что записать. Действующая пара с обеими галочками — один
+/// Предпросмотр → что записать. Поправка начального остатка — если галочка
+/// у неё стоит. Действующая пара с обеими галочками — один
 /// перевод со строки списания; строка со связанной записью другого счёта
 /// не пишется — запись становится переводом. Новый счёт карты получает начальный остаток,
 /// при котором текущий совпадёт с банком (при любых снятых галочках). Свой
@@ -71,6 +73,10 @@ StatementImportBatch buildStatementBatch(
     digits: digits,
     entries: entries,
     links: links,
+    openings: <OpeningFix>[
+      for (final StatementGroup g in groups)
+        if (g.openingFix case final OpeningFix f when f.apply && !g.skipped) f,
+    ],
   );
 }
 

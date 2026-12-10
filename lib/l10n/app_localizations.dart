@@ -794,6 +794,36 @@ abstract class AppLocalizations {
   /// **'в банке {amount}'**
   String impCardBalance(String amount);
 
+  /// No description provided for @impOpeningFix.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начальный остаток: {from} → {to}'**
+  String impOpeningFix(String from, String to);
+
+  /// No description provided for @impOpeningFixHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'чтобы на {date} было как в банке: {amount}'**
+  String impOpeningFixHint(String date, String amount);
+
+  /// No description provided for @impApplyOpening.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поправить остаток'**
+  String get impApplyOpening;
+
+  /// No description provided for @impOpeningsFixed.
+  ///
+  /// In ru, this message translates to:
+  /// **'поправлен начальный остаток'**
+  String get impOpeningsFixed;
+
+  /// No description provided for @impOpeningFixed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начальный остаток поправлен'**
+  String get impOpeningFixed;
+
   /// No description provided for @bkTitle.
   ///
   /// In ru, this message translates to:

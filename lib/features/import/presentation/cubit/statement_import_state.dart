@@ -44,11 +44,12 @@ sealed class StatementImportState with _$StatementImportState {
   }) = StatementImportPreview;
 
   /// Записано [count] операций и [transfers] переводов, создано
-  /// [accounts] счетов.
+  /// [accounts] счетов, поправлено [openings] начальных остатков.
   const factory StatementImportState.done(
     int count, {
     @Default(0) int transfers,
     @Default(0) int accounts,
+    @Default(0) int openings,
   }) = StatementImportDone;
 }
 

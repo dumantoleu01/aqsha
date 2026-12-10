@@ -3,12 +3,14 @@ import 'package:injectable/injectable.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/enums.dart';
+import '../../accounts/data/account_balance_before.dart';
+import '../domain/opening_fix.dart';
 import '../domain/statement_import_store.dart';
 
 /// Выписка в SQLite одной транзакцией: счета по одному (нужны их номера),
 /// цифры карт, операции и переводы пачкой, записи других счетов — в
-/// переводы. Ошибка на любой строке — не записывается
-/// ничего.
+/// переводы, потом начальные остатки своих счетов. Ошибка на любой строке —
+/// не записывается ничего.
 @LazySingleton(as: StatementImportStore)
 class DriftStatementImportStore implements StatementImportStore {
   DriftStatementImportStore(this._db);
@@ -68,6 +70,25 @@ class DriftStatementImportStore implements StatementImportStore {
         ),
       );
     }
+    for (final OpeningFix f in batch.openings) {
+      await _fixOpening(f);
+    }
     return batch.entries.length;
   });
+
+  /// Начальный остаток так, чтобы остаток на начало [OpeningFix.date] был
+  /// как в банке (по уже записанному — со ставшими переводами записями).
+  Future<void> _fixOpening(OpeningFix f) async {
+    final int before = await accountBalanceBefore(_db, f.accountId, f.date);
+    if (before == f.bankMinor) return;
+    await _db.customUpdate(
+      'UPDATE accounts SET initial_balance_minor = '
+      'initial_balance_minor + ?1 WHERE id = ?2',
+      variables: <Variable<Object>>[
+        Variable.withInt(f.bankMinor - before),
+        Variable.withInt(f.accountId),
+      ],
+      updates: <TableInfo<Table, dynamic>>{_db.accounts},
+    );
+  }
 }

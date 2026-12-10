@@ -23,6 +23,10 @@ final String kaspiText = File(
   'test/fixtures/statements/kaspi_gold_transfers.txt',
 ).readAsStringSync();
 
+/// Остаток Kaspi в фикстуре «Доступно на 30.11.26» — до операций 30.11;
+/// импорт ставит его начальным остатком счёта.
+const int kaspiOpening = 154799;
+
 /// Приход Kaspi по строкам фикстуры без пяти переводов.
 const int kaspiOwnNet =
     300000 - 20000 - 162000 - 2100000 + 1000000 - 245000 - 190000;
@@ -100,7 +104,10 @@ void main() {
         ),
         isEmpty,
       );
-      expect((await account(kaspi)).balanceMinor, kaspiOwnNet + 12500000);
+      expect(
+        (await account(kaspi)).balanceMinor,
+        kaspiOpening + kaspiOwnNet + 12500000,
+      );
       expect((await withDigits('2222')).balanceMinor, 53453462);
       expect((await withDigits('3333')).balanceMinor, 1191406);
     },
@@ -119,7 +126,10 @@ void main() {
     final List<TransactionRow> incoming = await transfersTo(kaspi);
     expect(incoming, hasLength(5));
     expect(incoming.every((TransactionRow t) => t.categoryId == null), isTrue);
-    expect((await account(kaspi)).balanceMinor, kaspiOwnNet + 12500000);
+    expect(
+      (await account(kaspi)).balanceMinor,
+      kaspiOpening + kaspiOwnNet + 12500000,
+    );
     expect((await withDigits('1111')).balanceMinor, 92946);
     expect((await withDigits('2222')).balanceMinor, 53453462);
     expect((await withDigits('3333')).balanceMinor, 1191406);

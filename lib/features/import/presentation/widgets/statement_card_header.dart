@@ -7,11 +7,14 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../accounts/domain/account.dart';
 import '../../domain/card_target.dart';
 import '../../domain/match_statement_cards.dart';
+import '../../domain/opening_fix.dart';
 import '../../domain/parsed_statement.dart';
 import '../../domain/statement_group.dart';
+import 'statement_opening_fix_tile.dart';
 
-/// Заголовок карты в предпросмотре: «Super Card ••1707 · в банке 929,46 ₸»
-/// и куда записать её строки. У выписки без цифр — только выбор счёта.
+/// Заголовок карты в предпросмотре: «Super Card ••1707 · в банке 929,46 ₸»,
+/// куда записать её строки и поправка начального остатка своего счёта. У
+/// выписки без цифр — без заголовка карты.
 class StatementCardHeader extends StatelessWidget {
   const StatementCardHeader({
     super.key,
@@ -19,12 +22,14 @@ class StatementCardHeader extends StatelessWidget {
     required this.bank,
     required this.accounts,
     required this.onTarget,
+    required this.onOpeningFix,
   });
 
   final StatementGroup group;
   final StatementBank bank;
   final List<Account> accounts;
   final ValueChanged<CardTarget> onTarget;
+  final ValueChanged<bool> onOpeningFix;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +71,8 @@ class StatementCardHeader extends StatelessWidget {
                 if (t != null) onTarget(t);
               },
             ),
+            if (group.openingFix case final OpeningFix fix)
+              StatementOpeningFixTile(fix: fix, onChanged: onOpeningFix),
           ],
         ),
       ),

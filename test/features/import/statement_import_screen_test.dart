@@ -2,6 +2,10 @@ import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/di/injection.dart';
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/core/theme/app_theme.dart';
+import 'package:aqsha/features/import/domain/build_statement_batch.dart';
+import 'package:aqsha/features/import/domain/card_target.dart';
+import 'package:aqsha/features/import/domain/preview_statement_import.dart';
+import 'package:aqsha/features/import/domain/statement_group.dart';
 import 'package:aqsha/features/import/presentation/cubit/statement_import_cubit.dart';
 import 'package:aqsha/features/import/presentation/statement_import_screen.dart';
 import 'package:aqsha/l10n/app_localizations.dart';
@@ -154,6 +158,74 @@ void main() {
     expect(find.text('Импорт: операций 11, переводов 1'), findsOneWidget);
     expect(find.byTooltip('Записать переводом'), findsOneWidget);
     // drift закрывает потоки таймером нулевой длины.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 1));
+  });
+
+  testWidgets('Kaspi в свой счёт: «Начальный остаток: 0 ₸ → 1 547,99 ₸», '
+      'галочку можно снять', (WidgetTester tester) async {
+    await tester.runAsync(() => env.account('Kaspi Gold'));
+    env.reader.text = kaspiText;
+    tester.view.physicalSize = const Size(1080, 4000);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app());
+    await tester.tap(find.text('Выбрать PDF'));
+    await settle(tester);
+    expect(find.text('Kaspi Gold ••4444'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'в банке 20\s802,59')), findsOneWidget);
+    final Finder fix = find.textContaining(
+      RegExp(r'^Начальный остаток: 0\s₸ → 1\s547,99\s₸$'),
+    );
+    expect(fix, findsOneWidget);
+    expect(
+      find.textContaining(
+        RegExp(r'^чтобы на 30 ноября было как в банке: 1\s547,99\s₸$'),
+      ),
+      findsOneWidget,
+    );
+    final Finder box = find.descendant(
+      of: find.ancestor(of: fix, matching: find.byType(CheckboxListTile)),
+      matching: find.byType(Checkbox),
+    );
+    expect(tester.widget<Checkbox>(box).value, isTrue);
+    await tester.tap(box);
+    await tester.pump();
+    expect(tester.widget<Checkbox>(box).value, isFalse);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 1));
+  });
+
+  testWidgets('строки уже записаны — «Поправить остаток» и сообщение', (
+    WidgetTester tester,
+  ) async {
+    await tester.runAsync(() async {
+      final int kaspi = await env.account('Kaspi Gold');
+      final StatementPreviewData data = await env.preview(
+        kaspiText,
+        categories: await env.categories.watchCategories().first,
+        accounts: await env.accounts.watchAccounts().first,
+      );
+      await env.store.save(
+        buildStatementBatch(<StatementGroup>[
+          for (final StatementGroup g in data.groups)
+            g.copyWith(openingFix: null, target: CardTarget.existing(kaspi)),
+        ], await env.accounts.watchAccounts().first),
+      );
+    });
+    env.reader.text = kaspiText;
+    tester.view.physicalSize = const Size(1080, 4000);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app());
+    await tester.tap(find.text('Выбрать PDF'));
+    await settle(tester);
+    expect(
+      find.textContaining(RegExp(r'^Начальный остаток: 0\s₸ → 1\s547,99')),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Поправить остаток'));
+    await settle(tester);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Начальный остаток поправлен'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 1));
   });

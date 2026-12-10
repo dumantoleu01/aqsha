@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$StatementGroup {
 
- StatementCard get card; CardTarget get target; List<StatementRow> get rows;
+ StatementCard get card; CardTarget get target; List<StatementRow> get rows; OpeningFix? get openingFix;
 /// Create a copy of StatementGroup
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $StatementGroupCopyWith<StatementGroup> get copyWith => _$StatementGroupCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatementGroup&&(identical(other.card, card) || other.card == card)&&(identical(other.target, target) || other.target == target)&&const DeepCollectionEquality().equals(other.rows, rows));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatementGroup&&(identical(other.card, card) || other.card == card)&&(identical(other.target, target) || other.target == target)&&const DeepCollectionEquality().equals(other.rows, rows)&&(identical(other.openingFix, openingFix) || other.openingFix == openingFix));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,card,target,const DeepCollectionEquality().hash(rows));
+int get hashCode => Object.hash(runtimeType,card,target,const DeepCollectionEquality().hash(rows),openingFix);
 
 @override
 String toString() {
-  return 'StatementGroup(card: $card, target: $target, rows: $rows)';
+  return 'StatementGroup(card: $card, target: $target, rows: $rows, openingFix: $openingFix)';
 }
 
 
@@ -45,11 +45,11 @@ abstract mixin class $StatementGroupCopyWith<$Res>  {
   factory $StatementGroupCopyWith(StatementGroup value, $Res Function(StatementGroup) _then) = _$StatementGroupCopyWithImpl;
 @useResult
 $Res call({
- StatementCard card, CardTarget target, List<StatementRow> rows
+ StatementCard card, CardTarget target, List<StatementRow> rows, OpeningFix? openingFix
 });
 
 
-$StatementCardCopyWith<$Res> get card;$CardTargetCopyWith<$Res> get target;
+$StatementCardCopyWith<$Res> get card;$CardTargetCopyWith<$Res> get target;$OpeningFixCopyWith<$Res>? get openingFix;
 
 }
 /// @nodoc
@@ -62,12 +62,13 @@ class _$StatementGroupCopyWithImpl<$Res>
 
 /// Create a copy of StatementGroup
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? card = null,Object? target = null,Object? rows = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? card = null,Object? target = null,Object? rows = null,Object? openingFix = freezed,}) {
   return _then(_self.copyWith(
 card: null == card ? _self.card : card // ignore: cast_nullable_to_non_nullable
 as StatementCard,target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
 as CardTarget,rows: null == rows ? _self.rows : rows // ignore: cast_nullable_to_non_nullable
-as List<StatementRow>,
+as List<StatementRow>,openingFix: freezed == openingFix ? _self.openingFix : openingFix // ignore: cast_nullable_to_non_nullable
+as OpeningFix?,
   ));
 }
 /// Create a copy of StatementGroup
@@ -87,6 +88,18 @@ $CardTargetCopyWith<$Res> get target {
   
   return $CardTargetCopyWith<$Res>(_self.target, (value) {
     return _then(_self.copyWith(target: value));
+  });
+}/// Create a copy of StatementGroup
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OpeningFixCopyWith<$Res>? get openingFix {
+    if (_self.openingFix == null) {
+    return null;
+  }
+
+  return $OpeningFixCopyWith<$Res>(_self.openingFix!, (value) {
+    return _then(_self.copyWith(openingFix: value));
   });
 }
 }
@@ -170,10 +183,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( StatementCard card,  CardTarget target,  List<StatementRow> rows)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( StatementCard card,  CardTarget target,  List<StatementRow> rows,  OpeningFix? openingFix)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StatementGroup() when $default != null:
-return $default(_that.card,_that.target,_that.rows);case _:
+return $default(_that.card,_that.target,_that.rows,_that.openingFix);case _:
   return orElse();
 
 }
@@ -191,10 +204,10 @@ return $default(_that.card,_that.target,_that.rows);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( StatementCard card,  CardTarget target,  List<StatementRow> rows)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( StatementCard card,  CardTarget target,  List<StatementRow> rows,  OpeningFix? openingFix)  $default,) {final _that = this;
 switch (_that) {
 case _StatementGroup():
-return $default(_that.card,_that.target,_that.rows);case _:
+return $default(_that.card,_that.target,_that.rows,_that.openingFix);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -211,10 +224,10 @@ return $default(_that.card,_that.target,_that.rows);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( StatementCard card,  CardTarget target,  List<StatementRow> rows)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( StatementCard card,  CardTarget target,  List<StatementRow> rows,  OpeningFix? openingFix)?  $default,) {final _that = this;
 switch (_that) {
 case _StatementGroup() when $default != null:
-return $default(_that.card,_that.target,_that.rows);case _:
+return $default(_that.card,_that.target,_that.rows,_that.openingFix);case _:
   return null;
 
 }
@@ -226,7 +239,7 @@ return $default(_that.card,_that.target,_that.rows);case _:
 
 
 class _StatementGroup extends StatementGroup {
-  const _StatementGroup({required this.card, required this.target, required final  List<StatementRow> rows}): _rows = rows,super._();
+  const _StatementGroup({required this.card, required this.target, required final  List<StatementRow> rows, this.openingFix}): _rows = rows,super._();
   
 
 @override final  StatementCard card;
@@ -238,6 +251,7 @@ class _StatementGroup extends StatementGroup {
   return EqualUnmodifiableListView(_rows);
 }
 
+@override final  OpeningFix? openingFix;
 
 /// Create a copy of StatementGroup
 /// with the given fields replaced by the non-null parameter values.
@@ -249,16 +263,16 @@ _$StatementGroupCopyWith<_StatementGroup> get copyWith => __$StatementGroupCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatementGroup&&(identical(other.card, card) || other.card == card)&&(identical(other.target, target) || other.target == target)&&const DeepCollectionEquality().equals(other._rows, _rows));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatementGroup&&(identical(other.card, card) || other.card == card)&&(identical(other.target, target) || other.target == target)&&const DeepCollectionEquality().equals(other._rows, _rows)&&(identical(other.openingFix, openingFix) || other.openingFix == openingFix));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,card,target,const DeepCollectionEquality().hash(_rows));
+int get hashCode => Object.hash(runtimeType,card,target,const DeepCollectionEquality().hash(_rows),openingFix);
 
 @override
 String toString() {
-  return 'StatementGroup(card: $card, target: $target, rows: $rows)';
+  return 'StatementGroup(card: $card, target: $target, rows: $rows, openingFix: $openingFix)';
 }
 
 
@@ -269,11 +283,11 @@ abstract mixin class _$StatementGroupCopyWith<$Res> implements $StatementGroupCo
   factory _$StatementGroupCopyWith(_StatementGroup value, $Res Function(_StatementGroup) _then) = __$StatementGroupCopyWithImpl;
 @override @useResult
 $Res call({
- StatementCard card, CardTarget target, List<StatementRow> rows
+ StatementCard card, CardTarget target, List<StatementRow> rows, OpeningFix? openingFix
 });
 
 
-@override $StatementCardCopyWith<$Res> get card;@override $CardTargetCopyWith<$Res> get target;
+@override $StatementCardCopyWith<$Res> get card;@override $CardTargetCopyWith<$Res> get target;@override $OpeningFixCopyWith<$Res>? get openingFix;
 
 }
 /// @nodoc
@@ -286,12 +300,13 @@ class __$StatementGroupCopyWithImpl<$Res>
 
 /// Create a copy of StatementGroup
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? card = null,Object? target = null,Object? rows = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? card = null,Object? target = null,Object? rows = null,Object? openingFix = freezed,}) {
   return _then(_StatementGroup(
 card: null == card ? _self.card : card // ignore: cast_nullable_to_non_nullable
 as StatementCard,target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
 as CardTarget,rows: null == rows ? _self._rows : rows // ignore: cast_nullable_to_non_nullable
-as List<StatementRow>,
+as List<StatementRow>,openingFix: freezed == openingFix ? _self.openingFix : openingFix // ignore: cast_nullable_to_non_nullable
+as OpeningFix?,
   ));
 }
 
@@ -312,6 +327,18 @@ $CardTargetCopyWith<$Res> get target {
   
   return $CardTargetCopyWith<$Res>(_self.target, (value) {
     return _then(_self.copyWith(target: value));
+  });
+}/// Create a copy of StatementGroup
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OpeningFixCopyWith<$Res>? get openingFix {
+    if (_self.openingFix == null) {
+    return null;
+  }
+
+  return $OpeningFixCopyWith<$Res>(_self.openingFix!, (value) {
+    return _then(_self.copyWith(openingFix: value));
   });
 }
 }

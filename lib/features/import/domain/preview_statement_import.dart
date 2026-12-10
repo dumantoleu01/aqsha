@@ -5,8 +5,10 @@ import '../../categories/domain/category.dart';
 import 'card_target.dart';
 import 'category_matcher.dart';
 import 'find_import_duplicates.dart';
+import 'find_opening_fix.dart';
 import 'find_transfer_counterparts.dart';
 import 'match_statement_cards.dart';
+import 'opening_fix.dart';
 import 'pair_statement_transfers.dart';
 import 'parsed_entry.dart';
 import 'parsed_statement.dart';
@@ -23,14 +25,21 @@ typedef StatementPreviewData = ({
 
 /// Текст выписки → карты со строками: счёт карты по последним цифрам,
 /// категория по словам из описания, переводы между своими картами и с
-/// другими своими счетами, дубли того, что уже в базе. Дубли и свои переводы без пары — без галочки.
+/// другими своими счетами, дубли того, что уже в базе, поправка начального
+/// остатка своего счёта. Дубли и свои переводы без пары — без галочки.
 @lazySingleton
 class PreviewStatementImport {
-  PreviewStatementImport(this._parser, this._duplicates, this._counterparts);
+  PreviewStatementImport(
+    this._parser,
+    this._duplicates,
+    this._counterparts,
+    this._openings,
+  );
 
   final StatementParser _parser;
   final FindImportDuplicates _duplicates;
   final FindTransferCounterparts _counterparts;
+  final FindOpeningFix _openings;
 
   Future<StatementPreviewData> call(
     String text, {
@@ -75,8 +84,9 @@ class PreviewStatementImport {
     return (bank: statement.bank, groups: await refresh(groups));
   }
 
-  /// Дубли по счетам карт и галочки — после разбора или смены счёта карты
-  /// ([before] — как было до смены: ручные галочки остальных строк
+  /// Дубли по счетам карт, галочки и поправки начального остатка — после
+  /// разбора или смены счёта карты ([before] — как было до смены: ручные
+  /// галочки остальных строк и снятая галочка поправки того же счёта
   /// сохраняются).
   Future<List<StatementGroup>> refresh(
     List<StatementGroup> groups, {
@@ -120,7 +130,24 @@ class PreviewStatementImport {
           ],
         ),
     ];
-    return settleIncludes(linked, before: before);
+    final List<StatementGroup> settled = settleIncludes(linked, before: before);
+    return <StatementGroup>[
+      for (final (int card, StatementGroup g) in settled.indexed)
+        g.copyWith(
+          openingFix: _keepChoice(
+            await _openings(g.card, g.target),
+            groups[card].openingFix,
+          ),
+        ),
+    ];
+  }
+
+  /// Снятая раньше галочка поправки того же счёта остаётся снятой.
+  static OpeningFix? _keepChoice(OpeningFix? found, OpeningFix? was) {
+    if (found == null || was == null) return found;
+    return was.accountId == found.accountId && !was.apply
+        ? found.copyWith(apply: false)
+        : found;
   }
 
   /// Запись на другом счёте; снятая раньше связь с той же записью остаётся

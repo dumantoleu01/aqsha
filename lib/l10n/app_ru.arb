@@ -187,6 +187,17 @@
   "@impCardBalance": {
     "placeholders": { "amount": { "type": "String" } }
   },
+  "impOpeningFix": "Начальный остаток: {from} → {to}",
+  "@impOpeningFix": {
+    "placeholders": { "from": { "type": "String" }, "to": { "type": "String" } }
+  },
+  "impOpeningFixHint": "чтобы на {date} было как в банке: {amount}",
+  "@impOpeningFixHint": {
+    "placeholders": { "date": { "type": "String" }, "amount": { "type": "String" } }
+  },
+  "impApplyOpening": "Поправить остаток",
+  "impOpeningsFixed": "поправлен начальный остаток",
+  "impOpeningFixed": "Начальный остаток поправлен",
 
   "bkTitle": "Резервная копия",
   "bkExport": "Экспорт данных",

@@ -5,6 +5,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/enums.dart';
 import '../domain/account.dart';
 import '../domain/accounts_repository.dart';
+import 'account_balance_before.dart';
 
 @LazySingleton(as: AccountsRepository)
 class AccountsRepositoryImpl implements AccountsRepository {
@@ -35,6 +36,10 @@ class AccountsRepositoryImpl implements AccountsRepository {
     ).getSingleOrNull();
     return row == null ? null : _mapRow(row);
   }
+
+  @override
+  Future<int> balanceBefore(int accountId, DateTime date) =>
+      accountBalanceBefore(_db, accountId, date);
 
   Stream<List<Account>> _watch({required bool archived}) => _select(
     'a.is_archived = ?4',
