@@ -29,6 +29,20 @@ void main() {
     expect(CategoryVisuals.sfSymbolFor(Icons.savings.codePoint), 'banknote');
   });
 
+  test('значки новых категорий есть в палитре и на iPhone', () {
+    final Map<IconData, String> added = <IconData, String>{
+      Icons.shopping_bag: 'bag.fill', // Покупки
+      Icons.account_balance: 'building.columns.fill', // Кредит
+      Icons.people: 'person.2.fill', // Переводы
+      Icons.autorenew: 'arrow.triangle.2.circlepath', // Подписки
+    };
+    for (final MapEntry<IconData, String> e in added.entries) {
+      expect(CategoryVisuals.icons, contains(e.key));
+      expect(CategoryVisuals.iconFromCodePoint(e.key.codePoint), e.key);
+      expect(CategoryVisuals.sfSymbolFor(e.key.codePoint), e.value);
+    }
+  });
+
   test('неизвестная или пустая иконка → символ «Другое»', () {
     expect(CategoryVisuals.sfSymbolFor(null), 'square.grid.2x2.fill');
     expect(CategoryVisuals.sfSymbolFor(1), 'square.grid.2x2.fill');

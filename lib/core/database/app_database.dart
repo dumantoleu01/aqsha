@@ -8,6 +8,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../enums.dart';
+import 'default_categories.dart';
 import 'tables/accounts_table.dart';
 import 'tables/budgets_table.dart';
 import 'tables/categories_table.dart';
@@ -41,7 +42,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -72,6 +73,10 @@ class AppDatabase extends _$AppDatabase {
           if (from < 7) {
             await m.addColumn(accounts, accounts.lastDigits);
           }
+          if (from < 8) {
+            // Покупки, Автомобиль, Подписки, Переводы, Кредит.
+            await addMissingCategories(this, since: 8);
+          }
         },
         beforeOpen: (OpeningDetails details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -91,58 +96,21 @@ LazyDatabase _openConnection() {
   });
 }
 
-/// Дефолтные категории (kk + ru), создаются при первом запуске.
-List<CategoriesCompanion> get _defaultCategories => <CategoriesCompanion>[
-      // --- Расходы ---
-      _cat('Азық-түлік', 'Продукты', EntryType.expense,
-          Icons.shopping_cart, 0xFF4CAF50, 0),
-      _cat('Көлік', 'Транспорт', EntryType.expense,
-          Icons.directions_bus, 0xFF3F51B5, 1),
-      _cat('Кафе', 'Кафе и рестораны', EntryType.expense,
-          Icons.restaurant, 0xFFFF9800, 2),
-      _cat('Тұрғын үй', 'Жильё', EntryType.expense,
-          Icons.home, 0xFF795548, 3),
-      _cat('Денсаулық', 'Здоровье', EntryType.expense,
-          Icons.local_hospital, 0xFFE91E63, 4),
-      _cat('Киім', 'Одежда', EntryType.expense,
-          Icons.checkroom, 0xFF9C27B0, 5),
-      _cat('Ойын-сауық', 'Развлечения', EntryType.expense,
-          Icons.movie, 0xFFF44336, 6),
-      _cat('Байланыс', 'Связь', EntryType.expense,
-          Icons.wifi, 0xFF00BCD4, 7),
-      _cat('Білім', 'Образование', EntryType.expense,
-          Icons.school, 0xFF009688, 8),
-      _cat('Балалар', 'Дети', EntryType.expense,
-          Icons.child_care, 0xFFFFC107, 9),
-      _cat('Сыйлықтар', 'Подарки', EntryType.expense,
-          Icons.card_giftcard, 0xFFCDDC39, 10),
-      _cat('Басқа', 'Другое', EntryType.expense,
-          Icons.category, 0xFF607D8B, 11),
-      // --- Доходы ---
-      _cat('Жалақы', 'Зарплата', EntryType.income,
-          Icons.payments, 0xFF2E7D32, 0),
-      _cat('Қосымша табыс', 'Подработка', EntryType.income,
-          Icons.work, 0xFF1565C0, 1),
-      _cat('Сыйлық', 'Подарок', EntryType.income,
-          Icons.redeem, 0xFFAD1457, 2),
-      _cat('Басқа', 'Другое', EntryType.income,
-          Icons.category, 0xFF607D8B, 3),
-    ];
-
-CategoriesCompanion _cat(
-  String nameKk,
-  String nameRu,
-  EntryType type,
-  IconData icon,
-  int color,
-  int sortOrder,
-) {
-  return CategoriesCompanion.insert(
-    nameKk: nameKk,
-    nameRu: nameRu,
-    type: type,
-    iconCodePoint: Value<int?>(icon.codePoint),
-    colorValue: Value<int?>(color),
-    sortOrder: Value<int>(sortOrder),
-  );
+/// Стартовые категории ([defaultCategories]) для вставки: место внутри
+/// типа — по порядку списка.
+List<CategoriesCompanion> get _defaultCategories {
+  final Map<EntryType, int> next = <EntryType, int>{};
+  return <CategoriesCompanion>[
+    for (final SeedCategory c in defaultCategories)
+      CategoriesCompanion.insert(
+        nameKk: c.nameKk,
+        nameRu: c.nameRu,
+        type: c.type,
+        iconCodePoint: Value<int?>(c.icon.codePoint),
+        colorValue: Value<int?>(c.color),
+        sortOrder: Value<int>(
+          next.update(c.type, (int n) => n + 1, ifAbsent: () => 0),
+        ),
+      ),
+  ];
 }

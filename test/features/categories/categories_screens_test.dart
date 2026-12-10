@@ -97,16 +97,20 @@ void main() {
   ) async {
     await open(tester);
 
+    final Finder list = find
+        .descendant(
+          of: find.byType(ListView),
+          matching: find.byType(Scrollable),
+        )
+        .first;
     await tester.scrollUntilVisible(
       find.byTooltip('Восстановить'),
       200,
-      scrollable: find
-          .descendant(
-            of: find.byType(ListView),
-            matching: find.byType(Scrollable),
-          )
-          .first,
+      scrollable: list,
     );
+    // До конца списка: последняя строка выше кнопки «+».
+    await tester.drag(list, const Offset(0, -400));
+    await tester.pumpAndSettle();
     expect(find.text('АРХИВ'), findsOneWidget);
     expect(find.text('Той'), findsOneWidget);
     await tester.tap(find.byTooltip('Восстановить'));
@@ -145,6 +149,7 @@ void main() {
     await open(tester, '/settings/categories/$food');
 
     await tester.ensureVisible(find.text('В архив'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('В архив'));
     await settle(tester);
 

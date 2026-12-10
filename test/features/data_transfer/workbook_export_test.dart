@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:aqsha/core/database/default_categories.dart';
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/core/xlsx/xlsx_book.dart';
 import 'package:aqsha/core/xlsx/xlsx_reader.dart';
@@ -156,7 +157,8 @@ void main() {
       expect(accounts[3].last, const XlsxText('да'));
 
       final List<List<XlsxCell?>> categories = book.sheet('Категории')!.rows;
-      expect(categories, hasLength(17));
+      // Шапка и все стартовые категории.
+      expect(categories, hasLength(1 + defaultCategories.length));
       final List<XlsxCell?> food = categories[1];
       expect(food.take(3), const <XlsxCell?>[
         XlsxText('Азық-түлік'),

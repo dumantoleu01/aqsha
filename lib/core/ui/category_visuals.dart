@@ -31,6 +31,10 @@ abstract final class CategoryVisuals {
     Icons.phone_android,
     Icons.sports_esports,
     Icons.savings,
+    Icons.shopping_bag,
+    Icons.account_balance,
+    Icons.people,
+    Icons.autorenew,
     Icons.category,
   ];
 
@@ -98,6 +102,10 @@ abstract final class CategoryVisuals {
     Icons.phone_android.codePoint: 'iphone',
     Icons.sports_esports.codePoint: 'gamecontroller.fill',
     Icons.savings.codePoint: 'banknote',
+    Icons.shopping_bag.codePoint: 'bag.fill',
+    Icons.account_balance.codePoint: 'building.columns.fill',
+    Icons.people.codePoint: 'person.2.fill',
+    Icons.autorenew.codePoint: 'arrow.triangle.2.circlepath',
     Icons.category.codePoint: fallbackSfSymbol,
   };
 
