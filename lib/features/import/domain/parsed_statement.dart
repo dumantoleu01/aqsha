@@ -16,8 +16,8 @@ enum StatementBank {
   final String label;
 }
 
-/// Выписка по картам: у Freedom в одном PDF несколько карт, у Kaspi и
-/// Halyk — одна карта без цифр.
+/// Выписка по картам: у Freedom в одном PDF несколько карт, у Kaspi — одна
+/// карта с цифрами и остатками, у Halyk — одна карта без цифр.
 @freezed
 abstract class ParsedStatement with _$ParsedStatement {
   const ParsedStatement._();
@@ -34,7 +34,8 @@ abstract class ParsedStatement with _$ParsedStatement {
 }
 
 /// Одна карта выписки: последние цифры, продукт («Super Card»), остаток в
-/// тенге на конец выписки и строки в тенге. Чего банк не пишет — `null`.
+/// тенге на конец выписки, остаток на начало первого дня [periodStart] (до
+/// его операций; пишет Kaspi) и строки в тенге. Чего банк не пишет — `null`.
 @freezed
 abstract class StatementCard with _$StatementCard {
   const StatementCard._();
@@ -43,6 +44,8 @@ abstract class StatementCard with _$StatementCard {
     String? lastDigits,
     String? product,
     int? balanceMinor,
+    DateTime? periodStart,
+    int? openingMinor,
     required List<ParsedEntry> entries,
   }) = _StatementCard;
 

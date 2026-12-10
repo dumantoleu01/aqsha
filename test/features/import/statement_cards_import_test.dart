@@ -88,6 +88,70 @@ void main() {
       );
       expect(targets, <CardTarget>[const CardTarget.existing(7)]);
     });
+
+    Account named(int id, String name, {String? digits}) =>
+        Account(id: id, name: name, type: AccountType.card, lastDigits: digits);
+
+    List<CardTarget> single(
+      StatementBank bank,
+      StatementCard card,
+      List<Account> active,
+    ) => matchStatementCards(
+      ParsedStatement(bank: bank, cards: <StatementCard>[card]),
+      active,
+      active.first.id,
+    );
+
+    test('одна карта: цифр ни у кого нет — свой счёт с именем банка', () {
+      expect(
+        single(
+          StatementBank.kaspi,
+          const StatementCard(lastDigits: '3228', entries: []),
+          <Account>[named(1, 'Наличные'), named(2, 'Мой kaspi gold')],
+        ),
+        <CardTarget>[const CardTarget.existing(2)],
+      );
+      expect(
+        single(StatementBank.halyk, const StatementCard(entries: []), <Account>[
+          named(1, 'Kaspi'),
+          named(2, 'Halyk'),
+        ]),
+        <CardTarget>[const CardTarget.existing(2)],
+      );
+    });
+
+    test('счёт банка с другими цифрами или два таких — не угадываем', () {
+      expect(
+        single(
+          StatementBank.kaspi,
+          const StatementCard(lastDigits: '3228', entries: []),
+          <Account>[named(1, 'Наличные'), named(2, 'Kaspi', digits: '1111')],
+        ).single,
+        isA<CreateCardAccount>(),
+      );
+      expect(
+        single(StatementBank.kaspi, const StatementCard(entries: []), <Account>[
+          named(1, 'Наличные'),
+          named(2, 'Kaspi'),
+          named(3, 'Kaspi Red'),
+        ]),
+        <CardTarget>[const CardTarget.existing(1)],
+      );
+    });
+
+    test(
+      'у выписки Freedom из трёх карт по имени счёт не подбирается',
+      () async {
+        await env.account('Freedom');
+        final StatementImportCubit c = env.cubit();
+        final StatementImportPreview s = await preview(c);
+        expect(
+          s.groups.map((StatementGroup g) => g.target),
+          everyElement(isA<CreateCardAccount>()),
+        );
+        await c.close();
+      },
+    );
   });
 
   group('выбор счёта у карты', () {

@@ -280,7 +280,7 @@ as List<StatementCard>,
 /// @nodoc
 mixin _$StatementCard {
 
- String? get lastDigits; String? get product; int? get balanceMinor; List<ParsedEntry> get entries;
+ String? get lastDigits; String? get product; int? get balanceMinor; DateTime? get periodStart; int? get openingMinor; List<ParsedEntry> get entries;
 /// Create a copy of StatementCard
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -291,16 +291,16 @@ $StatementCardCopyWith<StatementCard> get copyWith => _$StatementCardCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatementCard&&(identical(other.lastDigits, lastDigits) || other.lastDigits == lastDigits)&&(identical(other.product, product) || other.product == product)&&(identical(other.balanceMinor, balanceMinor) || other.balanceMinor == balanceMinor)&&const DeepCollectionEquality().equals(other.entries, entries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatementCard&&(identical(other.lastDigits, lastDigits) || other.lastDigits == lastDigits)&&(identical(other.product, product) || other.product == product)&&(identical(other.balanceMinor, balanceMinor) || other.balanceMinor == balanceMinor)&&(identical(other.periodStart, periodStart) || other.periodStart == periodStart)&&(identical(other.openingMinor, openingMinor) || other.openingMinor == openingMinor)&&const DeepCollectionEquality().equals(other.entries, entries));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,lastDigits,product,balanceMinor,const DeepCollectionEquality().hash(entries));
+int get hashCode => Object.hash(runtimeType,lastDigits,product,balanceMinor,periodStart,openingMinor,const DeepCollectionEquality().hash(entries));
 
 @override
 String toString() {
-  return 'StatementCard(lastDigits: $lastDigits, product: $product, balanceMinor: $balanceMinor, entries: $entries)';
+  return 'StatementCard(lastDigits: $lastDigits, product: $product, balanceMinor: $balanceMinor, periodStart: $periodStart, openingMinor: $openingMinor, entries: $entries)';
 }
 
 
@@ -311,7 +311,7 @@ abstract mixin class $StatementCardCopyWith<$Res>  {
   factory $StatementCardCopyWith(StatementCard value, $Res Function(StatementCard) _then) = _$StatementCardCopyWithImpl;
 @useResult
 $Res call({
- String? lastDigits, String? product, int? balanceMinor, List<ParsedEntry> entries
+ String? lastDigits, String? product, int? balanceMinor, DateTime? periodStart, int? openingMinor, List<ParsedEntry> entries
 });
 
 
@@ -328,11 +328,13 @@ class _$StatementCardCopyWithImpl<$Res>
 
 /// Create a copy of StatementCard
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? lastDigits = freezed,Object? product = freezed,Object? balanceMinor = freezed,Object? entries = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? lastDigits = freezed,Object? product = freezed,Object? balanceMinor = freezed,Object? periodStart = freezed,Object? openingMinor = freezed,Object? entries = null,}) {
   return _then(_self.copyWith(
 lastDigits: freezed == lastDigits ? _self.lastDigits : lastDigits // ignore: cast_nullable_to_non_nullable
 as String?,product: freezed == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
 as String?,balanceMinor: freezed == balanceMinor ? _self.balanceMinor : balanceMinor // ignore: cast_nullable_to_non_nullable
+as int?,periodStart: freezed == periodStart ? _self.periodStart : periodStart // ignore: cast_nullable_to_non_nullable
+as DateTime?,openingMinor: freezed == openingMinor ? _self.openingMinor : openingMinor // ignore: cast_nullable_to_non_nullable
 as int?,entries: null == entries ? _self.entries : entries // ignore: cast_nullable_to_non_nullable
 as List<ParsedEntry>,
   ));
@@ -419,10 +421,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? lastDigits,  String? product,  int? balanceMinor,  List<ParsedEntry> entries)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? lastDigits,  String? product,  int? balanceMinor,  DateTime? periodStart,  int? openingMinor,  List<ParsedEntry> entries)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StatementCard() when $default != null:
-return $default(_that.lastDigits,_that.product,_that.balanceMinor,_that.entries);case _:
+return $default(_that.lastDigits,_that.product,_that.balanceMinor,_that.periodStart,_that.openingMinor,_that.entries);case _:
   return orElse();
 
 }
@@ -440,10 +442,10 @@ return $default(_that.lastDigits,_that.product,_that.balanceMinor,_that.entries)
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? lastDigits,  String? product,  int? balanceMinor,  List<ParsedEntry> entries)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? lastDigits,  String? product,  int? balanceMinor,  DateTime? periodStart,  int? openingMinor,  List<ParsedEntry> entries)  $default,) {final _that = this;
 switch (_that) {
 case _StatementCard():
-return $default(_that.lastDigits,_that.product,_that.balanceMinor,_that.entries);case _:
+return $default(_that.lastDigits,_that.product,_that.balanceMinor,_that.periodStart,_that.openingMinor,_that.entries);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -460,10 +462,10 @@ return $default(_that.lastDigits,_that.product,_that.balanceMinor,_that.entries)
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? lastDigits,  String? product,  int? balanceMinor,  List<ParsedEntry> entries)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? lastDigits,  String? product,  int? balanceMinor,  DateTime? periodStart,  int? openingMinor,  List<ParsedEntry> entries)?  $default,) {final _that = this;
 switch (_that) {
 case _StatementCard() when $default != null:
-return $default(_that.lastDigits,_that.product,_that.balanceMinor,_that.entries);case _:
+return $default(_that.lastDigits,_that.product,_that.balanceMinor,_that.periodStart,_that.openingMinor,_that.entries);case _:
   return null;
 
 }
@@ -475,12 +477,14 @@ return $default(_that.lastDigits,_that.product,_that.balanceMinor,_that.entries)
 
 
 class _StatementCard extends StatementCard {
-  const _StatementCard({this.lastDigits, this.product, this.balanceMinor, required final  List<ParsedEntry> entries}): _entries = entries,super._();
+  const _StatementCard({this.lastDigits, this.product, this.balanceMinor, this.periodStart, this.openingMinor, required final  List<ParsedEntry> entries}): _entries = entries,super._();
   
 
 @override final  String? lastDigits;
 @override final  String? product;
 @override final  int? balanceMinor;
+@override final  DateTime? periodStart;
+@override final  int? openingMinor;
  final  List<ParsedEntry> _entries;
 @override List<ParsedEntry> get entries {
   if (_entries is EqualUnmodifiableListView) return _entries;
@@ -499,16 +503,16 @@ _$StatementCardCopyWith<_StatementCard> get copyWith => __$StatementCardCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatementCard&&(identical(other.lastDigits, lastDigits) || other.lastDigits == lastDigits)&&(identical(other.product, product) || other.product == product)&&(identical(other.balanceMinor, balanceMinor) || other.balanceMinor == balanceMinor)&&const DeepCollectionEquality().equals(other._entries, _entries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatementCard&&(identical(other.lastDigits, lastDigits) || other.lastDigits == lastDigits)&&(identical(other.product, product) || other.product == product)&&(identical(other.balanceMinor, balanceMinor) || other.balanceMinor == balanceMinor)&&(identical(other.periodStart, periodStart) || other.periodStart == periodStart)&&(identical(other.openingMinor, openingMinor) || other.openingMinor == openingMinor)&&const DeepCollectionEquality().equals(other._entries, _entries));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,lastDigits,product,balanceMinor,const DeepCollectionEquality().hash(_entries));
+int get hashCode => Object.hash(runtimeType,lastDigits,product,balanceMinor,periodStart,openingMinor,const DeepCollectionEquality().hash(_entries));
 
 @override
 String toString() {
-  return 'StatementCard(lastDigits: $lastDigits, product: $product, balanceMinor: $balanceMinor, entries: $entries)';
+  return 'StatementCard(lastDigits: $lastDigits, product: $product, balanceMinor: $balanceMinor, periodStart: $periodStart, openingMinor: $openingMinor, entries: $entries)';
 }
 
 
@@ -519,7 +523,7 @@ abstract mixin class _$StatementCardCopyWith<$Res> implements $StatementCardCopy
   factory _$StatementCardCopyWith(_StatementCard value, $Res Function(_StatementCard) _then) = __$StatementCardCopyWithImpl;
 @override @useResult
 $Res call({
- String? lastDigits, String? product, int? balanceMinor, List<ParsedEntry> entries
+ String? lastDigits, String? product, int? balanceMinor, DateTime? periodStart, int? openingMinor, List<ParsedEntry> entries
 });
 
 
@@ -536,11 +540,13 @@ class __$StatementCardCopyWithImpl<$Res>
 
 /// Create a copy of StatementCard
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? lastDigits = freezed,Object? product = freezed,Object? balanceMinor = freezed,Object? entries = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? lastDigits = freezed,Object? product = freezed,Object? balanceMinor = freezed,Object? periodStart = freezed,Object? openingMinor = freezed,Object? entries = null,}) {
   return _then(_StatementCard(
 lastDigits: freezed == lastDigits ? _self.lastDigits : lastDigits // ignore: cast_nullable_to_non_nullable
 as String?,product: freezed == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
 as String?,balanceMinor: freezed == balanceMinor ? _self.balanceMinor : balanceMinor // ignore: cast_nullable_to_non_nullable
+as int?,periodStart: freezed == periodStart ? _self.periodStart : periodStart // ignore: cast_nullable_to_non_nullable
+as DateTime?,openingMinor: freezed == openingMinor ? _self.openingMinor : openingMinor // ignore: cast_nullable_to_non_nullable
 as int?,entries: null == entries ? _self._entries : entries // ignore: cast_nullable_to_non_nullable
 as List<ParsedEntry>,
   ));

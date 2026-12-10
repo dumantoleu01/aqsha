@@ -2,30 +2,52 @@ import '../../accounts/domain/account.dart';
 import 'card_target.dart';
 import 'parsed_statement.dart';
 
-/// Счёт для каждой карты выписки: активный счёт с теми же цифрами; цифр
-/// нет у счетов — «Создать «Freedom ••1707»»; у карты нет цифр — счёт по
-/// умолчанию ([defaultAccountId]).
+/// Счёт для каждой карты выписки: активный счёт с теми же цифрами; у
+/// выписки с одной картой — единственный свой счёт без цифр с именем банка
+/// («Kaspi Gold» для Kaspi); иначе у карты с цифрами — «Создать «Freedom
+/// ••1707»», без цифр — счёт по умолчанию ([defaultAccountId]).
 List<CardTarget> matchStatementCards(
   ParsedStatement statement,
   List<Account> active,
   int defaultAccountId,
 ) => <CardTarget>[
   for (final StatementCard card in statement.cards)
-    _match(card, statement.bank, active, defaultAccountId),
+    _match(
+      card,
+      statement.bank,
+      active,
+      defaultAccountId,
+      byName: statement.cards.length == 1,
+    ),
 ];
 
 CardTarget _match(
   StatementCard card,
   StatementBank bank,
   List<Account> active,
-  int defaultAccountId,
-) {
+  int defaultAccountId, {
+  required bool byName,
+}) {
   final String? digits = card.lastDigits;
-  if (digits == null) return CardTarget.existing(defaultAccountId);
   for (final Account a in active) {
-    if (a.lastDigits == digits) return CardTarget.existing(a.id);
+    if (digits != null && a.lastDigits == digits) {
+      return CardTarget.existing(a.id);
+    }
   }
+  final Account? named = byName ? _bankAccount(bank, active) : null;
+  if (named != null) return CardTarget.existing(named.id);
+  if (digits == null) return CardTarget.existing(defaultAccountId);
   return CardTarget.create(plannedCardAccount(card, bank)!);
+}
+
+/// Единственный активный счёт без цифр, в имени которого есть банк.
+Account? _bankAccount(StatementBank bank, List<Account> active) {
+  final String label = bank.label.toLowerCase();
+  final List<Account> named = <Account>[
+    for (final Account a in active)
+      if (a.lastDigits == null && a.name.toLowerCase().contains(label)) a,
+  ];
+  return named.length == 1 ? named.single : null;
 }
 
 /// Новый счёт для карты с цифрами; без цифр — `null`.
