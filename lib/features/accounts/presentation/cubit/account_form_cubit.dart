@@ -4,10 +4,11 @@ import 'package:injectable/injectable.dart';
 import '../../../../core/enums.dart';
 import '../../../../core/money/money.dart';
 import '../../domain/account.dart';
+import '../../domain/account_usage.dart';
 import '../../domain/accounts_repository.dart';
 import 'account_form_state.dart';
 
-/// Форма счёта: новый или правка, в архив и обратно.
+/// Форма счёта: новый или правка, в архив и обратно, удаление.
 @injectable
 class AccountFormCubit extends Cubit<AccountFormState> {
   AccountFormCubit(this._repo) : super(const AccountFormState.loading());
@@ -103,6 +104,23 @@ class AccountFormCubit extends Cubit<AccountFormState> {
   Future<void> archive() => _apply(_repo.archiveAccount);
 
   Future<void> restore() => _apply(_repo.restoreAccount);
+
+  /// Что удалится и на какой счёт уйдут платежи (первый другой активный);
+  /// у нового счёта — `null`.
+  Future<AccountRemoval?> removal() async {
+    final AccountFormState s = state;
+    final Account? original = s is AccountFormReady ? s.original : null;
+    if (original == null) return null;
+    final List<Account> active = await _repo.watchAccounts().first;
+    return (
+      usage: await _repo.accountUsage(original.id),
+      heir: active.where((Account a) => a.id != original.id).firstOrNull,
+    );
+  }
+
+  /// Удаляет счёт; платежи — на [heirId].
+  Future<void> delete({required int heirId}) =>
+      _apply((int id) => _repo.deleteAccount(id, heirId: heirId));
 
   Future<void> _apply(Future<void> Function(int id) action) async {
     final AccountFormState s = state;

@@ -20,6 +20,7 @@ library;
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:aqsha/features/accounts/presentation/widgets/account_form_body.dart';
 import 'package:aqsha/core/calendar/calendar_month.dart';
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/di/injection.dart';
@@ -205,6 +206,22 @@ Future<void> _captureEditing(WidgetTester tester, String dir) async {
   appRouter.go('/settings/accounts/1');
   await _settle(tester);
   await _capture(tester, dir, '07-account-edit');
+  // Этап 15: окно «Удалить счёт».
+  await tester.scrollUntilVisible(
+    find.text('Удалить счёт'),
+    200,
+    scrollable: find
+        .descendant(
+          of: find.byType(AccountFormBody),
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
+  await tester.tap(find.text('Удалить счёт'));
+  await _settle(tester);
+  await _capture(tester, dir, '33-15-account-delete');
+  await tester.tap(find.text('Отмена'));
+  await _settle(tester);
 }
 
 /// Этап 8, фаза B: выбор месяца (B2), поиск «такси» с фильтром «Источник:

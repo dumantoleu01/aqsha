@@ -2,6 +2,7 @@ import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart';
 import 'package:aqsha/features/accounts/domain/account.dart';
+import 'package:aqsha/features/accounts/domain/account_usage.dart';
 import 'package:aqsha/features/accounts/presentation/cubit/account_form_cubit.dart';
 import 'package:aqsha/features/accounts/presentation/cubit/account_form_state.dart';
 import 'package:drift/native.dart';
@@ -92,6 +93,43 @@ void main() {
     expect((await repo.findAccount(id))!.isArchived, isFalse);
     await c.close();
     await again.close();
+  });
+
+  group('удаление', () {
+    test('что удалится и куда уйдут платежи; удалить — счёта нет', () async {
+      final int id = await kaspi();
+      final int cash = await repo.createAccount(
+        name: 'Наличные',
+        type: AccountType.cash,
+        currency: 'KZT',
+        initialBalanceMinor: 0,
+      );
+      final AccountFormCubit c = AccountFormCubit(repo);
+      await c.load(accountId: id);
+      final AccountRemoval? r = await c.removal();
+      expect(r!.usage, const AccountUsage());
+      expect(r.heir!.id, cash);
+
+      await c.delete(heirId: cash);
+      expect(c.state, isA<AccountFormDone>());
+      expect(await repo.findAccount(id), isNull);
+      await c.close();
+    });
+
+    test('единственный активный счёт — наследника нет', () async {
+      final int id = await kaspi();
+      final AccountFormCubit c = AccountFormCubit(repo);
+      await c.load(accountId: id);
+      expect((await c.removal())!.heir, isNull);
+      await c.close();
+    });
+
+    test('у нового счёта удалять нечего', () async {
+      final AccountFormCubit c = AccountFormCubit(repo);
+      await c.load();
+      expect(await c.removal(), isNull);
+      await c.close();
+    });
   });
 
   group('последние 4 цифры', () {

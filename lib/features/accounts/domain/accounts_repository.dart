@@ -1,5 +1,6 @@
 import '../../../core/enums.dart';
 import 'account.dart';
+import 'account_usage.dart';
 
 /// Контракт доступа к счетам (реализация — в слое data).
 abstract interface class AccountsRepository {
@@ -36,4 +37,13 @@ abstract interface class AccountsRepository {
   Future<void> archiveAccount(int id);
 
   Future<void> restoreAccount(int id);
+
+  /// Сколько операций, переводов с другими счетами и платежей у счёта [id].
+  Future<AccountUsage> accountUsage(int id);
+
+  /// Удаляет счёт [id] с его операциями одной транзакцией. Переводы с
+  /// другими счетами становятся у них обычным расходом или доходом (их
+  /// остаток не меняется), регулярные платежи переходят на [heirId],
+  /// отметки «оплачено» остаются без операции.
+  Future<void> deleteAccount(int id, {required int heirId});
 }

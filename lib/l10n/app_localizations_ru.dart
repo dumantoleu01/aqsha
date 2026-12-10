@@ -1133,7 +1133,44 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get accArchiveHint =>
-      'Счёт исчезнет из выбора, а его операции останутся в истории и отчётах. Вернуть — «Счета → Архив».';
+      'Архив прячет счёт, ничего не удаляя: его не будет в списке счетов и при выборе счёта, а операции и остаток останутся в истории и отчётах. Удобно для закрытой карты. Вернуть — «Счета → Архив».';
+
+  @override
+  String get ok => 'ОК';
+
+  @override
+  String get accDelete => 'Удалить счёт';
+
+  @override
+  String accDeleteTitle(String name) {
+    return 'Удалить счёт «$name»?';
+  }
+
+  @override
+  String accDeleteEntries(int count) {
+    return 'Удалятся его операции: $count.';
+  }
+
+  @override
+  String get accDeleteNoEntries => 'Операций у счёта нет.';
+
+  @override
+  String accDeleteTransfers(int count) {
+    return 'Переводы с другими счетами ($count) останутся у них обычными расходами и доходами — их остатки не изменятся.';
+  }
+
+  @override
+  String accDeletePayments(int count, String name) {
+    return 'Регулярные платежи ($count) перейдут на счёт «$name».';
+  }
+
+  @override
+  String get accDeleteWarning =>
+      'Отменить нельзя. Если операции нужны в истории — лучше «В архив».';
+
+  @override
+  String get accDeleteLast =>
+      'Единственный счёт удалить нельзя — сначала добавьте другой.';
 
   @override
   String get catArchiveHint =>

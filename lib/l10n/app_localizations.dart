@@ -2081,8 +2081,62 @@ abstract class AppLocalizations {
   /// No description provided for @accArchiveHint.
   ///
   /// In ru, this message translates to:
-  /// **'Счёт исчезнет из выбора, а его операции останутся в истории и отчётах. Вернуть — «Счета → Архив».'**
+  /// **'Архив прячет счёт, ничего не удаляя: его не будет в списке счетов и при выборе счёта, а операции и остаток останутся в истории и отчётах. Удобно для закрытой карты. Вернуть — «Счета → Архив».'**
   String get accArchiveHint;
+
+  /// No description provided for @ok.
+  ///
+  /// In ru, this message translates to:
+  /// **'ОК'**
+  String get ok;
+
+  /// No description provided for @accDelete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить счёт'**
+  String get accDelete;
+
+  /// No description provided for @accDeleteTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить счёт «{name}»?'**
+  String accDeleteTitle(String name);
+
+  /// No description provided for @accDeleteEntries.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалятся его операции: {count}.'**
+  String accDeleteEntries(int count);
+
+  /// No description provided for @accDeleteNoEntries.
+  ///
+  /// In ru, this message translates to:
+  /// **'Операций у счёта нет.'**
+  String get accDeleteNoEntries;
+
+  /// No description provided for @accDeleteTransfers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переводы с другими счетами ({count}) останутся у них обычными расходами и доходами — их остатки не изменятся.'**
+  String accDeleteTransfers(int count);
+
+  /// No description provided for @accDeletePayments.
+  ///
+  /// In ru, this message translates to:
+  /// **'Регулярные платежи ({count}) перейдут на счёт «{name}».'**
+  String accDeletePayments(int count, String name);
+
+  /// No description provided for @accDeleteWarning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отменить нельзя. Если операции нужны в истории — лучше «В архив».'**
+  String get accDeleteWarning;
+
+  /// No description provided for @accDeleteLast.
+  ///
+  /// In ru, this message translates to:
+  /// **'Единственный счёт удалить нельзя — сначала добавьте другой.'**
+  String get accDeleteLast;
 
   /// No description provided for @catArchiveHint.
   ///

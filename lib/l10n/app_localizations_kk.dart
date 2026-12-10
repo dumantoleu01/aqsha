@@ -1134,7 +1134,44 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get accArchiveHint =>
-      'Шот таңдаудан жоғалады, ал оның операциялары тарихта және есептерде қалады. Қайтару — «Шоттар → Мұрағат».';
+      'Мұрағат шотты ештеңе жоймай жасырады: ол шоттар тізімінде де, шот таңдағанда да болмайды, ал операциялары мен қалдығы тарихта және есептерде қалады. Жабылған картаға ыңғайлы. Қайтару — «Шоттар → Мұрағат».';
+
+  @override
+  String get ok => 'Жарайды';
+
+  @override
+  String get accDelete => 'Шотты жою';
+
+  @override
+  String accDeleteTitle(String name) {
+    return '«$name» шотын жою керек пе?';
+  }
+
+  @override
+  String accDeleteEntries(int count) {
+    return 'Оның операциялары жойылады: $count.';
+  }
+
+  @override
+  String get accDeleteNoEntries => 'Шотта операция жоқ.';
+
+  @override
+  String accDeleteTransfers(int count) {
+    return 'Басқа шоттармен аударымдар ($count) оларда кәдімгі шығыс пен кіріс болып қалады — қалдықтары өзгермейді.';
+  }
+
+  @override
+  String accDeletePayments(int count, String name) {
+    return 'Тұрақты төлемдер ($count) «$name» шотына ауысады.';
+  }
+
+  @override
+  String get accDeleteWarning =>
+      'Қайтару мүмкін емес. Операциялар тарихта керек болса — «Мұрағатқа» деген дұрыс.';
+
+  @override
+  String get accDeleteLast =>
+      'Жалғыз шотты жою мүмкін емес — алдымен басқасын қосыңыз.';
 
   @override
   String get catArchiveHint =>

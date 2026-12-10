@@ -12,9 +12,10 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/account.dart';
 import '../cubit/account_form_cubit.dart';
 import '../cubit/account_form_state.dart';
+import 'account_delete_button.dart';
 
 /// Форма счёта: баланс сейчас (у правки), тип, название, начальный остаток;
-/// «Сохранить», «В архив» или «Восстановить».
+/// «Сохранить», «В архив» или «Восстановить», «Удалить счёт».
 class AccountFormBody extends StatefulWidget {
   const AccountFormBody({super.key, required this.initial});
 
@@ -127,6 +128,8 @@ class _AccountFormBodyState extends State<AccountFormBody> {
             onArchive: cubit.archive,
             onRestore: cubit.restore,
           ),
+          const SizedBox(height: 24),
+          AccountDeleteButton(account: original),
         ],
       ],
     );

@@ -1,3 +1,4 @@
+import 'package:aqsha/features/accounts/presentation/widgets/account_form_body.dart';
 import 'package:aqsha/core/database/app_database.dart';
 import 'package:aqsha/core/di/injection.dart';
 import 'package:aqsha/core/enums.dart';
@@ -166,6 +167,86 @@ void main() {
       () => repo.findAccount(gold),
     );
     expect(a!.isArchived, isTrue);
+    await unmount(tester);
+  });
+
+  testWidgets('единственный активный счёт удалить нельзя', (
+    WidgetTester tester,
+  ) async {
+    await open(tester, '/settings/accounts/$gold');
+
+    await tester.scrollUntilVisible(
+      find.text('Удалить счёт'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(AccountFormBody),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(find.text('Удалить счёт'));
+    await settle(tester);
+    expect(
+      find.text('Единственный счёт удалить нельзя — сначала добавьте другой.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('ОК'));
+    await settle(tester);
+
+    expect(
+      await tester.runAsync<Account?>(() => repo.findAccount(gold)),
+      isNotNull,
+    );
+    await unmount(tester);
+  });
+
+  testWidgets('«Удалить счёт»: окно с числом операций, счёт удалён', (
+    WidgetTester tester,
+  ) async {
+    await tester.runAsync(() async {
+      await repo.createAccount(
+        name: 'Наличные',
+        type: AccountType.cash,
+        currency: 'KZT',
+        initialBalanceMinor: 0,
+      );
+      await db
+          .into(db.transactions)
+          .insert(
+            TransactionsCompanion.insert(
+              accountId: gold,
+              amountMinor: 5000,
+              type: EntryType.expense,
+              date: DateTime(2026, 12, 9),
+            ),
+          );
+    });
+    await open(tester, '/settings/accounts/$gold');
+
+    await tester.scrollUntilVisible(
+      find.text('Удалить счёт'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(AccountFormBody),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(find.text('Удалить счёт'));
+    await settle(tester);
+    expect(find.text('Удалить счёт «Kaspi Gold»?'), findsOneWidget);
+    expect(find.textContaining('Удалятся его операции: 1.'), findsOneWidget);
+    await tester.tap(find.text('Удалить'));
+    await settle(tester);
+
+    expect(
+      await tester.runAsync<Account?>(() => repo.findAccount(gold)),
+      isNull,
+    );
+    expect(find.text('Наличные'), findsWidgets);
+    expect(find.text('Kaspi Gold'), findsNothing);
     await unmount(tester);
   });
 

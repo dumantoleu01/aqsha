@@ -4,8 +4,10 @@ import 'package:injectable/injectable.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/enums.dart';
 import '../domain/account.dart';
+import '../domain/account_usage.dart';
 import '../domain/accounts_repository.dart';
 import 'account_balance_before.dart';
+import 'account_deletion.dart';
 
 @LazySingleton(as: AccountsRepository)
 class AccountsRepositoryImpl implements AccountsRepository {
@@ -138,6 +140,13 @@ class AccountsRepositoryImpl implements AccountsRepository {
 
   @override
   Future<void> restoreAccount(int id) => _setArchived(id, archived: false);
+
+  @override
+  Future<AccountUsage> accountUsage(int id) => accountUsageOf(_db, id);
+
+  @override
+  Future<void> deleteAccount(int id, {required int heirId}) =>
+      deleteAccountOf(_db, id, heirId: heirId);
 
   Future<void> _setArchived(int id, {required bool archived}) async {
     await (_db.update(_db.accounts)

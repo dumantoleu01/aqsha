@@ -469,7 +469,28 @@
   "txAutoRecorded": "записано автоматически",
   "txSwapAccounts": "Поменять счета местами",
   "accBalanceNow": "Баланс сейчас",
-  "accArchiveHint": "Счёт исчезнет из выбора, а его операции останутся в истории и отчётах. Вернуть — «Счета → Архив».",
+  "accArchiveHint": "Архив прячет счёт, ничего не удаляя: его не будет в списке счетов и при выборе счёта, а операции и остаток останутся в истории и отчётах. Удобно для закрытой карты. Вернуть — «Счета → Архив».",
+  "ok": "ОК",
+  "accDelete": "Удалить счёт",
+  "accDeleteTitle": "Удалить счёт «{name}»?",
+  "@accDeleteTitle": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "accDeleteEntries": "Удалятся его операции: {count}.",
+  "@accDeleteEntries": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "accDeleteNoEntries": "Операций у счёта нет.",
+  "accDeleteTransfers": "Переводы с другими счетами ({count}) останутся у них обычными расходами и доходами — их остатки не изменятся.",
+  "@accDeleteTransfers": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "accDeletePayments": "Регулярные платежи ({count}) перейдут на счёт «{name}».",
+  "@accDeletePayments": {
+    "placeholders": { "count": { "type": "int" }, "name": { "type": "String" } }
+  },
+  "accDeleteWarning": "Отменить нельзя. Если операции нужны в истории — лучше «В архив».",
+  "accDeleteLast": "Единственный счёт удалить нельзя — сначала добавьте другой.",
   "catArchiveHint": "Категория исчезнет из выбора, а её операции останутся в истории и отчётах. Вернуть — «Категории → Архив».",
   "txNoteLabel": "Заметка",
   "optional": "необязательно",
