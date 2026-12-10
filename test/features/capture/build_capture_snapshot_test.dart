@@ -190,18 +190,17 @@ void main() {
     ]);
   });
 
-  test(
-    'keywords из category_matcher: ключи нормализованы, id подставлены',
-    () async {
-      final CaptureSnapshot s = await build(lang: 'ru', now: now);
-      final Map<String, int> kw = <String, int>{
-        for (final SnapshotKey k in s.keywords) k.key: k.categoryId,
-      };
-      expect(kw['magnum'], await cat('Продукты'));
-      expect(kw['lc waikiki'], await cat('Одежда'));
-      expect(kw.containsKey('зарплата'), isFalse); // доходная категория
-    },
-  );
+  test('keywords из category_matcher: слова словаря, id подставлены', () async {
+    final CaptureSnapshot s = await build(lang: 'ru', now: now);
+    final Map<String, int> kw = <String, int>{
+      for (final SnapshotKey k in s.keywords) k.key: k.categoryId,
+    };
+    expect(kw['magnum'], await cat('Продукты'));
+    expect(kw['lc waikiki'], await cat('Одежда'));
+    expect(kw['yandex go'], await cat('Транспорт'));
+    expect(kw['аптек*'], await cat('Здоровье')); // «*» — любое окончание
+    expect(kw.containsKey('зарплат*'), isFalse); // доходная категория
+  });
 
   test('toJson — ровно ключи контракта', () async {
     final Map<String, dynamic> json = (await build(

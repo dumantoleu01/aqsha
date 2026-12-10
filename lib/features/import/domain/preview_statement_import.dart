@@ -2,8 +2,8 @@ import 'package:injectable/injectable.dart';
 
 import '../../accounts/domain/account.dart';
 import '../../categories/domain/category.dart';
+import '../../categories/domain/category_matcher.dart';
 import 'card_target.dart';
-import 'category_matcher.dart';
 import 'find_import_duplicates.dart';
 import 'find_opening_fix.dart';
 import 'find_transfer_counterparts.dart';
@@ -75,7 +75,11 @@ class PreviewStatementImport {
             for (final (int row, ParsedEntry e) in c.entries.indexed)
               StatementRow(
                 entry: e,
-                categoryId: suggestCategoryId(e.description, categories),
+                categoryId: suggestCategoryId(
+                  e.description,
+                  e.type,
+                  categories,
+                ),
                 pair: partner[(card: card, row: row)],
               ),
           ],

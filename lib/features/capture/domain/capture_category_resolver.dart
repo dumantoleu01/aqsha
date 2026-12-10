@@ -3,7 +3,7 @@ import 'package:injectable/injectable.dart';
 import '../../../core/enums.dart';
 import '../../categories/domain/categories_repository.dart';
 import '../../categories/domain/category.dart';
-import '../../import/domain/category_matcher.dart';
+import '../../categories/domain/category_matcher.dart';
 import '../../import/domain/parsed_entry.dart';
 import '../../merchant_rules/domain/merchant_rules_repository.dart';
 import 'captured_payment.dart';
@@ -49,7 +49,8 @@ class CaptureCategoryResolver {
       return CategoryDecision(categoryId: byRule, isDecided: true);
     }
     return CategoryDecision(
-      categoryId: byRule ?? suggestCategoryId(entry.description, active),
+      categoryId:
+          byRule ?? suggestCategoryId(entry.description, entry.type, active),
       isDecided: false,
     );
   }

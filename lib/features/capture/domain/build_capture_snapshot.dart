@@ -9,9 +9,8 @@ import '../../../core/theme/skin_tokens.dart';
 import '../../../core/ui/category_visuals.dart';
 import '../../categories/domain/categories_repository.dart';
 import '../../categories/domain/category.dart';
+import '../../categories/domain/category_matcher.dart';
 import '../../categories/domain/category_usage.dart';
-import '../../import/domain/category_matcher.dart';
-import '../../merchant_rules/domain/merchant_key.dart';
 import '../../merchant_rules/domain/merchant_rule.dart';
 import '../../merchant_rules/domain/merchant_rules_repository.dart';
 import '../../transactions/domain/transactions_repository.dart';
@@ -78,7 +77,7 @@ class BuildCaptureSnapshot {
         for (final MapEntry<String, int> k in keywordCategoryIds(
           expense,
         ).entries)
-          SnapshotKey(key: MerchantKey.normalize(k.key), categoryId: k.value),
+          SnapshotKey(key: k.key, categoryId: k.value),
       ],
     );
   }

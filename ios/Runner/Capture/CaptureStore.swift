@@ -59,10 +59,19 @@ struct CaptureSnapshot: Codable {
     return category(rules.first { $0.key == key }?.categoryId)
   }
 
-  /// Подсказка по ключевым словам: ключ содержится в тексте.
+  /// Подсказка по словам словаря — как в Dart (`category_matcher`): слово
+  /// или фраза целиком в ключе продавца, «*» в конце — любое окончание
+  /// («аптек*» — «аптека», «аптеки»). «toy» не находит «toyota».
   func suggestedCategory(forKey key: String) -> Category? {
     guard !key.isEmpty else { return nil }
-    return category(keywords.first { key.contains($0.key) }?.categoryId)
+    let text = " \(key) "
+    return category(
+      keywords.first { text.contains(Self.needle($0.key)) }?.categoryId)
+  }
+
+  /// Слово словаря для поиска в тексте с пробелами по краям.
+  static func needle(_ word: String) -> String {
+    word.hasSuffix("*") ? " \(word.dropLast())" : " \(word) "
   }
 }
 

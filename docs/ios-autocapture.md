@@ -62,13 +62,13 @@ Flutter в момент оплаты не запущен. Swift (App Intent «З
     { "id": 1, "name": "Продукты", "symbol": "cart.fill", "color": 4279740516, "colorDark": 4281915786, "usage": 12 }
   ],
   "rules": [ { "key": "magnum", "categoryId": 1 } ],
-  "keywords": [ { "key": "magnum", "categoryId": 1 } ]
+  "keywords": [ { "key": "magnum", "categoryId": 1 }, { "key": "супермаркет*", "categoryId": 1 } ]
 }
 ```
 
 - `categories` — только расходные и не архивные, по убыванию `usage` (сколько подтверждённых трат за 90 дней), имя на языке `lang`.
 - `rules` — запомненные места: совпадение по **ключу целиком**.
-- `keywords` — подсказки из `category_matcher` (уже с id категорий): совпадение, если ключ **содержится** в ключе продавца.
+- `keywords` — слова словаря из `category_matcher` (уже с id категорий), по порядку словаря: совпадение, если слово или фраза есть в ключе продавца **целиком**; `*` в конце — любое окончание (`аптек*` — «аптека», «аптеки»). `toy` не находит «toyota».
 - `theme` — тема Aqsha: `system` / `light` / `dark`.
 - `skin` — стиль Aqsha: `tun` / `dala` / `pop` / `classic` (`AppSkin.name`).
 - `palette` — цвета стиля для окошка, отдельно для светлой (`light`) и тёмной (`dark`) темы: `surface` (фон окошка), `ink` (текст), `muted` (подписи), `accent`, `accentContainer` (подложка акцента), `onAccentContainer` (текст на ней). Все цвета — ARGB `int`, как `Color.toARGB32()` в Dart. У `classic` — цвета прежней темы (`ColorScheme.fromSeed(#1B8E5A)`).
