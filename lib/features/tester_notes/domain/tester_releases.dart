@@ -4,6 +4,14 @@ import 'tester_release.dart';
 /// выпуском вся папка `tester_notes` удаляется.
 const List<TesterRelease> testerReleases = <TesterRelease>[
   TesterRelease(
+    title: 'Сборка 10.12, ночь',
+    items: <String>[
+      'Категория «Для себя» не запоминается за магазином: выбрал её в '
+          'выписке — в следующий раз этот магазин без подсказки «Для себя», '
+          'а если магазин уже был запомнен с другой категорией — она остаётся.',
+    ],
+  ),
+  TesterRelease(
     title: 'Сборка 10.12, вечер',
     items: <String>[
       'Импорт выписки Kaspi Gold: счёт находится сам — по 4 цифрам карты '
