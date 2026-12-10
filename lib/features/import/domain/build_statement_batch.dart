@@ -1,4 +1,5 @@
 import '../../accounts/domain/account.dart';
+import '../../merchant_rules/domain/merchant_key.dart';
 import 'card_target.dart';
 import 'find_transfer_counterparts.dart';
 import 'opening_balance.dart';
@@ -16,7 +17,8 @@ import 'statement_row.dart';
 /// не пишется — запись становится переводом. Новый счёт карты получает начальный остаток,
 /// при котором текущий совпадёт с банком (при любых снятых галочках). Свой
 /// счёт без цифр получает цифры карты, если они не заняты другим активным
-/// счётом или новым счётом этой выписки.
+/// счётом или новым счётом этой выписки. Категория, выбранная вручную у
+/// обычной операции, — место для «Моих мест».
 StatementImportBatch buildStatementBatch(
   List<StatementGroup> groups,
   List<Account> active,
@@ -27,6 +29,7 @@ StatementImportBatch buildStatementBatch(
   final Set<String> planned = _plannedDigits(groups);
   final List<StatementImportEntry> entries = <StatementImportEntry>[];
   final List<StatementTransferLink> links = <StatementTransferLink>[];
+  final Map<String, int> places = <String, int>{};
   for (final (int card, StatementGroup g) in groups.indexed) {
     final int? accountId = ids[card];
     if (accountId == null) continue;
@@ -58,6 +61,7 @@ StatementImportBatch buildStatementBatch(
       final StatementRowRef? to = _transferTo(groups, (card: card, row: row));
       if (to == null) {
         entries.add(_entry(accountId, r));
+        _addPlace(places, r);
       } else if (r.entry.type == EntryType.expense) {
         entries.add(
           StatementImportEntry(
@@ -78,7 +82,17 @@ StatementImportBatch buildStatementBatch(
       for (final StatementGroup g in groups)
         if (g.openingFix case final OpeningFix f when f.apply && !g.skipped) f,
     ],
+    places: places,
   );
+}
+
+/// Категория выбрана вручную — место запомнится (одинаковые места: последняя
+/// строка важнее).
+void _addPlace(Map<String, int> places, StatementRow r) {
+  final int? id = r.categoryId;
+  if (!r.categoryPicked || id == null) return;
+  final String key = MerchantKey.normalize(r.entry.description);
+  if (key.isNotEmpty) places[key] = id;
 }
 
 /// Строка со связанной записью другого счёта: запись становится переводом.

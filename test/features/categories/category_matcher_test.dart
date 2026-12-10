@@ -155,6 +155,37 @@ void main() {
     expect(guess('Зарплата за ноябрь'), isNull);
   });
 
+  test('«Мои места» важнее словаря: ключ продавца целиком, тот же тип', () {
+    int id(String ru, [EntryType type = EntryType.expense]) =>
+        seeds.firstWhere((Category c) => c.nameRu == ru && c.type == type).id;
+    final Map<String, int> places = <String, int>{
+      'coffee hub astana kz': id('Продукты'),
+      'ip dinara taraz kz': id('Одежда'),
+      'yandex go': id('Зарплата', EntryType.income),
+    };
+    int? place(String d, [EntryType type = EntryType.expense]) =>
+        suggestCategoryId(d, type, seeds, places: places);
+
+    expect(place('COFFEE HUB ASTANA KZ'), id('Продукты')); // словарь — Кафе
+    expect(place('IP DINARA, TARAZ KZ'), id('Одежда'));
+    expect(place('COFFEE HUB'), id('Кафе и рестораны')); // не целиком
+    // Место с категорией другого типа молчит — дальше словарь.
+    expect(place('YANDEX.GO'), id('Транспорт'));
+    final List<Category> archived = <Category>[
+      for (final Category c in seeds)
+        c.nameRu == 'Одежда' ? c.copyWith(isArchived: true) : c,
+    ];
+    expect(
+      suggestCategoryId(
+        'IP DINARA TARAZ KZ',
+        EntryType.expense,
+        archived,
+        places: places,
+      ),
+      isNull,
+    );
+  });
+
   test(
     'словарь: категории — стартовые, слова нормализованы и не повторяются',
     () {

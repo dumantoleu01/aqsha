@@ -14,6 +14,7 @@ import 'package:aqsha/features/import/domain/preview_statement_import.dart';
 import 'package:aqsha/features/import/domain/statement_file_gateway.dart';
 import 'package:aqsha/features/import/domain/statement_text_reader.dart';
 import 'package:aqsha/features/import/presentation/cubit/statement_import_cubit.dart';
+import 'package:aqsha/features/merchant_rules/data/merchant_rules_repository_impl.dart';
 import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
@@ -62,11 +63,14 @@ class StatementTestEnv {
   late final AccountsRepositoryImpl accounts = AccountsRepositoryImpl(db);
   late final CategoriesRepositoryImpl categories = CategoriesRepositoryImpl(db);
   late final DriftStatementImportStore store = DriftStatementImportStore(db);
+  late final MerchantRulesRepositoryImpl merchantRules =
+      MerchantRulesRepositoryImpl(db);
   late final PreviewStatementImport preview = PreviewStatementImport(
     BankStatementParser(),
     FindImportDuplicates(transactions),
     FindTransferCounterparts(transactions),
     FindOpeningFix(accounts),
+    merchantRules,
   );
   final FakeStatementFileGateway files = FakeStatementFileGateway(
     picked: fakePdf,

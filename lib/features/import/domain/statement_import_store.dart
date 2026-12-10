@@ -54,8 +54,8 @@ class StatementTransferLink {
 }
 
 /// Что записать одной транзакцией: новые счета, цифры карт у выбранных
-/// счетов без цифр, операции, записи других счетов, ставшие переводами, и
-/// поправки начального остатка своих счетов.
+/// счетов без цифр, операции, записи других счетов, ставшие переводами,
+/// поправки начального остатка своих счетов и места для «Моих мест».
 class StatementImportBatch {
   const StatementImportBatch({
     this.accounts = const <NewStatementAccount>[],
@@ -63,6 +63,7 @@ class StatementImportBatch {
     required this.entries,
     this.links = const <StatementTransferLink>[],
     this.openings = const <OpeningFix>[],
+    this.places = const <String, int>{},
   });
 
   final List<NewStatementAccount> accounts;
@@ -75,6 +76,10 @@ class StatementImportBatch {
   /// Начальный остаток считается заново при записи — после операций и
   /// переводов, чтобы остаток на начало выписки совпал с банком.
   final List<OpeningFix> openings;
+
+  /// Категория, выбранная в предпросмотре вручную: ключ продавца
+  /// (`MerchantKey.normalize`) → id — запоминается в «Моих местах».
+  final Map<String, int> places;
 
   /// Переводы: новые и из уже записанных операций.
   int get transferCount =>

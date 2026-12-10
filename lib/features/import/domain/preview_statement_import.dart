@@ -3,6 +3,8 @@ import 'package:injectable/injectable.dart';
 import '../../accounts/domain/account.dart';
 import '../../categories/domain/category.dart';
 import '../../categories/domain/category_matcher.dart';
+import '../../merchant_rules/domain/merchant_rule.dart';
+import '../../merchant_rules/domain/merchant_rules_repository.dart';
 import 'card_target.dart';
 import 'find_import_duplicates.dart';
 import 'find_opening_fix.dart';
@@ -24,7 +26,8 @@ typedef StatementPreviewData = ({
 });
 
 /// Текст выписки → карты со строками: счёт карты по последним цифрам,
-/// категория по словам из описания, переводы между своими картами и с
+/// категория по «Моим местам» и словам из описания, переводы между своими
+/// картами и с
 /// другими своими счетами, дубли того, что уже в базе, поправка начального
 /// остатка своего счёта. Дубли и свои переводы без пары — без галочки.
 @lazySingleton
@@ -34,12 +37,14 @@ class PreviewStatementImport {
     this._duplicates,
     this._counterparts,
     this._openings,
+    this._places,
   );
 
   final StatementParser _parser;
   final FindImportDuplicates _duplicates;
   final FindTransferCounterparts _counterparts;
   final FindOpeningFix _openings;
+  final MerchantRulesRepository _places;
 
   Future<StatementPreviewData> call(
     String text, {
@@ -59,6 +64,10 @@ class PreviewStatementImport {
     final ParsedStatement statement = parsed.copyWith(
       cards: <StatementCard>[for (final int i in kept) parsed.cards[i]],
     );
+    final Map<String, int> places = <String, int>{
+      for (final MerchantRule r in await _places.watchRules().first)
+        r.key: r.categoryId,
+    };
     final Map<StatementRowRef, StatementRowRef> partner =
         <StatementRowRef, StatementRowRef>{
           for (final StatementPair p in pairStatementTransfers(statement)) ...{
@@ -79,6 +88,7 @@ class PreviewStatementImport {
                   e.description,
                   e.type,
                   categories,
+                  places: places,
                 ),
                 pair: partner[(card: card, row: row)],
               ),

@@ -4,15 +4,20 @@ import 'category.dart';
 import 'category_rules.dart';
 import 'category_words.dart';
 
-/// Категория операции по описанию: имя с инициалом («Айгүл Б.») — перевод,
-/// дальше словарь [categoryRules] по порядку. Категория правила — среди
-/// [categories] того же [type], по русскому имени без учёта регистра, не в
-/// архиве; нет такой — следующее правило. Ничего не подошло — `null`.
+/// Категория операции по описанию: сначала место из «Моих мест» ([places]:
+/// ключ продавца `MerchantKey.normalize` целиком → id), потом имя с
+/// инициалом («Айгүл Б.») — перевод, дальше словарь [categoryRules] по
+/// порядку. Категория места — среди [categories] того же [type], не в
+/// архиве; правила — так же, по русскому имени без учёта регистра. Нет
+/// такой — дальше по списку. Ничего не подошло — `null`.
 int? suggestCategoryId(
   String description,
   EntryType type,
-  List<Category> categories,
-) {
+  List<Category> categories, {
+  Map<String, int> places = const <String, int>{},
+}) {
+  final int? place = places[MerchantKey.normalize(description)];
+  if (place != null && _isActive(place, type, categories)) return place;
   final String text = ' ${_normalize(description)} ';
   if (_isPersonName(description.trim())) {
     final int? id = _categoryId(transferRule.categoryRu, type, categories);
@@ -74,6 +79,9 @@ final RegExp _personName = RegExp(
 );
 
 bool _isPersonName(String s) => _personName.hasMatch(s);
+
+bool _isActive(int id, EntryType type, List<Category> categories) => categories
+    .any((Category c) => c.id == id && c.type == type && !c.isArchived);
 
 int? _categoryId(String nameRu, EntryType type, List<Category> categories) {
   for (final Category c in _byName(nameRu, categories)) {

@@ -125,9 +125,9 @@ import 'package:aqsha/features/import/data/statement_text_extractor.dart'
     as _i333;
 import 'package:aqsha/features/import/domain/find_import_duplicates.dart'
     as _i425;
-import 'package:aqsha/features/import/domain/find_opening_fix.dart' as _i5523;
+import 'package:aqsha/features/import/domain/find_opening_fix.dart' as _i83;
 import 'package:aqsha/features/import/domain/find_transfer_counterparts.dart'
-    as _i9131;
+    as _i632;
 import 'package:aqsha/features/import/domain/preview_statement_import.dart'
     as _i178;
 import 'package:aqsha/features/import/domain/statement_file_gateway.dart'
@@ -294,12 +294,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i425.FindImportDuplicates>(
       () => _i425.FindImportDuplicates(gh<_i1058.TransactionsRepository>()),
     );
-    gh.lazySingleton<_i9131.FindTransferCounterparts>(
-      () =>
-          _i9131.FindTransferCounterparts(gh<_i1058.TransactionsRepository>()),
-    );
-    gh.lazySingleton<_i5523.FindOpeningFix>(
-      () => _i5523.FindOpeningFix(gh<_i1043.AccountsRepository>()),
+    gh.lazySingleton<_i632.FindTransferCounterparts>(
+      () => _i632.FindTransferCounterparts(gh<_i1058.TransactionsRepository>()),
     );
     gh.lazySingleton<_i930.BulkEditTransactions>(
       () => _i930.BulkEditTransactions(gh<_i1058.TransactionsRepository>()),
@@ -369,14 +365,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i626.CaptureAccountResolver(
         gh<_i1043.AccountsRepository>(),
         gh<_i508.SourceAccountsRepository>(),
-      ),
-    );
-    gh.lazySingleton<_i178.PreviewStatementImport>(
-      () => _i178.PreviewStatementImport(
-        gh<_i896.StatementParser>(),
-        gh<_i425.FindImportDuplicates>(),
-        gh<_i9131.FindTransferCounterparts>(),
-        gh<_i5523.FindOpeningFix>(),
       ),
     );
     gh.factory<_i473.MerchantRulesCubit>(
@@ -491,6 +479,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i372.AppLockSettingsRepository>(),
       ),
     );
+    gh.lazySingleton<_i83.FindOpeningFix>(
+      () => _i83.FindOpeningFix(gh<_i1043.AccountsRepository>()),
+    );
     gh.lazySingleton<_i401.PreviewTableImport>(
       () => _i401.PreviewTableImport(
         gh<_i1043.AccountsRepository>(),
@@ -520,16 +511,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i980.AccountsCubit>(
       () => _i980.AccountsCubit(gh<_i1043.AccountsRepository>()),
     );
-    gh.factory<_i841.StatementImportCubit>(
-      () => _i841.StatementImportCubit(
-        gh<_i898.StatementFileGateway>(),
-        gh<_i1069.StatementTextReader>(),
-        gh<_i178.PreviewStatementImport>(),
-        gh<_i1043.AccountsRepository>(),
-        gh<_i1041.CategoriesRepository>(),
-        gh<_i152.StatementImportStore>(),
-      ),
-    );
     gh.factory<_i715.TransactionsCubit>(
       () => _i715.TransactionsCubit(
         gh<_i1058.TransactionsRepository>(),
@@ -549,12 +530,31 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1046.CaptureSettingsRepository>(),
       ),
     );
+    gh.lazySingleton<_i178.PreviewStatementImport>(
+      () => _i178.PreviewStatementImport(
+        gh<_i896.StatementParser>(),
+        gh<_i425.FindImportDuplicates>(),
+        gh<_i632.FindTransferCounterparts>(),
+        gh<_i83.FindOpeningFix>(),
+        gh<_i1031.MerchantRulesRepository>(),
+      ),
+    );
     gh.factory<_i722.TableImportCubit>(
       () => _i722.TableImportCubit(
         gh<_i186.TableFileGateway>(),
         gh<_i1043.AccountsRepository>(),
         gh<_i401.PreviewTableImport>(),
         gh<_i827.ImportTableEntries>(),
+      ),
+    );
+    gh.factory<_i841.StatementImportCubit>(
+      () => _i841.StatementImportCubit(
+        gh<_i898.StatementFileGateway>(),
+        gh<_i1069.StatementTextReader>(),
+        gh<_i178.PreviewStatementImport>(),
+        gh<_i1043.AccountsRepository>(),
+        gh<_i1041.CategoriesRepository>(),
+        gh<_i152.StatementImportStore>(),
       ),
     );
     return this;

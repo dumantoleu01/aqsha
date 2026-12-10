@@ -140,10 +140,12 @@ class StatementImportCubit extends Cubit<StatementImportState> {
         g.copyWith(openingFix: g.openingFix?.copyWith(apply: apply)),
   );
 
+  /// Категория строки выбрана вручную — при записи место запомнится.
   void setCategory(int card, int row, int? categoryId) => _updateRow(
     card,
     row,
-    (StatementRow r) => r.copyWith(categoryId: categoryId),
+    (StatementRow r) =>
+        r.copyWith(categoryId: categoryId, categoryPicked: true),
   );
 
   Future<void> importAll() async {

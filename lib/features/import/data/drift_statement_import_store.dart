@@ -4,13 +4,14 @@ import 'package:injectable/injectable.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/enums.dart';
 import '../../accounts/data/account_balance_before.dart';
+import '../../merchant_rules/data/remember_place.dart';
 import '../domain/opening_fix.dart';
 import '../domain/statement_import_store.dart';
 
 /// Выписка в SQLite одной транзакцией: счета по одному (нужны их номера),
 /// цифры карт, операции и переводы пачкой, записи других счетов — в
-/// переводы, потом начальные остатки своих счетов. Ошибка на любой строке —
-/// не записывается ничего.
+/// переводы, начальные остатки своих счетов, потом места «Моих мест».
+/// Ошибка на любой строке — не записывается ничего.
 @LazySingleton(as: StatementImportStore)
 class DriftStatementImportStore implements StatementImportStore {
   DriftStatementImportStore(this._db);
@@ -72,6 +73,9 @@ class DriftStatementImportStore implements StatementImportStore {
     }
     for (final OpeningFix f in batch.openings) {
       await _fixOpening(f);
+    }
+    for (final MapEntry<String, int> p in batch.places.entries) {
+      await rememberPlace(_db, key: p.key, categoryId: p.value);
     }
     return batch.entries.length;
   });

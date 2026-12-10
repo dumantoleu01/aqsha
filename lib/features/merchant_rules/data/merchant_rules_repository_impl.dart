@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import '../../../core/database/app_database.dart';
 import '../domain/merchant_rule.dart';
 import '../domain/merchant_rules_repository.dart';
+import 'remember_place.dart';
 
 @LazySingleton(as: MerchantRulesRepository)
 class MerchantRulesRepositoryImpl implements MerchantRulesRepository {
@@ -43,27 +44,8 @@ class MerchantRulesRepositoryImpl implements MerchantRulesRepository {
   }
 
   @override
-  Future<void> remember({required String key, required int categoryId}) async {
-    final DateTime now = DateTime.now();
-    await _db
-        .into(_db.merchantRules)
-        .insert(
-          MerchantRulesCompanion.insert(
-            key: key,
-            categoryId: categoryId,
-            hits: const Value<int>(1),
-            updatedAt: Value<DateTime>(now),
-          ),
-          onConflict: DoUpdate(
-            ($MerchantRulesTable old) => MerchantRulesCompanion.custom(
-              categoryId: Variable<int>(categoryId),
-              hits: old.hits + const Constant<int>(1),
-              updatedAt: Variable<DateTime>(now),
-            ),
-            target: <Column<Object>>[_db.merchantRules.key],
-          ),
-        );
-  }
+  Future<void> remember({required String key, required int categoryId}) =>
+      rememberPlace(_db, key: key, categoryId: categoryId);
 
   @override
   Future<void> changeCategory(int id, int categoryId) async {
