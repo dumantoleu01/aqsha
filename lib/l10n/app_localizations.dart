@@ -2090,6 +2090,18 @@ abstract class AppLocalizations {
   /// **'Баланс'**
   String get txBalance;
 
+  /// No description provided for @txAllAccounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все счета'**
+  String get txAllAccounts;
+
+  /// No description provided for @txAccountBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'Остаток {amount}'**
+  String txAccountBalance(String amount);
+
   /// No description provided for @monthThis.
   ///
   /// In ru, this message translates to:

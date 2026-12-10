@@ -7,14 +7,15 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/router/hide_nav_bar_notification.dart';
 import 'cubit/transactions_cubit.dart';
 import 'cubit/transactions_state.dart';
+import 'widgets/ledger_account_bar.dart';
 import 'widgets/month_app_bar.dart';
 import 'widgets/month_ledger_page.dart';
 import 'widgets/month_picker_sheet.dart';
 import 'widgets/selection_action_bar.dart';
 import 'widgets/selection_app_bar.dart';
 
-/// «Операции» за месяц: шапка с месяцем, итоги месяца, записи по дням.
-/// Свайп влево-вправо — соседний месяц (будущих нет). Долгий тап — режим
+/// «Операции» за месяц: шапка с месяцем, «Все счета ▾» (или выбранные
+/// счета с остатком), итоги месяца, записи по дням. Свайп влево-вправо — соседний месяц (будущих нет). Долгий тап — режим
 /// выбора: своя шапка и панель действий, нижняя панель приложения
 /// прячется. [openRequest] — открыть месяц по переходу с другой вкладки
 /// («Отчёты → Статистика»).
@@ -124,8 +125,12 @@ class _MonthsViewState extends State<_MonthsView> {
   }
 
   Widget _months(TransactionsState state) => Scaffold(
-    appBar: MonthAppBar(month: state.month, onPick: _pickMonth),
-    body: _pager(state, selecting: false),
+    appBar: MonthAppBar(
+      month: state.month,
+      accountIds: state.accountIds,
+      onPick: _pickMonth,
+    ),
+    body: _body(state, selecting: false),
   );
 
   Widget _selection(TransactionsLoaded state) => PopScope(
@@ -139,8 +144,17 @@ class _MonthsViewState extends State<_MonthsView> {
         cubit: _cubit,
         count: state.selected.length,
       ),
-      body: _pager(state, selecting: true),
+      body: _body(state, selecting: true),
     ),
+  );
+
+  /// Строка счёта не листается вместе с месяцами.
+  Widget _body(TransactionsState state, {required bool selecting}) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: <Widget>[
+      LedgerAccountBar(state: state, cubit: _cubit),
+      Expanded(child: _pager(state, selecting: selecting)),
+    ],
   );
 
   Widget _pager(TransactionsState state, {required bool selecting}) =>

@@ -33,9 +33,14 @@ abstract final class AppRoutes {
   /// Правка записи [id].
   static String entry(int id) => '/transactions/$id';
 
-  /// Календарь месяца [month] (`?month=2026-12`).
-  static String calendar(CalendarMonth month) =>
-      '/transactions/calendar?month=$month';
+  /// Календарь месяца [month] (`?month=2026-12`) по счетам [accounts]
+  /// (`&accounts=2,5`; пусто — все).
+  static String calendar(
+    CalendarMonth month, {
+    Set<int> accounts = const <int>{},
+  }) =>
+      '/transactions/calendar?month=$month'
+      '${accounts.isEmpty ? '' : '&accounts=${accounts.join(',')}'}';
 
   /// «Операции» на месяце [month] (`?month=2026-05`); открывать — с
   /// [LedgerMonthRequest] в `extra`.

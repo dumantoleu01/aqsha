@@ -345,6 +345,8 @@
   "txSearch": "Іздеу",
   "txCalendar": "Күнтізбе",
   "txBalance": "Баланс",
+  "txAllAccounts": "Барлық шоттар",
+  "txAccountBalance": "Қалдық {amount}",
   "monthThis": "Осы ай",
   "monthPrevYear": "Өткен жыл",
   "monthNextYear": "Келесі жыл",

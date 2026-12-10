@@ -17,14 +17,15 @@ class DayEntriesCubit extends Cubit<DayEntriesState> {
   final TransactionsRepository _repo;
   StreamSubscription<List<TransactionListItem>>? _sub;
 
-  /// День [date] (время не важно).
-  void open(DateTime date) {
+  /// День [date] (время не важно) по счетам [accountIds] (пусто — все).
+  void open(DateTime date, {Set<int> accountIds = const <int>{}}) {
     final DateTime day = DateTime(date.year, date.month, date.day);
     _sub?.cancel();
     _sub = _repo
         .watchTransactionsBetween(
           day,
           DateTime(day.year, day.month, day.day + 1),
+          accountIds: accountIds,
         )
         .listen((List<TransactionListItem> items) {
           if (isClosed) return;

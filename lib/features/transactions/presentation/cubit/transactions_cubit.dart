@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -17,7 +18,8 @@ import 'transactions_state.dart';
 
 /// «Операции» за выбранный месяц и режим выбора: выбрать операции или
 /// день целиком, сменить им категорию или счёт, удалить с «Отменить».
-/// Сначала — текущий месяц; будущие месяцы недоступны.
+/// Сначала — текущий месяц по всем счетам; будущие месяцы недоступны.
+/// Фильтр по счетам держится при смене месяца.
 @injectable
 class TransactionsCubit extends Cubit<TransactionsState> {
   TransactionsCubit(
@@ -38,7 +40,7 @@ class TransactionsCubit extends Cubit<TransactionsState> {
   final AccountsRepository _accounts;
   final CategoriesRepository _categories;
   final DateTime Function() _clock;
-  StreamSubscription<List<TransactionListItem>>? _sub;
+  StreamSubscription<_Ledger>? _sub;
 
   /// Сейчас (для «Сегодня» и «Вчера» в заголовках дней).
   DateTime get today => _clock();
@@ -51,8 +53,18 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     if (month.isAfter(currentMonth) || month == state.month || isClosed) {
       return;
     }
-    emit(TransactionsState.loading(month));
+    emit(TransactionsState.loading(month, accounts: state.accounts));
     _watch(month);
+  }
+
+  /// Только записи счетов [ids] (и переводы на них); пусто — все счета.
+  /// Тот же набор — мимо.
+  Future<void> filterAccounts(Set<int> ids) async {
+    if (isClosed || setEquals(ids, state.accountIds)) return;
+    final List<Account> chosen = await _find(ids);
+    if (isClosed) return;
+    emit(TransactionsState.loading(state.month, accounts: chosen));
+    _watch(state.month);
   }
 
   /// Долгий тап или тап в режиме выбора.
@@ -121,18 +133,44 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     TransactionsLoading() => null,
   };
 
+  /// Записи месяца по счетам фильтра; при каждой перемене — и остатки
+  /// этих счетов.
   void _watch(CalendarMonth month) {
     _sub?.cancel();
+    final Set<int> ids = state.accountIds;
     _sub = _repo
-        .watchTransactionsBetween(month.start, month.end)
-        .listen((List<TransactionListItem> items) => _onItems(month, items));
+        .watchTransactionsBetween(month.start, month.end, accountIds: ids)
+        .asyncMap(
+          (List<TransactionListItem> list) async =>
+              (items: list, accounts: await _find(ids)),
+        )
+        .listen((_Ledger l) => _onItems(month, ids, l));
   }
 
-  void _onItems(CalendarMonth month, List<TransactionListItem> items) {
+  void _onItems(CalendarMonth month, Set<int> filter, _Ledger ledger) {
     if (isClosed || month != state.month) return;
-    final Set<int> ids = items.map((TransactionListItem i) => i.id).toSet();
+    if (!setEquals(filter, state.accountIds)) return;
+    final Set<int> ids = ledger.items
+        .map((TransactionListItem i) => i.id)
+        .toSet();
     final Set<int> selected = _loaded?.selected.intersection(ids) ?? <int>{};
-    emit(TransactionsState.loaded(items, month: month, selected: selected));
+    emit(
+      TransactionsState.loaded(
+        ledger.items,
+        month: month,
+        selected: selected,
+        accounts: ledger.accounts,
+      ),
+    );
+  }
+
+  /// Счета [ids] с остатком (и архивные); нет такого — пропускаем.
+  Future<List<Account>> _find(Set<int> ids) async {
+    if (ids.isEmpty) return const <Account>[];
+    final List<Account?> found = await Future.wait(
+      ids.map(_accounts.findAccount),
+    );
+    return found.whereType<Account>().toList();
   }
 
   void _select(Set<int> Function(TransactionsLoaded) change) {
@@ -150,3 +188,6 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     return super.close();
   }
 }
+
+/// Записи месяца и счета фильтра с остатком на этот момент.
+typedef _Ledger = ({List<TransactionListItem> items, List<Account> accounts});

@@ -21,24 +21,28 @@ import 'entry_tile.dart';
 /// «Оплатить» и записи; тап по записи — правка (шторка остаётся под ней и
 /// обновляется). Открывается из календаря месяца и из календаря «Дала» на
 /// главной.
-Future<void> showDayEntriesSheet(BuildContext context, DateTime day) =>
-    showModalBottomSheet<void>(
-      context: context,
-      useRootNavigator: true,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (_) => MultiBlocProvider(
-        providers: <BlocProvider<dynamic>>[
-          BlocProvider<DayEntriesCubit>(
-            create: (_) => getIt<DayEntriesCubit>()..open(day),
-          ),
-          BlocProvider<DayPaymentsCubit>(
-            create: (_) => getIt<DayPaymentsCubit>()..open(day),
-          ),
-        ],
-        child: const _DayEntries(),
+Future<void> showDayEntriesSheet(
+  BuildContext context,
+  DateTime day, {
+  Set<int> accountIds = const <int>{},
+}) => showModalBottomSheet<void>(
+  context: context,
+  useRootNavigator: true,
+  showDragHandle: true,
+  isScrollControlled: true,
+  builder: (_) => MultiBlocProvider(
+    providers: <BlocProvider<dynamic>>[
+      BlocProvider<DayEntriesCubit>(
+        create: (_) =>
+            getIt<DayEntriesCubit>()..open(day, accountIds: accountIds),
       ),
-    );
+      BlocProvider<DayPaymentsCubit>(
+        create: (_) => getIt<DayPaymentsCubit>()..open(day),
+      ),
+    ],
+    child: const _DayEntries(),
+  ),
+);
 
 class _DayEntries extends StatelessWidget {
   const _DayEntries();

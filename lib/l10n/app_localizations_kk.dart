@@ -1137,6 +1137,14 @@ class AppLocalizationsKk extends AppLocalizations {
   String get txBalance => 'Баланс';
 
   @override
+  String get txAllAccounts => 'Барлық шоттар';
+
+  @override
+  String txAccountBalance(String amount) {
+    return 'Қалдық $amount';
+  }
+
+  @override
   String get monthThis => 'Осы ай';
 
   @override

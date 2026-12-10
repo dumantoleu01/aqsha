@@ -87,7 +87,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/transactions/calendar',
       builder: (BuildContext context, GoRouterState state) =>
-          MonthCalendarScreen(month: _month(state)),
+          MonthCalendarScreen(
+            month: _month(state),
+            accountIds: _accountIds(state),
+          ),
     ),
     _transactionEditRoute('/transactions/:id'),
     ...paymentsRoutes,
@@ -240,6 +243,14 @@ final GoRouter appRouter = GoRouter(
 CalendarMonth _month(GoRouterState state) =>
     CalendarMonth.tryParse(state.uri.queryParameters['month']) ??
     CalendarMonth.of(DateTime.now());
+
+/// `?accounts=2,5` → {2, 5}; нет или мусор — пусто (все счета).
+Set<int> _accountIds(GoRouterState state) => <int>{
+  for (final String id in (state.uri.queryParameters['accounts'] ?? '').split(
+    ',',
+  ))
+    ?int.tryParse(id),
+};
 
 /// Правка операции: `/transactions/:id` и `/settings/capture/payment/:id`.
 GoRoute _transactionEditRoute(String path) => GoRoute(

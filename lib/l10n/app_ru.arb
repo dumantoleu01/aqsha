@@ -465,6 +465,11 @@
   "txSearch": "Поиск",
   "txCalendar": "Календарь",
   "txBalance": "Баланс",
+  "txAllAccounts": "Все счета",
+  "txAccountBalance": "Остаток {amount}",
+  "@txAccountBalance": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
   "monthThis": "Этот месяц",
   "monthPrevYear": "Прошлый год",
   "monthNextYear": "Следующий год",

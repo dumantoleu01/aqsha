@@ -238,6 +238,25 @@ Future<void> _captureRecords(WidgetTester tester, String dir) async {
   await tester.tap(find.byKey(MonthCalendarGrid.dayKey(today.day)));
   await _settle(tester);
   await _capture(tester, dir, '11-b4-day-sheet');
+  Navigator.of(tester.element(find.byType(MonthCalendarGrid))).pop();
+  await _settle(tester);
+  appRouter.pop();
+  await _settle(tester);
+  await _captureAccountFilter(tester, dir);
+}
+
+/// Этап 14: «Операции» по одному счёту — «Счёт: Kaspi Gold ✕» и остаток.
+Future<void> _captureAccountFilter(WidgetTester tester, String dir) async {
+  appRouter.go('/transactions');
+  await _settle(tester);
+  await tester.tap(find.byType(FilterChipButton).first);
+  await _settle(tester);
+  await tester.tap(find.byType(CheckboxListTile).first);
+  await tester.tap(find.byType(FilledButton).last); // «Готово»
+  await _settle(tester);
+  await _capture(tester, dir, '31-account-filter');
+  await tester.tap(find.byIcon(Icons.close_rounded)); // «Все счета»
+  await _settle(tester);
 }
 
 /// Зависимости приложения на in-memory БД с данными сида.

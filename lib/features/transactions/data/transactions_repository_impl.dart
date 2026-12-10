@@ -29,12 +29,14 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
   @override
   Stream<List<TransactionListItem>> watchTransactionsBetween(
     DateTime from,
-    DateTime to,
-  ) => _ledger.watch(
+    DateTime to, {
+    Set<int> accountIds = const <int>{},
+  }) => _ledger.watch(
     TransactionStatus.confirmed,
-    where:
-        _db.transactions.date.isBiggerOrEqualValue(from) &
-        _db.transactions.date.isSmallerThanValue(to),
+    where: searchCondition(
+      _db,
+      TransactionFilter(accountIds: accountIds, from: from, to: to),
+    ),
   );
 
   @override

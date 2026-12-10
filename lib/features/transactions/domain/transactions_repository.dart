@@ -8,11 +8,13 @@ abstract interface class TransactionsRepository {
   Stream<List<TransactionListItem>> watchTransactions();
 
   /// Подтверждённые операции с датой в `[from, to)` (свежие сверху) — месяц
-  /// «Операций», календарь, записи дня.
+  /// «Операций», календарь, записи дня. [accountIds] — только операции этих
+  /// счетов и переводы на них; пусто — все счета.
   Stream<List<TransactionListItem>> watchTransactionsBetween(
     DateTime from,
-    DateTime to,
-  );
+    DateTime to, {
+    Set<int> accountIds = const <int>{},
+  });
 
   /// Подтверждённые операции по всем месяцам, подходящие под [filter]
   /// (свежие сверху). Текст ищется в заметке, месте, названии категории

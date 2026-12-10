@@ -75,6 +75,28 @@ void main() {
         expect(ids(items), <int>[b, a]);
       },
     );
+
+    test('по счетам: их записи и переводы на них', () async {
+      final int coffee = await add(DateTime(2026, 12, 3), 100);
+      await add(DateTime(2026, 12, 4), 200, account: halyk);
+      final int toGold = await add(
+        DateTime(2026, 12, 5),
+        300,
+        type: EntryType.transfer,
+        account: halyk,
+        to: gold,
+      );
+      await add(DateTime(2026, 11, 5), 400);
+
+      final List<TransactionListItem> items = await repo
+          .watchTransactionsBetween(
+            DateTime(2026, 12),
+            DateTime(2027),
+            accountIds: <int>{gold},
+          )
+          .first;
+      expect(ids(items), <int>[toGold, coffee]);
+    });
   });
 
   group('поиск', () {

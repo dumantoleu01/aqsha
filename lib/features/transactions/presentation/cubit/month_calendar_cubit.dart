@@ -51,8 +51,18 @@ class MonthCalendarCubit extends Cubit<MonthCalendarState> {
 
   CalendarMonth get currentMonth => CalendarMonth.of(_clock());
 
-  /// Первый показ: месяц [month] (обычно — открытый в «Операциях»).
-  void open(CalendarMonth month) => _load(month);
+  /// Счета, по которым календарь; пусто — все.
+  Set<int> _accountIds = const <int>{};
+
+  /// Первый показ: месяц [month] по счетам [accountIds] (обычно — как в
+  /// «Операциях»).
+  void open(CalendarMonth month, {Set<int> accountIds = const <int>{}}) {
+    _accountIds = accountIds;
+    _load(month);
+  }
+
+  /// Счета календаря — для записей дня.
+  Set<int> get accountIds => _accountIds;
 
   /// Другой месяц; будущий и тот же — мимо.
   void showMonth(CalendarMonth month) {
@@ -65,13 +75,17 @@ class MonthCalendarCubit extends Cubit<MonthCalendarState> {
     emit(MonthCalendarState.loading(month));
     _items = null;
     _sub?.cancel();
-    _sub = _repo.watchTransactionsBetween(month.start, month.end).listen((
-      List<TransactionListItem> items,
-    ) {
-      if (isClosed || state.month != month) return;
-      _items = items;
-      _publish();
-    });
+    _sub = _repo
+        .watchTransactionsBetween(
+          month.start,
+          month.end,
+          accountIds: _accountIds,
+        )
+        .listen((List<TransactionListItem> items) {
+          if (isClosed || state.month != month) return;
+          _items = items;
+          _publish();
+        });
   }
 
   void _publish() {

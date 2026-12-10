@@ -19,14 +19,22 @@ import 'widgets/month_title.dart';
 /// доходом; тап по дню — шторка с записями дня. Свайп влево-вправо и
 /// «Декабрь 2026 ▾» — другой месяц, «Сегодня» — текущий.
 class MonthCalendarScreen extends StatelessWidget {
-  const MonthCalendarScreen({super.key, required this.month});
+  const MonthCalendarScreen({
+    super.key,
+    required this.month,
+    this.accountIds = const <int>{},
+  });
 
   final CalendarMonth month;
+
+  /// Счета, как в «Операциях»; пусто — все.
+  final Set<int> accountIds;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<MonthCalendarCubit>(
-      create: (_) => getIt<MonthCalendarCubit>()..open(month),
+      create: (_) =>
+          getIt<MonthCalendarCubit>()..open(month, accountIds: accountIds),
       child: const _CalendarView(),
     );
   }
@@ -78,7 +86,11 @@ class _CalendarView extends StatelessWidget {
               const SizedBox(height: 10),
               MonthCalendarGrid(
                 calendar: calendar,
-                onDay: (DateTime day) => showDayEntriesSheet(context, day),
+                onDay: (DateTime day) => showDayEntriesSheet(
+                  context,
+                  day,
+                  accountIds: cubit.accountIds,
+                ),
               ),
               if (calendar.days.any((CalendarDay d) => d.hasPlannedPayment))
                 const _Legend(),

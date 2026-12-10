@@ -121,8 +121,10 @@ Future<void> pumpScreen(WidgetTester tester, AppSkin skin) async {
           GoRoute(path: 'search', builder: (_, _) => const Text('поиск')),
           GoRoute(
             path: 'calendar',
-            builder: (_, GoRouterState s) =>
-                Text('календарь ${s.uri.queryParameters['month']}'),
+            builder: (_, GoRouterState s) => Text(
+              'календарь ${s.uri.queryParameters['month']}'
+              '${s.uri.queryParameters['accounts'] ?? ''}',
+            ),
           ),
           GoRoute(
             path: ':id',

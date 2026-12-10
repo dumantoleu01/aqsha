@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TransactionsState {
 
- CalendarMonth get month;
+ CalendarMonth get month; List<Account> get accounts;
 /// Create a copy of TransactionsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $TransactionsStateCopyWith<TransactionsState> get copyWith => _$TransactionsStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsState&&(identical(other.month, month) || other.month == month));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsState&&(identical(other.month, month) || other.month == month)&&const DeepCollectionEquality().equals(other.accounts, accounts));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,month);
+int get hashCode => Object.hash(runtimeType,month,const DeepCollectionEquality().hash(accounts));
 
 @override
 String toString() {
-  return 'TransactionsState(month: $month)';
+  return 'TransactionsState(month: $month, accounts: $accounts)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $TransactionsStateCopyWith<$Res>  {
   factory $TransactionsStateCopyWith(TransactionsState value, $Res Function(TransactionsState) _then) = _$TransactionsStateCopyWithImpl;
 @useResult
 $Res call({
- CalendarMonth month
+ CalendarMonth month, List<Account> accounts
 });
 
 
@@ -62,10 +62,11 @@ class _$TransactionsStateCopyWithImpl<$Res>
 
 /// Create a copy of TransactionsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? month = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? month = null,Object? accounts = null,}) {
   return _then(_self.copyWith(
 month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
-as CalendarMonth,
+as CalendarMonth,accounts: null == accounts ? _self.accounts : accounts // ignore: cast_nullable_to_non_nullable
+as List<Account>,
   ));
 }
 
@@ -150,11 +151,11 @@ return loaded(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( CalendarMonth month)?  loading,TResult Function( List<TransactionListItem> items,  CalendarMonth month,  Set<int> selected)?  loaded,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( CalendarMonth month,  List<Account> accounts)?  loading,TResult Function( List<TransactionListItem> items,  CalendarMonth month,  Set<int> selected,  List<Account> accounts)?  loaded,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case TransactionsLoading() when loading != null:
-return loading(_that.month);case TransactionsLoaded() when loaded != null:
-return loaded(_that.items,_that.month,_that.selected);case _:
+return loading(_that.month,_that.accounts);case TransactionsLoaded() when loaded != null:
+return loaded(_that.items,_that.month,_that.selected,_that.accounts);case _:
   return orElse();
 
 }
@@ -172,11 +173,11 @@ return loaded(_that.items,_that.month,_that.selected);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( CalendarMonth month)  loading,required TResult Function( List<TransactionListItem> items,  CalendarMonth month,  Set<int> selected)  loaded,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( CalendarMonth month,  List<Account> accounts)  loading,required TResult Function( List<TransactionListItem> items,  CalendarMonth month,  Set<int> selected,  List<Account> accounts)  loaded,}) {final _that = this;
 switch (_that) {
 case TransactionsLoading():
-return loading(_that.month);case TransactionsLoaded():
-return loaded(_that.items,_that.month,_that.selected);}
+return loading(_that.month,_that.accounts);case TransactionsLoaded():
+return loaded(_that.items,_that.month,_that.selected,_that.accounts);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -190,11 +191,11 @@ return loaded(_that.items,_that.month,_that.selected);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( CalendarMonth month)?  loading,TResult? Function( List<TransactionListItem> items,  CalendarMonth month,  Set<int> selected)?  loaded,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( CalendarMonth month,  List<Account> accounts)?  loading,TResult? Function( List<TransactionListItem> items,  CalendarMonth month,  Set<int> selected,  List<Account> accounts)?  loaded,}) {final _that = this;
 switch (_that) {
 case TransactionsLoading() when loading != null:
-return loading(_that.month);case TransactionsLoaded() when loaded != null:
-return loaded(_that.items,_that.month,_that.selected);case _:
+return loading(_that.month,_that.accounts);case TransactionsLoaded() when loaded != null:
+return loaded(_that.items,_that.month,_that.selected,_that.accounts);case _:
   return null;
 
 }
@@ -206,10 +207,17 @@ return loaded(_that.items,_that.month,_that.selected);case _:
 
 
 class TransactionsLoading implements TransactionsState {
-  const TransactionsLoading(this.month);
+  const TransactionsLoading(this.month, {final  List<Account> accounts = const <Account>[]}): _accounts = accounts;
   
 
 @override final  CalendarMonth month;
+ final  List<Account> _accounts;
+@override@JsonKey() List<Account> get accounts {
+  if (_accounts is EqualUnmodifiableListView) return _accounts;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_accounts);
+}
+
 
 /// Create a copy of TransactionsState
 /// with the given fields replaced by the non-null parameter values.
@@ -221,16 +229,16 @@ $TransactionsLoadingCopyWith<TransactionsLoading> get copyWith => _$Transactions
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsLoading&&(identical(other.month, month) || other.month == month));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsLoading&&(identical(other.month, month) || other.month == month)&&const DeepCollectionEquality().equals(other._accounts, _accounts));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,month);
+int get hashCode => Object.hash(runtimeType,month,const DeepCollectionEquality().hash(_accounts));
 
 @override
 String toString() {
-  return 'TransactionsState.loading(month: $month)';
+  return 'TransactionsState.loading(month: $month, accounts: $accounts)';
 }
 
 
@@ -241,7 +249,7 @@ abstract mixin class $TransactionsLoadingCopyWith<$Res> implements $Transactions
   factory $TransactionsLoadingCopyWith(TransactionsLoading value, $Res Function(TransactionsLoading) _then) = _$TransactionsLoadingCopyWithImpl;
 @override @useResult
 $Res call({
- CalendarMonth month
+ CalendarMonth month, List<Account> accounts
 });
 
 
@@ -258,10 +266,11 @@ class _$TransactionsLoadingCopyWithImpl<$Res>
 
 /// Create a copy of TransactionsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? month = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? month = null,Object? accounts = null,}) {
   return _then(TransactionsLoading(
 null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
-as CalendarMonth,
+as CalendarMonth,accounts: null == accounts ? _self._accounts : accounts // ignore: cast_nullable_to_non_nullable
+as List<Account>,
   ));
 }
 
@@ -272,7 +281,7 @@ as CalendarMonth,
 
 
 class TransactionsLoaded implements TransactionsState {
-  const TransactionsLoaded(final  List<TransactionListItem> items, {required this.month, final  Set<int> selected = const <int>{}}): _items = items,_selected = selected;
+  const TransactionsLoaded(final  List<TransactionListItem> items, {required this.month, final  Set<int> selected = const <int>{}, final  List<Account> accounts = const <Account>[]}): _items = items,_selected = selected,_accounts = accounts;
   
 
  final  List<TransactionListItem> _items;
@@ -290,6 +299,13 @@ class TransactionsLoaded implements TransactionsState {
   return EqualUnmodifiableSetView(_selected);
 }
 
+ final  List<Account> _accounts;
+@override@JsonKey() List<Account> get accounts {
+  if (_accounts is EqualUnmodifiableListView) return _accounts;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_accounts);
+}
+
 
 /// Create a copy of TransactionsState
 /// with the given fields replaced by the non-null parameter values.
@@ -301,16 +317,16 @@ $TransactionsLoadedCopyWith<TransactionsLoaded> get copyWith => _$TransactionsLo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsLoaded&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.month, month) || other.month == month)&&const DeepCollectionEquality().equals(other._selected, _selected));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsLoaded&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.month, month) || other.month == month)&&const DeepCollectionEquality().equals(other._selected, _selected)&&const DeepCollectionEquality().equals(other._accounts, _accounts));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),month,const DeepCollectionEquality().hash(_selected));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),month,const DeepCollectionEquality().hash(_selected),const DeepCollectionEquality().hash(_accounts));
 
 @override
 String toString() {
-  return 'TransactionsState.loaded(items: $items, month: $month, selected: $selected)';
+  return 'TransactionsState.loaded(items: $items, month: $month, selected: $selected, accounts: $accounts)';
 }
 
 
@@ -321,7 +337,7 @@ abstract mixin class $TransactionsLoadedCopyWith<$Res> implements $TransactionsS
   factory $TransactionsLoadedCopyWith(TransactionsLoaded value, $Res Function(TransactionsLoaded) _then) = _$TransactionsLoadedCopyWithImpl;
 @override @useResult
 $Res call({
- List<TransactionListItem> items, CalendarMonth month, Set<int> selected
+ List<TransactionListItem> items, CalendarMonth month, Set<int> selected, List<Account> accounts
 });
 
 
@@ -338,12 +354,13 @@ class _$TransactionsLoadedCopyWithImpl<$Res>
 
 /// Create a copy of TransactionsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? month = null,Object? selected = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? month = null,Object? selected = null,Object? accounts = null,}) {
   return _then(TransactionsLoaded(
 null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<TransactionListItem>,month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
 as CalendarMonth,selected: null == selected ? _self._selected : selected // ignore: cast_nullable_to_non_nullable
-as Set<int>,
+as Set<int>,accounts: null == accounts ? _self._accounts : accounts // ignore: cast_nullable_to_non_nullable
+as List<Account>,
   ));
 }
 

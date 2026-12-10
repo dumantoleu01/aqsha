@@ -89,6 +89,56 @@ void main() {
       expect(c.currentMonth, const CalendarMonth(2026, 12));
       await c.close();
     });
+
+    test('по счёту: расходы только этого счёта', () async {
+      final int cash = await db
+          .into(db.accounts)
+          .insert(
+            AccountsCompanion.insert(name: 'Наличные', type: AccountType.cash),
+          );
+      await tx.createTransaction(
+        accountId: cash,
+        amountMinor: 100000,
+        type: EntryType.expense,
+        date: DateTime(2026, 12, 17, 10),
+      );
+      final MonthCalendarCubit c = cubit();
+      final Future<void> states = expectLater(
+        c.stream,
+        emitsThrough(calendar(const CalendarMonth(2026, 12), 1963000)),
+      );
+      c.open(const CalendarMonth(2026, 12), accountIds: <int>{gold});
+      await states;
+      final Future<void> november = expectLater(
+        c.stream,
+        emitsThrough(calendar(const CalendarMonth(2026, 11), 50000)),
+      );
+      c.showMonth(const CalendarMonth(2026, 11));
+      await november;
+      await c.close();
+    });
+  });
+
+  test('записи дня по счёту — только его', () async {
+    final int cash = await db
+        .into(db.accounts)
+        .insert(
+          AccountsCompanion.insert(name: 'Наличные', type: AccountType.cash),
+        );
+    final int taxi = await tx.createTransaction(
+      accountId: cash,
+      amountMinor: 100000,
+      type: EntryType.expense,
+      date: DateTime(2026, 12, 17, 10),
+    );
+    final DayEntriesCubit c = DayEntriesCubit(tx);
+    c.open(DateTime(2026, 12, 17), accountIds: <int>{cash});
+    final DayEntriesState s = await c.stream.first;
+    expect(
+      (s as DayEntriesLoaded).day.items.map((TransactionListItem i) => i.id),
+      <int>[taxi],
+    );
+    await c.close();
   });
 
   test('записи дня: только этот день и обновляются вживую', () async {

@@ -11,12 +11,19 @@ import '../../../../l10n/app_localizations.dart';
 import 'month_title.dart';
 
 /// Шапка «Операций»: «Декабрь 2026 ▾» (тап — выбор месяца), поиск и
-/// календарь месяца. У «Дала» под шапкой — орнамент.
+/// календарь месяца по счетам [accountIds] (пусто — все). У «Дала» под
+/// шапкой — орнамент.
 class MonthAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const MonthAppBar({super.key, required this.month, required this.onPick});
+  const MonthAppBar({
+    super.key,
+    required this.month,
+    required this.onPick,
+    this.accountIds = const <int>{},
+  });
 
   final CalendarMonth month;
   final VoidCallback onPick;
+  final Set<int> accountIds;
 
   static const OrnamentDivider _ornament = OrnamentDivider();
 
@@ -55,7 +62,8 @@ class MonthAppBar extends StatelessWidget implements PreferredSizeWidget {
           style: chip,
           tooltip: l.txCalendar,
           icon: const Icon(Icons.calendar_month_outlined),
-          onPressed: () => context.push(AppRoutes.calendar(month)),
+          onPressed: () =>
+              context.push(AppRoutes.calendar(month, accounts: accountIds)),
         ),
         const SizedBox(width: 12),
       ],

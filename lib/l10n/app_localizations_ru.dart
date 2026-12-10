@@ -1136,6 +1136,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get txBalance => 'Баланс';
 
   @override
+  String get txAllAccounts => 'Все счета';
+
+  @override
+  String txAccountBalance(String amount) {
+    return 'Остаток $amount';
+  }
+
+  @override
   String get monthThis => 'Этот месяц';
 
   @override
