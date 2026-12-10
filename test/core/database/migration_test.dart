@@ -200,4 +200,80 @@ void main() {
     ]);
     await db.close();
   });
+
+  test('миграция 7 → 8: пустые категории операций из выписок — по местам и '
+      'словарю, свои категории не тронуты', () async {
+    final InitializedSchema schema = await verifier.schemaAt(7);
+    final List<String> categories = <String>[
+      "('Азық-түлік', 'Продукты', 1, 0)", // 1
+      "('Көлік', 'Транспорт', 1, 1)", // 2
+      "('Басқа', 'Другое', 1, 2)", // 3
+      "('Басқа', 'Другое', 0, 0)", // 4
+    ];
+    // source: 0 — вручную, 2 — выписка; type: 0 — доход, 1 — расход,
+    // 2 — перевод.
+    final List<(String, int, int, int?)> rows = <(String, int, int, int?)>[
+      ('YANDEX.GO', 1, 2, null), // словарь → Транспорт
+      ('Оплата Kaspi Кредита', 1, 2, null), // новая «Кредит»
+      ('IP DINARA TARAZ KZ', 1, 2, null), // место → Продукты
+      ('Әсем Ж.', 0, 2, null), // доходные «Переводы»
+      ('YANDEX.GO', 1, 2, 3), // выбрано вручную — «Другое»
+      ('Magnum', 1, 0, null), // не из выписки
+      ('Между своими счетами', 2, 2, null), // перевод
+      ('ИП LIFE', 1, 2, null), // не узнаём
+    ];
+    schema.rawDatabase
+      ..execute(
+        'INSERT INTO categories (name_kk, name_ru, type, sort_order) '
+        'VALUES ${categories.join(', ')}',
+      )
+      ..execute("INSERT INTO accounts (name, type) VALUES ('Kaspi', 1)")
+      ..execute(
+        'INSERT INTO merchant_rules (key, category_id) '
+        "VALUES ('ip dinara taraz kz', 1)",
+      );
+    for (final (String note, int type, int source, int? category) in rows) {
+      schema.rawDatabase.execute(
+        'INSERT INTO transactions (account_id, amount_minor, type, date, '
+        'note, source, category_id) VALUES (1, 100000, ?, 1765152000, ?, ?, ?)',
+        <Object?>[type, note, source, category],
+      );
+    }
+
+    final AppDatabase db = AppDatabase.forTesting(schema.newConnection());
+    await verifier.migrateAndValidate(db, 8);
+
+    final Map<int, String> name = <int, String>{
+      for (final CategoryRow c in await db.select(db.categories).get())
+        c.id: c.nameRu,
+    };
+    final List<TransactionRow> saved =
+        await (db.select(db.transactions)
+              ..orderBy(<OrderClauseGenerator<$TransactionsTable>>[
+                ($TransactionsTable t) => OrderingTerm(expression: t.id),
+              ]))
+            .get();
+    expect(
+      <String?>[for (final TransactionRow t in saved) name[t.categoryId]],
+      <String?>[
+        'Транспорт',
+        'Кредит',
+        'Продукты',
+        'Переводы',
+        'Другое',
+        null,
+        null,
+        null,
+      ],
+    );
+    final TransactionRow gift = saved[3];
+    expect(
+      (await (db.select(db.categories)
+                ..where(($CategoriesTable t) => t.id.equals(gift.categoryId!)))
+              .getSingle())
+          .type,
+      EntryType.income,
+    );
+    await db.close();
+  });
 }

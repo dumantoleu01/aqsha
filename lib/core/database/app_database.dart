@@ -7,6 +7,7 @@ import 'package:injectable/injectable.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../../features/categories/data/fill_imported_categories.dart';
 import '../enums.dart';
 import 'default_categories.dart';
 import 'tables/accounts_table.dart';
@@ -76,6 +77,8 @@ class AppDatabase extends _$AppDatabase {
           if (from < 8) {
             // Покупки, Автомобиль, Подписки, Переводы, Кредит.
             await addMissingCategories(this, since: 8);
+            // Старые операции из выписок без категории — по местам и словарю.
+            await fillImportedCategories(this);
           }
         },
         beforeOpen: (OpeningDetails details) async {
