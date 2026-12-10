@@ -37,7 +37,7 @@ CardTarget _match(
   final Account? named = byName ? _bankAccount(bank, active) : null;
   if (named != null) return CardTarget.existing(named.id);
   if (digits == null) return CardTarget.existing(defaultAccountId);
-  return CardTarget.create(plannedCardAccount(card, bank)!);
+  return CardTarget.create(plannedCardAccount(card, bank));
 }
 
 /// Единственный активный счёт без цифр, в имени которого есть банк.
@@ -50,34 +50,38 @@ Account? _bankAccount(StatementBank bank, List<Account> active) {
   return named.length == 1 ? named.single : null;
 }
 
-/// Новый счёт для карты с цифрами; без цифр — `null`.
-PlannedStatementAccount? plannedCardAccount(
+/// Новый счёт для карты: «Freedom ••1707»; у карты без цифр — «Halyk».
+PlannedStatementAccount plannedCardAccount(
   StatementCard card,
   StatementBank bank,
 ) {
   final String? digits = card.lastDigits;
-  if (digits == null) return null;
   return PlannedStatementAccount(
-    name: '${bank.label} ••$digits',
+    name: digits == null ? bank.label : '${bank.label} ••$digits',
     lastDigits: digits,
     balanceMinor: card.balanceMinor,
   );
 }
 
-/// Что можно выбрать у карты: свои счета; «Создать» — если у карты есть
-/// цифры и активного счёта с ними нет; «Не импортировать» — у карты с
-/// цифрами (выписка без цифр пишется целиком в выбранный счёт).
+/// Что можно выбрать у карты: свои счета; «Создать» — если активного счёта
+/// с цифрами карты нет (у карты без цифр — всегда), с правками из
+/// [current]; «Не импортировать» — у карты с цифрами (выписка без цифр
+/// пишется целиком в выбранный счёт).
 List<CardTarget> cardTargetOptions(
   StatementCard card,
   StatementBank bank,
-  List<Account> active,
-) {
+  List<Account> active, {
+  CardTarget? current,
+}) {
   final String? digits = card.lastDigits;
-  final PlannedStatementAccount? planned = plannedCardAccount(card, bank);
+  final bool owned =
+      digits != null && active.any((Account a) => a.lastDigits == digits);
   return <CardTarget>[
     for (final Account a in active) CardTarget.existing(a.id),
-    if (planned != null && !active.any((Account a) => a.lastDigits == digits))
-      CardTarget.create(planned),
+    if (!owned)
+      current is CreateCardAccount
+          ? current
+          : CardTarget.create(plannedCardAccount(card, bank)),
     if (digits != null) const CardTarget.skip(),
   ];
 }

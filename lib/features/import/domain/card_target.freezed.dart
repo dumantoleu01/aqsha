@@ -353,7 +353,7 @@ String toString() {
 /// @nodoc
 mixin _$PlannedStatementAccount {
 
- String get name; String get lastDigits; AccountType get type;/// Остаток в банке на конец выписки; `null` — банк не написал.
+ String get name; String? get lastDigits; AccountType get type;/// Остаток в банке на конец выписки; `null` — банк не написал.
  int? get balanceMinor;
 /// Create a copy of PlannedStatementAccount
 /// with the given fields replaced by the non-null parameter values.
@@ -385,7 +385,7 @@ abstract mixin class $PlannedStatementAccountCopyWith<$Res>  {
   factory $PlannedStatementAccountCopyWith(PlannedStatementAccount value, $Res Function(PlannedStatementAccount) _then) = _$PlannedStatementAccountCopyWithImpl;
 @useResult
 $Res call({
- String name, String lastDigits, AccountType type, int? balanceMinor
+ String name, String? lastDigits, AccountType type, int? balanceMinor
 });
 
 
@@ -402,11 +402,11 @@ class _$PlannedStatementAccountCopyWithImpl<$Res>
 
 /// Create a copy of PlannedStatementAccount
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? lastDigits = null,Object? type = null,Object? balanceMinor = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? lastDigits = freezed,Object? type = null,Object? balanceMinor = freezed,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,lastDigits: null == lastDigits ? _self.lastDigits : lastDigits // ignore: cast_nullable_to_non_nullable
-as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,lastDigits: freezed == lastDigits ? _self.lastDigits : lastDigits // ignore: cast_nullable_to_non_nullable
+as String?,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as AccountType,balanceMinor: freezed == balanceMinor ? _self.balanceMinor : balanceMinor // ignore: cast_nullable_to_non_nullable
 as int?,
   ));
@@ -493,7 +493,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String lastDigits,  AccountType type,  int? balanceMinor)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String? lastDigits,  AccountType type,  int? balanceMinor)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlannedStatementAccount() when $default != null:
 return $default(_that.name,_that.lastDigits,_that.type,_that.balanceMinor);case _:
@@ -514,7 +514,7 @@ return $default(_that.name,_that.lastDigits,_that.type,_that.balanceMinor);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String lastDigits,  AccountType type,  int? balanceMinor)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String? lastDigits,  AccountType type,  int? balanceMinor)  $default,) {final _that = this;
 switch (_that) {
 case _PlannedStatementAccount():
 return $default(_that.name,_that.lastDigits,_that.type,_that.balanceMinor);case _:
@@ -534,7 +534,7 @@ return $default(_that.name,_that.lastDigits,_that.type,_that.balanceMinor);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String lastDigits,  AccountType type,  int? balanceMinor)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String? lastDigits,  AccountType type,  int? balanceMinor)?  $default,) {final _that = this;
 switch (_that) {
 case _PlannedStatementAccount() when $default != null:
 return $default(_that.name,_that.lastDigits,_that.type,_that.balanceMinor);case _:
@@ -549,11 +549,11 @@ return $default(_that.name,_that.lastDigits,_that.type,_that.balanceMinor);case 
 
 
 class _PlannedStatementAccount implements PlannedStatementAccount {
-  const _PlannedStatementAccount({required this.name, required this.lastDigits, this.type = AccountType.card, this.balanceMinor});
+  const _PlannedStatementAccount({required this.name, this.lastDigits, this.type = AccountType.card, this.balanceMinor});
   
 
 @override final  String name;
-@override final  String lastDigits;
+@override final  String? lastDigits;
 @override@JsonKey() final  AccountType type;
 /// Остаток в банке на конец выписки; `null` — банк не написал.
 @override final  int? balanceMinor;
@@ -588,7 +588,7 @@ abstract mixin class _$PlannedStatementAccountCopyWith<$Res> implements $Planned
   factory _$PlannedStatementAccountCopyWith(_PlannedStatementAccount value, $Res Function(_PlannedStatementAccount) _then) = __$PlannedStatementAccountCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String lastDigits, AccountType type, int? balanceMinor
+ String name, String? lastDigits, AccountType type, int? balanceMinor
 });
 
 
@@ -605,11 +605,11 @@ class __$PlannedStatementAccountCopyWithImpl<$Res>
 
 /// Create a copy of PlannedStatementAccount
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? lastDigits = null,Object? type = null,Object? balanceMinor = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? lastDigits = freezed,Object? type = null,Object? balanceMinor = freezed,}) {
   return _then(_PlannedStatementAccount(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,lastDigits: null == lastDigits ? _self.lastDigits : lastDigits // ignore: cast_nullable_to_non_nullable
-as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,lastDigits: freezed == lastDigits ? _self.lastDigits : lastDigits // ignore: cast_nullable_to_non_nullable
+as String?,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as AccountType,balanceMinor: freezed == balanceMinor ? _self.balanceMinor : balanceMinor // ignore: cast_nullable_to_non_nullable
 as int?,
   ));

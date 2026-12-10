@@ -10,17 +10,20 @@ import '../../domain/match_statement_cards.dart';
 import '../../domain/opening_fix.dart';
 import '../../domain/parsed_statement.dart';
 import '../../domain/statement_group.dart';
+import 'new_account_sheet.dart';
+import 'statement_new_account_tile.dart';
 import 'statement_opening_fix_tile.dart';
 
 /// Заголовок карты в предпросмотре: «Super Card ••1707 · в банке 929,46 ₸»,
-/// куда записать её строки и поправка начального остатка своего счёта. У
-/// выписки без цифр — без заголовка карты.
+/// куда записать её строки, новый счёт с «Изменить» и поправка начального
+/// остатка своего счёта. У выписки без цифр — без заголовка карты.
 class StatementCardHeader extends StatelessWidget {
   const StatementCardHeader({
     super.key,
     required this.group,
     required this.bank,
     required this.accounts,
+    required this.taken,
     required this.onTarget,
     required this.onOpeningFix,
   });
@@ -28,6 +31,9 @@ class StatementCardHeader extends StatelessWidget {
   final StatementGroup group;
   final StatementBank bank;
   final List<Account> accounts;
+
+  /// Цифры, которые новому счёту этой карты брать нельзя (→ чьи).
+  final Map<String, String> taken;
   final ValueChanged<CardTarget> onTarget;
   final ValueChanged<bool> onOpeningFix;
 
@@ -57,6 +63,7 @@ class StatementCardHeader extends StatelessWidget {
                   card,
                   bank,
                   accounts,
+                  current: group.target,
                 ))
                   DropdownMenuItem<CardTarget>(
                     value: t,
@@ -71,12 +78,31 @@ class StatementCardHeader extends StatelessWidget {
                 if (t != null) onTarget(t);
               },
             ),
+            if (group.target case CreateCardAccount(
+              :final PlannedStatementAccount account,
+            ))
+              StatementNewAccountTile(
+                account: account,
+                onEdit: () => _edit(context, account),
+              ),
             if (group.openingFix case final OpeningFix fix)
               StatementOpeningFixTile(fix: fix, onChanged: onOpeningFix),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _edit(
+    BuildContext context,
+    PlannedStatementAccount account,
+  ) async {
+    final PlannedStatementAccount? edited = await showNewAccountSheet(
+      context,
+      account: account,
+      taken: taken,
+    );
+    if (edited != null) onTarget(CardTarget.create(edited));
   }
 
   String _label(CardTarget t, AppLocalizations l) => switch (t) {

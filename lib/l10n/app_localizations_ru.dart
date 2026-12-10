@@ -423,6 +423,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get impOpeningFixed => 'Начальный остаток поправлен';
 
   @override
+  String get impNewAccount => 'Новый счёт — создастся при импорте';
+
+  @override
+  String get impNewAccountHint =>
+      'По последним 4 цифрам счёт найдётся сам в следующих выписках и уведомлениях банка.';
+
+  @override
+  String get impEditAccount => 'Изменить';
+
+  @override
+  String get impNoDigits => 'без цифр';
+
+  @override
   String get bkTitle => 'Резервная копия';
 
   @override

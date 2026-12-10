@@ -18,12 +18,13 @@ sealed class CardTarget with _$CardTarget {
   const factory CardTarget.skip() = SkipCard;
 }
 
-/// Новый счёт для карты: «Freedom ••1707», тип «Карта», тенге.
+/// Новый счёт для карты: «Freedom ••1707», тип «Карта», тенге. Имя и цифры
+/// можно поправить в предпросмотре; [lastDigits] `null` — счёт без цифр.
 @freezed
 abstract class PlannedStatementAccount with _$PlannedStatementAccount {
   const factory PlannedStatementAccount({
     required String name,
-    required String lastDigits,
+    String? lastDigits,
     @Default(AccountType.card) AccountType type,
 
     /// Остаток в банке на конец выписки; `null` — банк не написал.

@@ -16,7 +16,7 @@ import 'statement_row.dart';
 /// не пишется — запись становится переводом. Новый счёт карты получает начальный остаток,
 /// при котором текущий совпадёт с банком (при любых снятых галочках). Свой
 /// счёт без цифр получает цифры карты, если они не заняты другим активным
-/// счётом.
+/// счётом или новым счётом этой выписки.
 StatementImportBatch buildStatementBatch(
   List<StatementGroup> groups,
   List<Account> active,
@@ -24,6 +24,7 @@ StatementImportBatch buildStatementBatch(
   final List<NewStatementAccount> created = <NewStatementAccount>[];
   final Map<int, String> digits = <int, String>{};
   final List<int?> ids = _accountIds(groups);
+  final Set<String> planned = _plannedDigits(groups);
   final List<StatementImportEntry> entries = <StatementImportEntry>[];
   final List<StatementTransferLink> links = <StatementTransferLink>[];
   for (final (int card, StatementGroup g) in groups.indexed) {
@@ -45,7 +46,7 @@ StatementImportBatch buildStatementBatch(
           ),
         ),
       );
-    } else if (_digitsFor(g, accountId, active) case final String d) {
+    } else if (_digitsFor(g, accountId, active, planned) case final String d) {
       digits[accountId] = d;
     }
     for (final (int row, StatementRow r) in g.rows.indexed) {
@@ -120,10 +121,23 @@ StatementImportEntry _entry(int accountId, StatementRow r) =>
       entry: r.entry,
     );
 
-/// Цифры карты для своего счёта [accountId] без цифр; заняты — `null`.
-String? _digitsFor(StatementGroup g, int accountId, List<Account> active) {
+/// Цифры новых счетов выписки (их могли поправить в «Изменить»).
+Set<String> _plannedDigits(List<StatementGroup> groups) => <String>{
+  for (final StatementGroup g in groups)
+    if (g.target case CreateCardAccount(:final PlannedStatementAccount account))
+      if (account.lastDigits case final String d) d,
+};
+
+/// Цифры карты для своего счёта [accountId] без цифр; заняты активным
+/// счётом или новым счётом выписки ([planned]) — `null`.
+String? _digitsFor(
+  StatementGroup g,
+  int accountId,
+  List<Account> active,
+  Set<String> planned,
+) {
   final String? card = g.card.lastDigits;
-  if (card == null) return null;
+  if (card == null || planned.contains(card)) return null;
   if (active.any((Account a) => a.lastDigits == card)) return null;
   final Account? target = active
       .where((Account a) => a.id == accountId)

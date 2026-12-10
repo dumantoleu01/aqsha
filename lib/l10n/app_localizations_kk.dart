@@ -422,6 +422,19 @@ class AppLocalizationsKk extends AppLocalizations {
   String get impOpeningFixed => 'Бастапқы қалдық түзетілді';
 
   @override
+  String get impNewAccount => 'Жаңа шот — импорт кезінде ашылады';
+
+  @override
+  String get impNewAccountHint =>
+      'Келесі үзінділер мен банк хабарламаларында шот соңғы 4 цифры бойынша өзі табылады.';
+
+  @override
+  String get impEditAccount => 'Өзгерту';
+
+  @override
+  String get impNoDigits => 'цифрсыз';
+
+  @override
   String get bkTitle => 'Сақтық көшірме';
 
   @override

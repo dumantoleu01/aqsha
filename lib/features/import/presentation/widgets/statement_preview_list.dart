@@ -7,6 +7,7 @@ import '../../../../core/enums.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../accounts/domain/account.dart';
 import '../../domain/find_transfer_counterparts.dart';
+import '../../domain/new_account_check.dart';
 import '../../domain/pair_statement_transfers.dart';
 import '../../domain/statement_group.dart';
 import '../../domain/statement_pairs.dart';
@@ -37,6 +38,7 @@ class StatementPreviewList extends StatelessWidget {
                   group: g,
                   bank: state.bank,
                   accounts: state.accounts,
+                  taken: takenDigits(state.groups, card, state.accounts),
                   onTarget: (t) => cubit.setCardTarget(card, t),
                   onOpeningFix: (bool v) => cubit.setOpeningFix(card, v),
                 ),

@@ -198,11 +198,14 @@ void main() {
       );
     });
 
-    test('карта без цифр — только свои счета', () {
+    test('карта без цифр — свои счета и «Создать «Kaspi»»', () {
       const StatementCard card = StatementCard(entries: []);
       expect(
         cardTargetOptions(card, StatementBank.kaspi, <Account>[account(1)]),
-        <CardTarget>[const CardTarget.existing(1)],
+        <CardTarget>[
+          const CardTarget.existing(1),
+          const CardTarget.create(PlannedStatementAccount(name: 'Kaspi')),
+        ],
       );
     });
   });

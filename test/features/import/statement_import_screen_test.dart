@@ -117,6 +117,38 @@ void main() {
     );
   });
 
+  testWidgets('новый счёт: плашка, «Изменить» — имя и цифры, занятые '
+      'цифры — ошибка', (WidgetTester tester) async {
+    env.reader.text = threeCards;
+    tester.view.physicalSize = const Size(1080, 4000);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app());
+    await tester.tap(find.text('Выбрать PDF'));
+    await settle(tester);
+    expect(find.text('Новый счёт — создастся при импорте'), findsWidgets);
+    expect(find.text('Freedom ••1111 · ••1111'), findsOneWidget);
+
+    await tester.tap(find.text('Изменить').first);
+    await tester.pumpAndSettle();
+    final Finder name = find.byKey(const ValueKey<String>('new-account-name'));
+    final Finder digits = find.byKey(
+      const ValueKey<String>('new-account-digits'),
+    );
+    await tester.enterText(name, 'Super Card');
+    await tester.enterText(digits, '2222');
+    await tester.tap(find.text('Сохранить'));
+    await tester.pump();
+    expect(find.text('Эти цифры уже у счёта «Freedom ••2222»'), findsOneWidget);
+
+    await tester.enterText(digits, '9999');
+    await tester.tap(find.text('Сохранить'));
+    await tester.pumpAndSettle();
+    await settle(tester);
+    expect(find.text('Super Card · ••9999'), findsOneWidget);
+    expect(find.text('+ Создать «Super Card»'), findsOneWidget);
+    expect(find.text('Freedom ••1111 · ••1111'), findsNothing);
+  });
+
   testWidgets('Kaspi после записей Freedom: «с Freedom ••2222 · записан '
       '08.12 расходом», галочка отвязывает', (WidgetTester tester) async {
     await tester.runAsync(() async {

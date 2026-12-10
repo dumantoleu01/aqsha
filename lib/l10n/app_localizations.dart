@@ -824,6 +824,30 @@ abstract class AppLocalizations {
   /// **'Начальный остаток поправлен'**
   String get impOpeningFixed;
 
+  /// No description provided for @impNewAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый счёт — создастся при импорте'**
+  String get impNewAccount;
+
+  /// No description provided for @impNewAccountHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'По последним 4 цифрам счёт найдётся сам в следующих выписках и уведомлениях банка.'**
+  String get impNewAccountHint;
+
+  /// No description provided for @impEditAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить'**
+  String get impEditAccount;
+
+  /// No description provided for @impNoDigits.
+  ///
+  /// In ru, this message translates to:
+  /// **'без цифр'**
+  String get impNoDigits;
+
   /// No description provided for @bkTitle.
   ///
   /// In ru, this message translates to:
