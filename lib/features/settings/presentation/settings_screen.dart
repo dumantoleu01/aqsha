@@ -12,6 +12,7 @@ import '../../../core/ui/form_rows.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../app_lock/presentation/widgets/app_lock_tile.dart';
 import '../../payments/presentation/widgets/payday_tile.dart';
+import '../../tester_notes/presentation/widgets/tester_notes_tile.dart';
 import 'widgets/credits_tile.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -36,6 +37,7 @@ class SettingsScreen extends StatelessWidget {
         // Снизу — место под «+» нижней панели.
         padding: const EdgeInsets.only(bottom: 40),
         children: <Widget>[
+          const TesterNotesTile(),
           ListTile(
             leading: const Icon(Icons.account_balance_wallet_outlined),
             title: Text(l.accTitle),
