@@ -1,4 +1,5 @@
 import 'package:aqsha/core/database/app_database.dart';
+import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/features/merchant_rules/data/merchant_rules_repository_impl.dart';
 import 'package:aqsha/features/merchant_rules/domain/merchant_rule.dart';
 import 'package:drift/native.dart';
@@ -39,6 +40,29 @@ void main() {
     expect(rules, hasLength(1));
     expect(rules.single.hits, 2);
     expect(rules.single.categoryId, cafe);
+  });
+
+  test('«Для себя» место не запоминает и старое место не трогает', () async {
+    Future<int> own(String ru, String kk) => db
+        .into(db.categories)
+        .insert(
+          CategoriesCompanion.insert(
+            nameKk: kk,
+            nameRu: ru,
+            type: EntryType.expense,
+          ),
+        );
+    final int self = await own('Для себя', 'Өзіме');
+    final int selfKk = await own(' ДЛЯ СЕБЯ ', 'өзіме');
+
+    await repo.remember(key: 'zara', categoryId: self);
+    expect(await repo.watchRules().first, isEmpty);
+
+    await repo.remember(key: 'magnum', categoryId: food);
+    await repo.remember(key: 'magnum', categoryId: selfKk);
+    final List<MerchantRule> rules = await repo.watchRules().first;
+    expect(rules.single.categoryId, food);
+    expect(rules.single.hits, 1);
   });
 
   test('удаление категории удаляет её правила (cascade)', () async {
