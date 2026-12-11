@@ -71,7 +71,7 @@ void main() {
   });
 
   test(
-    'сверяются только автозаписи (autoPush, walletPay), не ручные',
+    'без счёта строки сверяются только автозаписи (autoPush, walletPay)',
     () async {
       await auto(DateTime(2026, 12, 3), source: TransactionSource.manual);
       await auto(
@@ -146,6 +146,76 @@ void main() {
       );
     },
   );
+
+  group('ручная запись своего счёта закрывает строку', () {
+    late int other;
+
+    setUp(() async {
+      other = await db
+          .into(db.accounts)
+          .insert(
+            AccountsCompanion.insert(name: 'Наличные', type: AccountType.cash),
+          );
+    });
+
+    Future<void> manual(
+      int account, {
+      int day = 3,
+      int amount = 350000,
+      EntryType type = EntryType.expense,
+    }) => repo.createTransaction(
+      accountId: account,
+      amountMinor: amount,
+      type: type,
+      date: DateTime(2026, 12, day, 12),
+      source: TransactionSource.manual,
+    );
+
+    test('расход и доход: та же сумма и тип, ±1 день', () async {
+      await manual(accountId);
+      await manual(accountId, amount: 1000, type: EntryType.income);
+      expect(
+        await find(
+          <ParsedEntry>[
+            row(DateTime(2026, 12, 4)),
+            row(DateTime(2026, 12, 2), amount: 1000, type: EntryType.income),
+          ],
+          accounts: <int?>[accountId, accountId],
+        ),
+        <int>{0, 1},
+      );
+    });
+
+    test('другой счёт, сумма, тип или дальше дня — нет', () async {
+      await manual(other);
+      await manual(accountId, amount: 2000);
+      await manual(accountId, amount: 3000, type: EntryType.income);
+      await manual(accountId, amount: 4000, day: 1);
+      expect(
+        await find(
+          <ParsedEntry>[
+            row(DateTime(2026, 12, 3)),
+            row(DateTime(2026, 12, 3), amount: 2001),
+            row(DateTime(2026, 12, 3), amount: 3000),
+            row(DateTime(2026, 12, 3), amount: 4000),
+          ],
+          accounts: <int?>[accountId, accountId, accountId, accountId],
+        ),
+        isEmpty,
+      );
+    });
+
+    test('одна ручная запись — одна строка', () async {
+      await manual(accountId);
+      expect(
+        await find(
+          <ParsedEntry>[row(DateTime(2026, 12, 3)), row(DateTime(2026, 12, 3))],
+          accounts: <int?>[accountId, accountId],
+        ),
+        <int>{0},
+      );
+    });
+  });
 
   group('перевод своего счёта закрывает строку', () {
     late int other;

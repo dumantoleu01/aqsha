@@ -8,8 +8,9 @@ import 'parsed_entry.dart';
 /// Сверка выписки с тем, что уже есть в базе.
 ///
 /// Строка выписки — дубль, если её уже импортировали (тот же `importHash`),
-/// если это перевод её счёта (у списания — с него, у пополнения — на него)
-/// или её уже записала автозапись: та же сумма и тип. Дата везде ±1 день.
+/// если это перевод её счёта (у списания — с него, у пополнения — на него),
+/// ручная запись её счёта (та же сумма и тип) или её уже записала
+/// автозапись: та же сумма и тип, счёт любой. Дата везде ±1 день.
 /// Автозапись, которую поправили на перевод, для выписки — списание: она
 /// закрывает строку расхода. Одна запись закрывает только одну строку.
 @lazySingleton
@@ -45,7 +46,7 @@ class FindImportDuplicates {
       final int? account = i < accounts.length ? accounts[i] : null;
       int match = account == null
           ? -1
-          : around.indexWhere((Transaction t) => _ownTransfer(t, e, account));
+          : around.indexWhere((Transaction t) => _ownRecord(t, e, account));
       if (match < 0) match = around.indexWhere((Transaction t) => _auto(t, e));
       if (match < 0) continue;
       around.removeAt(match);
@@ -64,6 +65,17 @@ class FindImportDuplicates {
     return found
       ..sort((Transaction a, Transaction b) => a.date.compareTo(b.date));
   }
+
+  /// Запись счёта [account], которую повторяет строка: перевод в ту же
+  /// сторону или расход / доход, добавленный руками.
+  static bool _ownRecord(Transaction t, ParsedEntry e, int account) =>
+      _ownTransfer(t, e, account) || _ownManual(t, e, account);
+
+  static bool _ownManual(Transaction t, ParsedEntry e, int account) =>
+      t.source == TransactionSource.manual &&
+      t.accountId == account &&
+      t.type == e.type &&
+      _near(t, e);
 
   /// Перевод счёта [account] в ту же сторону, что и строка.
   static bool _ownTransfer(Transaction t, ParsedEntry e, int account) =>
