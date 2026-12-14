@@ -3,6 +3,9 @@ import 'package:aqsha/core/enums.dart';
 import 'package:aqsha/features/accounts/data/accounts_repository_impl.dart';
 import 'package:aqsha/features/accounts/domain/account.dart';
 import 'package:aqsha/features/accounts/domain/account_usage.dart';
+import 'package:aqsha/features/import/domain/find_import_duplicates.dart';
+import 'package:aqsha/features/import/domain/parsed_entry.dart';
+import 'package:aqsha/features/transactions/data/transactions_repository_impl.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,6 +36,7 @@ class _Ledger {
     EntryType type, {
     int? to,
     TransactionStatus status = TransactionStatus.confirmed,
+    String? hash,
   }) => db
       .into(db.transactions)
       .insert(
@@ -44,6 +48,10 @@ class _Ledger {
           transferAccountId: Value<int?>(to),
           status: Value<TransactionStatus>(status),
           note: const Value<String?>('перевод'),
+          importHash: Value<String?>(hash),
+          source: Value<TransactionSource>(
+            hash == null ? TransactionSource.manual : TransactionSource.import,
+          ),
         ),
       );
 
@@ -169,4 +177,37 @@ void main() {
     await l.repo.deleteAccount(l.kaspi, heirId: l.freedom);
     await lists;
   });
+
+  test(
+    'строку выписки удалённого счёта можно загрузить в новый счёт',
+    () async {
+      // Пополнение из выписки Kaspi записалось переводом Freedom → Kaspi.
+      // После удаления Kaspi это расход Freedom — без отпечатка строки Kaspi,
+      // иначе выписка нового счёта Kaspi сочтёт пополнение уже загруженным.
+      final ParsedEntry row = ParsedEntry(
+        date: DateTime(2026, 12, 5),
+        amountMinor: 15000,
+        type: EntryType.income,
+        description: 'С карты другого банка',
+      );
+      await l._entry(
+        l.freedom,
+        15000,
+        EntryType.transfer,
+        to: l.kaspi,
+        hash: row.importHash,
+      );
+
+      await l.repo.deleteAccount(l.kaspi, heirId: l.freedom);
+      final int kaspi = await l._account('Kaspi', 0);
+
+      final FindImportDuplicates find = FindImportDuplicates(
+        TransactionsRepositoryImpl(l.db),
+      );
+      expect(
+        (await find(<ParsedEntry>[row], accounts: <int?>[kaspi])).rows,
+        isEmpty,
+      );
+    },
+  );
 }

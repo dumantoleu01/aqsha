@@ -33,7 +33,9 @@ Future<AccountUsage> accountUsageOf(AppDatabase db, int id) async {
 }
 
 /// Удаляет счёт [id] одной транзакцией: переводы с другими счетами — в их
-/// обычный расход (уходило с них) или доход (приходило к ним), платежи — на
+/// обычный расход (уходило с них) или доход (приходило к ним) без отпечатка
+/// строки выписки (он мог быть строкой удалённого счёта и не пустил бы её в
+/// новый счёт; свою строку выписка узнает по сумме и дню), платежи — на
 /// [heirId], отметки «оплачено» — без операции; потом операции, привязки
 /// автозаписи и сам счёт.
 Future<void> deleteAccountOf(AppDatabase db, int id, {required int heirId}) =>
@@ -49,14 +51,15 @@ Future<void> deleteAccountOf(AppDatabase db, int id, {required int heirId}) =>
       );
 
       await run(
-        'UPDATE transactions SET type = ?2, transfer_account_id = NULL '
+        'UPDATE transactions SET type = ?2, transfer_account_id = NULL,'
+        ' import_hash = NULL '
         'WHERE transfer_account_id = ?1 AND account_id <> ?1',
         <TableInfo<Table, dynamic>>{db.transactions},
         <Variable<Object>>[Variable.withInt(EntryType.expense.index)],
       );
       await run(
         'UPDATE transactions SET type = ?2, account_id = transfer_account_id,'
-        ' transfer_account_id = NULL '
+        ' transfer_account_id = NULL, import_hash = NULL '
         'WHERE account_id = ?1 AND transfer_account_id <> ?1',
         <TableInfo<Table, dynamic>>{db.transactions},
         <Variable<Object>>[Variable.withInt(EntryType.income.index)],
