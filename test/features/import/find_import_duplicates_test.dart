@@ -9,13 +9,13 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   late AppDatabase db;
   late TransactionsRepositoryImpl repo;
-  late FindImportDuplicates find;
+  late FindImportDuplicates finder;
   late int accountId;
 
   setUp(() async {
     db = AppDatabase.forTesting(NativeDatabase.memory());
     repo = TransactionsRepositoryImpl(db);
-    find = FindImportDuplicates(repo);
+    finder = FindImportDuplicates(repo);
     accountId = await db
         .into(db.accounts)
         .insert(
@@ -23,6 +23,12 @@ void main() {
         );
   });
   tearDown(() => db.close());
+
+  /// Номера строк-дублей.
+  Future<Set<int>> find(
+    List<ParsedEntry> entries, {
+    List<int?> accounts = const <int?>[],
+  }) async => (await finder(entries, accounts: accounts)).rows;
 
   Future<void> auto(
     DateTime date, {
@@ -279,6 +285,75 @@ void main() {
           accounts: <int?>[accountId, accountId],
         ),
         <int>{0},
+      );
+    });
+  });
+
+  group('загруженная раньше строка своего счёта закрывает строку', () {
+    // Банк в новой выписке за тот же период пишет описание иначе: перенос
+    // строки через страницу, другой текст зачисления. Хэш другой — строка
+    // та же.
+    late int other;
+
+    setUp(() async {
+      other = await db
+          .into(db.accounts)
+          .insert(
+            AccountsCompanion.insert(name: 'Freedom', type: AccountType.card),
+          );
+    });
+
+    ParsedEntry described(String description, {int amount = 1500000}) =>
+        ParsedEntry(
+          date: DateTime(2026, 11, 30),
+          amountMinor: amount,
+          type: EntryType.expense,
+          description: description,
+        );
+
+    Future<void> imported(ParsedEntry e, {required int account}) =>
+        repo.createTransaction(
+          accountId: account,
+          amountMinor: e.amountMinor,
+          type: e.type,
+          date: e.date,
+          importHash: e.importHash,
+          source: TransactionSource.import,
+        );
+
+    test('та же сумма, тип и день, описание другое → дубль', () async {
+      await imported(described('Перевод с карты на карту'), account: accountId);
+      expect(
+        await find(
+          <ParsedEntry>[described('Перевод')],
+          accounts: <int?>[accountId],
+        ),
+        <int>{0},
+      );
+    });
+
+    test('чужой счёт или другая сумма → не дубль', () async {
+      await imported(described('Айгүл Б.'), account: other);
+      await imported(described('Айгүл Б.', amount: 1000), account: accountId);
+      expect(
+        await find(
+          <ParsedEntry>[described('Перевод')],
+          accounts: <int?>[accountId],
+        ),
+        isEmpty,
+      );
+    });
+
+    test('запись, найденная по хэшу, другую строку не закрывает', () async {
+      // В базе — только «Айгүл Б.»; новый «Перевод» на ту же сумму идёт в
+      // выписке раньше и не должен занять её запись.
+      await imported(described('Айгүл Б.'), account: accountId);
+      expect(
+        await find(
+          <ParsedEntry>[described('Перевод'), described('Айгүл Б.')],
+          accounts: <int?>[accountId, accountId],
+        ),
+        <int>{1},
       );
     });
   });

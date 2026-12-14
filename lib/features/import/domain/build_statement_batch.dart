@@ -18,7 +18,8 @@ import 'statement_row.dart';
 /// при котором текущий совпадёт с банком (при любых снятых галочках). Свой
 /// счёт без цифр получает цифры карты, если они не заняты другим активным
 /// счётом или новым счётом этой выписки. Категория, выбранная вручную у
-/// обычной операции, — место для «Моих мест».
+/// обычной операции, — место для «Моих мест». Черновик, который повторяет
+/// строка без галочки, подтверждается.
 StatementImportBatch buildStatementBatch(
   List<StatementGroup> groups,
   List<Account> active,
@@ -30,6 +31,7 @@ StatementImportBatch buildStatementBatch(
   final List<StatementImportEntry> entries = <StatementImportEntry>[];
   final List<StatementTransferLink> links = <StatementTransferLink>[];
   final Map<String, int> places = <String, int>{};
+  final List<int> drafts = <int>[];
   for (final (int card, StatementGroup g) in groups.indexed) {
     final int? accountId = ids[card];
     if (accountId == null) continue;
@@ -53,7 +55,11 @@ StatementImportBatch buildStatementBatch(
       digits[accountId] = d;
     }
     for (final (int row, StatementRow r) in g.rows.indexed) {
-      if (!r.include || g.skipped) continue;
+      if (g.skipped) continue;
+      if (!r.include) {
+        if (r.draftId case final int draft) drafts.add(draft);
+        continue;
+      }
       if (_link(accountId, r) case final StatementTransferLink link) {
         links.add(link);
         continue;
@@ -83,6 +89,7 @@ StatementImportBatch buildStatementBatch(
         if (g.openingFix case final OpeningFix f when f.apply && !g.skipped) f,
     ],
     places: places,
+    drafts: drafts,
   );
 }
 

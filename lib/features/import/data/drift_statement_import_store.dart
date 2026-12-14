@@ -10,7 +10,8 @@ import '../domain/statement_import_store.dart';
 
 /// Выписка в SQLite одной транзакцией: счета по одному (нужны их номера),
 /// цифры карт, операции и переводы пачкой, записи других счетов — в
-/// переводы, начальные остатки своих счетов, потом места «Моих мест».
+/// переводы, подтверждённые выпиской черновики, начальные остатки своих
+/// счетов, потом места «Моих мест».
 /// Ошибка на любой строке — не записывается ничего.
 @LazySingleton(as: StatementImportStore)
 class DriftStatementImportStore implements StatementImportStore {
@@ -68,6 +69,15 @@ class DriftStatementImportStore implements StatementImportStore {
           type: const Value<EntryType>(EntryType.transfer),
           categoryId: const Value<int?>(null),
           status: const Value<TransactionStatus>(TransactionStatus.confirmed),
+        ),
+      );
+    }
+    if (batch.drafts.isNotEmpty) {
+      await (_db.update(
+        _db.transactions,
+      )..where(($TransactionsTable t) => t.id.isIn(batch.drafts))).write(
+        const TransactionsCompanion(
+          status: Value<TransactionStatus>(TransactionStatus.confirmed),
         ),
       );
     }

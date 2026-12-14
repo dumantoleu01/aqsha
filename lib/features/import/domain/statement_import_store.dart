@@ -55,7 +55,8 @@ class StatementTransferLink {
 
 /// Что записать одной транзакцией: новые счета, цифры карт у выбранных
 /// счетов без цифр, операции, записи других счетов, ставшие переводами,
-/// поправки начального остатка своих счетов и места для «Моих мест».
+/// поправки начального остатка своих счетов, места для «Моих мест» и
+/// черновики автозаписи, которые подтвердила выписка.
 class StatementImportBatch {
   const StatementImportBatch({
     this.accounts = const <NewStatementAccount>[],
@@ -64,6 +65,7 @@ class StatementImportBatch {
     this.links = const <StatementTransferLink>[],
     this.openings = const <OpeningFix>[],
     this.places = const <String, int>{},
+    this.drafts = const <int>[],
   });
 
   final List<NewStatementAccount> accounts;
@@ -81,6 +83,9 @@ class StatementImportBatch {
   /// (`MerchantKey.normalize`) → id — запоминается в «Моих местах».
   final Map<String, int> places;
 
+  /// Id черновиков, которые станут подтверждёнными записями.
+  final List<int> drafts;
+
   /// Переводы: новые и из уже записанных операций.
   int get transferCount =>
       entries.where((StatementImportEntry e) => e.isTransfer).length +
@@ -89,7 +94,8 @@ class StatementImportBatch {
   int get operationCount =>
       entries.where((StatementImportEntry e) => !e.isTransfer).length;
 
-  bool get isEmpty => entries.isEmpty && links.isEmpty && openings.isEmpty;
+  bool get isEmpty =>
+      entries.isEmpty && links.isEmpty && openings.isEmpty && drafts.isEmpty;
 }
 
 /// Запись выписки одной транзакцией базы: или всё, или ничего.

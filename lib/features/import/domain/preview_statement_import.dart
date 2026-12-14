@@ -109,7 +109,7 @@ class PreviewStatementImport {
     final List<StatementRow> rows = <StatementRow>[
       for (final StatementGroup g in groups) ...g.rows,
     ];
-    final Set<int> duplicates = await _duplicates(
+    final ImportDuplicates duplicates = await _duplicates(
       rows.map((StatementRow r) => r.entry).toList(),
       accounts: <int?>[
         for (final StatementGroup g in groups)
@@ -126,10 +126,7 @@ class PreviewStatementImport {
         g.copyWith(
           rows: <StatementRow>[
             for (final StatementRow r in g.rows)
-              r.copyWith(
-                isDuplicate: duplicates.contains(index++),
-                counterpart: null,
-              ),
+              _marked(r, duplicates, index++),
           ],
         ),
     ];
@@ -155,6 +152,14 @@ class PreviewStatementImport {
         ),
     ];
   }
+
+  /// Строка [i] — дубль ли, какой черновик закрыла; связь — заново.
+  static StatementRow _marked(StatementRow r, ImportDuplicates d, int i) =>
+      r.copyWith(
+        isDuplicate: d.rows.contains(i),
+        draftId: d.drafts[i],
+        counterpart: null,
+      );
 
   /// Снятая раньше галочка поправки того же счёта остаётся снятой.
   static OpeningFix? _keepChoice(OpeningFix? found, OpeningFix? was) {

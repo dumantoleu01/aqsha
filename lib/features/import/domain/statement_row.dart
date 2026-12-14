@@ -10,7 +10,9 @@ part 'statement_row.freezed.dart';
 /// выбранная вручную — [categoryPicked], тогда место запомнится), дубль ли
 /// она, стоит ли галочка «импортировать» и вторая сторона перевода между
 /// своими картами ([pair]) или запись другого своего счёта, с которой строка
-/// станет переводом ([counterpart], пока [linked]).
+/// станет переводом ([counterpart], пока [linked]). [draftId] — черновик
+/// автозаписи, который повторяет строка-дубль: без галочки при записи
+/// выписки он подтверждается.
 @freezed
 abstract class StatementRow with _$StatementRow {
   const factory StatementRow({
@@ -22,5 +24,6 @@ abstract class StatementRow with _$StatementRow {
     StatementRowRef? pair,
     StatementCounterpart? counterpart,
     @Default(true) bool linked,
+    int? draftId,
   }) = _StatementRow;
 }
