@@ -4,7 +4,7 @@ import 'package:injectable/injectable.dart';
 /// Адрес Cloudflare Worker из `tools/feedback_worker` (после `wrangler
 /// deploy`). Не секрет: токены Telegram и Google Таблицы лежат в самом
 /// Worker, в приложении их нет.
-const String feedbackServer = 'https://aqsha-feedback.CHANGE-ME.workers.dev';
+const String feedbackServer = 'https://aqsha-feedback.duman.workers.dev';
 
 /// Имя Dio для отзывов в get_it: других сетевых клиентов в Aqsha пока нет,
 /// но голый `Dio` в контейнере перепутался бы с будущими.
