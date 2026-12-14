@@ -126,21 +126,37 @@ Privacy policy: <URL политики>
 
 | Вопрос | Ответ |
 |---|---|
-| Does your app collect or share any of the required user data types? | **No** |
-| Is all of the user data collected by your app encrypted in transit? | N/A — данные не передаются |
-| Do you provide a way for users to request that their data is deleted? | Данные только на устройстве; удаляются вместе с приложением |
+| Does your app collect or share any of the required user data types? | **Yes** — только «Обратная связь» |
+| Is all of the user data collected by your app encrypted in transit? | **Yes** (HTTPS) |
+| Do you provide a way for users to request that their data is deleted? | **Yes** — письмом на почту из политики |
 
-Пояснение: приложение не отправляет никаких данных за пределы устройства. Всё
-хранится в локальной SQLite-базе. Автоматический бэкап Android отключён
+Что отметить (всё — *Collected*, не *Shared*: Cloudflare, Google и Telegram
+обрабатывают по нашему поручению; всё **optional**; цель — *Developer
+communications* и *App functionality*):
+
+| Категория Play | Что именно |
+|---|---|
+| App activity → Other user-generated content | текст отзыва и его тип |
+| Personal info → Email address | контакт для ответа, если человек его оставил |
+| App info and performance → Diagnostics | модель телефона, версия системы и Aqsha, язык |
+
+Финансовые данные (счета, операции) с устройства не уходят: всё хранится в
+локальной SQLite-базе. Автоматический бэкап Android отключён
 (`android:allowBackup="false"` + `data_extraction_rules.xml`).
+
+**App Store → App Privacy** (для iPhone): *Data Used to Track You* — нет.
+*Data Linked to You* — Contact Info → Email Address (если оставили контакт).
+*Data Not Linked to You* — User Content → Other User Content (текст отзыва),
+Diagnostics → Other Diagnostic Data (модель, версии). Цель везде — App
+Functionality (поддержка пользователей).
 
 ---
 
 ## 5. Остальные формы
 
 - **Категория:** Финансы
-- **Возрастной рейтинг:** заполняется анкетой; без рекламы, без пользовательского
-  контента, без покупок → ожидается 3+
+- **Возрастной рейтинг:** заполняется анкетой; без рекламы, без покупок; отзывы
+  видит только разработчик (пользователи не общаются друг с другом) → ожидается 3+
 - **Реклама:** приложение не содержит рекламы
 - **Целевая аудитория:** 18+ (финансовое приложение), не для детей
 - **App access:** весь функционал доступен без входа — логин/тестовый аккаунт не нужен

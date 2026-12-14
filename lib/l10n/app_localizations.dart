@@ -3823,6 +3823,102 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Aqsha: сегодня'**
   String get widgetName;
+
+  /// No description provided for @fbTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обратная связь'**
+  String get fbTitle;
+
+  /// No description provided for @fbTileHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка, идея или жалоба'**
+  String get fbTileHint;
+
+  /// No description provided for @fbIntro.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что неудобно, что сломалось, чего не хватает — напишите. Мы читаем каждое сообщение.'**
+  String get fbIntro;
+
+  /// No description provided for @fbKindBug.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка'**
+  String get fbKindBug;
+
+  /// No description provided for @fbKindIdea.
+  ///
+  /// In ru, this message translates to:
+  /// **'Идея'**
+  String get fbKindIdea;
+
+  /// No description provided for @fbKindOther.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другое'**
+  String get fbKindOther;
+
+  /// No description provided for @fbTextHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опишите, что случилось или что хотите поменять'**
+  String get fbTextHint;
+
+  /// No description provided for @fbContactLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как с вами связаться'**
+  String get fbContactLabel;
+
+  /// No description provided for @fbContactHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Telegram или почта — по желанию'**
+  String get fbContactHint;
+
+  /// No description provided for @fbPrivacy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вместе с текстом уйдут модель телефона, версия системы и приложения. Счета, траты и другие данные кошелька не отправляются.'**
+  String get fbPrivacy;
+
+  /// No description provided for @fbSend.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить'**
+  String get fbSend;
+
+  /// No description provided for @fbFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не отправилось. Проверьте интернет и попробуйте ещё раз'**
+  String get fbFailed;
+
+  /// No description provided for @fbThanksTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Спасибо!'**
+  String get fbThanksTitle;
+
+  /// No description provided for @fbThanksBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сообщение получили — обязательно прочитаем.'**
+  String get fbThanksBody;
+
+  /// No description provided for @fbThanksReply.
+  ///
+  /// In ru, this message translates to:
+  /// **'Если оставили контакт, ответим туда.'**
+  String get fbThanksReply;
+
+  /// No description provided for @fbDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get fbDone;
 }
 
 class _AppLocalizationsDelegate

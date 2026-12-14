@@ -80,6 +80,14 @@ dependencies:
   # Этап 11 (Думан 08.12: «добавь возможность поделиться»): системное окно
   # «Поделиться» для выгрузки. 12.x — последняя под Flutter 3.38.
   share_plus: ^12.0.2
+  # «Обратная связь» (Думан 14.12: «dio подключай», «да, оба»): отзыв уходит
+  # POST-запросом на Cloudflare Worker (tools/feedback_worker), а тот — в
+  # Telegram и Google Таблицу. Модель телефона и версия сборки — в строку
+  # отзыва. device_info_plus 12.x и package_info_plus 9.x — последние под
+  # Flutter 3.38.
+  dio: ^5.11.1
+  device_info_plus: ^12.4.0
+  package_info_plus: ^9.0.1
 
 dev_dependencies:
   flutter_test:

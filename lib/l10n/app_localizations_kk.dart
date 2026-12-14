@@ -2139,4 +2139,55 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get widgetName => 'Aqsha: бүгін';
+
+  @override
+  String get fbTitle => 'Кері байланыс';
+
+  @override
+  String get fbTileHint => 'Қате, ұсыныс немесе шағым';
+
+  @override
+  String get fbIntro =>
+      'Не ыңғайсыз, не бұзылды, не жетіспейді — жазыңыз. Әр хатты оқимыз.';
+
+  @override
+  String get fbKindBug => 'Қате';
+
+  @override
+  String get fbKindIdea => 'Ұсыныс';
+
+  @override
+  String get fbKindOther => 'Басқа';
+
+  @override
+  String get fbTextHint =>
+      'Не болғанын немесе нені өзгерткіңіз келетінін жазыңыз';
+
+  @override
+  String get fbContactLabel => 'Сізбен қалай байланысамыз';
+
+  @override
+  String get fbContactHint => 'Telegram немесе пошта — қаласаңыз';
+
+  @override
+  String get fbPrivacy =>
+      'Мәтінмен бірге телефон моделі, жүйе мен қолданба нұсқасы жіберіледі. Шоттар, шығындар және әмияндағы басқа деректер жіберілмейді.';
+
+  @override
+  String get fbSend => 'Жіберу';
+
+  @override
+  String get fbFailed => 'Жіберілмеді. Интернетті тексеріп, қайталап көріңіз';
+
+  @override
+  String get fbThanksTitle => 'Рақмет!';
+
+  @override
+  String get fbThanksBody => 'Хатыңызды алдық — міндетті түрде оқимыз.';
+
+  @override
+  String get fbThanksReply => 'Байланыс қалдырсаңыз, сол жерге жауап береміз.';
+
+  @override
+  String get fbDone => 'Дайын';
 }

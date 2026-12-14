@@ -12,6 +12,7 @@ import '../../features/capture/presentation/ios_setup_screen.dart';
 import '../../features/categories/presentation/categories_screen.dart';
 import '../../features/categories/presentation/category_form_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
+import '../../features/feedback/presentation/feedback_screen.dart';
 import '../../features/import/presentation/statement_import_screen.dart';
 import '../../features/merchant_rules/presentation/merchant_rules_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -95,6 +96,11 @@ final GoRouter appRouter = GoRouter(
     _transactionEditRoute('/transactions/:id'),
     ...paymentsRoutes,
     ...dataRoutes,
+    GoRoute(
+      path: AppRoutes.feedback,
+      builder: (BuildContext context, GoRouterState state) =>
+          const FeedbackScreen(),
+    ),
     StatefulShellRoute.indexedStack(
       builder:
           (

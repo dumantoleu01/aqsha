@@ -1,0 +1,16 @@
+# Cloudflare Worker «Обратной связи» Aqsha. Развёртывание — README.md.
+name = "aqsha-feedback"
+main = "worker.js"
+compatibility_date = "2025-12-01"
+
+# Защита от спама: не больше 5 отзывов в минуту с одного IP.
+[[ratelimits]]
+name = "FEEDBACK_LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# Секреты (не здесь, а `npx wrangler secret put <ИМЯ>`):
+#   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, SHEET_WEBHOOK_URL, SHEET_SECRET

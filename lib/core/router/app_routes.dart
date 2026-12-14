@@ -27,6 +27,9 @@ abstract final class AppRoutes {
   static const String tableImport = '/settings/data/import';
   static const String backup = '/settings/data/backup';
 
+  /// «Настройки → Обратная связь».
+  static const String feedback = '/settings/feedback';
+
   /// Правка платежа [id].
   static String payment(int id) => '/payments/$id';
 

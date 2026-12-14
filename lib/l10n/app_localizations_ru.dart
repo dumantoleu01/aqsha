@@ -2174,4 +2174,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get widgetName => 'Aqsha: сегодня';
+
+  @override
+  String get fbTitle => 'Обратная связь';
+
+  @override
+  String get fbTileHint => 'Ошибка, идея или жалоба';
+
+  @override
+  String get fbIntro =>
+      'Что неудобно, что сломалось, чего не хватает — напишите. Мы читаем каждое сообщение.';
+
+  @override
+  String get fbKindBug => 'Ошибка';
+
+  @override
+  String get fbKindIdea => 'Идея';
+
+  @override
+  String get fbKindOther => 'Другое';
+
+  @override
+  String get fbTextHint => 'Опишите, что случилось или что хотите поменять';
+
+  @override
+  String get fbContactLabel => 'Как с вами связаться';
+
+  @override
+  String get fbContactHint => 'Telegram или почта — по желанию';
+
+  @override
+  String get fbPrivacy =>
+      'Вместе с текстом уйдут модель телефона, версия системы и приложения. Счета, траты и другие данные кошелька не отправляются.';
+
+  @override
+  String get fbSend => 'Отправить';
+
+  @override
+  String get fbFailed =>
+      'Не отправилось. Проверьте интернет и попробуйте ещё раз';
+
+  @override
+  String get fbThanksTitle => 'Спасибо!';
+
+  @override
+  String get fbThanksBody => 'Сообщение получили — обязательно прочитаем.';
+
+  @override
+  String get fbThanksReply => 'Если оставили контакт, ответим туда.';
+
+  @override
+  String get fbDone => 'Готово';
 }

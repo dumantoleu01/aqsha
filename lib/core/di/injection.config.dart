@@ -111,6 +111,16 @@ import 'package:aqsha/features/data_transfer/presentation/cubit/table_export_cub
     as _i526;
 import 'package:aqsha/features/data_transfer/presentation/cubit/table_import_cubit.dart'
     as _i722;
+import 'package:aqsha/features/feedback/data/feedback_server.dart' as _i858;
+import 'package:aqsha/features/feedback/data/plugin_device_details_source.dart'
+    as _i616;
+import 'package:aqsha/features/feedback/data/worker_feedback_repository.dart'
+    as _i539;
+import 'package:aqsha/features/feedback/domain/device_details.dart' as _i175;
+import 'package:aqsha/features/feedback/domain/feedback_repository.dart'
+    as _i1054;
+import 'package:aqsha/features/feedback/presentation/cubit/feedback_cubit.dart'
+    as _i440;
 import 'package:aqsha/features/home_widget/data/home_widget_sync.dart' as _i536;
 import 'package:aqsha/features/home_widget/data/plugin_home_widget_gateway.dart'
     as _i486;
@@ -194,6 +204,7 @@ import 'package:aqsha/features/transactions/presentation/cubit/transaction_searc
     as _i371;
 import 'package:aqsha/features/transactions/presentation/cubit/transactions_cubit.dart'
     as _i715;
+import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
@@ -205,6 +216,7 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    final feedbackServerModule = _$FeedbackServerModule();
     final captureModule = _$CaptureModule();
     final paymentsModule = _$PaymentsModule();
     gh.lazySingleton<_i1035.FamilyCrypto>(() => _i1035.FamilyCrypto());
@@ -221,8 +233,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i463.DeviceAuthenticator>(
       () => _i571.LocalDeviceAuthenticator(),
     );
+    gh.lazySingleton<_i175.DeviceDetailsSource>(
+      () => _i616.PluginDeviceDetailsSource(),
+    );
     gh.lazySingleton<_i1069.StatementTextReader>(
       () => _i333.StatementTextExtractor(),
+    );
+    gh.lazySingleton<_i361.Dio>(
+      () => feedbackServerModule.dio,
+      instanceName: 'feedback',
     );
     gh.lazySingleton<_i896.StatementParser>(() => _i382.BankStatementParser());
     gh.lazySingleton<_i186.TableFileGateway>(
@@ -266,6 +285,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i988.CategoryFormCubit>(
       () => _i988.CategoryFormCubit(gh<_i1041.CategoriesRepository>()),
+    );
+    gh.lazySingleton<_i1054.FeedbackRepository>(
+      () => _i539.WorkerFeedbackRepository(
+        gh<_i361.Dio>(instanceName: 'feedback'),
+        gh<_i175.DeviceDetailsSource>(),
+      ),
     );
     gh.lazySingleton<_i246.TableImportStore>(
       () => _i482.DriftTableImportStore(gh<_i633.AppDatabase>()),
@@ -348,6 +373,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i371.DayPaymentsCubit>(
       () => _i371.DayPaymentsCubit(gh<_i264.PaymentsRepository>()),
+    );
+    gh.factory<_i440.FeedbackCubit>(
+      () => _i440.FeedbackCubit(gh<_i1054.FeedbackRepository>()),
     );
     gh.factory<_i474.CaptureSettingsCubit>(
       () => _i474.CaptureSettingsCubit(gh<_i1046.CaptureSettingsRepository>()),
@@ -560,6 +588,8 @@ extension GetItInjectableX on _i174.GetIt {
     return this;
   }
 }
+
+class _$FeedbackServerModule extends _i858.FeedbackServerModule {}
 
 class _$CaptureModule extends _i555.CaptureModule {}
 

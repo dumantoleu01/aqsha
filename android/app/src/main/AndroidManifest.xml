@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <!-- Блокировка приложения (local_auth): лицо, отпечаток или код телефона. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <!-- «Обратная связь»: отзыв уходит на сервер (tools/feedback_worker).
+         Больше приложение в сеть не ходит. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Aqsha"
         android:name="${applicationName}"
