@@ -49,3 +49,10 @@ app.*.map.json
 /android/key.properties
 *.jks
 *.keystore
+
+# Настоящие банковские выписки (ИИН, номера счетов, имена) — НИКОГДА не
+# коммитить. Для тестов — обезличенные тексты в test/fixtures/statements/.
+/assets/**/*.pdf
+
+# Локальные секреты Cloudflare Worker (wrangler dev).
+.dev.vars
