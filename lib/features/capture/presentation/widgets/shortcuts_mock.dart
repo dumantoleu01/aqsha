@@ -5,7 +5,7 @@ import '../../../../l10n/app_localizations.dart';
 import 'shortcuts_mock_parts.dart';
 
 /// Мини-копия экрана «Новая автоматизация» в «Командах»: «палец» по кругу
-/// показывает, что нажать «Кошелёк».
+/// показывает, что нажать «Wallet».
 class ShortcutsMock extends StatefulWidget {
   const ShortcutsMock({super.key});
 
@@ -72,7 +72,7 @@ class _ShortcutsMockState extends State<ShortcutsMock>
     );
   }
 
-  /// Пункты «Новой автоматизации»; «палец» показывает на «Кошелёк».
+  /// Пункты «Новой автоматизации»; «палец» показывает на «Wallet».
   List<MockRowData> _rows(AppLocalizations l, ColorScheme scheme) =>
       <MockRowData>[
         (

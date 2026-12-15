@@ -89,6 +89,10 @@ import 'package:aqsha/features/dashboard/presentation/cubit/dashboard_cubit.dart
     as _i593;
 import 'package:aqsha/features/dashboard/presentation/cubit/month_overview_cubit.dart'
     as _i390;
+import 'package:aqsha/features/data_reset/data/local_data_reset.dart' as _i532;
+import 'package:aqsha/features/data_reset/domain/data_reset.dart' as _i227;
+import 'package:aqsha/features/data_reset/presentation/cubit/data_reset_cubit.dart'
+    as _i1005;
 import 'package:aqsha/features/data_transfer/data/drift_table_import_store.dart'
     as _i482;
 import 'package:aqsha/features/data_transfer/data/file_picker_table_gateway.dart'
@@ -334,6 +338,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i372.AppLockSettingsRepository>(
       () => _i907.AppLockSettingsRepositoryImpl(gh<_i460.SharedPreferences>()),
     );
+    gh.lazySingleton<_i227.DataReset>(
+      () => _i532.LocalDataReset(
+        gh<_i633.AppDatabase>(),
+        gh<_i733.CaptureDirectory>(),
+        gh<_i709.PaydaySettingsRepository>(),
+        gh<_i460.SharedPreferences>(),
+      ),
+    );
     gh.lazySingleton<_i1043.AccountsRepository>(
       () => _i361.AccountsRepositoryImpl(gh<_i633.AppDatabase>()),
     );
@@ -509,6 +521,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i83.FindOpeningFix>(
       () => _i83.FindOpeningFix(gh<_i1043.AccountsRepository>()),
+    );
+    gh.factory<_i1005.DataResetCubit>(
+      () => _i1005.DataResetCubit(gh<_i227.DataReset>()),
     );
     gh.lazySingleton<_i401.PreviewTableImport>(
       () => _i401.PreviewTableImport(

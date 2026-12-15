@@ -11,6 +11,7 @@ import '../../../core/ui/enum_labels.dart';
 import '../../../core/ui/form_rows.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../app_lock/presentation/widgets/app_lock_tile.dart';
+import '../../data_reset/presentation/widgets/reset_data_tile.dart';
 import '../../feedback/presentation/widgets/feedback_tile.dart';
 import '../../payments/presentation/widgets/payday_tile.dart';
 import '../../tester_notes/presentation/widgets/tester_notes_tile.dart';
@@ -113,6 +114,8 @@ class SettingsScreen extends StatelessWidget {
           const AppLockTile(),
           const Divider(height: 1),
           const CreditsTile(),
+          _SectionLabel(l.setReset),
+          const ResetDataTile(),
         ],
       ),
     );

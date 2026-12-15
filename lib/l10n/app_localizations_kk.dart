@@ -889,10 +889,10 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get wzNeedNote =>
-      'Kaspi QR, аударымдар мен онлайн-сатып алуларды «Кошелёк» көрмейді — оларды тек банк хабарламалары арқылы ұстауға болады (iOS 27).';
+      'Kaspi QR, аударымдар мен онлайн-сатып алуларды «Wallet» көрмейді — оларды тек банк хабарламалары арқылы ұстауға болады (iOS 27).';
 
   @override
-  String get wzWalletTitle => '«Кошелёк» триггерін таңдаңыз';
+  String get wzWalletTitle => '«Wallet» триггерін таңдаңыз';
 
   @override
   String get wzWalletBody =>
@@ -903,7 +903,7 @@ class AppLocalizationsKk extends AppLocalizations {
       '«Быстрые команды» → «Автоматизация» → «+» басыңыз';
 
   @override
-  String get wzPathWallet => '«Кошелёк» тармағын таңдаңыз';
+  String get wzPathWallet => '«Wallet» тармағын таңдаңыз';
 
   @override
   String get wzPathCards =>
@@ -919,7 +919,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get wzMockMessage => 'Сообщение';
 
   @override
-  String get wzMockWallet => 'Кошелёк';
+  String get wzMockWallet => 'Wallet';
 
   @override
   String get wzMockNotification => 'Уведомление';
@@ -2139,6 +2139,29 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get widgetName => 'Aqsha: бүгін';
+
+  @override
+  String get setReset => 'Тазарту';
+
+  @override
+  String get resetTitle => 'Барлық деректерді өшіру';
+
+  @override
+  String get resetHint =>
+      'Басынан бастау: шоттарды, операцияларды және бюджеттерді өшіру';
+
+  @override
+  String get resetConfirmTitle => 'Барлық деректерді өшіресіз бе?';
+
+  @override
+  String get resetConfirmBody =>
+      'Шоттар, операциялар, санаттар, бюджеттер, міндетті төлемдер және автожазба ережелері біржола өшіріледі. Тақырып, тіл және құлып сақталады.\n\nДеректер керек болуы мүмкін болса, алдымен сақтық көшірме жасаңыз.';
+
+  @override
+  String get resetConfirmAction => 'Бәрін өшіру';
+
+  @override
+  String get resetFailed => 'Деректерді өшіру мүмкін болмады. Қайталап көріңіз';
 
   @override
   String get fbTitle => 'Кері байланыс';

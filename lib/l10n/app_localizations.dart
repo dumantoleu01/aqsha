@@ -1655,13 +1655,13 @@ abstract class AppLocalizations {
   /// No description provided for @wzNeedNote.
   ///
   /// In ru, this message translates to:
-  /// **'Kaspi QR, переводы и онлайн-покупки «Кошелёк» не видит — их ловят только пуши банка (iOS 27).'**
+  /// **'Kaspi QR, переводы и онлайн-покупки «Wallet» не видит — их ловят только пуши банка (iOS 27).'**
   String get wzNeedNote;
 
   /// No description provided for @wzWalletTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Выберите «Кошелёк»'**
+  /// **'Выберите «Wallet»'**
   String get wzWalletTitle;
 
   /// No description provided for @wzWalletBody.
@@ -1679,7 +1679,7 @@ abstract class AppLocalizations {
   /// No description provided for @wzPathWallet.
   ///
   /// In ru, this message translates to:
-  /// **'Выберите «Кошелёк»'**
+  /// **'Выберите «Wallet»'**
   String get wzPathWallet;
 
   /// No description provided for @wzPathCards.
@@ -1709,7 +1709,7 @@ abstract class AppLocalizations {
   /// No description provided for @wzMockWallet.
   ///
   /// In ru, this message translates to:
-  /// **'Кошелёк'**
+  /// **'Wallet'**
   String get wzMockWallet;
 
   /// No description provided for @wzMockNotification.
@@ -3823,6 +3823,48 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Aqsha: сегодня'**
   String get widgetName;
+
+  /// No description provided for @setReset.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сброс'**
+  String get setReset;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сбросить все данные'**
+  String get resetTitle;
+
+  /// No description provided for @resetHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начать с нуля: удалить счета, операции и бюджеты'**
+  String get resetHint;
+
+  /// No description provided for @resetConfirmTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить все данные?'**
+  String get resetConfirmTitle;
+
+  /// No description provided for @resetConfirmBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счета, операции, категории, бюджеты, обязательные платежи и правила автозаписи удалятся навсегда. Тема, язык и блокировка останутся.\n\nЕсли данные могут понадобиться — сначала сделайте резервную копию.'**
+  String get resetConfirmBody;
+
+  /// No description provided for @resetConfirmAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить всё'**
+  String get resetConfirmAction;
+
+  /// No description provided for @resetFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось удалить данные. Попробуйте ещё раз'**
+  String get resetFailed;
 
   /// No description provided for @fbTitle.
   ///

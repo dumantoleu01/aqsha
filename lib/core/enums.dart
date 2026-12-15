@@ -12,7 +12,7 @@ enum AccountType { cash, card, savings }
 enum BudgetPeriod { week, month }
 
 /// Откуда появилась операция.
-/// `walletPay` — автозапись Apple Pay на iPhone (триггер «Кошелёк»).
+/// `walletPay` — автозапись Apple Pay на iPhone (триггер «Wallet»).
 enum TransactionSource { manual, autoPush, import, walletPay }
 
 /// Статус операции (черновик из автозахвата ждёт подтверждения).

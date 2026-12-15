@@ -39,7 +39,7 @@ class SetupIntroStep extends StatelessWidget {
   }
 }
 
-/// Шаг 2: автоматизация «Кошелёк» — мини-копия «Команд» и путь по шагам.
+/// Шаг 2: автоматизация «Wallet» — мини-копия «Команд» и путь по шагам.
 class SetupWalletStep extends StatelessWidget {
   const SetupWalletStep({super.key, required this.stepLabel});
 

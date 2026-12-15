@@ -10,8 +10,9 @@ import '../../../core/money/money.dart';
 import '../../../core/router/app_router.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../accounts/domain/accounts_repository.dart';
+import '../domain/onboarding_flag.dart';
 
-const String onboardedPrefKey = 'onboarded';
+export '../domain/onboarding_flag.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});

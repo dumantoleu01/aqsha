@@ -6,6 +6,7 @@ import '../../../core/di/injection.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/skin_context.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../data_reset/presentation/widgets/reset_data_tile.dart';
 import 'cubit/table_export_cubit.dart';
 import 'widgets/table_export_card.dart';
 import 'widgets/data_card.dart';
@@ -37,6 +38,11 @@ class DataScreen extends StatelessWidget {
               title: l.bkTitle,
               subtitle: l.dataBackupHint,
               onTap: () => context.push(AppRoutes.backup),
+            ),
+            const Card(
+              margin: EdgeInsets.only(bottom: 12),
+              clipBehavior: Clip.antiAlias,
+              child: ResetDataTile(),
             ),
           ],
         ),

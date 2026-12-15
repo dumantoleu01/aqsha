@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'captured_payment.freezed.dart';
 part 'captured_payment.g.dart';
 
-/// Триггер автозаписи: «Кошелёк» (Apple Pay) или «Уведомление» (пуш банка).
+/// Триггер автозаписи: «Wallet» (Apple Pay) или «Уведомление» (пуш банка).
 enum CaptureKind { wallet, notification }
 
 /// Кто выбрал категорию: пользователь в окошке или запомненное правило.

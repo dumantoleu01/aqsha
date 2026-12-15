@@ -86,6 +86,21 @@ class AppDatabase extends _$AppDatabase {
         },
       );
 
+  /// Стирает все записи и возвращает стандартные категории — как после
+  /// первой установки. Одна транзакция: либо всё, либо ничего.
+  Future<void> wipeAll() => transaction(() async {
+    // Порядок — от зависимых таблиц к тем, на кого они ссылаются.
+    await delete(merchantRules).go();
+    await delete(sourceAccounts).go();
+    await delete(paymentMarks).go();
+    await delete(recurringPayments).go();
+    await delete(transactions).go();
+    await delete(budgets).go();
+    await delete(accounts).go();
+    await delete(categories).go();
+    await _seedDefaultCategories();
+  });
+
   Future<void> _seedDefaultCategories() async {
     await batch((Batch b) => b.insertAll(categories, _defaultCategories));
   }

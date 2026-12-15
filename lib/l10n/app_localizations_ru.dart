@@ -889,10 +889,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get wzNeedNote =>
-      'Kaspi QR, переводы и онлайн-покупки «Кошелёк» не видит — их ловят только пуши банка (iOS 27).';
+      'Kaspi QR, переводы и онлайн-покупки «Wallet» не видит — их ловят только пуши банка (iOS 27).';
 
   @override
-  String get wzWalletTitle => 'Выберите «Кошелёк»';
+  String get wzWalletTitle => 'Выберите «Wallet»';
 
   @override
   String get wzWalletBody =>
@@ -903,7 +903,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Откройте «Быстрые команды» → «Автоматизация» → «+»';
 
   @override
-  String get wzPathWallet => 'Выберите «Кошелёк»';
+  String get wzPathWallet => 'Выберите «Wallet»';
 
   @override
   String get wzPathCards => 'Отметьте карты Kaspi Gold, Freedom и Halyk';
@@ -918,7 +918,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wzMockMessage => 'Сообщение';
 
   @override
-  String get wzMockWallet => 'Кошелёк';
+  String get wzMockWallet => 'Wallet';
 
   @override
   String get wzMockNotification => 'Уведомление';
@@ -2174,6 +2174,28 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get widgetName => 'Aqsha: сегодня';
+
+  @override
+  String get setReset => 'Сброс';
+
+  @override
+  String get resetTitle => 'Сбросить все данные';
+
+  @override
+  String get resetHint => 'Начать с нуля: удалить счета, операции и бюджеты';
+
+  @override
+  String get resetConfirmTitle => 'Удалить все данные?';
+
+  @override
+  String get resetConfirmBody =>
+      'Счета, операции, категории, бюджеты, обязательные платежи и правила автозаписи удалятся навсегда. Тема, язык и блокировка останутся.\n\nЕсли данные могут понадобиться — сначала сделайте резервную копию.';
+
+  @override
+  String get resetConfirmAction => 'Удалить всё';
+
+  @override
+  String get resetFailed => 'Не удалось удалить данные. Попробуйте ещё раз';
 
   @override
   String get fbTitle => 'Обратная связь';

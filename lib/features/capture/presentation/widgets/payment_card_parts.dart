@@ -52,7 +52,7 @@ class PaymentHeader extends StatelessWidget {
     );
   }
 
-  /// Сумма со знаком; «уточнить сумму», если «Кошелёк» её не передал.
+  /// Сумма со знаком; «уточнить сумму», если «Wallet» её не передал.
   Widget _amount(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final bool noAmount = draft.note == SaveCapturedPayment.missingAmountNote;

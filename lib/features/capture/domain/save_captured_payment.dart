@@ -56,7 +56,7 @@ class SaveCapturedPayment {
   final CaptureCategoryResolver _categories;
   final MerchantRulesRepository _rules;
 
-  /// Пометка черновика, у которого «Кошелёк» не передал сумму.
+  /// Пометка черновика, у которого «Wallet» не передал сумму.
   static const String missingAmountNote = 'уточнить сумму';
 
   /// Окно, в котором одна и та же покупка может прийти от двух триггеров.
